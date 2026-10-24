@@ -1,0 +1,28 @@
+== P2 DB verifier run 2026-10-24T13:18:01Z
+
+ RUN  v3.2.7 P:/Old Projects/omnilertlab
+
+ ✓ tests/unit/db6-math.test.ts (17 tests) 777ms
+ ✓ tests/integration/db-schema.test.ts (23 tests) 8885ms
+   ✓ DB-1: schema and migrations > applies migrations once and records them in __migrations  476ms
+   ✓ DB-1: schema and migrations > enables foreign keys and WAL via the documented pragmas  896ms
+   ✓ DB-2: idempotent seed > seeds the documented portfolio then reports a no-op re-run  585ms
+   ✓ DB-2: idempotent seed > stores exactly one site settings row with the seeded domain  554ms
+   ✓ DB-2: idempotent seed > keeps private and unlisted seeds out of the public set  689ms
+   ✓ DB-2: idempotent seed > spreads seed content across the projects so pages can render  465ms
+   ✓ DB-3/DB-4: rows and JSON payloads survive a round trip > round-trips every *_json column through JSON.parse  470ms
+   ✓ DB-3/DB-4: rows and JSON payloads survive a round trip > tolerates corrupt JSON without throwing  725ms
+   ✓ DB-3/DB-4: rows and JSON payloads survive a round trip > scripts the relationships consistently  473ms
+   ✓ DB-5: cascade deletes and transactions > deletes child rows when a project is removed  486ms
+   ✓ DB-5: cascade deletes and transactions > nulls the division reference instead of deleting the project  791ms
+   ✓ DB-5: cascade deletes and transactions > rolls a transaction back when the callback throws  535ms
+   ✓ DB-5: cascade deletes and transactions > keeps media assets when their project is deleted  464ms
+   ✓ DB-3: strict JSON column validation > parses whole rows without mutating non-JSON fields  665ms
+   ✓ DB-3: strict JSON column validation > degrades a corrupted row to defaults instead of throwing  565ms
+
+ Test Files  2 passed (2)
+      Tests  40 passed (40)
+   Start at  16:48:03
+   Duration  12.27s (transform 521ms, setup 0ms, collect 2.31s, tests 9.66s, environment 0ms, prepare 1.42s)
+
+EXIT=0

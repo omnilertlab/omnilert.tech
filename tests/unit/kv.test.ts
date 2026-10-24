@@ -150,7 +150,9 @@ describe('FileKV', () => {
       await kv.set(key, value);
       expect(await kv.get(key)).toEqual(value);
     }), { numRuns: 200 });
-  });
+    // Disk-bound property: under a parallel suite it can exceed the global
+    // 20s timeout, so this case carries its own (assertions unchanged).
+  }, 90_000);
 });
 
 describe('UpstashKV (fake fetch)', () => {

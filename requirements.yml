@@ -498,44 +498,44 @@ requirements:
     text: '3.1 Relational Schema (`src/lib/db/schema.ts`) ([DB-1]–[DB-6]):'
     phase: P2
     verifier: 'tests/integration/db-schema.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/p2-db-schema.log'
+    last_run: '2026-10-24T13:18:23.548Z'
   - id: DB-2
     text: '- [DB-2] Automatic Migration & Idempotent Seed on First Read: `ensureDatabaseReady()` runs pending migrations and checks if `site_settings` or `projects` is empty; if empty, it executes `seedStudioDatabase()` inside a...'
     phase: P2
     verifier: 'tests/integration/db-schema.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/p2-db-schema.log'
+    last_run: '2026-10-24T13:18:23.548Z'
   - id: DB-3
     text: '- [DB-3] Strict JSON Column Validation: Every `*_json` text column is parsed through its corresponding Zod schema on read and validated before write; corrupted JSON never crashes a page render.'
     phase: P2
     verifier: 'tests/integration/db-schema.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/p2-db-schema.log'
+    last_run: '2026-10-24T13:18:23.548Z'
   - id: DB-4
     text: '- [DB-4] Referential Integrity & Cascade Rules: Enabling `PRAGMA foreign_keys = ON;` on every LibSQL/SQLite connection so cascading deletes (`project_revisions`, `project_docs`, `project_releases`, `project_roadmap_it...'
     phase: P2
     verifier: 'tests/integration/db-schema.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/p2-db-schema.log'
+    last_run: '2026-10-24T13:18:23.548Z'
   - id: DB-5
     text: '- [DB-5] Transactional Mutations: Every multi-table mutation (e.g., publishing a draft $rightarrow$ updating `projects` + inserting `project_revisions` + inserting `audit_logs` + recording `project_slug_redirects`) ru...'
     phase: P2
     verifier: 'tests/integration/db-schema.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/p2-db-schema.log'
+    last_run: '2026-10-24T13:18:23.548Z'
   - id: DB-6
     text: '3.1 Relational Schema (`src/lib/db/schema.ts`) ([DB-1]–[DB-6]):'
     phase: P2
     verifier: 'tests/integration/db-schema.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/p2-db-schema.log'
+    last_run: '2026-10-24T13:18:23.548Z'
   - id: DSN-1
     text: 'Every bracketed requirement ID in this brief (e.g., [CON-1], [ARC-1], [PRJ-1], [ADM-1], [PUB-1], [DSN-1], [AGT-1], [AI-1], [WHK-1], [API-1], [SEC-1], [PRIV-1], [CMP-1], [OPS-1], [VER-1]) MUST be transcribed into requi...'
     phase: P7

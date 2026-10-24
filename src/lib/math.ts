@@ -223,3 +223,223 @@ export function healthGrade(score: number): 'A' | 'B' | 'C' | 'D' | 'F' {
   if (safe >= 50) return 'D';
   return 'F';
 }
+
+
+/**
+ * ---------------------------------------------------------------------------
+ * Portfolio mathematics ([DB-6])
+ * ---------------------------------------------------------------------------
+ * These are the canonical derived-metric functions from BRIEF.md 3.1 DB-6.
+ * They are pure: no I/O, no clock, no environment access, so unit, property,
+ * mutation and independent re-derivation tests can all target them directly.
+ */
+
+/** The signal bundle the health score is computed from ([DB-6.1]). */
+export interface ProjectHealthInput {
+  readonly healthStatus: 'operational' | 'degraded' | 'maintenance' | 'down';
+  readonly uptime90dPct: number;
+  readonly commits30d: number;
+  readonly publishedDocsCount: number;
+  readonly hasArchitectureDiagram: boolean;
+  readonly publishedReleasesCount: number;
+}
+
+/** Uptime component U in [0, 100] ([DB-6.1]). */
+export function computeUptimeComponent(input: ProjectHealthInput): number {
+  const uptime = Number.isFinite(input.uptime90dPct) ? input.uptime90dPct : 0;
+  const informative = uptime < 90 ? 0 : clamp((uptime - 90) * 10, 0, 100);
+  switch (input.healthStatus) {
+    case 'operational':
+      return informative;
+    case 'degraded':
+      return informative / 2;
+    case 'maintenance':
+      return 50;
+    default:
+      return 0;
+  }
+}
+
+/** Activity component A = min(100, commits30d * 4) ([DB-6.1]). */
+export function computeActivityComponent(commits30d: number): number {
+  if (!Number.isFinite(commits30d) || commits30d <= 0) return 0;
+  return Math.min(100, commits30d * 4);
+}
+
+/** Documentation component D = min(100, docs*25 + (diagram ? 25 : 0)) ([DB-6.1]). */
+export function computeDocsComponent(publishedDocsCount: number, hasArchitectureDiagram: boolean): number {
+  const docs = Number.isFinite(publishedDocsCount) && publishedDocsCount > 0 ? Math.floor(publishedDocsCount) : 0;
+  return Math.min(100, docs * 25 + (hasArchitectureDiagram ? 25 : 0));
+}
+
+/** Release component R = releases > 0 ? min(100, 50 + releases*15) : 20 ([DB-6.1]). */
+export function computeReleaseComponent(publishedReleasesCount: number): number {
+  if (!Number.isFinite(publishedReleasesCount) || publishedReleasesCount <= 0) return 20;
+  return Math.min(100, 50 + Math.floor(publishedReleasesCount) * 15);
+}
+
+/**
+ * Deterministic integer health score in [0, 100] ([DB-6.1]):
+ * round(0.35*U + 0.25*A + 0.20*D + 0.20*R), clamped.
+ */
+export function computeProjectHealthScore(input: ProjectHealthInput): number {
+  const uptime = computeUptimeComponent(input);
+  const activity = computeActivityComponent(input.commits30d);
+  const docs = computeDocsComponent(input.publishedDocsCount, input.hasArchitectureDiagram);
+  const releases = computeReleaseComponent(input.publishedReleasesCount);
+  const raw = 0.35 * uptime + 0.25 * activity + 0.2 * docs + 0.2 * releases;
+  return Math.round(clamp(raw, 0, 100));
+}
+
+/** Health grade banding ([DB-6.2]). */
+export type PortfolioHealthGrade = 'A' | 'B' | 'C' | 'D' | 'F';
+
+/** Grade label shown next to the letter ([DB-6.2]). */
+export type PortfolioHealthLabel = 'Exemplary' | 'Healthy' | 'Active' | 'Developing' | 'At Risk';
+
+/** Maps a 0..100 score to the A-F band required by [DB-6.2]. */
+export function computeHealthGrade(score: number): PortfolioHealthGrade {
+  const safe = Number.isFinite(score) ? clamp(score, 0, 100) : 0;
+  if (safe >= 90) return 'A';
+  if (safe >= 80) return 'B';
+  if (safe >= 65) return 'C';
+  if (safe >= 50) return 'D';
+  return 'F';
+}
+
+/** Human label for a grade band ([DB-6.2]). */
+export function computeHealthLabel(grade: PortfolioHealthGrade): PortfolioHealthLabel {
+  switch (grade) {
+    case 'A':
+      return 'Exemplary';
+    case 'B':
+      return 'Healthy';
+    case 'C':
+      return 'Active';
+    case 'D':
+      return 'Developing';
+    default:
+      return 'At Risk';
+  }
+}
+
+/**
+ * Mid-rank percentile in [0, 100] rounded to one decimal ([DB-6.3]):
+ * P(x) = round1((count(<x) + 0.5*count(==x)) / N * 100).
+ * Returns 0 for an empty sample or a non-finite target.
+ */
+export function computePercentileRank(values: readonly number[], target: number): number {
+  if (!Number.isFinite(target)) return 0;
+  const sample = values.filter((value) => Number.isFinite(value));
+  if (sample.length === 0) return 0;
+  let below = 0;
+  let equal = 0;
+  for (const value of sample) {
+    if (value < target) below += 1;
+    else if (value === target) equal += 1;
+  }
+  return roundTo(((below + 0.5 * equal) / sample.length) * 100, 1);
+}
+
+/**
+ * 12-week velocity delta ([DB-6.4]): compares the most recent four weeks
+ * (indices 8..11) against the prior four (indices 4..7), normalised by the
+ * prior sum with a floor of 1 to avoid division blow-ups.
+ */
+export function computeVelocityDeltaPct(weekly12: readonly number[]): number {
+  if (weekly12.length < 12) return 0;
+  const safe = weekly12.map((value) => (Number.isFinite(value) ? value : 0));
+  const prior = safe.slice(4, 8).reduce((total, value) => total + value, 0);
+  const recent = safe.slice(8, 12).reduce((total, value) => total + value, 0);
+  return roundTo(((recent - prior) / Math.max(1, prior)) * 100, 1);
+}
+
+/** Aggregate telemetry across the public portfolio ([DB-6.5]). */
+export interface PortfolioAggregate extends Record<string, unknown> {
+  readonly totalPublicProjects: number;
+  readonly liveProductionCount: number;
+  readonly totalStars: number;
+  readonly totalForks: number;
+  readonly totalCommits30d: number;
+  readonly weeklyCommits12wSum: readonly number[];
+  readonly meanHealthScore: number;
+  readonly medianHealthScore: number;
+  readonly languageDistribution: readonly { language: string; bytes: number; pct: number }[];
+}
+
+/** Minimal project shape the aggregate needs (a subset of the DB row). */
+export interface PortfolioProjectInput {
+  readonly status: string;
+  readonly stars: number;
+  readonly forks: number;
+  readonly commits30d: number;
+  readonly weeklyCommits12w: readonly number[];
+  readonly languages: Readonly<Record<string, number>>;
+  readonly healthScore: number;
+}
+
+const EMPTY_WEEKS: readonly number[] = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+
+/**
+ * Computes studio-wide aggregates from already-filtered public projects.
+ * Callers MUST pass only public, published, non-deleted rows ([AUD-DAT-2]).
+ */
+export function computePortfolioAggregates(portfolio: readonly PortfolioProjectInput[]): PortfolioAggregate {
+  const count = portfolio.length;
+  const weeklySum = EMPTY_WEEKS.map((_, index) =>
+    portfolio.reduce((total, project) => total + (Number.isFinite(project.weeklyCommits12w[index] ?? 0) ? (project.weeklyCommits12w[index] ?? 0) : 0), 0),
+  );
+  const scores = portfolio.map((project) => (Number.isFinite(project.healthScore) ? project.healthScore : 0));
+  const languageTotals = new Map<string, number>();
+  for (const project of portfolio) {
+    for (const [language, bytes] of Object.entries(project.languages)) {
+      if (!Number.isFinite(bytes) || bytes <= 0) continue;
+      languageTotals.set(language, (languageTotals.get(language) ?? 0) + bytes);
+    }
+  }
+  const totalBytes = [...languageTotals.values()].reduce((total, bytes) => total + bytes, 0);
+  const languageDistribution = [...languageTotals.entries()]
+    .map(([language, bytes]) => ({ language, bytes, pct: totalBytes === 0 ? 0 : roundTo((bytes / totalBytes) * 100, 1) }))
+    .sort((a, b) => (b.bytes === a.bytes ? a.language.localeCompare(b.language) : b.bytes - a.bytes));
+  return {
+    totalPublicProjects: count,
+    liveProductionCount: portfolio.filter((project) => project.status === 'live').length,
+    totalStars: portfolio.reduce((total, project) => total + (Number.isFinite(project.stars) ? project.stars : 0), 0),
+    totalForks: portfolio.reduce((total, project) => total + (Number.isFinite(project.forks) ? project.forks : 0), 0),
+    totalCommits30d: portfolio.reduce((total, project) => total + (Number.isFinite(project.commits30d) ? project.commits30d : 0), 0),
+    weeklyCommits12wSum: weeklySum,
+    meanHealthScore: count === 0 ? 0 : roundTo(scores.reduce((total, score) => total + score, 0) / count, 1),
+    medianHealthScore: roundTo(median(scores), 1),
+    languageDistribution,
+  };
+}
+
+/** Locale-independent metric formatting ([DB-6.6]): 14200 -> "14,200". */
+export function formatMetricValue(value: number, options: { decimals?: number; suffix?: string } = {}): string {
+  if (!Number.isFinite(value)) return '0';
+  const decimals = options.decimals ?? 0;
+  const fixed = Math.abs(value).toFixed(decimals);
+  const [whole = '0', fraction] = fixed.split('.');
+  const grouped = whole.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  const sign = value < 0 ? '-' : '';
+  const body = fraction ? grouped + '.' + fraction : grouped;
+  return sign + body + (options.suffix ?? '');
+}
+
+/** Percentage formatting ([DB-6.6]): 99.95 -> "99.95%". */
+export function formatPercentage(value: number, decimals = 2): string {
+  return formatMetricValue(value, { decimals, suffix: '%' });
+}
+
+/** Pluralisation ([DB-6.6]): "1 item" vs "2 items". */
+export function formatPlural(count: number, singular: string, plural?: string): string {
+  const safe = Number.isFinite(count) ? count : 0;
+  const word = safe === 1 ? singular : (plural ?? singular + 's');
+  return formatMetricValue(safe) + ' ' + word;
+}
+
+/** Token estimation ([DB-6.6]): ceil(chars / 4). */
+export function estimateTokens(text: string): number {
+  if (text.length === 0) return 0;
+  return Math.max(1, Math.ceil(text.length / 4));
+}

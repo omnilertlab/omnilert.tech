@@ -131,3 +131,77 @@ but P2+ must not copy the lower run count.
 than a nightly job. `vitest.config.ts` additionally excludes `src/lib/seed/**` from coverage incl-
 ude; at P1 that path does not exist yet, so the exclusion is inert, but seed data is declarative
 content rather than logic and P2 should confirm the exclusion is only used for data modules.
+
+## AD-19 - Brief says "20 tables", the enumerations name 21; all 21 are implemented
+BRIEF.md 3.1 opens with "20 tables" but the bullet list under it (and the DB-1 sub-requirements)
+enumerate 21 distinct tables, and PRJ-8/PRJ-9/REL-1 reference rows in `project_releases`,
+`project_roadmap_items` and `project_relationships`. Least-surprising resolution: implement all 21
+and export `TABLE_NAMES` (21 entries) so the count is testable rather than ambiguous. The
+integration test asserts `TABLE_NAMES.length === 21` and that every name appears in the migration SQL.
+
+## AD-20 - Migrations are generated from the Drizzle schema by `pnpm db:generate`
+`tools/db-generate.ts` renders `drizzle/0000_init.sql` (21 CREATE TABLEs, 18 FOREIGN KEYs, all unique
+and secondary indexes) and `drizzle/meta/_journal.json` from `src/lib/db/schema.ts` via
+`getTableConfig()`. Rationale: `drizzle-kit generate` requires interactive drift decisions and can
+emit dialect-specific syntax we cannot review offline; a deterministic generator keeps the checked-in
+SQL reviewable, makes drift a red test, and still produces drizzle-kit-compatible output. Foreign
+keys are emitted inline inside CREATE TABLE because SQLite rejects `ALTER TABLE ... ADD FOREIGN KEY`.
+
+## AD-21 - `db:*` scripts run tsx with the `react-server` condition
+`src/lib/db/index.ts` and `src/lib/db/migrate.ts` import `server-only`, which throws outside a React
+Server bundle. Rather than maintain a second code path, `package.json` runs
+`tsx --conditions=react-server tools/db-*.ts` so the CLI scripts and the app share the same modules.
+Vitest keeps its `server-only` alias to `tests/helpers/noop-server-only.ts` (AD-12), so no test-only
+behaviour leaks into production code.
+
+## AD-22 - Seed data uses the project slugs the brief names, including the two edge cases
+`src/lib/seed/sample-projects.ts` seeds exactly the PRJ-16 portfolio: `vaulthouse`, `chronicle-db`,
+`specter-eval`, `lattice-ui`, `edge-pulse`, `wireframe-mcp`, `foundry-blueprint` (public),
+`aether-queue` (`unlisted`, published so it is reachable by URL but never listed or aggregated) and
+`quantum-ledger` (`in_development`, `private`, `published_at` NULL). Public aggregates and the
+public project list therefore have 7 entries while the database holds 9, which is the exact
+suppression boundary [AUD-DAT-2] asks for.
+
+## AD-23 - JSON columns have one schema registry and one read helper
+`src/lib/schemas/json.ts` holds a Zod schema per `*_json` column plus `JSON_COLUMN_SCHEMAS`
+(schema + documented default). `src/lib/db/json.ts` exposes `parseJsonColumn`,
+`parseJsonColumnResult`, `serializeJsonColumn` (validates before write) and
+`parseRowJsonColumns`; corrupt or missing values degrade to the default instead of throwing, which is
+[DB-3]. The Drizzle property name -> SQL column map is derived from the table objects, so
+`weeklyCommits12wJson` -> `weekly_commits_12w_json` is computed, not hand-written. A parity test
+asserts every `*_json` column declared in the schema is registered.
+
+## AD-24 - Integration tests own their SQLite files and never touch the repository `.data`
+`tests/integration/db-schema.test.ts` creates a fresh file per test under `os.tmpdir()`, applies the
+real migration SQL, and closes the handle afterwards. On Windows the LibSQL native client keeps the
+database file locked after `close()` (EBUSY on unlink), so temp-directory cleanup is best-effort and
+never fails an assertion; the OS reclaims the directory. The repository `.data/foundry.db` is
+gitignored, created on demand, and is never opened by tests.
+
+## AD-25 - `tests/unit/kv.test.ts` file-driver property test carries its own timeout
+The disk-bound property test keeps `numRuns: 200` (see the AD-17 weakness note) but now declares a
+90s timeout. Under the full parallel suite it exceeded the global 20s hook/test timeout on this
+machine; the assertions are unchanged, so the gate is not weakened - only the schedule is realistic.
+
+## AD-26 - `pnpm install` needs `--config.strictDepBuilds=false` in this environment
+Adding a dependency fails with `ERR_PNPM_IGNORED_BUILDS` (esbuild, libxmljs2, unrs-resolver) even
+though `pnpm-workspace.yaml` lists `onlyBuiltDependencies`. The install succeeds with
+`--config.strictDepBuilds=false`, which only affects build-script approval for already-vetted
+packages; `onlyBuiltDependencies` stays in place so the allow-list remains explicit.
+
+## AD-27 - `RELATIONSHIP_KINDS` is the single canonical edge set
+BRIEF.md REL-1 defines exactly six relationship kinds: `powers`, `depends_on`, `companion_to`,
+`succeeded_by`, `shared_core`, `spin_off_of`. The column default had drifted to a seventh value
+(`related`) that no requirement mentions, which made `schema.ts` fail typecheck against the union.
+The default is now `depends_on` (the least surprising unlabelled edge: the source needs the target),
+`RELATIONSHIP_KINDS` stays the only enumeration, and `src/lib/seed/relationships.ts` derives its
+`RelationshipKind` type and `INVERSE_RELATION_KINDS` map from the same six values. No seventh kind is
+permitted anywhere.
+
+## AD-28 - The migration generator narrows `IndexColumn` structurally
+`drizzle-kit` types an index column as `IndexColumn`, i.e. a `Column` **or** a raw `SQL` expression.
+`tools/db-generate.ts` reads the column name through a small `indexColumnName()` guard that accepts
+`unknown` and throws a descriptive error for expression indexes, because a raw expression has no
+name to quote. Touching the value through `Reflect.get` keeps the generator honest under
+`exactOptionalPropertyTypes`/strict mode instead of casting to `any`. If a future index uses an
+expression, the generator fails loudly rather than emitting broken SQL.
