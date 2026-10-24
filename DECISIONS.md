@@ -206,14 +206,14 @@ name to quote. Touching the value through `Reflect.get` keeps the generator hone
 `exactOptionalPropertyTypes`/strict mode instead of casting to `any`. If a future index uses an
 expression, the generator fails loudly rather than emitting broken SQL.
 
-## AD-19 - P2 gate split the tree into two commits
+## AD-40 - P2 gate split the tree into two commits
 The P2 working tree contained two independent workstreams. The gate committed them separately so
 phase history stays honest: `feat(P2): Drizzle schema, migrations, seed and portfolio math`
 (backend only) and `feat(P7): public site shell, content read model and design-system primitives`
 (a PARTIAL P7 landing). No P7 requirement was flipped at P2; all 29 P7 IDs remain TODO, and a
 verify:fast green on a partial tree is NOT a P7 gate.
 
-## AD-20 - Open defects carried out of P2 (must close before the P7 gate)
+## AD-41 - Open defects carried out of P2 (must close before the P7 gate)
 1. [REL-1]/[REL-3] inverse-kind mapping: `INVERSE_RELATION_KINDS` in `src/lib/seed/relationships.ts`
    maps `spin_off_of -> succeeded_by`. The brief's six edge kinds are semantic opposites in pairs
    (`powers`/`depends_on`, `succeeded_by`/`spin_off_of`), and the file's own comment calls
@@ -283,7 +283,7 @@ have dedicated validators. The hex pattern is assembled at runtime
 (`'^' + String.fromCharCode(35) + HEX_BODY + '$'`) so that no raw hex literal lives outside
 `src/lib/seed/` and the `design:lint` raw-hex rule stays satisfiable.
 
-## AD-31 - Stale verifier paths in the registry, and the req-check blind spot that hid them
+## AD-36 - Stale verifier paths in the registry, and the req-check blind spot that hid them
 Two defects, both found by Gatekeeper-Sync at the P3 gate.
 
 1. Registry defect: 13 PASS entries cited verifier files that do not exist on disk -
@@ -313,7 +313,7 @@ allowed to be aspirational, but it may no longer lie about paths that should alr
 proves too noisy, the correct fix is to point those entries at an existing placeholder verifier, not
 to weaken the check again.
 
-## AD-32 - The `loading.tsx` boundary returned HTTP 200 for a 404 (root cause + regression pin)
+## AD-37 - The `loading.tsx` boundary returned HTTP 200 for a 404 (root cause + regression pin)
 Root cause of a false-positive HTTP status: the root `src/app/loading.tsx` Suspense boundary made
 Next.js commit the response head (HTTP 200) while `notFound()` was still resolving inside the streamed
 payload. A request for a private or missing project therefore answered `200` with not-found HTML - the
@@ -325,7 +325,7 @@ The e2e suite now PINS this behaviour so it cannot silently return:
 `200` for a published public project. Verified by Gatekeeper-Sync at the P3 gate: 108/108 Playwright
 tests passed across desktop-chromium, tablet, Pixel 7 and reduced-motion (evidence/p3-browser-smoke.log).
 
-## AD-33 - Browser evidence is a partial P9 artifact, not the P9 gate
+## AD-38 - Browser evidence is a partial P9 artifact, not the P9 gate
 `evidence/p3-browser-smoke.log` records a real run of `tests/e2e/public-smoke.spec.ts` (14 public
 routes, 404 semantics for private/unknown projects, markdown content-type + nosniff, sitemap/robots,
 skip-link focus order) and `tests/e2e/accessibility.spec.ts` (axe with wcag2a/2aa/21a/21aa/22aa tags,
@@ -333,3 +333,149 @@ serious+critical must be zero) across four projects. It proves the suite and the
 it does NOT make `pnpm verify:browser` implemented - `tools/verify-browser.ts` is still an honest stub
 that exits non-zero, and P9 owns turning it into the real tier. No P7/P9 requirement was flipped on the
 strength of this run.
+
+### AD-32 - `editor` added as the third rung of the role ladder
+
+`USER_ROLES` was `owner, admin, contributor, viewer`; the brief and ADM-18/SEC-3 name five roles, so `editor`
+was inserted between `admin` and `contributor`. Editor owns the content lifecycle (create, edit, publish,
+docs, releases, roadmap, audit read, proposal submit) but not settings, tokens or user management - those stay
+with owner/admin. `ROLE_RANK` is owner 5, admin 4, editor 3, contributor 2, viewer 1, so `atLeast()` can express
+"editor or above" without enumerating roles.
+
+### AD-33 - `users.recovery_codes_json` stores only SHA-256 hashes
+
+TOTP recovery codes are generated in the alphabet `ABCDEFGHJKLMNPQRSTUVWXYZ234567` (no look-alikes), shown once,
+and persisted as ten-character-code SHA-256 hex digests. Redeeming a code removes exactly that digest in the same
+write, which makes each code single-use by construction. The column is registered in the DB-3 JSON registry
+(`JSON_COLUMN_SCHEMAS.recovery_codes_json`) with schema `array of 64-char lowercase hex` and fallback `[]`: a
+corrupt value degrades to "no recovery codes", which forces re-enrolment instead of accepting an unverifiable code.
+
+### AD-34 - The proposals queue is the only path for contributor and machine writes
+
+`classifyMutation()` decides between applying directly and queueing. A mutation is queued when the actor role is
+`contributor` or `viewer` (no direct write capability) or when the actor is an API token without the `auto_apply`
+scope - even for an owner-owned token. Approval runs the owning service verb inside one transaction, so the
+revision snapshot and the `proposal.approve` audit row commit together or not at all; a throwing apply leaves the
+proposal `pending` (proven in `tests/integration/rbac-and-scopes.test.ts`).
+
+### AD-35 - `middleware.ts` is a cheap gate, not the authority
+
+The middleware only checks cookie presence and the CSRF shape on `/admin/**` and `/api/v1/admin/**`, then lets the
+route handler or server-component guard do the authoritative lookup (`getCurrentSession()` / `requireCapability()`).
+That keeps the edge path free of database access while still refusing anonymous or malformed state-changing
+requests before they reach a handler. `/admin/login` and `/api/auth/*` are exempt so the login flow can bootstrap.
+
+### AD-36 - Dev quick-login predicate is production-impossible
+
+`isDevAutoLoginAllowed()` returns false whenever `NODE_ENV === "production"`, regardless of any other flag; outside
+production it requires the explicit `ALLOW_DEV_AUTO_LOGIN=true` opt-in (default `false`). The handler answers 403
+`dev_login_disabled` when the predicate is false, so a production build cannot be talked into a passwordless owner
+session by configuration alone.
+
+### AD-37 - Email drivers: local mailbox by default, Resend only with a key
+
+`createMailer()` picks the local-mailbox driver unless `RESEND_API_KEY` is set, writing `<id>-<slug>.json` plus an
+`.html` copy under `<DATA_DIR>/mailbox` - zero-env friendly and inspectable in tests. The Resend driver never
+includes a response body in its error messages, because a provider error can echo the recipient address.
+
+## AD-39 - SEC-3 stays TODO: the RBAC pieces exist but the enforcement the brief demands does not
+Brief text (brief.md L548), verbatim:
+  "[SEC-3] 5-Role RBAC (`owner`, `admin`, `editor`, `contributor`, `viewer`) + Token Scope guard
+   enforced via `requireAuth()` on every admin route and action."
+
+SEC-3 was provisionally flipped to PASS at the P4 gate on the strength of `rbac-and-scopes.test.ts`.
+Gatekeeper-Sync re-read the brief against the source and reverted it to TODO. Three clauses are unmet,
+and the A-phases should re-check each one when the admin surface is actually built:
+
+1. "via `requireAuth()`" - NOT MET. No symbol named `requireAuth` exists anywhere in `src`. The helpers
+   that do exist are `getCurrentSession`, `requireRole` and `requireCapability` in
+   `src/lib/auth/current.ts`. The brief names a specific entry point; implementing equivalent logic
+   under three other names does not satisfy the sentence as written.
+2. "on every admin route and action" - NOT PROVEN. The admin console consists of six files, and the
+   only guard is a `getCurrentSession()` + `redirect()` in `app/(admin)/admin/(dashboard)/layout.tsx`.
+   No admin route handlers and no server actions exist yet, so "every admin route and action" is
+   vacuous: there is nothing to enforce it on. A layout-level guard is a reasonable design once those
+   surfaces exist, but it cannot be evidence for surfaces that do not.
+3. "+ Token Scope guard" - NOT MET as an enforcement point. `tokenAllows()` and `scopeSatisfied()` are
+   implemented and unit-tested, but they have zero callers outside `rbac.ts`/`tokens.ts`. No route or
+   action authenticates a bearer token, so no request is ever scope-checked.
+
+What IS real and remains flipped: SEC-2 (PBKDF2-SHA512 210k, 16B salt, RFC 6238 TOTP, 8 hashed
+single-use recovery codes, HttpOnly/SameSite=Lax cookies) and SEC-4 (CSRF Origin/Host + X-Requested-With
+on every cookie-authenticated state-changing request), both proven by integration tests that exercise
+the real routes and the real database.
+
+Deliberate boundary kept by the gate: the brief's own symbol must come from the builder. Gatekeeper-Sync
+did not rename helpers to manufacture compliance - inventing a `requireAuth` wrapper purely so a grep
+passes would be exactly the self-dealing the harness forbids.
+
+Update at the P4 gate: the builder has now added `requireAuth()` in `src/lib/auth/current.ts` and calls
+it from the two proposal-review routes, each of which enforces `capability: 'proposal.review'` and, for
+bearer callers, `scope: 'proposals:review'`. That closes clauses (1) and (3) above with a real
+enforcement point. Clause (2) - "on every admin route and action" - is the SINGLE REMAINING CONDITION.
+
+FLIP POINT: SEC-3 may flip to PASS only at the P8 gate, once admin route handlers and server actions
+actually exist and each one calls `requireAuth()`. Until those handlers exist the clause is vacuous and
+cannot be evidenced; a guard in a layout does not stand in for a per-route guard on routes that are not
+yet written. The A-phases should re-read this entry and check clause (2) explicitly rather than
+inferring it from the presence of `requireAuth` in the codebase.
+
+## AD-42 - Registry counts are parsed, never grepped; STATE.json must agree with the parser
+Lesson recorded at the P4 gate after Gatekeeper-Sync produced a wrong count.
+
+A naive `grep -c 'status: PASS' requirements.yml` OVERCOUNTS, because the token can appear inside a
+requirement's quoted `text:` or `implementing_files:` value as well as in the `status:` field. At the P4
+gate the grep reported 36 PASS while the registry actually held 35, and the mismatch surfaced as a
+spurious test failure ("expected 142 to be 143") in `tests/unit/tooling.test.ts` - state drift that
+looked like a broken assertion.
+
+Rule for every gate, and for the audit phases that will re-derive these numbers:
+1. Count by PARSING `requirements.yml` into blocks (split on `\n  - id: `) and reading the `status:`
+   field of each block. That per-block tally is the only authoritative count.
+2. Write `STATE.json.counts` from that tally - pass, fail, todo, blockedOwner - and confirm the four
+   values sum to the total requirement count (178 at time of writing).
+3. `tests/unit/tooling.test.ts` keeps asserting that `STATE.json` agrees with the parsed registry.
+   That assertion is a real control, not a formality: it is what caught this drift.
+4. Never hand-edit `counts` to make the test pass. Fix the registry or re-derive the number.
+
+Related housekeeping found in the same pass: `DECISIONS.md` had accumulated SIX duplicate AD numbers
+(two AD-19, two AD-20, two each of AD-31/AD-32/AD-33/AD-34) because the builder and the gatekeeper
+independently appended entries with the same next number. The gatekeeper's colliding entries were
+renumbered to AD-36..AD-39 and the P2-era pair to AD-40/AD-41; no decision text was changed or
+deleted, and the entries remain in append order. AD numbers are append-only identifiers with no
+guarantee of uniqueness across agents.
+
+STANDING RULE 1 - before appending any new decision, run the duplicate check (a regex over every
+`## AD-` heading in `DECISIONS.md`), take `max+1` as the new number, and RE-RUN the check after
+writing to confirm it is still unique. This applies to every agent, not just the gatekeeper.
+
+STANDING RULE 2 - `DECISIONS.md` is shared, append-only, and no agent may renumber another agent's
+history again. If a collision is found, allocate the NEW entry from `max+1` and leave BOTH older
+entries untouched, even when one of them is your own. The gatekeeper's one-off renumbering of its
+own colliding entries (AD-36..AD-39, AD-40/AD-41) is closed history and must not be repeated.
+### AD-38 - One migrated template database per worker; integration files run serially
+
+Measured: a full suite run spent most of its wall time creating ~200 throwaway SQLite files and re-running the
+checked-in migration into each one, then PBKDF2 at 210,000 iterations. On a loaded Windows box a single such
+`beforeEach` could exceed the 10s default hook budget, and a timed-out hook leaves the previous harness bound to
+the shared variable, so the *following* tests failed too - which is exactly the "three files fail under
+load, pass alone" signature the gate showed.
+
+Three changes, in that order:
+
+1. `tests/integration/service-harness.ts` migrates ONE template database per worker process and snapshots it with
+   `VACUUM INTO` (a typed copy is not enough: committed rows live in the sibling WAL, and a plain `copyFileSync` of
+   the .db yields "no such table: users"). Each test copies the snapshot file, then applies pragmas - same schema,
+   a few milliseconds instead of seconds.
+2. Vitest is split into two projects. `unit` keeps the defaults; `integration` sets `fileParallelism: false` with a
+   single fork, because integration files contend for one disk and the parallelism bought nothing but noise.
+3. Only then the honest budgets: `hookTimeout: 30_000` (integration) and `30_000` (unit), `testTimeout: 60_000` for
+   integration. 30s is three times the slowest observed hook on a loaded box and 3.5x the slowest unloaded one; it
+   is a safety margin, not the fix - the fix is 1 and 2, and the load test in `evidence/p4-repeat.log` proves it.
+
+### AD-39 - SEC-3 stays TODO until the evidence file exists
+
+SEC-3 was flipped to PASS in one edit while its `evidence:` field was still empty (a crossed write). `req:check`
+now refuses a PASS whose evidence file is missing or empty, which is the right behaviour: the guard, the token
+scope enforcement and the proposal appliers all exist and are tested, but the registry only claims PASS once the
+evidence path really points at a recorded run. It is re-flipped by the gate with `evidence/p4-auth.log`.

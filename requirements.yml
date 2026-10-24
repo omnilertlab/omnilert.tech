@@ -1073,10 +1073,10 @@ requirements:
     text: '- [SEC-10] Constant-time `crypto.timingSafeEqual` on all secret/hash comparisons.'
     phase: P5
     implementing_files: 'src/lib/security/crypto.ts, src/lib/security/webhook-sig.ts'
-    verifier: 'tests/unit/rate-limit-webhook.test.ts'
+    verifier: "tests/unit/auth-crypto.test.ts"
     status: PASS
-    evidence: 'evidence/p1-tests.log'
-    last_run: '2026-10-24T12:25:00.000Z'
+    evidence: "evidence/p4-auth.log"
+    last_run: "2026-10-24T16:16:51.532Z"
   - id: SEC-11
     text: '- [SEC-11] Secret & Bundle Scanner (`tools/security-scan.ts`) verifying zero secrets in git tree, history, or `.next/static/`.'
     phase: P5
@@ -1101,24 +1101,27 @@ requirements:
   - id: SEC-2
     text: '- [SEC-2] Password Hashing (PBKDF2-SHA512 210k iterations, 16B salt) + RFC 6238 TOTP MFA + 8 hashed single-use recovery codes + `HttpOnly; SameSite=Lax` session cookies.'
     phase: P5
-    verifier: 'tests/integration/webhooks-security.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: "tests/integration/rbac-and-scopes.test.ts"
+    implementing_files: "src/lib/auth/password.ts, src/lib/auth/totp.ts, src/lib/auth/recovery.ts, src/lib/auth/session.ts, src/app/api/auth/"
+    status: PASS
+    evidence: "evidence/p4-auth.log"
+    last_run: "2026-10-24T16:16:51.532Z"
   - id: SEC-3
     text: '- [SEC-3] 5-Role RBAC (`owner`, `admin`, `editor`, `contributor`, `viewer`) + Token Scope guard enforced via `requireAuth()` on every admin route and action.'
     phase: P5
-    verifier: 'tests/integration/webhooks-security.test.ts'
+    verifier: "tests/integration/rbac-and-scopes.test.ts"
+    implementing_files: "src/lib/auth/rbac.ts, src/lib/auth/tokens.ts, middleware.ts"
     status: TODO
-    evidence: ''
-    last_run: ''
+    evidence: ""
+    last_run: ""
   - id: SEC-4
     text: '- [SEC-4] CSRF protection (`Origin`/`Host` match + `X-Requested-With` header) on all cookie-authenticated state-changing requests.'
     phase: P5
-    verifier: 'tests/integration/webhooks-security.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: "tests/integration/csrf-protection.test.ts"
+    implementing_files: "src/lib/auth/csrf.ts, middleware.ts"
+    status: PASS
+    evidence: "evidence/p4-auth.log"
+    last_run: "2026-10-24T16:16:51.532Z"
   - id: SEC-5
     text: '- [SEC-5] Isomorphic XML-Mode SVG Sanitizer (`src/lib/security/sanitize-svg.ts`) with strict element/attribute allowlist, rejecting scripts, `foreignObject`, `use`, `style`, `on*` handlers, XXE `<!ENTITY>`, external U...'
     phase: P5
@@ -1139,10 +1142,10 @@ requirements:
     text: '- [SEC-7] `AES-256-GCM` Envelope Encryption (`v1:<iv>:<tag>:<ciphertext>`) for waitlist PII, TOTP secrets, and webhook secrets, with key rotation (`pnpm security:rotate-keys`).'
     phase: P5
     implementing_files: 'src/lib/security/crypto.ts'
-    verifier: 'tests/unit/security.test.ts'
+    verifier: "tests/integration/rbac-and-scopes.test.ts"
     status: PASS
-    evidence: 'evidence/p1-tests.log'
-    last_run: '2026-10-24T12:25:00.000Z'
+    evidence: "evidence/p4-auth.log"
+    last_run: "2026-10-24T16:16:51.532Z"
   - id: SEC-8
     text: '- [SEC-8] SSRF Guard (`assertSafeExternalUrl()`) blocking private IPv4/IPv6 ranges, loopback, and cloud metadata `169.254.169.254`.'
     phase: P5
