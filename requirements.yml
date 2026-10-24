@@ -133,79 +133,79 @@ requirements:
     text: 'Every bracketed requirement ID in this brief (e.g., [CON-1], [ARC-1], [PRJ-1], [ADM-1], [PUB-1], [DSN-1], [AGT-1], [AI-1], [WHK-1], [API-1], [SEC-1], [PRIV-1], [CMP-1], [OPS-1], [VER-1]) MUST be transcribed into requi...'
     phase: P6
     verifier: 'tests/integration/agent-surfaces.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/p6-agent-surfaces.log'
+    last_run: '2026-10-25T01:37:02Z'
   - id: AGT-10
     text: '- [AGT-10] Dry-Run (`?dryRun=true`), Idempotency (`Idempotency-Key`), & Human Proposal Staging (`require_human_approval = true` or `?propose=true` $rightarrow$ `202 Accepted` in `pending_proposals`).'
     phase: P6
     verifier: 'tests/integration/agent-surfaces.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/p6-agent-surfaces.log'
+    last_run: '2026-10-25T01:37:02Z'
   - id: AGT-11
     text: '6.3 Scoped Agent Admin REST API & OpenAPI 3.1 ([AGT-9]–[AGT-11]):'
     phase: P6
     verifier: 'tests/integration/agent-surfaces.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/p6-agent-surfaces.log'
+    last_run: '2026-10-25T01:37:02Z'
   - id: AGT-2
     text: '- [AGT-2] `/.well-known/agent.json` & `/.well-known/api-catalog`: Structured JSON agent capability manifest and RFC 9727 API catalog linking to `/api/openapi.json` and `/api/mcp`.'
     phase: P6
     verifier: 'tests/integration/agent-surfaces.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/p6-agent-surfaces.log'
+    last_run: '2026-10-25T01:37:02Z'
   - id: AGT-3
     text: '- [AGT-3] `/llms.txt` & `/llms-full.txt` (plus `/.well-known/*` aliases): Compact directory map and complete Markdown bundle of all public projects, metrics, docs, releases, and roadmaps.'
     phase: P6
     verifier: 'tests/integration/agent-surfaces.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/p6-agent-surfaces.log'
+    last_run: '2026-10-25T01:37:02Z'
   - id: AGT-4
     text: '- [AGT-4] `/sitemap.md` & `/.well-known/sitemap.md`: Semantic Markdown sitemap with section summaries and token estimates.'
     phase: P6
     verifier: 'tests/integration/agent-surfaces.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/p6-agent-surfaces.log'
+    last_run: '2026-10-25T01:37:02Z'
   - id: AGT-5
     text: '- [AGT-5] Dedicated `.md` Routes & `Accept: text/markdown` Negotiation: `/projects.md`, `/projects/[slug].md`, `/changelog.md`, `/roadmap.md` return `text/markdown; charset=utf-8` with `X-Content-Token-Estimate`. Send...'
     phase: P6
     verifier: 'tests/integration/agent-surfaces.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/p6-agent-surfaces.log'
+    last_run: '2026-10-25T01:37:02Z'
   - id: AGT-6
     text: '6.1 Machine-Readable Discovery & Markdown Routes ([AGT-1]–[AGT-6]):'
     phase: P6
     verifier: 'tests/integration/agent-surfaces.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/p6-agent-surfaces.log'
+    last_run: '2026-10-25T01:37:02Z'
   - id: AGT-7
     text: '6.2 Model Context Protocol (MCP) Server (`/api/mcp`, `/mcp`, `/.well-known/mcp`) ([AGT-7], [AGT-8]):'
     phase: P6
     verifier: 'tests/integration/agent-surfaces.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/p6-agent-surfaces.log'
+    last_run: '2026-10-25T01:37:02Z'
   - id: AGT-8
     text: '6.2 Model Context Protocol (MCP) Server (`/api/mcp`, `/mcp`, `/.well-known/mcp`) ([AGT-7], [AGT-8]):'
     phase: P6
     verifier: 'tests/integration/agent-surfaces.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/p6-agent-surfaces.log'
+    last_run: '2026-10-25T01:37:02Z'
   - id: AGT-9
     text: '6.3 Scoped Agent Admin REST API & OpenAPI 3.1 ([AGT-9]–[AGT-11]):'
     phase: P6
     verifier: 'tests/integration/agent-surfaces.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/p6-agent-surfaces.log'
+    last_run: '2026-10-25T01:37:02Z'
   - id: AI-1
     text: 'Every bracketed requirement ID in this brief (e.g., [CON-1], [ARC-1], [PRJ-1], [ADM-1], [PUB-1], [DSN-1], [AGT-1], [AI-1], [WHK-1], [API-1], [SEC-1], [PRIV-1], [CMP-1], [OPS-1], [VER-1]) MUST be transcribed into requi...'
     phase: P5

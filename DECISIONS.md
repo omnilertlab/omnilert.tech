@@ -593,3 +593,11 @@ accept still gets HTML. The markdown rewrite is the discriminating probe: withou
 URL renders HTML to every client. SEC-3's evidence now cites that test, because its "every admin route and
 action" clause was previously satisfied only by the layout guard.
 
+## AD-57 - Machine-Write Contract & Idempotency Storage (`api_idempotency_keys`)
+Machine writes accept `?dryRun=true` to produce a simulated outcome (HTTP 200, `X-Foundry-Dry-Run: true`) without mutating rows or recording audit entries. Idempotency is tracked in `api_idempotency_keys` keyed by actor identifier, request method, path, and request SHA-256 hash. Identical re-invocations replay the stored response body and status with `Idempotent-Replay: true`; mismatched payloads under an active key return 422 `idempotency_conflict`. Dry-run simulations bypass key storage to allow dry runs to precede real writes without key burning.
+
+## AD-58 - Proposal Staging and Applier Registry (`pending_proposals`)
+Mutations requiring human review (tokens without `auto_apply` scope, explicit `?propose=true`, or enabled `site_settings.require_human_approval`) stage the write into `pending_proposals` and respond with HTTP 202 Accepted and `Location: /api/v1/admin/proposals/{id}`. Proposal applier registry was expanded to include `project.create` alongside project updates, ensuring staged project creation can be approved and executed by human reviewers.
+
+## AD-59 - Dynamic Agent Operating Guide (`/AGENTS.md`) & App Router Markdown Routing
+Dynamic `/AGENTS.md` and `/.well-known/AGENTS.md` routes serve an operational guide listing discovery URLs, Markdown feeds, section slicing parameters, MCP tools, and admin conventions with `X-Content-Token-Estimate`. To avoid App Router routing ambiguity between dynamic page route segments `(public)/projects/[slug]` and `.md` handlers, middleware negotiation rewrites single-project markdown requests to an internal route handler with header and query parameter forwarding.

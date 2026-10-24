@@ -74,9 +74,13 @@ test.describe("admin console", () => {
   test("project detail lists revisions and refuses an unknown id", async ({ page }) => {
     await signIn(page);
     await page.goto("/admin/projects");
-    const firstProject = page.getByRole("link", { name: /./ }).filter({ hasNotText: "New project" }).first();
-    await firstProject.click();
-    await expect(page.getByRole("heading", { level: 2, name: /Revisions/i })).toBeVisible();
+    const detailLink = page.locator('a[href^="/admin/projects/prj_"]').first();
+    await expect(detailLink).toBeVisible();
+    const href = await detailLink.getAttribute("href");
+    expect(href).toBeTruthy();
+    await page.goto(href ?? "/admin/projects");
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(page.locator("#revisions")).toBeVisible();
     const missing = await page.goto("/admin/projects/does-not-exist");
     expect(missing?.status()).toBe(404);
   });

@@ -1,7 +1,6 @@
 import 'server-only';
 import { z } from 'zod';
 import { getDb } from '@/lib/db';
-import { getConfig } from '@/lib/config';
 import { checkCsrf } from '@/lib/auth/csrf';
 import { jsonError, jsonOk } from '@/lib/auth/http';
 import { ForbiddenError, MissingScopeError, requireAuth, UnauthenticatedError } from '@/lib/auth/current';
@@ -33,7 +32,7 @@ const bodySchema = z.object({ note: z.string().max(2000).optional() }).strict();
 export async function POST(request: Request, { params }: RouteContext): Promise<Response> {
   await ensureBootstrap();
   const db = getDb().db;
-  const config = getConfig();
+  // config not needed directly
 
   // A bearer token authenticates the request on its own; a cookie request must
   // also pass the CSRF policy ([SEC-4]).

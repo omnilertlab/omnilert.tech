@@ -18,6 +18,7 @@ export const config = {
   // Admin and agent-admin protection plus the public pages that have a markdown
   // twin ([AGT-5]); everything else has no negotiation surface to serve.
   matcher: [
+    '/',
     '/admin/:path*',
     '/api/v1/admin/:path*',
     '/projects',
@@ -32,6 +33,7 @@ export const config = {
  * markdown route, so the caller falls through to the HTML rendering.
  */
 function markdownTwin(pathname: string): string | null {
+  if (pathname === '/') return '/llms.txt';
   if (pathname === '/projects') return '/projects.md';
   if (pathname === '/changelog') return '/changelog.md';
   if (pathname === '/roadmap') return '/roadmap.md';
@@ -55,10 +57,34 @@ export function middleware(request: NextRequest): NextResponse {
   const { pathname, search } = request.nextUrl;
   const isApi = pathname.startsWith('/api/');
 
+  // Dedicated single-project .md twin ([AGT-5], [AGT-6]) routes around App Router dynamic page collision.
+  const projectMd = /^\/projects\/([^/]+)\.md$/.exec(pathname);
+  if (projectMd && projectMd[1]) {
+    const slug = projectMd[1];
+    const url = request.nextUrl.clone();
+    url.pathname = '/md/project';
+    url.search = '?slug=' + encodeURIComponent(slug);
+    const requestHeaders = new Headers(request.headers);
+    requestHeaders.set('x-project-slug', slug);
+    return NextResponse.rewrite(url, { request: { headers: requestHeaders } });
+  }
+
   // Content negotiation for agents ([AGT-5]): the same URL serves HTML to a
   // browser and markdown to a client that asks for it, so links stay canonical.
-  const wantsMarkdown = (request.headers.get('accept') ?? '').includes('text/markdown');
+  const accept = request.headers.get('accept') ?? '';
+  const agentClient = request.headers.get('x-agent-client') === 'true';
+  const wantsMarkdown = accept.includes('text/markdown') || agentClient;
   if (wantsMarkdown && (request.method === 'GET' || request.method === 'HEAD')) {
+    const singleProject = /^\/projects\/([^/]+)$/.exec(pathname);
+    if (singleProject && singleProject[1]) {
+      const slug = singleProject[1];
+      const url = request.nextUrl.clone();
+      url.pathname = '/md/project';
+      url.search = '?slug=' + encodeURIComponent(slug);
+      const requestHeaders = new Headers(request.headers);
+      requestHeaders.set('x-project-slug', slug);
+      return NextResponse.rewrite(url, { request: { headers: requestHeaders } });
+    }
     const twin = markdownTwin(pathname);
     if (twin) {
       const rewriteUrl = request.nextUrl.clone();

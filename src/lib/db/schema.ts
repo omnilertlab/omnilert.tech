@@ -54,6 +54,8 @@ export const siteSettings = sqliteTable('site_settings', {
   seoDefaultsJson: text('seo_defaults_json').notNull().default('{}'),
   /** Daily USD ceiling for live copilot calls ([AI-6]). */
   aiDailyBudgetUsd: real('ai_daily_budget_usd').notNull().default(2),
+  /** When true every machine write is staged for review ([AGT-10]). */
+  requireHumanApproval: integer('require_human_approval', { mode: 'boolean' }).notNull().default(false),
   createdAt: integer('created_at').notNull(),
   updatedAt: integer('updated_at').notNull(),
 }, (table) => ({
@@ -361,10 +363,38 @@ export const pendingProposals = sqliteTable('pending_proposals', {
   reviewedBy: text('reviewed_by'),
   reviewNote: text('review_note').notNull().default(''),
   reviewedAt: integer('reviewed_at'),
+  /** Idempotency key that staged this proposal; null for session callers ([AGT-10]). */
+  idempotencyKey: text('idempotency_key'),
   createdAt: integer('created_at').notNull(),
 }, (table) => ({
   statusIdx: index('pending_proposals_status_idx').on(table.status),
   projectIdx: index('pending_proposals_project_idx').on(table.projectId),
+  idempotencyIdx: uniqueIndex('pending_proposals_idempotency_idx').on(table.idempotencyKey),
+}));
+
+/**
+ * Replay guard for machine writes ([AGT-10]).
+ *
+ * An authenticated client may retry a write with the same `Idempotency-Key`
+ * after a timeout and must not create a second resource. The first response is
+ * stored keyed by (actor, key, method, path) and replayed verbatim with an
+ * `Idempotent-Replay: true` header, so the retry costs nothing and is visible.
+ */
+export const apiIdempotencyKeys = sqliteTable('api_idempotency_keys', {
+  id: text('id').primaryKey(),
+  /** `token:<apiTokenId>` or `user:<userId>` - the actor that made the request. */
+  actorKey: text('actor_key').notNull(),
+  idempotencyKey: text('idempotency_key').notNull(),
+  method: text('method').notNull(),
+  path: text('path').notNull(),
+  /** Lowercase sha256 of the raw body, so a changed body is a conflict. */
+  requestHash: text('request_hash').notNull(),
+  responseStatus: integer('response_status').notNull(),
+  responseBody: text('response_body').notNull().default(''),
+  createdAt: integer('created_at').notNull(),
+}, (table) => ({
+  scopeIdx: uniqueIndex('api_idempotency_keys_scope_idx').on(table.actorKey, table.idempotencyKey, table.method, table.path),
+  createdIdx: index('api_idempotency_keys_created_idx').on(table.createdAt),
 }));
 
 export const webhooksOutbound = sqliteTable('webhooks_outbound', {
@@ -470,6 +500,7 @@ export const analyticsRollups = sqliteTable('analytics_rollups', {
 /** Every table in creation order (parents first) - used by tests and backups. */
 export const TABLES = [
   siteSettings,
+  apiIdempotencyKeys,
   divisions,
   projects,
   projectSlugRedirects,

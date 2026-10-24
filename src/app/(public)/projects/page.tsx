@@ -38,6 +38,13 @@ export default async function ProjectsPage({ searchParams }: PageProps) {
         description={activeDivision?.description ?? "Eight public projects and one private draft, all generated from the studio database."}
       />
 
+      <div className="mt-4 flex flex-wrap items-center gap-3 text-sm">
+        <span className="text-muted">Export:</span>
+        <a href="/projects.csv" className="text-accent underline-offset-4 hover:underline" download>CSV</a>
+        <a href="/projects.json" className="text-accent underline-offset-4 hover:underline" download>JSON</a>
+        <a href="/projects.md" className="text-accent underline-offset-4 hover:underline">Markdown</a>
+      </div>
+
       <nav aria-label="Filter by division" className="mt-8 flex flex-wrap gap-2">
         <Link href="/projects" className={buttonStyles(params.division ? "ghost" : "secondary", "sm")}>
           All

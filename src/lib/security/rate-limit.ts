@@ -47,7 +47,6 @@ export class RateLimiter {
     const recent = bucket.hits.filter((hit) => hit > nowMs - windowMs);
     const allowed = recent.length < this.options.limit;
     if (allowed) recent.push(nowMs);
-    const expiresAt = nowMs + windowMs;
     const ttlSeconds = Math.max(1, Math.ceil(windowMs / 1000));
     await this.store.set(key, { hits: recent } satisfies Bucket, ttlSeconds);
     const oldest = recent[0] ?? nowMs;

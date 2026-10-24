@@ -96,7 +96,7 @@ export function sanitizeMarkdown(input: string): MarkdownSanitizeResult {
 
 /** Rewrite every markdown link target through {@link safeMarkdownUrl}. */
 export function sanitizeMarkdownLinks(input: string): string {
-  return input.replace(/(!?\[[^\]]*\])\(((?:[^()\s]|\([^()]*\))+)([^)]*)\)/g, (match, label: string, target: string, suffix: string) => {
+  return input.replace(/(!?\[[^\]]*\])\(((?:[^()\s]|\([^()]*\))+)([^)]*)\)/g, (match, label: string, target: string, _suffix: string) => {
     const verdict = safeMarkdownUrl(target);
     return verdict.safe ? match : label + '(#)';
   });

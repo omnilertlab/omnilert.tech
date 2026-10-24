@@ -13,6 +13,7 @@ import { nowMs, withDb } from '@/lib/services/context';
 import { withTransaction } from '@/lib/db';
 import {
   changeSlug,
+  createProject,
   restoreProject,
   setFeatured,
   setStatus,
@@ -51,6 +52,8 @@ export interface SubmitInput {
   readonly actor: ProposalActor;
   readonly origin?: 'agent' | 'contributor' | 'token';
   readonly apiTokenId?: string | null;
+  /** Replay key of the request that staged this proposal ([AGT-10]). */
+  readonly idempotencyKey?: string | null;
 }
 
 export interface SubmitResult {
@@ -96,9 +99,16 @@ export async function submitProposal(context: ServiceContext, input: SubmitInput
     reviewedBy: null,
     reviewNote: '',
     reviewedAt: null,
+    idempotencyKey: input.idempotencyKey ?? null,
     createdAt: now,
   });
   return id;
+}
+
+/** The proposal staged by an earlier request with the same replay key, or null ([AGT-10]). */
+export async function findProposalByIdempotencyKey(db: DbExecutor, idempotencyKey: string): Promise<PendingProposalRow | null> {
+  const rows = await db.select().from(pendingProposals).where(eq(pendingProposals.idempotencyKey, idempotencyKey)).limit(1);
+  return rows[0] ?? null;
 }
 
 /** List proposals, newest first, optionally filtered by status. */
@@ -271,6 +281,12 @@ export async function approveProposal(context: ServiceContext, input: ReviewInpu
  * calls the real service verb, so the revision snapshot and audit row for the
  * entity are produced exactly as they would be for a direct editor write.
  */
+
+registerProposalApplier('project', 'create', async (_proposal, context, payload) => {
+  // A staged creation carries the full create payload; the applier mints the
+  // project exactly as a direct POST would, so revisions and audit match.
+  await createProject(context, payload);
+});
 
 registerProposalApplier('project', 'update', async (proposal, context, payload) => {
   await updateProject(context, proposal.entityId, payload);

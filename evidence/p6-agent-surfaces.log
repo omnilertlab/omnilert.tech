@@ -1,0 +1,20 @@
+ DEPRECATED  The workspace file is deprecated and will be removed in the next major. Please, use the `test.projects` field in P:/Old Projects/omnilertlab/vitest.config.ts instead.
+
+ RUN  v3.2.7 P:/Old Projects/omnilertlab
+
+ ✓ |unit| tests/unit/openapi-validity.test.ts (11 tests) 13ms
+ ✓ |integration| tests/integration/agent-surfaces.test.ts (34 tests) 24735ms
+   ✓ [AGT-1] the agent operating guide exists and is served as a document > serves dynamic AGENTS.md and /.well-known/AGENTS.md with all discovery URLs and conventions  321ms
+   ✓ [AGT-3] llms.txt is a directory and llms-full.txt is the whole bundle > serves byte-identical aliases under /.well-known  348ms
+   ✓ [AGT-7] the MCP endpoint speaks JSON-RPC 2.0 > answers discovery on GET without a token  449ms
+   ✓ [AGT-5] Accept: text/markdown is negotiated over real HTTP > serves markdown to an agent and HTML to a browser on the same URL  6021ms
+   ✓ [AGT-5] Accept: text/markdown is negotiated over real HTTP > honours the X-Agent-Client header as well as the Accept media type  4013ms
+   ✓ [AGT-5] Accept: text/markdown is negotiated over real HTTP > serves the studio root as markdown for an agent  751ms
+   ✓ [AGT-5] Accept: text/markdown is negotiated over real HTTP > negotiates markdown on a single project page  872ms
+ ✓ |integration| tests/integration/agent-write-contract.test.ts (13 tests) 1754ms
+
+ Test Files  3 passed (3)
+      Tests  58 passed (58)
+   Start at  01:37:02
+   Duration  29.84s (transform 1.80s, setup 0ms, collect 2.27s, tests 26.50s, environment 1ms, prepare 493ms)
+

@@ -12,6 +12,8 @@ node_modules/
 
 # Data & runtime state
 .data/
+.data-e2e/
+.data-e2e-admin/
 *.db
 *.db-journal
 *.sqlite
@@ -42,3 +44,4 @@ npm-debug.log*
 
 # Evidence logs are tracked (HARNESS.md H5/H8)
 !evidence/*.log
+.data-smoke

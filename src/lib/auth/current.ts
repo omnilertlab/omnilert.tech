@@ -33,7 +33,14 @@ export function authSecrets(): { sessionSecret: string; masterKeyHex: string } {
 
 /** Resolve the current session from the cookie jar, or null. */
 export async function getCurrentSession(clock: Clock = systemClock): Promise<SessionIdentity | null> {
-  const jar = await cookies();
+  let jar: { get(name: string): { value: string } | undefined };
+  try {
+    jar = await cookies();
+  } catch {
+    // When called outside a Next.js request store (for example, in a direct
+    // handler call from an integration test), there is no session cookie.
+    return null;
+  }
   const token = jar.get(SESSION_COOKIE)?.value;
   if (!token) return null;
   const { sessionSecret } = authSecrets();

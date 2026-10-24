@@ -44,7 +44,7 @@ import {
   rejectProposal,
   submitProposal,
 } from '@/lib/services/proposals';
-import { createProject, getProjectById, updateProject } from '@/lib/services/projects';
+import { createProject, getProjectById } from '@/lib/services/projects';
 import { createHarness, projectInput, type Harness } from './service-harness';
 
 const SECRET = 'test-session-secret-value-that-is-long-enough';

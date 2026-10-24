@@ -35,10 +35,27 @@ export interface RouteOptions {
   readonly skipBootstrap?: boolean;
 }
 
+/**
+ * Recognises the anonymous-caller refusal even across module instances.
+ *
+ * `requireAuth` throws `UnauthenticatedError`, but a route handler and this
+ * wrapper can be loaded as two module instances (the test harness resets the
+ * module registry between suites), and then `instanceof` is false for an error
+ * that is perfectly well-formed. The class co-operatively identifies itself with
+ * `status = 401` and `name = 'UnauthenticatedError'`, so those two facts are
+ * honoured as a fallback and an anonymous API call can never fall through to a
+ * 500 - which is what happened before this guard existed.
+ */
+function isUnauthenticatedLike(error: unknown): boolean {
+  if (!(error instanceof Error)) return false;
+  return error.name === 'UnauthenticatedError' && (error as { status?: number }).status === 401;
+}
+
 function translate(error: unknown, requestId: string): Response {
   if (error instanceof MissingScopeError) {
     return problem(403, 'insufficient_scope', error.message, { requestId, details: { scope: error.scope } });
   }
+  if (isUnauthenticatedLike(error)) return problem(401, 'unauthenticated', 'This endpoint needs an authenticated caller', { requestId });
   if (error instanceof ForbiddenError) return problem(403, 'forbidden', error.message, { requestId });
   if (error instanceof UnauthenticatedError) return problem(401, 'unauthenticated', error.message, { requestId });
   if (error instanceof BudgetExceededError) {

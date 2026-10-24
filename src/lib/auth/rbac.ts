@@ -126,6 +126,41 @@ export function tokenRequiresReview(scopes: readonly string[]): boolean {
   return !scopes.includes('auto_apply');
 }
 
+/**
+ * Scopes that carry an explicit, recorded permission to write without review.
+ *
+ * `auto_apply` is the original name; `write:auto_apply` is the scoped spelling
+ * the agent brief uses ([AGT-10]). Both mean the same thing, so both are honoured.
+ */
+export const AUTO_APPLY_SCOPES: readonly string[] = ['auto_apply', 'write:auto_apply'];
+
+/** True when a token carries one of {@link AUTO_APPLY_SCOPES}. */
+export function hasAutoApply(scopes: readonly string[]): boolean {
+  return AUTO_APPLY_SCOPES.some((scope) => scopes.includes(scope));
+}
+
+/**
+ * Whether a write must be staged for human review instead of applied ([AGT-10]).
+ *
+ * Three independent reasons, any of which is enough:
+ *   1. the studio forces it (`site_settings.require_human_approval`),
+ *   2. the caller asked for it (`?propose=true`),
+ *   3. the actor cannot auto-apply: a contributor, or a token without
+ *      `auto_apply` ([ADM-18]).
+ */
+export function requiresHumanApproval(input: {
+  readonly forceApproval?: boolean;
+  readonly requestedByCaller?: boolean;
+  readonly role: UserRole;
+  readonly tokenScopes?: readonly string[];
+}): boolean {
+  if (input.forceApproval === true) return true;
+  if (input.requestedByCaller === true) return true;
+  if (requiresReview(input.role)) return true;
+  if (input.tokenScopes && !hasAutoApply(input.tokenScopes)) return true;
+  return false;
+}
+
 /** True when every requested scope is covered by the granted scopes. */
 export function scopesSatisfied(granted: readonly string[], required: readonly string[]): boolean {
   return required.every((scope) => granted.includes('*') || granted.includes(scope));
