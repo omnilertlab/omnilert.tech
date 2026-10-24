@@ -1,0 +1,85 @@
+== P3 service verification 2026-10-24T14:13:45Z
+
+ RUN  v3.2.7 P:/Old Projects/omnilertlab
+
+ ✓ tests/integration/services-cache.test.ts (13 tests) 32ms
+ ✓ tests/unit/rel1-inverse-kinds.test.ts (8 tests) 16ms
+ ✓ tests/integration/services-documents.test.ts (15 tests) 14012ms
+   ✓ PRJ-7: document CRUD > creates a doc and derives its token estimate from the body  819ms
+   ✓ PRJ-7: document CRUD > rejects a duplicate slug inside the same project but allows it elsewhere  1090ms
+   ✓ PRJ-7: document CRUD > rejects a doc for an unknown project  1006ms
+   ✓ PRJ-7: document CRUD > updates a doc and recomputes the token estimate  1042ms
+   ✓ PRJ-7: document CRUD > rejects an update that collides with a sibling slug  1141ms
+   ✓ PRJ-7: document CRUD > rejects an empty update payload  918ms
+   ✓ PRJ-7: document CRUD > deletes a doc and audits it  916ms
+   ✓ PRJ-7: document CRUD > refuses to delete an unknown doc  599ms
+   ✓ PRJ-7: publishing and ordering > toggles publish state and counts published docs for health  1016ms
+   ✓ PRJ-7: publishing and ordering > lists only published docs when asked  933ms
+   ✓ PRJ-7: publishing and ordering > reorders docs and returns the doc tree in sort order  1098ms
+   ✓ PRJ-7: publishing and ordering > aggregates totals, published counts and token sums  1064ms
+   ✓ PRJ-7: publishing and ordering > reads a single doc by slug and by id  918ms
+   ✓ PRJ-7: publishing and ordering > invalidates the docs tag on every write  918ms
+   ✓ PRJ-7: publishing and ordering > keeps the body and token estimate consistent across a rename  531ms
+ ✓ tests/integration/services-releases-roadmap.test.ts (24 tests) 21337ms
+   ✓ PRJ-8: release CRUD > creates a release with categorised bullets and derives the body  859ms
+   ✓ PRJ-8: release CRUD > rejects an invalid semantic version  1058ms
+   ✓ PRJ-8: release CRUD > rejects a duplicate version in the same project  1044ms
+   ✓ PRJ-8: release CRUD > updates categories without dropping untouched ones  1033ms
+   ✓ PRJ-8: release CRUD > publishes and lists releases newest first  1180ms
+   ✓ PRJ-8: release CRUD > refuses to delete a published release  949ms
+   ✓ PRJ-8: release CRUD > keeps the stored release date when an update omits it  966ms
+   ✓ PRJ-8: release CRUD > compares and parses semantic versions  1000ms
+   ✓ PRJ-9: roadmap milestones > creates a milestone with a quarter label and priority  1047ms
+   ✓ PRJ-9: roadmap milestones > stamps shippedAt exactly once when a milestone ships  1068ms
+   ✓ PRJ-9: roadmap milestones > rejects a malformed quarter label  833ms
+   ✓ PRJ-9: roadmap milestones > toggles the public flag and filters the public timeline  800ms
+   ✓ PRJ-9: roadmap milestones > groups milestones by quarter  900ms
+   ✓ PRJ-9: roadmap milestones > deletes a milestone and audits it  960ms
+   ✓ PRJ-9: roadmap milestones > converts a roadmap item into a release draft in one transaction  999ms
+   ✓ PRJ-9: roadmap milestones > rejects a conversion that would duplicate a version  1030ms
+   ✓ PRJ-9: roadmap milestones > rolls the conversion back completely when it fails  627ms
+   ✓ PRJ-15: site settings and feature-flag tiers > reads the seeded settings row  799ms
+   ✓ PRJ-15: site settings and feature-flag tiers > updates settings with validation and audits the change  511ms
+   ✓ PRJ-15: site settings and feature-flag tiers > rejects an invalid accent colour and an invalid domain  873ms
+   ✓ PRJ-15: site settings and feature-flag tiers > defaults Tier B flags off and Tier A flags on  881ms
+   ✓ PRJ-15: site settings and feature-flag tiers > persists an explicit flag change  540ms
+   ✓ PRJ-15: site settings and feature-flag tiers > survives corrupt feature-flag JSON by falling back to tier defaults  826ms
+   ✓ PRJ-15: site settings and feature-flag tiers > leaves unrelated milestone rows untouched when one is updated  551ms
+ ✓ tests/integration/services-projects.test.ts (30 tests) 24997ms
+   ✓ PRJ-1: project creation > creates a project with defaults and appends the first revision  818ms
+   ✓ PRJ-1: project creation > rejects an invalid slug with a typed validation error  1042ms
+   ✓ PRJ-1: project creation > rejects a duplicate slug with a conflict  987ms
+   ✓ PRJ-1: project creation > assigns increasing sort order and audits the creation  975ms
+   ✓ PRJ-1: project creation > rolls the whole creation back when the audit/revision step fails  1024ms
+   ✓ PRJ-2: read, update, clone, delete and restore > reads by id and resolves slugs through redirects  875ms
+   ✓ PRJ-2: read, update, clone, delete and restore > hides soft-deleted projects from the default read paths  626ms
+   ✓ PRJ-2: read, update, clone, delete and restore > refuses to update a soft-deleted project until it is restored  881ms
+   ✓ PRJ-2: read, update, clone, delete and restore > records a before/after diff on update  1083ms
+   ✓ PRJ-2: read, update, clone, delete and restore > deep-clones docs and roadmap but not published state  1067ms
+   ✓ PRJ-2: read, update, clone, delete and restore > purges a soft-deleted project and cascades to children  1080ms
+   ✓ PRJ-2: read, update, clone, delete and restore > reorders projects in one transaction  1070ms
+   ✓ PRJ-3/PRJ-4: status, visibility and featured transitions > allows a legal transition and rejects an illegal one  916ms
+   ✓ PRJ-3/PRJ-4: status, visibility and featured transitions > requires a password hash before switching to password_protected  617ms
+   ✓ PRJ-3/PRJ-4: status, visibility and featured transitions > keeps private and unlisted projects out of the public listing  749ms
+   ✓ PRJ-3/PRJ-4: status, visibility and featured transitions > toggles featured and reflects it in the featured filter  966ms
+   ✓ PRJ-3/PRJ-4: status, visibility and featured transitions > archives and unarchives inside the legal transition table  1032ms
+   ✓ PRJ-5: revision history is append-only > snapshots every mutation and keeps history immutable  600ms
+   ✓ PRJ-5: revision history is append-only > restores an old revision as a NEW revision without rewriting history  922ms
+   ✓ PRJ-5: revision history is append-only > diffs snapshots field by field  578ms
+   ✓ PRJ-6: publishing is atomic and creates slug redirects > publishes in one transaction with revision, audit and redirect  717ms
+   ✓ PRJ-6: publishing is atomic and creates slug redirects > refuses to publish a private project or a soft-deleted one  899ms
+   ✓ PRJ-6: publishing is atomic and creates slug redirects > rolls back the whole publish when a step fails  500ms
+   ✓ PRJ-6: publishing is atomic and creates slug redirects > unpublishes back to draft  816ms
+   ✓ PRJ-6: publishing is atomic and creates slug redirects > records a redirect when the slug changes through changeSlug  516ms
+   ✓ PRJ-6: scheduled publishing worker > publishes only projects whose schedule is due and public  1357ms
+   ✓ PRJ-6: scheduled publishing worker > is idempotent: a second sweep publishes nothing  542ms
+   ✓ PRJ-6: scheduled publishing worker > rejects a non-finite schedule value  833ms
+   ✓ DB-5: every mutation is audited in the same transaction > writes one audit row per mutation of a project  483ms
+   ✓ DB-5: every mutation is audited in the same transaction > does not leave an audit row behind when the transaction rolls back  421ms
+
+ Test Files  5 passed (5)
+      Tests  90 passed (90)
+   Start at  17:43:46
+   Duration  29.48s (transform 1.09s, setup 0ms, collect 7.08s, tests 60.39s, environment 3ms, prepare 3.00s)
+
+EXIT=0

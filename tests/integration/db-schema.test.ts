@@ -141,7 +141,7 @@ describe('DB-2: idempotent seed', () => {
     expect(first.docs).toBe(24);
     expect(first.releases).toBe(18);
     expect(first.roadmapItems).toBe(20);
-    expect(first.relationships).toBe(10);
+    expect(first.relationships).toBe(11);
     const second = await seedStudioDatabase(db.db);
     expect(second.seeded).toBe(false);
     expect(await needsSeed(db)).toBe(false);

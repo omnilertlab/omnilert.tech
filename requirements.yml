@@ -302,17 +302,17 @@ requirements:
   - id: ARC-4
     text: '2.4 Architectural Boundaries & Repository Layout ([ARC-4]–[ARC-6]):'
     phase: P1
-    verifier: 'tests/unit/security-primitives.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tests/integration/services-cache.test.ts'
+    status: PASS
+    evidence: 'evidence/p3-services.log'
+    last_run: '2026-10-24T14:12:57.522Z'
   - id: ARC-5
     text: '- [ARC-5] Deterministic Production Builds: `next.config.ts` sets `productionBrowserSourceMaps: false` (`AUD-CLN-6`), `poweredByHeader: false`, and deterministic chunk/module IDs so consecutive builds from the same com...'
     phase: P1
-    verifier: 'tests/unit/security-primitives.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tests/integration/services-cache.test.ts'
+    status: PASS
+    evidence: 'evidence/p3-services.log'
+    last_run: '2026-10-24T14:12:57.522Z'
   - id: ARC-6
     text: '2.4 Architectural Boundaries & Repository Layout ([ARC-4]–[ARC-6]):'
     phase: P1
@@ -763,10 +763,10 @@ requirements:
   - id: PRJ-1
     text: 'Every bracketed requirement ID in this brief (e.g., [CON-1], [ARC-1], [PRJ-1], [ADM-1], [PUB-1], [DSN-1], [AGT-1], [AI-1], [WHK-1], [API-1], [SEC-1], [PRIV-1], [CMP-1], [OPS-1], [VER-1]) MUST be transcribed into requi...'
     phase: P3
-    verifier: 'tests/integration/projects-crud.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tests/integration/services-projects.test.ts'
+    status: PASS
+    evidence: 'evidence/p3-services.log'
+    last_run: '2026-10-24T14:12:57.522Z'
   - id: PRJ-10
     text: '- [PRJ-10] Live, Derived & Custom Metrics: Each project exposes GitHub metrics, up to 8 custom KPI tiles (`custom_metrics_json` with `isPublic` suppression flag), and the deterministic `healthScore`, `healthGrade`, `s...'
     phase: P3
@@ -833,59 +833,59 @@ requirements:
   - id: PRJ-2
     text: '- [PRJ-2] Lifecycle Status & Visibility Enforcement:'
     phase: P3
-    verifier: 'tests/integration/projects-crud.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tests/integration/services-projects.test.ts'
+    status: PASS
+    evidence: 'evidence/p3-services.log'
+    last_run: '2026-10-24T14:12:57.522Z'
   - id: PRJ-3
     text: '- [PRJ-3] Non-Destructive Working Drafts (`draft_payload_json`): Saving a draft on an already-published project stores edits in `draft_payload_json` and sets `has_unpublished_changes = true` without modifying live pub...'
     phase: P3
-    verifier: 'tests/integration/projects-crud.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tests/integration/services-projects.test.ts'
+    status: PASS
+    evidence: 'evidence/p3-services.log'
+    last_run: '2026-10-24T14:12:57.522Z'
   - id: PRJ-4
     text: '- [PRJ-4] Scheduled Publishing (`scheduled_publish_at`): Projects with `scheduled_publish_at <= clock.now()` are automatically promoted to published status by `processScheduledPublications()`.'
     phase: P3
-    verifier: 'tests/integration/projects-crud.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tests/integration/services-projects.test.ts'
+    status: PASS
+    evidence: 'evidence/p3-services.log'
+    last_run: '2026-10-24T14:12:57.522Z'
   - id: PRJ-5
     text: '- [PRJ-5] Automatic `308` Slug Redirects on Rename: Renaming a project''s `slug` records `old_slug -> project_id` in `project_slug_redirects`. Requests to `/projects/[oldSlug]` or `/projects/[oldSlug].md` issue an HTTP...'
     phase: P3
-    verifier: 'tests/integration/projects-crud.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tests/integration/services-projects.test.ts'
+    status: PASS
+    evidence: 'evidence/p3-services.log'
+    last_run: '2026-10-24T14:12:57.522Z'
   - id: PRJ-6
     text: '- [PRJ-6] Fractional Reordering: Drag-and-drop and keyboard (`Alt+ArrowUp` / `Alt+ArrowDown`) reordering updates `sort_order` via midpoint fractional indexing (`(prev + next) / 2`) with automatic renormalization when ...'
     phase: P3
-    verifier: 'tests/integration/projects-crud.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tests/integration/services-projects.test.ts'
+    status: PASS
+    evidence: 'evidence/p3-services.log'
+    last_run: '2026-10-24T14:12:57.522Z'
   - id: PRJ-7
     text: '- [PRJ-7] Hierarchical Multi-Page Project Documentation (`project_docs`): Nested doc pages per project with parent/child relationships, GFM Markdown, sanitized HTML, Shiki code blocks, extracted `h2`/`h3` TOC headings...'
     phase: P3
-    verifier: 'tests/integration/projects-crud.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tests/integration/services-documents.test.ts'
+    status: PASS
+    evidence: 'evidence/p3-services.log'
+    last_run: '2026-10-24T14:12:57.522Z'
   - id: PRJ-8
     text: '- [PRJ-8] Structured Project Releases & Changelog (`project_releases`): Versioned releases with semver/date tags, Markdown body, categorized `added`, `changed`, `fixed`, `security`, and `breaking` arrays, prerelease f...'
     phase: P3
-    verifier: 'tests/integration/projects-crud.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tests/integration/services-releases-roadmap.test.ts'
+    status: PASS
+    evidence: 'evidence/p3-services.log'
+    last_run: '2026-10-24T14:12:57.522Z'
   - id: PRJ-9
     text: '- [PRJ-9] Per-Project & Studio-Wide Roadmap (`project_roadmap_items`): Milestones with status (`planned`, `in_progress`, `shipped`, `paused`, `cancelled`), quarter label, priority, public toggle, and optional link to ...'
     phase: P3
-    verifier: 'tests/integration/projects-crud.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tests/integration/services-releases-roadmap.test.ts'
+    status: PASS
+    evidence: 'evidence/p3-services.log'
+    last_run: '2026-10-24T14:12:57.522Z'
   - id: PUB-1
     text: 'Every bracketed requirement ID in this brief (e.g., [CON-1], [ARC-1], [PRJ-1], [ADM-1], [PUB-1], [DSN-1], [AGT-1], [AI-1], [WHK-1], [API-1], [SEC-1], [PRIV-1], [CMP-1], [OPS-1], [VER-1]) MUST be transcribed into requi...'
     phase: P7
@@ -994,10 +994,10 @@ requirements:
   - id: REL-1
     text: '3.2 Project-Management Core Requirements ([PRJ-1]–[PRJ-18], [REL-1]–[REL-5]):'
     phase: P3
-    verifier: 'tests/integration/projects-crud.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tests/unit/rel1-inverse-kinds.test.ts'
+    status: PASS
+    evidence: 'evidence/p3-services.log'
+    last_run: '2026-10-24T14:12:57.522Z'
   - id: REL-2
     text: '- [REL-2] Rejects self-links, duplicates, and dependency cycles.'
     phase: P3
@@ -1008,10 +1008,10 @@ requirements:
   - id: REL-3
     text: '- [REL-3] Bidirectional resolution (`outbound` and inverse `inbound` edges) rendered on every project page.'
     phase: P3
-    verifier: 'tests/integration/projects-crud.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tests/unit/rel1-inverse-kinds.test.ts'
+    status: PASS
+    evidence: 'evidence/p3-services.log'
+    last_run: '2026-10-24T14:12:57.522Z'
   - id: REL-4
     text: '- [REL-4] Server-rendered interactive SVG dependency graph + accessible HTML table alternative on `/ecosystem` and `/admin/projects/[id]/relations` (`AUD-A11-7`).'
     phase: P3

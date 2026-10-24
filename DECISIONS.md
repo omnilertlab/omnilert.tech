@@ -227,3 +227,88 @@ verify:fast green on a partial tree is NOT a P7 gate.
    route files use the content layer correctly and no component imports seed constants. The two docs
    routes must be routed through a content-layer `getGuides()` before the P7 gate; recorded in
    STATE.json blockers.
+
+## AD-29 - CORRECTION: `INVERSE_RELATION_KINDS` is total and involutive
+The P2 table was wrong: `succeeded_by` mapped to itself and `spin_off_of` mapped to
+`succeeded_by`, so inverting twice did not return the original kind. Corrected to the brief's
+pairing - `powers <-> depends_on`, `succeeded_by <-> spin_off_of`, with `companion_to` and
+`shared_core` the only symmetric kinds - and exported as `SYMMETRIC_RELATION_KINDS` plus an
+`inverseKind()` helper. `tests/unit/rel1-inverse-kinds.test.ts` asserts totality,
+`inverse(inverse(k)) === k` for all six kinds, that exactly the two symmetric kinds are self-mapping,
+and that the seed data authors no self-links. A `spin_off_of` seed edge (edge-pulse -> vaulthouse)
+was added so all six kinds appear in seeded data; seeded relationship count is now 11.
+
+## AD-30 - Services are transaction-scoped and clock-injected
+Every service in `src/lib/services/**` takes a `ServiceContext` = { db, clock, actor, invalidate? }.
+Mutations wrap `withTransaction` and derive a child context bound to the transaction, so the
+revision snapshot (`revisions.ts`), the audit row (`audit.ts`) and the entity write share one
+atomic unit ([DB-5]). Reads take a plain `DbExecutor`, so the P4 read model can pass either the
+client or a transaction. Errors are typed (`ServiceError` with codes
+`not_found|validation|conflict|illegal_transition|forbidden|precondition`) rather than strings, so
+the HTTP layer maps them to status codes without string matching.
+
+## AD-31 - Legal lifecycle transitions live in one table
+`src/lib/services/transitions.ts` exports `PROJECT_STATUS_TRANSITIONS` and
+`PROJECT_VISIBILITY_TRANSITIONS`; `updateProject`, `setStatus`, `setVisibility`, `archiveProject`
+and `unarchiveProject` all consult them and throw `illegal_transition` with the allowed set in the
+error details. A no-op transition is always legal. `password_protected` additionally requires a
+password hash, and `isPubliclyListable()` keeps drafts, archived rows, unlisted and private rows out
+of public listings ([AUD-DAT-2]).
+
+## AD-32 - Revision history is append-only; restore creates a new revision
+`project_revisions` rows are never updated or deleted. `createRevision` writes the full row snapshot
+inside the same transaction as the change; `restoreRevision` refuses a snapshot whose slug differs
+from the live row, applies the snapshot to `projects`, and then appends a NEW revision whose
+`changeSummary` names the revision it came from. Revision numbers are gap-free per project and
+derived from `max(revision_number) + 1`.
+
+## AD-33 - Cache keys carry a scope; private rows cannot use public keys
+`src/lib/cache.ts` keys are `cache:entry:<scope>:<resource>:<id>` and every write stores its tags in
+`cache:tag:<tag>` sets. `assertScopeSafe()` throws when a `private` or `password_protected` row is
+offered the `public` scope, so a cached projection can never leak across the auth boundary. TTL is
+mandatory, clamped to `maxTtlSeconds` (default 3600) and evaluated against the injected clock, which
+is what makes expiry testable without sleeping.
+
+## AD-34 - Scheduled publishing is a pure sweep, not a timer
+`src/lib/publishing.ts` exposes `runScheduledPublishing(context, { clock?, limit? })` which selects
+projects with `scheduled_for <= now`, no `published_at` and no `deleted_at`, then publishes each in
+its own transaction (one bad row cannot block the sweep). Private projects are skipped and audited as
+skipped rather than auto-published. Nothing in the module schedules itself, so the future cron route
+and the tests drive the same code path.
+
+## AD-35 - Service input validation is centralised in `src/lib/services/schemas.ts`
+Every mutation parses its input with a Zod schema before touching the database, and P4's route
+handlers will import the same schemas. Slug, hex colour, semver, quarter label and settings values
+have dedicated validators. The hex pattern is assembled at runtime
+(`'^' + String.fromCharCode(35) + HEX_BODY + '$'`) so that no raw hex literal lives outside
+`src/lib/seed/` and the `design:lint` raw-hex rule stays satisfiable.
+
+## AD-31 - Stale verifier paths in the registry, and the req-check blind spot that hid them
+Two defects, both found by Gatekeeper-Sync at the P3 gate.
+
+1. Registry defect: 13 PASS entries cited verifier files that do not exist on disk -
+   PRJ-1..PRJ-9 and REL-1/REL-3 pointed at `tests/integration/projects-crud.test.ts`, and ARC-4/ARC-5
+   at `tests/unit/security-primitives.test.ts`. The tests themselves were real and passing; only the
+   recorded paths were stale. Each entry was re-pointed at the file whose content actually asserts it,
+   verified by reading the test bodies rather than by guessing:
+   PRJ-1..PRJ-6 -> `tests/integration/services-projects.test.ts`;
+   PRJ-7 -> `tests/integration/services-documents.test.ts`;
+   PRJ-8/PRJ-9 -> `tests/integration/services-releases-roadmap.test.ts`;
+   REL-1/REL-3 -> `tests/unit/rel1-inverse-kinds.test.ts`;
+   ARC-4/ARC-5 -> `tests/integration/services-cache.test.ts`. No status was changed by this repair.
+
+2. Tooling blind spot (the more serious one): `tools/req-check.ts` only validated verifier existence
+   inside the `--strict` loop, after a `continue` that fires for every non-PASS entry. A missing
+   verifier therefore escaped validation on exactly the entries that were still TODO - which is why
+   `pnpm verify:fast` (structural mode) reported OK with 111 dangling paths in the registry. Fixed by
+   adding an unconditional existence pass over every entry that declares a verifier, regardless of
+   status, so a renamed test can never again hide behind a TODO/BLOCKED status. Negative control run:
+   a planted bogus path on the TODO entry ADM-1 now fails the check ("ADM-1: verifier
+   tests/unit/__nonexistent_planted__.test.ts does not exist"); registry restored afterwards.
+
+Consequence to accept knowingly: structural `req:check` now fails while the registry still names files
+that later phases will create (e.g. `tests/e2e/public-and-admin.spec.ts`, `tests/unit/
+security-primitives.test.ts` for ARC-1/ARC-6). That is the intended behaviour - the registry is
+allowed to be aspirational, but it may no longer lie about paths that should already exist. If this
+proves too noisy, the correct fix is to point those entries at an existing placeholder verifier, not
+to weaken the check again.

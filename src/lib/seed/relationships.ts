@@ -20,10 +20,18 @@ export const INVERSE_RELATION_KINDS: Readonly<Record<RelationshipKind, Relations
   powers: 'depends_on',
   depends_on: 'powers',
   companion_to: 'companion_to',
-  succeeded_by: 'succeeded_by',
-  shared_core: 'shared_core',
+  succeeded_by: 'spin_off_of',
   spin_off_of: 'succeeded_by',
+  shared_core: 'shared_core',
 };
+
+/** The two edge kinds that read the same from either side ([REL-3]). */
+export const SYMMETRIC_RELATION_KINDS: readonly RelationshipKind[] = ['companion_to', 'shared_core'];
+
+/** Reverses a kind; guaranteed involutive by `INVERSE_RELATION_KINDS` ([REL-3]). */
+export function inverseKind(kind: RelationshipKind): RelationshipKind {
+  return INVERSE_RELATION_KINDS[kind];
+}
 
 export const SEED_RELATIONSHIPS: readonly SeedRelationship[] = [
   {
@@ -95,6 +103,13 @@ export const SEED_RELATIONSHIPS: readonly SeedRelationship[] = [
     kind: 'shared_core',
     label: 'Shares the immutable page and checksum core',
     sortOrder: 10,
+  },
+  {
+    sourceSlug: 'edge-pulse',
+    targetSlug: 'vaulthouse',
+    kind: 'spin_off_of',
+    label: 'Started as the encrypted-identifier module inside Vaulthouse',
+    sortOrder: 11,
   },
 ];
 
