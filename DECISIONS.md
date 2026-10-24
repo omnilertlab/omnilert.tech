@@ -479,3 +479,36 @@ SEC-3 was flipped to PASS in one edit while its `evidence:` field was still empt
 now refuses a PASS whose evidence file is missing or empty, which is the right behaviour: the guard, the token
 scope enforcement and the proposal appliers all exist and are tested, but the registry only claims PASS once the
 evidence path really points at a recorded run. It is re-flipped by the gate with `evidence/p4-auth.log`.
+
+## AD-43 - Dev quick-login is open outside production, and impossible inside it
+The brief allows quick-login when `NODE_ENV !== 'production'` OR `ALLOW_DEV_AUTO_LOGIN === 'true'`. We
+deliberately implement the second half STRICTER than the brief: `isDevAutoLoginAllowed()` in
+`src/lib/auth/dev-login.ts` returns false unconditionally when `NODE_ENV === 'production'`, so no
+environment variable can open quick-login in a production process. That is the whole point - a
+misconfigured production deployment must not be able to opt itself in.
+Outside production the default is therefore OPEN, so a fresh clone with no environment at all can sign in
+(zero-env rule); `ALLOW_DEV_AUTO_LOGIN='false'` is the only value that closes it. The trade-off is
+accepted and bounded: the door exists only where `NODE_ENV` is not production, and
+`tests/integration/rbac-and-scopes.test.ts` plus `tests/unit/auth-crypto.test.ts` pin both directions.
+
+## AD-44 - The `(admin)` route group does not render the document shell
+`src/app/(admin)/layout.tsx` contributes metadata only (a title template and `robots: noindex`); the
+root layout owns `<html>`, `<body>`, the providers and the skip link. Rendering a second document from
+the group layout produced a nested document and DUPLICATE "Skip to content" links, which broke both the
+tab order and the accessibility assertions. One document shell, one skip link, one set of providers.
+
+## AD-45 - The admin browser suite runs against `next dev` on its own port
+`tests/e2e-admin/**` (driven by `playwright.admin.config.ts`, port 3211) targets a development server,
+because the only passwordless sign-in path is the dev quick-login endpoint and the product refuses it
+under `NODE_ENV=production` (AD-43). The alternative - adding a test-only backdoor to production auth code
+so the suite could run against `next start` - was rejected: a bypass shipped in the production bundle to
+make tests convenient is exactly the class of defect this project forbids. Consequence to keep in mind:
+this suite proves the admin console works in development, not that it works under a production build;
+the public specs stay on `next start` and the production-mode guarantees are pinned by
+`tests/unit/auth-crypto.test.ts` instead.
+
+## AD-46 - Exactly one `h1` per admin page
+Each dashboard page renders its section heading at level 1 (`SectionHeading level={1}`) and subsections
+use `h2`, so every page has a single `h1` and the heading outline is a real document outline rather than
+a set of styled divs. This is what the axe rules in the admin suite check; a page-level `h2` would fail
+them.

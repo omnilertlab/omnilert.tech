@@ -19,7 +19,7 @@ export default async function AdminProjectsPage() {
   return (
     <div className="max-w-6xl">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <SectionHeading eyebrow="Projects" title="Portfolio" description="Every project record, including drafts, private rows and archived entries." />
+        <SectionHeading level={1} eyebrow="Projects" title="Portfolio" description="Every project record, including drafts, private rows and archived entries." />
         <Link href="/admin/projects/new" className={buttonStyles("primary", "sm")}>New project</Link>
       </div>
 

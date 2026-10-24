@@ -24,7 +24,7 @@ export default async function AdminOverviewPage() {
 
   return (
     <div className="max-w-5xl">
-      <SectionHeading eyebrow="Overview" title={"Signed in as " + (session?.displayName ?? "operator")} description="Portfolio state, pending reviews and recent operator activity." />
+      <SectionHeading level={1} eyebrow="Overview" title={"Signed in as " + (session?.displayName ?? "operator")} description="Portfolio state, pending reviews and recent operator activity." />
       <MetricGrid className="mt-8">
         <Metric label="Projects" value={String(projects.length)} hint={published + " published"} />
         <Metric label="Drafts" value={String(drafts)} />
