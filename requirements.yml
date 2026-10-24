@@ -1,0 +1,1251 @@
+# Requirements registry - auto-derived from BRIEF.md [ID] tokens.
+# Managed by the phase protocol (HARNESS.md H4) and validated by tools/req-check.ts.
+# status: TODO | PASS | FAIL | BLOCKED_OWNER
+version: 1
+requirements:
+  - id: ADM-1
+    text: 'Every bracketed requirement ID in this brief (e.g., [CON-1], [ARC-1], [PRJ-1], [ADM-1], [PUB-1], [DSN-1], [AGT-1], [AI-1], [WHK-1], [API-1], [SEC-1], [PRIV-1], [CMP-1], [OPS-1], [VER-1]) MUST be transcribed into requi...'
+    phase: P8
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: ADM-10
+    text: '- [ADM-10] Roadmap Milestone Manager (`/admin/projects/[id]/roadmap`): Milestone Kanban/list editor with quarter tags, priority, public toggle, and one-click conversion of a shipped milestone into a release draft.'
+    phase: P8
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: ADM-11
+    text: '- [ADM-11] Human-in-the-Loop Proposals Queue (`/admin/proposals`): Side-by-side diff review (`before` vs. `proposed`) for mutations staged by scoped Agent API tokens, `contributor` users, or batch AI runs, with one-cl...'
+    phase: P8
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: ADM-12
+    text: '- [ADM-12] Executive Overview (`/admin`): Portfolio KPIs, health score distribution, action-required alerts (drafts, proposals, scheduled publishes, webhook failures), recent audit feed, and AI daily budget gauge.'
+    phase: P8
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: ADM-13
+    text: '- [ADM-13] First-Party Analytics Console (`/admin/analytics`): Cookieless daily rollups showing pageviews, CTA clicks, demo runs, doc reads, and Human vs. AI Agent traffic (`/llms.txt`, `.md` routes, MCP calls).'
+    phase: P8
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: ADM-14
+    text: '- [ADM-14] Immutable Audit Log Explorer (`/admin/activity`): Filterable audit trail with JSON diff inspector modal (`before` vs. `after`), actor metadata, and CSV/JSON export.'
+    phase: P8
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: ADM-15
+    text: '- [ADM-15] White-Label Studio Settings (`/admin/settings`): Edit studio name, tagline, hero copy, manifesto, primary domain, accent colors, navigation links, feature flags (enforcing Tier B legal-gate rules), AI daily...'
+    phase: P8
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: ADM-16
+    text: '- [ADM-16] Scoped Agent API Token Manager (`/admin/tokens`): Create, scope (`read:projects`, `write:projects`, `publish:projects`, etc.), project-restrict, rate-limit, and revoke `fnd_live_*` Bearer tokens.'
+    phase: P8
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: ADM-17
+    text: '- [ADM-17] Webhook Manager (`/admin/webhooks`): Configure outbound webhooks, inspect inbound/outbound delivery logs, and replay deliveries.'
+    phase: P8
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: ADM-18
+    text: '4.1 Admin Workspace & Ergonomics ([ADM-1]–[ADM-18]):'
+    phase: P8
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: ADM-2
+    text: '- [ADM-2] Admin & Public Command Palette (`⌘K` / `Ctrl+K`): Instant fuzzy search across projects, docs, releases, settings, and actions (`Create Project`, `Publish Drafts`, `Run AI Copilot`, `Sync GitHub`, `Export Bac...'
+    phase: P8
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: ADM-3
+    text: '- [ADM-3] Keyboard Navigation & Shortcuts Dialog (`?`): Supports `g d` (Overview), `g p` (Projects), `g m` (Media), `g a` (Activity), `g s` (Settings), `c` (New Project), `/` (Focus Search), `⌘S` (Save Draft), `⌘Enter...'
+    phase: P8
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: ADM-4
+    text: '- [ADM-4] Multi-View Projects Workspace (`/admin/projects`): Synchronized Table View, Kanban Status Board (accessible `@dnd-kit` drag-and-drop + keyboard movement), and Visual Bento Grid Composer (live `1x1` / `2x1` /...'
+    phase: P8
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: ADM-5
+    text: '- [ADM-5] Optimistic Inline Cell Editing: Click or press `Enter` on any row cell in the Projects Table to edit Name, Tagline, Division, Status, Visibility, Bento Span, or Featured star inline with instant `useOptimist...'
+    phase: P8
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: ADM-6
+    text: '- [ADM-6] Floating Multi-Select Bulk Action Bar: Range-select (`Shift+Click`) or select-all (`⌘A`) projects to batch-change status, division, visibility, featured state, AI enrich, export, archive, or delete.'
+    phase: P8
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: ADM-7
+    text: '- [ADM-7] 6-Tab Project Editor (`/admin/projects/[id]`):'
+    phase: P8
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: ADM-8
+    text: '- [ADM-8] Hierarchical Documentation Tree Editor (`/admin/projects/[id]/docs`): Nested page tree with drag reordering, split-pane GFM Markdown editor, live Shiki preview, TOC outline, and token counter.'
+    phase: P8
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: ADM-9
+    text: '- [ADM-9] Release & Changelog Manager (`/admin/projects/[id]/releases`): Structured release editor with `Added`/`Changed`/`Fixed`/`Security`/`Breaking` bullet builders and AI commit categorizer.'
+    phase: P8
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AGT-1
+    text: 'Every bracketed requirement ID in this brief (e.g., [CON-1], [ARC-1], [PRJ-1], [ADM-1], [PUB-1], [DSN-1], [AGT-1], [AI-1], [WHK-1], [API-1], [SEC-1], [PRIV-1], [CMP-1], [OPS-1], [VER-1]) MUST be transcribed into requi...'
+    phase: P6
+    verifier: 'tests/integration/agent-surfaces.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AGT-10
+    text: '- [AGT-10] Dry-Run (`?dryRun=true`), Idempotency (`Idempotency-Key`), & Human Proposal Staging (`require_human_approval = true` or `?propose=true` $rightarrow$ `202 Accepted` in `pending_proposals`).'
+    phase: P6
+    verifier: 'tests/integration/agent-surfaces.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AGT-11
+    text: '6.3 Scoped Agent Admin REST API & OpenAPI 3.1 ([AGT-9]–[AGT-11]):'
+    phase: P6
+    verifier: 'tests/integration/agent-surfaces.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AGT-2
+    text: '- [AGT-2] `/.well-known/agent.json` & `/.well-known/api-catalog`: Structured JSON agent capability manifest and RFC 9727 API catalog linking to `/api/openapi.json` and `/api/mcp`.'
+    phase: P6
+    verifier: 'tests/integration/agent-surfaces.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AGT-3
+    text: '- [AGT-3] `/llms.txt` & `/llms-full.txt` (plus `/.well-known/*` aliases): Compact directory map and complete Markdown bundle of all public projects, metrics, docs, releases, and roadmaps.'
+    phase: P6
+    verifier: 'tests/integration/agent-surfaces.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AGT-4
+    text: '- [AGT-4] `/sitemap.md` & `/.well-known/sitemap.md`: Semantic Markdown sitemap with section summaries and token estimates.'
+    phase: P6
+    verifier: 'tests/integration/agent-surfaces.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AGT-5
+    text: '- [AGT-5] Dedicated `.md` Routes & `Accept: text/markdown` Negotiation: `/projects.md`, `/projects/[slug].md`, `/changelog.md`, `/roadmap.md` return `text/markdown; charset=utf-8` with `X-Content-Token-Estimate`. Send...'
+    phase: P6
+    verifier: 'tests/integration/agent-surfaces.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AGT-6
+    text: '6.1 Machine-Readable Discovery & Markdown Routes ([AGT-1]–[AGT-6]):'
+    phase: P6
+    verifier: 'tests/integration/agent-surfaces.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AGT-7
+    text: '6.2 Model Context Protocol (MCP) Server (`/api/mcp`, `/mcp`, `/.well-known/mcp`) ([AGT-7], [AGT-8]):'
+    phase: P6
+    verifier: 'tests/integration/agent-surfaces.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AGT-8
+    text: '6.2 Model Context Protocol (MCP) Server (`/api/mcp`, `/mcp`, `/.well-known/mcp`) ([AGT-7], [AGT-8]):'
+    phase: P6
+    verifier: 'tests/integration/agent-surfaces.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AGT-9
+    text: '6.3 Scoped Agent Admin REST API & OpenAPI 3.1 ([AGT-9]–[AGT-11]):'
+    phase: P6
+    verifier: 'tests/integration/agent-surfaces.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AI-1
+    text: 'Every bracketed requirement ID in this brief (e.g., [CON-1], [ARC-1], [PRJ-1], [ADM-1], [PUB-1], [DSN-1], [AGT-1], [AI-1], [WHK-1], [API-1], [SEC-1], [PRIV-1], [CMP-1], [OPS-1], [VER-1]) MUST be transcribed into requi...'
+    phase: P5
+    verifier: 'tests/integration/webhooks-security.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AI-2
+    text: '- [AI-2] Single Prompt Registry (`src/lib/ai/prompts.ts`) with `PROMPT_VERSION`; deterministic cache key `sha256(task:inputHash:PROMPT_VERSION:provider:model)` stored in `ai_runs`.'
+    phase: P5
+    verifier: 'tests/integration/webhooks-security.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AI-3
+    text: '- [AI-3] Prompt-Injection Defense: Strip comments, truncate to 12k chars, wrap in `<untrusted_source_data>` delimiters.'
+    phase: P5
+    verifier: 'tests/integration/webhooks-security.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AI-4
+    text: '- [AI-4] Five Copilot Tasks: `copywriter`, `seo`, `logo_svg` (passed through `sanitizeSvg()`), `release_notes`, and `doc_summary`.'
+    phase: P5
+    verifier: 'tests/integration/webhooks-security.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AI-5
+    text: '- [AI-5] Zod output validation with up to 2 repair retries before deterministic fallback.'
+    phase: P5
+    verifier: 'tests/integration/webhooks-security.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AI-6
+    text: '- [AI-6] Daily USD Cost Guard (`site_settings.ai_daily_budget_usd`) halting live LLM calls when reached.'
+    phase: P5
+    verifier: 'tests/integration/webhooks-security.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AI-7
+    text: '- [AI-7] Mandatory Human Diff Drawer in Admin UI before applying AI suggestions.'
+    phase: P5
+    verifier: 'tests/integration/webhooks-security.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AI-8
+    text: '- [AI-8] CLI Enrichment Runner (`pnpm enrich`).'
+    phase: P5
+    verifier: 'tests/integration/webhooks-security.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AI-9
+    text: '6.4 In-Admin AI Copilot & Webhooks ([AI-1]–[AI-9], [WHK-1]–[WHK-5]):'
+    phase: P5
+    verifier: 'tests/integration/webhooks-security.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: API-1
+    text: 'Every bracketed requirement ID in this brief (e.g., [CON-1], [ARC-1], [PRJ-1], [ADM-1], [PUB-1], [DSN-1], [AGT-1], [AI-1], [WHK-1], [API-1], [SEC-1], [PRIV-1], [CMP-1], [OPS-1], [VER-1]) MUST be transcribed into requi...'
+    phase: P5
+    verifier: 'tests/integration/webhooks-security.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: ARC-1
+    text: 'Every bracketed requirement ID in this brief (e.g., [CON-1], [ARC-1], [PRJ-1], [ADM-1], [PUB-1], [DSN-1], [AGT-1], [AI-1], [WHK-1], [API-1], [SEC-1], [PRIV-1], [CMP-1], [OPS-1], [VER-1]) MUST be transcribed into requi...'
+    phase: P1
+    verifier: 'tests/unit/security-primitives.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: ARC-2
+    text: '2.3 Pluggable Storage Drivers ([ARC-2], [ARC-3]):'
+    phase: P1
+    verifier: 'tests/unit/security-primitives.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: ARC-3
+    text: '2.3 Pluggable Storage Drivers ([ARC-2], [ARC-3]):'
+    phase: P1
+    verifier: 'tests/unit/security-primitives.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: ARC-4
+    text: '2.4 Architectural Boundaries & Repository Layout ([ARC-4]–[ARC-6]):'
+    phase: P1
+    verifier: 'tests/unit/security-primitives.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: ARC-5
+    text: '- [ARC-5] Deterministic Production Builds: `next.config.ts` sets `productionBrowserSourceMaps: false` (`AUD-CLN-6`), `poweredByHeader: false`, and deterministic chunk/module IDs so consecutive builds from the same com...'
+    phase: P1
+    verifier: 'tests/unit/security-primitives.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: ARC-6
+    text: '2.4 Architectural Boundaries & Repository Layout ([ARC-4]–[ARC-6]):'
+    phase: P1
+    verifier: 'tests/unit/security-primitives.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: BRAND-1
+    text: '1.1 The "Mother of All Projects" Platform ([BRAND-1]):'
+    phase: P2
+    verifier: 'tests/integration/db-schema.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: BRAND-2
+    text: '1.2 Configurable White-Label Studio Identity ([BRAND-2], [BRAND-3]):'
+    phase: P2
+    verifier: 'tests/integration/db-schema.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: BRAND-3
+    text: '1.2 Configurable White-Label Studio Identity ([BRAND-2], [BRAND-3]):'
+    phase: P2
+    verifier: 'tests/integration/db-schema.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: BRAND-4
+    text: '1.3 Feature Tiering (Tier A vs. Tier B Flags) ([BRAND-4]):'
+    phase: P2
+    verifier: 'tests/integration/db-schema.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: CFG-1
+    text: '2.2 Central Configuration & Mode Matrix ([CFG-1]–[CFG-6]):'
+    phase: P1
+    verifier: 'tests/unit/security-primitives.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: CFG-2
+    text: '- [CFG-2] Startup Validation & Safe Defaults: `getConfig()` validates all environment variables via Zod with deterministic defaults when variables are unset. If an explicitly provided variable is malformed (e.g., `AI_...'
+    phase: P1
+    verifier: 'tests/unit/security-primitives.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: CFG-3
+    text: '- [CFG-3] Independent Subsystem Mode Resolution:'
+    phase: P1
+    verifier: 'tests/unit/security-primitives.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: CFG-4
+    text: '- [CFG-4] Encryption & Session Secrets: In development/test when `MASTER_ENCRYPTION_KEY` (64 hex chars = 32 bytes) or `SESSION_SECRET` (min 32 chars) is unset, `config.ts` uses a deterministic dev key and flags `secur...'
+    phase: P1
+    verifier: 'tests/unit/security-primitives.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: CFG-5
+    text: '- [CFG-5] `.env.example` Parity: Every environment variable read by `src/lib/config.ts` MUST be documented in `.env.example` with its default value, required/optional status, and mode effect. `pnpm manifest:check` ver...'
+    phase: P1
+    verifier: 'tests/unit/security-primitives.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: CFG-6
+    text: '2.2 Central Configuration & Mode Matrix ([CFG-1]–[CFG-6]):'
+    phase: P1
+    verifier: 'tests/unit/security-primitives.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: CMP-1
+    text: 'Every bracketed requirement ID in this brief (e.g., [CON-1], [ARC-1], [PRJ-1], [ADM-1], [PUB-1], [DSN-1], [AGT-1], [AI-1], [WHK-1], [API-1], [SEC-1], [PRIV-1], [CMP-1], [OPS-1], [VER-1]) MUST be transcribed into requi...'
+    phase: P10
+    verifier: 'tests/unit/tooling.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: CMP-2
+    text: '- [CMP-2] `THIRD_PARTY.md` & License Audit (`pnpm license:audit`): Lists every npm dependency, self-hosted font (`Geist`), and icon set (`Lucide`) with its SPDX license; fails if any copyleft (`GPL`/`AGPL`) dependency...'
+    phase: P10
+    verifier: 'tests/unit/tooling.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: CMP-3
+    text: '- [CMP-3] Content & Readability Guard (`pnpm content:scan` -> `tools/content-scan.ts`): Verifies all 12 seeded studio guides achieve Flesch reading ease $ge 55$, zero banned marketing/guarantee phrases, and zero leake...'
+    phase: P10
+    verifier: 'tests/unit/tooling.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: CMP-4
+    text: '- [CMP-4] Legal-Gating on Tier B Flags: Enforces `docs/legal-review-signed.json` check before `enablePaidCheckout` or `enableExternalAds` can be enabled (`AUD-CMP-8`).'
+    phase: P10
+    verifier: 'tests/unit/tooling.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: CMP-5
+    text: '7.2 Privacy, GDPR & Policy Compliance ([PRIV-1]–[PRIV-6], [CMP-1]–[CMP-5]):'
+    phase: P10
+    verifier: 'tests/unit/tooling.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: CON-1
+    text: '0.1 Mission & Continuous Multi-Phase Execution ([CON-1]):'
+    phase: P0
+    verifier: 'tests/unit/tooling.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: CON-2
+    text: '0.2 Agent-Team Role Architecture ([CON-2]):'
+    phase: P0
+    verifier: 'tests/unit/tooling.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: CON-3
+    text: '0.3 Strict State & Tracking File Contract ([CON-3]):'
+    phase: P0
+    verifier: 'tests/unit/tooling.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: CON-4
+    text: '0.4 Requirements Registry & Phase-Aware Checking ([CON-4]):'
+    phase: P0
+    verifier: 'tests/unit/tooling.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: CON-5
+    text: '0.5 Evidence, Output Hygiene & Anti-Cheating ([CON-5]):'
+    phase: P0
+    verifier: 'tests/unit/tooling.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: CON-6
+    text: '0.6 Windows Cross-Platform & Process Hygiene Rules ([CON-6]):'
+    phase: P0
+    verifier: 'tests/unit/tooling.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: CON-7
+    text: '0.7 Zero-Environment First Launch Contract ([CON-7]):'
+    phase: P0
+    verifier: 'tests/unit/tooling.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: CON-8
+    text: '0.8 Missing Owner Assets Never Block Progress ([CON-8]):'
+    phase: P0
+    verifier: 'tests/unit/tooling.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: CON-9
+    text: '0.9 Single Source of Truth Rule ([CON-9]):'
+    phase: P0
+    verifier: 'tests/unit/tooling.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: DB-1
+    text: '3.1 Relational Schema (`src/lib/db/schema.ts`) ([DB-1]–[DB-6]):'
+    phase: P2
+    verifier: 'tests/integration/db-schema.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: DB-2
+    text: '- [DB-2] Automatic Migration & Idempotent Seed on First Read: `ensureDatabaseReady()` runs pending migrations and checks if `site_settings` or `projects` is empty; if empty, it executes `seedStudioDatabase()` inside a...'
+    phase: P2
+    verifier: 'tests/integration/db-schema.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: DB-3
+    text: '- [DB-3] Strict JSON Column Validation: Every `*_json` text column is parsed through its corresponding Zod schema on read and validated before write; corrupted JSON never crashes a page render.'
+    phase: P2
+    verifier: 'tests/integration/db-schema.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: DB-4
+    text: '- [DB-4] Referential Integrity & Cascade Rules: Enabling `PRAGMA foreign_keys = ON;` on every LibSQL/SQLite connection so cascading deletes (`project_revisions`, `project_docs`, `project_releases`, `project_roadmap_it...'
+    phase: P2
+    verifier: 'tests/integration/db-schema.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: DB-5
+    text: '- [DB-5] Transactional Mutations: Every multi-table mutation (e.g., publishing a draft $rightarrow$ updating `projects` + inserting `project_revisions` + inserting `audit_logs` + recording `project_slug_redirects`) ru...'
+    phase: P2
+    verifier: 'tests/integration/db-schema.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: DB-6
+    text: '3.1 Relational Schema (`src/lib/db/schema.ts`) ([DB-1]–[DB-6]):'
+    phase: P2
+    verifier: 'tests/integration/db-schema.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: DSN-1
+    text: 'Every bracketed requirement ID in this brief (e.g., [CON-1], [ARC-1], [PRJ-1], [ADM-1], [PUB-1], [DSN-1], [AGT-1], [AI-1], [WHK-1], [API-1], [SEC-1], [PRIV-1], [CMP-1], [OPS-1], [VER-1]) MUST be transcribed into requi...'
+    phase: P7
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: DSN-10
+    text: '- [DSN-10] Multimodal Status Indicators: Every status or health badge renders an icon + text label (never color alone).'
+    phase: P7
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: DSN-11
+    text: '- [DSN-11] Deterministic Seeded SVG Logo Generator (`src/lib/brand/fallback-logo.ts`): `xmur3` + `mulberry32` PRNG generating a valid, sanitized `64x64` geometric glyph from any slug.'
+    phase: P7
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: DSN-12
+    text: '- [DSN-12] Banned Anti-Patterns: Zero Three.js, React Three Fiber, WebGL, GSAP, Lenis, custom cursors, film grain, or banned marketing clichés (`"revolutionize"`, `"unleash"`, `"next-gen synergy"`, `"guaranteed result...'
+    phase: P7
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: DSN-13
+    text: '- [DSN-13] Automated Design Linter (`tools/design-lint.ts`): Fails if any file in `src/` imports banned libraries, uses raw hex literals in `src/components/` or `src/app/` (outside `globals.css`), uses bare `outline-n...'
+    phase: P7
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: DSN-14
+    text: '5.2 Swiss-Grid Design System & Automated Linting ([DSN-1]–[DSN-14]):'
+    phase: P7
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: DSN-2
+    text: '- [DSN-2] Semantic HSL Color Tokens (`src/app/globals.css`): Define `:root` (Light) and `.dark` (Dark) CSS variables (`--background`, `--surface`, `--surface-subtle`, `--foreground`, `--muted-foreground`, `--border`, ...'
+    phase: P7
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: DSN-3
+    text: '- [DSN-3] Project-Scoped Accent Isolation: Per-project `accent_hex` is applied via scoped `--project-accent` inline CSS variables on project cards/headers and contrast-clamped for light and dark themes.'
+    phase: P7
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: DSN-4
+    text: '- [DSN-4] Typography: Self-hosted `Geist Sans` (`--font-sans`, weights `400, 500, 600, 700`) and `Geist Mono` (`--font-mono`, weights `400, 500, 600`). Mandatory `tabular-nums` on all metrics, counts, dates, versions,...'
+    phase: P7
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: DSN-5
+    text: '- [DSN-5] Grid & Rhythm: `4px` base spacing unit, `1280px` max public container (`1600px` Admin), `24px`/`32px` gutters, `80px`–`120px` desktop section spacing (`56px` mobile).'
+    phase: P7
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: DSN-6
+    text: '- [DSN-6] Radii & Glass Discipline: Allowed functional radii are `0px` (grid cells), `6px` (`rounded-md`), `12px` (`rounded-xl`), and `9999px` (`rounded-full`). Glassmorphism (`backdrop-blur`) is restricted to sticky ...'
+    phase: P7
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: DSN-7
+    text: '- [DSN-7] Restrained Motion: `150ms`–`250ms` ease `[0.22, 1, 0.36, 1]`, `<MotionConfig reducedMotion="user">`, and global `@media (prefers-reduced-motion: reduce)` override.'
+    phase: P7
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: DSN-8
+    text: '- [DSN-8] Touch Targets & Focus Visibility: Every standalone interactive control on viewports $le 768text{px}$ has bounding box $ge 44text{px} times 44text{px}$ (`min-h-11 min-w-11` on mobile, per `AUD-UIX-8`), and `:...'
+    phase: P7
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: DSN-9
+    text: '- [DSN-9] Zero-FOUC Theme Switching via `next-themes`.'
+    phase: P7
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: MED-1
+    text: '4.2 Revision History & Media Library ([REV-1]–[REV-5], [MED-1]–[MED-6]):'
+    phase: P8
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: MED-2
+    text: '- [MED-2] Automatic AST allowlist sanitization (`sanitizeSvg()`) on every uploaded or pasted SVG.'
+    phase: P8
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: MED-3
+    text: '- [MED-3] Required `alt_text`, dimensions, and interactive focal-point coordinates (`focal_x`, `focal_y`).'
+    phase: P8
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: MED-4
+    text: '- [MED-4] SHA-256 content-hash deduplication.'
+    phase: P8
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: MED-5
+    text: '- [MED-5] Reference tracking across projects and docs before asset deletion.'
+    phase: P8
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: MED-6
+    text: '4.2 Revision History & Media Library ([REV-1]–[REV-5], [MED-1]–[MED-6]):'
+    phase: P8
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: OPS-1
+    text: 'Every bracketed requirement ID in this brief (e.g., [CON-1], [ARC-1], [PRJ-1], [ADM-1], [PUB-1], [DSN-1], [AGT-1], [AI-1], [WHK-1], [API-1], [SEC-1], [PRIV-1], [CMP-1], [OPS-1], [VER-1]) MUST be transcribed into requi...'
+    phase: P10
+    verifier: 'tests/unit/tooling.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: OPS-2
+    text: '- [OPS-2] Generating `MASTER_ENCRYPTION_KEY` (`openssl rand -hex 32`), `SESSION_SECRET`, `CRON_SECRET`, `GITHUB_WEBHOOK_SECRET`, and `DEPLOY_WEBHOOK_SECRET`.'
+    phase: P10
+    verifier: 'tests/unit/tooling.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: OPS-3
+    text: '- [OPS-3] Connecting optional Turso (`TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`), Upstash Redis (`UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`), Cloudflare R2 (`R2_*`), Resend (`RESEND_API_KEY`), GitHub PAT (`GIT...'
+    phase: P10
+    verifier: 'tests/unit/tooling.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: OPS-4
+    text: '- [OPS-4] Deploying via Vercel or self-hosted `docker compose up -d --build`.'
+    phase: P10
+    verifier: 'tests/unit/tooling.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: OPS-5
+    text: '- [OPS-5] Running `pnpm db:backup`, `pnpm db:restore`, and `pnpm security:rotate-keys`.'
+    phase: P10
+    verifier: 'tests/unit/tooling.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: OPS-6
+    text: 'Document exact, copy-pasteable commands in `OWNER_TODO.md` and `RUNBOOK.md` ([OPS-1]–[OPS-6]):'
+    phase: P10
+    verifier: 'tests/unit/tooling.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: PRIV-1
+    text: 'Every bracketed requirement ID in this brief (e.g., [CON-1], [ARC-1], [PRJ-1], [ADM-1], [PUB-1], [DSN-1], [AGT-1], [AI-1], [WHK-1], [API-1], [SEC-1], [PRIV-1], [CMP-1], [OPS-1], [VER-1]) MUST be transcribed into requi...'
+    phase: P5
+    verifier: 'tests/integration/webhooks-security.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: PRIV-2
+    text: '- [PRIV-2] Cookieless First-Party Analytics (`analytics_rollups`) storing only daily aggregates; raw IPs are never stored (hashed with daily rotating salt).'
+    phase: P5
+    verifier: 'tests/integration/webhooks-security.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: PRIV-3
+    text: '- [PRIV-3] Waitlist Double Opt-In & Blind Indexing: Waitlist signups encrypt email with `AES-256-GCM`, index by HMAC-SHA256 `email_blind_index`, send a confirmation/unsubscribe link to the configured email driver (`.d...'
+    phase: P5
+    verifier: 'tests/integration/webhooks-security.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: PRIV-4
+    text: '- [PRIV-4] Self-Service GDPR Export & Erasure (`/privacy/my-data` & `/api/waitlist`): Instant JSON export and complete erasure by email across all waitlist records.'
+    phase: P5
+    verifier: 'tests/integration/webhooks-security.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: PRIV-5
+    text: '- [PRIV-5] Transactional Studio Backup & Restore (`pnpm db:backup` & `pnpm db:restore`) with SHA-256 manifest verification.'
+    phase: P5
+    verifier: 'tests/integration/webhooks-security.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: PRIV-6
+    text: '7.2 Privacy, GDPR & Policy Compliance ([PRIV-1]–[PRIV-6], [CMP-1]–[CMP-5]):'
+    phase: P5
+    verifier: 'tests/integration/webhooks-security.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: PRJ-1
+    text: 'Every bracketed requirement ID in this brief (e.g., [CON-1], [ARC-1], [PRJ-1], [ADM-1], [PUB-1], [DSN-1], [AGT-1], [AI-1], [WHK-1], [API-1], [SEC-1], [PRIV-1], [CMP-1], [OPS-1], [VER-1]) MUST be transcribed into requi...'
+    phase: P3
+    verifier: 'tests/integration/projects-crud.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: PRJ-10
+    text: '- [PRJ-10] Live, Derived & Custom Metrics: Each project exposes GitHub metrics, up to 8 custom KPI tiles (`custom_metrics_json` with `isPublic` suppression flag), and the deterministic `healthScore`, `healthGrade`, `s...'
+    phase: P3
+    verifier: 'tests/integration/projects-crud.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: PRJ-11
+    text: '- [PRJ-11] Interactive Data-Driven `DemoSpec`: Supports `terminal` (command/stdout replay), `api` (endpoint picker + request/response inspector), and `config` (interactive form controls interpolating `{{key}}` placeho...'
+    phase: P3
+    verifier: 'tests/integration/projects-crud.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: PRJ-12
+    text: '- [PRJ-12] Pricing, Conversion CTAs & Encrypted Waitlists: Supports `free_oss`, `freemium`, `tiered_saas`, `enterprise`, `waitlist`, and `internal` models, plus encrypted waitlist capture (`waitlist_entries`).'
+    phase: P3
+    verifier: 'tests/integration/projects-crud.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: PRJ-13
+    text: '- [PRJ-13] Field-Level GitHub Sync Locks (`github_sync_lock_fields_json`): Manual admin edits to copy fields automatically lock those fields against being overwritten by future automated GitHub syncs until explicitly ...'
+    phase: P3
+    verifier: 'tests/integration/projects-crud.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: PRJ-14
+    text: '- [PRJ-14] One-Click Project Cloning: Clone any project''s structure, stack, demo template, and pricing tiers into a new draft project.'
+    phase: P3
+    verifier: 'tests/integration/projects-crud.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: PRJ-15
+    text: '- [PRJ-15] Atomic Bulk Actions: Multi-select projects in `/admin/projects` to batch-update status, division, visibility, featured flag, AI enrichment, JSON export, archive, or Trash.'
+    phase: P3
+    verifier: 'tests/integration/projects-crud.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: PRJ-16
+    text: '- [PRJ-16] Seeded 8-Project Portfolio (`src/lib/seed/sample-projects.ts`): Seed the 8 realistic projects (`vaulthouse`, `chronicle-db`, `specter-eval`, `lattice-ui`, `edge-pulse`, `wireframe-mcp`, `aether-queue` [unli...'
+    phase: P3
+    verifier: 'tests/integration/projects-crud.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: PRJ-17
+    text: '- [PRJ-17] Per-Project & Portfolio CSV/JSON Data Export (`/api/v1/admin/projects/[idOrSlug]/export` & `/projects?format=csv|json`): Public portfolio summary table can be downloaded as clean CSV or JSON (with CSV formu...'
+    phase: P3
+    verifier: 'tests/integration/projects-crud.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: PRJ-18
+    text: '3.2 Project-Management Core Requirements ([PRJ-1]–[PRJ-18], [REL-1]–[REL-5]):'
+    phase: P3
+    verifier: 'tests/integration/projects-crud.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: PRJ-2
+    text: '- [PRJ-2] Lifecycle Status & Visibility Enforcement:'
+    phase: P3
+    verifier: 'tests/integration/projects-crud.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: PRJ-3
+    text: '- [PRJ-3] Non-Destructive Working Drafts (`draft_payload_json`): Saving a draft on an already-published project stores edits in `draft_payload_json` and sets `has_unpublished_changes = true` without modifying live pub...'
+    phase: P3
+    verifier: 'tests/integration/projects-crud.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: PRJ-4
+    text: '- [PRJ-4] Scheduled Publishing (`scheduled_publish_at`): Projects with `scheduled_publish_at <= clock.now()` are automatically promoted to published status by `processScheduledPublications()`.'
+    phase: P3
+    verifier: 'tests/integration/projects-crud.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: PRJ-5
+    text: '- [PRJ-5] Automatic `308` Slug Redirects on Rename: Renaming a project''s `slug` records `old_slug -> project_id` in `project_slug_redirects`. Requests to `/projects/[oldSlug]` or `/projects/[oldSlug].md` issue an HTTP...'
+    phase: P3
+    verifier: 'tests/integration/projects-crud.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: PRJ-6
+    text: '- [PRJ-6] Fractional Reordering: Drag-and-drop and keyboard (`Alt+ArrowUp` / `Alt+ArrowDown`) reordering updates `sort_order` via midpoint fractional indexing (`(prev + next) / 2`) with automatic renormalization when ...'
+    phase: P3
+    verifier: 'tests/integration/projects-crud.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: PRJ-7
+    text: '- [PRJ-7] Hierarchical Multi-Page Project Documentation (`project_docs`): Nested doc pages per project with parent/child relationships, GFM Markdown, sanitized HTML, Shiki code blocks, extracted `h2`/`h3` TOC headings...'
+    phase: P3
+    verifier: 'tests/integration/projects-crud.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: PRJ-8
+    text: '- [PRJ-8] Structured Project Releases & Changelog (`project_releases`): Versioned releases with semver/date tags, Markdown body, categorized `added`, `changed`, `fixed`, `security`, and `breaking` arrays, prerelease f...'
+    phase: P3
+    verifier: 'tests/integration/projects-crud.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: PRJ-9
+    text: '- [PRJ-9] Per-Project & Studio-Wide Roadmap (`project_roadmap_items`): Milestones with status (`planned`, `in_progress`, `shipped`, `paused`, `cancelled`), quarter label, priority, public toggle, and optional link to ...'
+    phase: P3
+    verifier: 'tests/integration/projects-crud.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: PUB-1
+    text: 'Every bracketed requirement ID in this brief (e.g., [CON-1], [ARC-1], [PRJ-1], [ADM-1], [PUB-1], [DSN-1], [AGT-1], [AI-1], [WHK-1], [API-1], [SEC-1], [PRIV-1], [CMP-1], [OPS-1], [VER-1]) MUST be transcribed into requi...'
+    phase: P7
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: PUB-10
+    text: '- [PUB-10] Studio-Wide Changelog & Live Pulse (`/changelog`): Release feed + visibility-aware `LiveStream` client island polling `/api/pulse` (`ETag` / `304`).'
+    phase: P7
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: PUB-11
+    text: '- [PUB-11] Global Docs Hub (`/docs`) & Interactive OpenAPI Explorer (`/docs/api`): `/docs` hosts cross-project documentation and 12 seeded studio engineering & operational guides (each $ge 400$ words, Flesch reading e...'
+    phase: P7
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: PUB-12
+    text: '- [PUB-12] Interactive Stack & Metric Explorer (`/tools/stack-explorer`): Interactive calculator and filter tool where users select languages, categories, or divisions to compute live portfolio sub-aggregates, health ...'
+    phase: P7
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: PUB-13
+    text: '- [PUB-13] Live System Status (`/status`): Component states (DB, KV, Blob, AI, GitHub, Webhooks), 90-day uptime bars, sync-run table, webhook delivery table, and AI cache hit-rate.'
+    phase: P7
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: PUB-14
+    text: '- [PUB-14] No-JS Search Fallback (`/search`) & Required Policy Pages (`/privacy`, `/privacy/my-data`, `/terms`, `/accessibility`, `/disclosures`).'
+    phase: P7
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: PUB-15
+    text: '5.1 Public Routes & Content Requirements ([PUB-1]–[PUB-15]):'
+    phase: P7
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: PUB-2
+    text: '- [PUB-2] Studio Hub Homepage (`/`): Architectural hero with live `StudioPulse` telemetry (total public projects, live systems, total stars, 30d commits, mean health score, 12-week sparkline), Division Bento cards, fi...'
+    phase: P7
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: PUB-3
+    text: '- [PUB-3] Container-Query `ProjectCard`: Adapts to `1x1`, `2x1`, `1x2`, and `2x2` spans; displays sanitized `RepoLogo`, name, status badge (icon + text), division badge, tagline, top-3 stack pills + language bar, star...'
+    phase: P7
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: PUB-4
+    text: '- [PUB-4] Canonical Project Landing Page (`/projects/[slug]`): Sticky scroll-spy sub-nav (`Overview`, `Architecture`, `Demo`, `Docs`, `Roadmap`, `Releases`, `Ecosystem`), KPI & health score breakdown tiles, server-gen...'
+    phase: P7
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: PUB-5
+    text: '- [PUB-5] Multi-Page Project Documentation Reader (`/projects/[slug]/docs/[[...docSlug]]`): 3-column reader with nested doc tree sidebar, GFM + Shiki body, scroll-spy TOC, token estimate badge, and *"Copy as Markdown"...'
+    phase: P7
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: PUB-6
+    text: '- [PUB-6] Filterable Directory & Side-by-Side Comparison Matrix (`/projects`): Grid/table toggle, instant filter bar, CSV/JSON export links, and side-by-side comparison drawer for up to 3 projects.'
+    phase: P7
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: PUB-7
+    text: '- [PUB-7] Division Hubs (`/division/[divisionSlug]`): Division manifesto, custom geometric SVG motif, division aggregate stats, and filtered `ProjectShowcase`.'
+    phase: P7
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: PUB-8
+    text: '- [PUB-8] Interactive Ecosystem Dependency Graph (`/ecosystem`): Server-generated interactive SVG node/edge graph + accessible data table showing all public projects and their directed relationships.'
+    phase: P7
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: PUB-9
+    text: '- [PUB-9] Studio-Wide Roadmap (`/roadmap`): Cross-project milestone board grouped by quarter and status with project filters.'
+    phase: P7
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: REL-1
+    text: '3.2 Project-Management Core Requirements ([PRJ-1]–[PRJ-18], [REL-1]–[REL-5]):'
+    phase: P3
+    verifier: 'tests/integration/projects-crud.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: REL-2
+    text: '- [REL-2] Rejects self-links, duplicates, and dependency cycles.'
+    phase: P3
+    verifier: 'tests/integration/projects-crud.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: REL-3
+    text: '- [REL-3] Bidirectional resolution (`outbound` and inverse `inbound` edges) rendered on every project page.'
+    phase: P3
+    verifier: 'tests/integration/projects-crud.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: REL-4
+    text: '- [REL-4] Server-rendered interactive SVG dependency graph + accessible HTML table alternative on `/ecosystem` and `/admin/projects/[id]/relations` (`AUD-A11-7`).'
+    phase: P3
+    verifier: 'tests/integration/projects-crud.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: REL-5
+    text: '3.2 Project-Management Core Requirements ([PRJ-1]–[PRJ-18], [REL-1]–[REL-5]):'
+    phase: P3
+    verifier: 'tests/integration/projects-crud.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: REV-1
+    text: '4.2 Revision History & Media Library ([REV-1]–[REV-5], [MED-1]–[MED-6]):'
+    phase: P8
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: REV-2
+    text: '- [REV-2] Side-by-side field and line diff viewer at `/admin/projects/[id]/revisions`.'
+    phase: P8
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: REV-3
+    text: '- [REV-3] One-click rollback to any revision `#N`, creating revision `#(current + 1)` with `trigger_source: ''rollback''`.'
+    phase: P8
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: REV-4
+    text: '- [REV-4] Slide-over Draft vs. Live Diff Drawer in the project editor before publishing.'
+    phase: P8
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: REV-5
+    text: '4.2 Revision History & Media Library ([REV-1]–[REV-5], [MED-1]–[MED-6]):'
+    phase: P8
+    verifier: 'tests/e2e/public-and-admin.spec.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: SEC-1
+    text: 'Every bracketed requirement ID in this brief (e.g., [CON-1], [ARC-1], [PRJ-1], [ADM-1], [PUB-1], [DSN-1], [AGT-1], [AI-1], [WHK-1], [API-1], [SEC-1], [PRIV-1], [CMP-1], [OPS-1], [VER-1]) MUST be transcribed into requi...'
+    phase: P5
+    verifier: 'tests/integration/webhooks-security.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: SEC-10
+    text: '- [SEC-10] Constant-time `crypto.timingSafeEqual` on all secret/hash comparisons.'
+    phase: P5
+    verifier: 'tests/integration/webhooks-security.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: SEC-11
+    text: '- [SEC-11] Secret & Bundle Scanner (`tools/security-scan.ts`) verifying zero secrets in git tree, history, or `.next/static/`.'
+    phase: P5
+    verifier: 'tests/integration/webhooks-security.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: SEC-12
+    text: '- [SEC-12] Hostile Input & HTTP Method Guard (`src/lib/api.ts`): Rejects prototype-pollution keys (`__proto__`, `constructor`, `prototype`), deeply nested JSON (depth $> 16$), oversized payloads ($> 1text{ MB}$ JSON),...'
+    phase: P5
+    verifier: 'tests/integration/webhooks-security.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: SEC-13
+    text: '7.1 Security Hardening ([SEC-1]–[SEC-13]):'
+    phase: P5
+    verifier: 'tests/integration/webhooks-security.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: SEC-2
+    text: '- [SEC-2] Password Hashing (PBKDF2-SHA512 210k iterations, 16B salt) + RFC 6238 TOTP MFA + 8 hashed single-use recovery codes + `HttpOnly; SameSite=Lax` session cookies.'
+    phase: P5
+    verifier: 'tests/integration/webhooks-security.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: SEC-3
+    text: '- [SEC-3] 5-Role RBAC (`owner`, `admin`, `editor`, `contributor`, `viewer`) + Token Scope guard enforced via `requireAuth()` on every admin route and action.'
+    phase: P5
+    verifier: 'tests/integration/webhooks-security.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: SEC-4
+    text: '- [SEC-4] CSRF protection (`Origin`/`Host` match + `X-Requested-With` header) on all cookie-authenticated state-changing requests.'
+    phase: P5
+    verifier: 'tests/integration/webhooks-security.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: SEC-5
+    text: '- [SEC-5] Isomorphic XML-Mode SVG Sanitizer (`src/lib/security/sanitize-svg.ts`) with strict element/attribute allowlist, rejecting scripts, `foreignObject`, `use`, `style`, `on*` handlers, XXE `<!ENTITY>`, external U...'
+    phase: P5
+    verifier: 'tests/integration/webhooks-security.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: SEC-6
+    text: '- [SEC-6] Markdown Sanitization (`rehype-sanitize`) & `isSafeUrl()` URL validator.'
+    phase: P5
+    verifier: 'tests/integration/webhooks-security.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: SEC-7
+    text: '- [SEC-7] `AES-256-GCM` Envelope Encryption (`v1:<iv>:<tag>:<ciphertext>`) for waitlist PII, TOTP secrets, and webhook secrets, with key rotation (`pnpm security:rotate-keys`).'
+    phase: P5
+    verifier: 'tests/integration/webhooks-security.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: SEC-8
+    text: '- [SEC-8] SSRF Guard (`assertSafeExternalUrl()`) blocking private IPv4/IPv6 ranges, loopback, and cloud metadata `169.254.169.254`.'
+    phase: P5
+    verifier: 'tests/integration/webhooks-security.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: SEC-9
+    text: '- [SEC-9] Parameterized Drizzle queries & strict visibility/IDOR filters.'
+    phase: P5
+    verifier: 'tests/integration/webhooks-security.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: VER-1
+    text: 'Every bracketed requirement ID in this brief (e.g., [CON-1], [ARC-1], [PRJ-1], [ADM-1], [PUB-1], [DSN-1], [AGT-1], [AI-1], [WHK-1], [API-1], [SEC-1], [PRIV-1], [CMP-1], [OPS-1], [VER-1]) MUST be transcribed into requi...'
+    phase: P0
+    verifier: 'tests/unit/tooling.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: VER-12
+    text: '8.1 Required `package.json` Verification & Audit Scripts ([VER-1]–[VER-12]):'
+    phase: P0
+    verifier: 'tests/unit/tooling.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: VER-2
+    text: '- [VER-2] `pnpm verify:browser` (H7 — run at UI phases P7, P8, P9):'
+    phase: P0
+    verifier: 'tests/unit/tooling.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: VER-3
+    text: '- [VER-3] `pnpm verify:full` (H7 — run at P10, P11 before `DONE_CODE.flag`, and 3x in A13 before `AUDIT_PASSED.flag`):'
+    phase: P0
+    verifier: 'tests/unit/tooling.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: VER-4
+    text: '- [VER-4] `pnpm verify`: Alias for `pnpm verify:full`.'
+    phase: P0
+    verifier: 'tests/unit/tooling.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: VER-5
+    text: '- [VER-5] `pnpm verify:live`: Prepared smoke suite for live Turso, Upstash, R2, Resend, and LLM keys when provided by the owner.'
+    phase: P0
+    verifier: 'tests/unit/tooling.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: VER-6
+    text: '- [VER-6] `pnpm report` & `pnpm manifest:check`:'
+    phase: P0
+    verifier: 'tests/unit/tooling.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: VER-7
+    text: '- [VER-7] `pnpm audit:check` & `pnpm audit:report` (AUD-STT-2):'
+    phase: P0
+    verifier: 'tests/unit/tooling.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: VER-8
+    text: '- [VER-8] All 13 `pnpm audit:*` Tool Scripts (AUD-TLS-2):'
+    phase: P0
+    verifier: 'tests/unit/tooling.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: VER-9
+    text: '- [VER-9] Cross-Surface Consistency & Independent Re-Derivation (`pnpm audit:consistency` -> `tools/audit-consistency.ts`):'
+    phase: P0
+    verifier: 'tests/unit/tooling.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: WHK-1
+    text: 'Every bracketed requirement ID in this brief (e.g., [CON-1], [ARC-1], [PRJ-1], [ADM-1], [PUB-1], [DSN-1], [AGT-1], [AI-1], [WHK-1], [API-1], [SEC-1], [PRIV-1], [CMP-1], [OPS-1], [VER-1]) MUST be transcribed into requi...'
+    phase: P5
+    verifier: 'tests/integration/webhooks-security.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: WHK-2
+    text: '- [WHK-2] Inbound Deploy Webhook (`/api/webhooks/deploy`): HMAC verification via `DEPLOY_WEBHOOK_SECRET` + `X-Foundry-Delivery` idempotency.'
+    phase: P5
+    verifier: 'tests/integration/webhooks-security.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: WHK-3
+    text: '- [WHK-3] Outbound Signed Webhooks (`webhooks_outbound`) with `X-Foundry-Signature-256` and SSRF target validation.'
+    phase: P5
+    verifier: 'tests/integration/webhooks-security.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: WHK-4
+    text: '- [WHK-4] Webhook Simulator CLI (`pnpm webhook:simulate`).'
+    phase: P5
+    verifier: 'tests/integration/webhooks-security.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: WHK-5
+    text: '6.4 In-Admin AI Copilot & Webhooks ([AI-1]–[AI-9], [WHK-1]–[WHK-5]):'
+    phase: P5
+    verifier: 'tests/integration/webhooks-security.test.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''

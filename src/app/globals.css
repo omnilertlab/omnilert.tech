@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --canvas: 40 20% 98%;
+    --surface: 0 0% 100%;
+    --ink: 30 8% 12%;
+    --muted: 30 5% 38%;
+    --line: 30 10% 84%;
+    --accent: 18 72% 42%;
+    --accent-ink: 0 0% 100%;
+    --font-sans: ui-sans-serif, system-ui, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, monospace;
+  }
+
+  * {
+    @apply border-line;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+}

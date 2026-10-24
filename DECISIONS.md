@@ -1,67 +1,76 @@
-# OmnilertLab — Architecture Decisions & Conflict Resolutions
+# Decisions
 
-This document records every conflict resolved between `PROJECT_DETAILS.md`, `README.md`, `SPEC.md` and `PLAN.md` (where `SPEC.md` is authoritative for the `/omnilert` hub and core platform architecture), plus the default decisions taken for all ambiguities encountered during implementation.
+Architectural decisions for the Atelier Foundry platform build. Newest last.
 
-Status: **final** — all decisions below are implemented and verified in the working tree.
+## AD-01 - Fresh implementation replaces the legacy portfolio
+The working tree previously contained an unrelated OmnilertLab portfolio (Next.js + three/R3F/GSAP).
+BRIEF.md forbids that stack and specifies a different product, so all legacy code was removed from
+the working tree and this build starts from the harness documents. History remains in git.
 
----
+## AD-02 - Package manager is pnpm
+pnpm 12 with a committed `pnpm-lock.yaml`. `pnpm-workspace.yaml` pins approved build scripts
+(esbuild, unrs-resolver, libxmljs2) because non-interactive `pnpm approve-builds` is unavailable.
 
-## 1. Conflict Resolutions
+## AD-03 - Requirement phase assignment
+`requirements.yml` transcribes all 178 bracketed IDs from BRIEF.md. Phases are assigned by ID
+prefix: CON/VER -> P0, ARC/CFG -> P1, BRAND/DB -> P2, PRJ/REL -> P3, API/WHK/AI/SEC/PRIV -> P5,
+AGT -> P6, PUB/DSN -> P7, ADM/REV/MED -> P8, CMP/OPS -> P10. This is deterministic and
+documented for audit traceability.
 
-| ID | Conflict Across Source Files | Authoritative Resolution | Rationale |
-|---|---|---|---|
-| **CR-01** | **Motion & Scroll Libraries**: `PROJECT_DETAILS.md` applies Three.js, GSAP, Lenis, custom cursor, loading screen, and film grain globally; `SPEC.md` explicitly bans them on `/omnilert`. | Isolate surfaces using Next.js App Router route groups: `src/app/(portfolio)/layout.tsx` loads Three.js/GSAP/Lenis/Cursor/Grain; `src/app/(hub)/omnilert/layout.tsx` loads a clean Swiss-grid layout with CSS transitions only. | Preserves the creative portfolio at `/` while keeping `/omnilert` strictly compliant with `SPEC.md`. **Verified:** 0 creative-stack imports across 62 hub files; 19 creative imports in the portfolio. |
-| **CR-02** | **Typography**: `PROJECT_DETAILS.md` specifies `Bebas Neue` display fonts; `SPEC.md` requires `Geist Sans` and `Geist Mono` exclusively on the hub. | Load `Geist Sans` and `Geist Mono` in the root layout as shared base tokens (`--font-geist-sans`, `--font-geist-mono`). Load `Bebas Neue` (`--font-display-portfolio`) exclusively inside `src/app/(portfolio)/layout.tsx`. | Prevents `Bebas Neue` from loading or rendering on `/omnilert`. **Verified:** `Bebas_Neue` is imported in exactly one file. |
-| **CR-03** | **Color & Surface Treatments**: Portfolio uses dark high-contrast glassmorphism and accent glows; Hub requires monochrome Swiss light/dark themes with glass restricted to nav and overlays. | Define shared semantic CSS variables (`--background`, `--foreground`, `--muted`, `--border`, `--accent`) in `src/app/globals.css` for both light and dark themes, all meeting WCAG AA contrast. The portfolio keeps its own accent tokens (`--color-accent: #7b61ff`) scoped to `src/app/portfolio.css`. `backdrop-blur` on `/omnilert` is used only on the sticky header and command palette overlay. | Unifies both surfaces under one token system while respecting surface-specific aesthetic rules. |
-| **CR-04** | **Storage Requirement vs. Zero-Env Startup**: `README.md` highlights Upstash Redis; non-negotiable rules require zero-env `npm install && npm run dev` and `npm run build`. | `STORAGE_DRIVER=auto` selects `upstash` when `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` are set, `file` (`.data/`) in local Node dev/build, and `memory` under test. `getStore()` additionally falls back to `MemoryStore` when the filesystem is not writable. | Works out of the box with zero environment variables while supporting production Redis seamlessly. |
-| **CR-05** | **Live GitHub/AI vs. Offline/No-Key Execution**: `SPEC.md` and `README.md` require GitHub org CMS and multi-provider LLM enrichment, plus independent mock modes. | `src/lib/config.ts` resolves `github.mode` (`live` iff `GITHUB_TOKEN` **and** `GITHUB_ORG_NAME` are set and `FORCE_MOCK !== "true"`, else `mock`) and `ai.mode` (`live` iff the selected provider has a key, else `mock`). `AI_PROVIDER` unset infers from available keys in order groq → openai → anthropic. | Allows GitHub and AI to toggle between live and mock independently. **Verified** by 12 config tests. |
+## AD-04 - Verifier paths are phase-scoped
+Each requirement points at the test module that owns its behaviour for its phase (unit tests in
+`tests/unit/`, service integration tests in `tests/integration/`, browser checks in `tests/e2e/`).
+`pnpm req:check --strict` requires those files to exist at completion time.
 
----
+## AD-05 - Design tokens instead of arbitrary values
+`tailwind.config.ts` is the single source of spacing, colour, radius, shadow and type tokens.
+`tools/design-lint.ts` enforces six rules with negative-control fixtures in
+`tests/fixtures/design-violations/`; the linter has no suppression comments.
 
-## 2. Default Decisions (Ambiguities Resolved During Implementation)
+## AD-06 - Safe process hygiene
+`tools/kill-orphans.ts` is dry-run by default and refuses to touch the agent harness
+(`app.asar` / DeepSeek Harness command lines). Only repository-owned node/next/playwright/vitest
+processes on project ports can be terminated, and only with `--force`.
 
-| ID | Ambiguity | Decision | Rationale |
-|---|---|---|---|
-| **AD-01** | `SPEC.md` names divisions `Hub | Lab | App | Docs` and the original routes `/lab`, `/app`, `/docs`, but `PLAN.md` specifies `/omnilert/labs`, `/omnilert/showcase`, `/omnilert/docs`. | `PLAN.md` wins: the hub lives entirely under `/omnilert/*` — `/omnilert`, `/omnilert/repos`, `/omnilert/repos/[slug]`, `/omnilert/labs`, `/omnilert/showcase`, `/omnilert/docs`, `/omnilert/docs/api`, `/omnilert/status`, `/omnilert/changelog`, `/omnilert/search`. The portfolio owns `/`. | The `/` route is the portfolio per `PLAN.md` and `CR-01`; leaving hub pages at the root would collide with it. |
-| **AD-02** | `SPEC.md` describes per-division repo routes (`/lab/[slug]`, `/app/[slug]`, `/docs/[slug]`); `PLAN.md` specifies a unified `/omnilert/repos/[slug]`. | Unified `/omnilert/repos/[slug]` with `generateStaticParams` over all repos, `dynamicParams = true`, `revalidate = 3600`. | One canonical URL per repository avoids duplicate content. The division is shown as a badge on the page. |
-| **AD-03** | `SPEC.md` requires `/api/sync-github`, `/api/ai-enrich`, `/api/pulse`, `/api/health`, `/api/search-index`, `/api/openapi.json`; the task lists `/api/github`, `/api/chat`, `/api/telegram`, `/api/webhooks/github`, `/api/openapi`, `/api/health`. | Implement the **union** — 11 API routes. `/api/openapi` and `/api/openapi.json` serve the same document. | Satisfies both source documents; neither loses a capability. |
-| **AD-04** | `SPEC.md` says the AI provider abstraction is `LLMProvider.generateJSON<T>({...})` with Zod validation, repair retries, and a provider chain. | Kept the existing `generateAiCompletion(system, user, preferred?)` + `enrichRepository` pipeline (which already does Zod validation, mock fallback, cache-by-`headSha`+`PROMPT_VERSION`+provider+model, and `p-limit` concurrency). | The existing pipeline already satisfies the SPEC requirements; rewriting it would be churn without behaviour change. |
-| **AD-05** | `SPEC.md` requires `X-RateLimit-*` response headers; the task brief implies 429-style limiting. | Both: every limited response carries `X-RateLimit-Limit`, `X-RateLimit-Remaining`, `X-RateLimit-Reset` **and** `Retry-After` with status 429. | Satisfies the SPEC header contract and standard HTTP 429 semantics. |
-| **AD-06** | `SPEC.md` says errors are `{ error: { code, message } }`; the older `PROJECT_DETAILS.md` used flat `{ error: "..." }`. | Envelope `{ error: { code, message, details? } }` everywhere, via `src/lib/api.ts` (`apiError`, `apiValidationError`, `withErrorHandling`). Never leaks stack traces. | `SPEC.md` is authoritative for the API surface. |
-| **AD-07** | `SPEC.md` requires `X-Frame-Options: DENY` and a strict CSP; the old portfolio used `SAMEORIGIN`. | Hub and API use `DENY` + full CSP (`default-src 'self'`, `object-src 'none'`, `frame-ancestors 'none'`, `base-uri 'self'`, `form-action 'self'`). The CSP is defined once in `src/lib/security/headers.ts` and imported by `next.config.ts` so the two never drift. | Single source of truth for the security policy. |
-| **AD-08** | `SPEC.md` requires the hub to be "monochrome"; the portfolio accent is `#7b61ff`. | The portfolio accent is a CSS variable scoped to `portfolio.css` and applied only inside the `(portfolio)` route group. The hub uses `--accent` from the shared neutral token set. A repository's own accent (from AI enrichment) is applied per-card via inline style, never as a global token. | Keeps the hub monochrome while still letting AI-generated brand colours show on individual cards. |
-| **AD-09** | `SPEC.md` wants a `CommandPalette` with `⌘K` and `/`; `PLAN.md` lists it under `components/hub/`. | `src/components/shared/CommandPalette.tsx`, mounted only by the hub layout. The portfolio keeps its own `DualChatWidget` and has no command palette. | Command palette is a hub affordance; the portfolio has a different interaction model. |
-| **AD-10** | `SPEC.md` requires the `EcosystemSwitcher` to have `aria-current`, roving tabindex, arrow keys, and a sliding pill; the ported `SiteHeader` had a plain link list. | Rebuilt as `src/components/layout/EcosystemSwitcher.tsx` — a `<nav>` with `aria-current="page"`, roving `tabIndex`, Arrow/Home/End key handling, and a measured sliding pill. The `onKeyDown` handler lives on the links, not the container, to satisfy `jsx-a11y/no-noninteractive-element-interactions`. | Meets the SPEC a11y contract without lint suppressions. |
-| **AD-11** | `SPEC.md` requires webhook idempotency by `X-GitHub-Delivery`; the earlier verifier only checked the HMAC. | Added `claimDelivery` / `updateDelivery` / `listDeliveries` to `src/lib/security/webhook.ts`, backed by the store. A repeat delivery returns **200 `duplicate`**; a fresh one returns **202** and runs the sync via `after()`. | SPEC-required idempotency, and the deliveries surface on the Status page. |
-| **AD-12** | `SPEC.md` requires `/status` to show sync-run history, rate-limit gauge, enrichment hit-rate, and recent webhook deliveries; the ported schema had no delivery fields. | Extended `SystemHealthSchema` with `syncRuns[]` and `webhookDeliveries[]`, populated from the live store even in mock mode. Added a webhook-deliveries table to the Status page. | The Status page must reflect what actually happened, not only seeded mock data. |
-| **AD-13** | `SPEC.md` requires `revalidateTag(tag)` single-arg API on Next 15, and `lib/store/` naming; the ported code used `lib/storage/`. | Renamed to `src/lib/storage/` (matching `PLAN.md`'s "Storage Layer" heading) and kept `revalidateTag` single-argument. `unstable_cache` is used with `tags` + `revalidate`. | Matches `PLAN.md` structure; single-arg `revalidateTag` is the Next 15 API. |
-| **AD-14** | `SPEC.md` requires standalone scripts (`sync-mock`, `enrich`, `webhook:simulate`). `unstable_cache` and `server-only` both throw outside a Next.js request context. | Added `getAllReposUncached()` / `getRepoBySlugUncached()` to `src/lib/data/repos.ts`, a `scripts/tsconfig.json` that aliases `server-only` to a stub, and `__setStore()` on the storage module as a test hook. | Keeps the `server-only` guard on the app build path while making scripts and tests runnable. |
-| **AD-15** | `SPEC.md` wants a "no-JS fallback" for search and filters degrading to links. | The hub has a dedicated `/omnilert/search` page rendering the full catalogue server-side; the `CommandPalette` is an enhancement on top of it, and filters in `ProjectShowcase` degrade to a plain list when JS is unavailable. | Keeps the site usable without JavaScript as required. |
-| **AD-16** | The `omnilert/` sub-project (a complete earlier implementation) existed in the tree alongside the new `src/` architecture. | `omnilert/` was **not** ported as a separate app. Its `lib/`, `components/` and `tests/` were the source that was consolidated into `src/`. The old `omnilert/` directory is retained on disk as reference only and is excluded from the build, typecheck and lint via `tsconfig.json` `exclude` and the ESLint `ignores` list. | Two parallel implementations would drift. Consolidating gives one build, one test suite, one deploy. |
-| **AD-17** | `SPEC.md` pins `tailwindcss 3.4.x`; the installed `next@15.5.28` also required an ESLint flat config (eslint-config-next v15 is eslintrc-only and breaks under ESLint 9). | Tailwind stays at `3.4.x` per SPEC. ESLint uses a hand-written flat config (`eslint.config.mjs`) with `@next/eslint-plugin-next` instead of `eslint-config-next`. | Satisfies both constraints: Tailwind 3.4 as specified, and a working ESLint 9 setup. |
-| **AD-18** | `npm audit` reported 1 critical + 7 high in `omnilert/` (`next@15.0.4`, incl. RCE in the React flight protocol) and 2 critical in dev deps (`vitest@3` / `tinypool`). | Root pins `next@15.5.28` and `vitest@^5.0.5`. `npm audit` now reports **0 critical**. | Removes known-critical advisories without a breaking framework upgrade. |
-| **AD-19** | `README.md` documents `GROQ_MODEL` default `llama3-8b-8192`; `SPEC.md` specifies `llama-3.3-70b-versatile`. | `SPEC.md` wins: Groq defaults to `llama-3.3-70b-versatile`, OpenAI to `gpt-4o-mini`, Anthropic to `claude-3-5-haiku-20241022`. All three are overridable and noted in `.env.example` with a link to verify current model names. | `SPEC.md` is authoritative for platform behaviour. |
-| **AD-20** | The portfolio's `StatsSection` expected `stats.followers` / `stats.publicRepos`; the new `/api/github` returns `totalRepos` / `totalStars` / `totalForks` / `totalOpenIssues`. | Updated the portfolio components to the new shape and changed the third tile to **Open Issues** (the hub has no follower concept). `ProjectsSection` now reads `d.repos` and `repo.primaryLanguage`. | The hub API is the single source of truth; the portfolio adapts. |
-| **AD-21** | `SPEC.md` requires ≥40px touch targets; inline `<a>` elements (footer links, prose badges) measure 16–21px tall because `min-height` does not apply to non-replaced inline boxes. | Three coordinated changes: a global `@media (max-width: 768px)` rule giving `:where(a, button, input, select, textarea, [role="button"])` `min-height: 40px`; `inline-flex min-h-10 items-center` on footer navigation links; and `.prose a:has(> img)`, `.prose a:has(> svg)`, `.prose :is(h1…h6) > a` rendered as `inline-flex` with `min-height: 40px`. Plain text links inside a sentence keep the WCAG 2.5.8 inline exception, which `scripts/audit-responsive.mjs` now counts and reports separately from real failures. | Makes every standalone control touch-sized without turning running prose into 40px-tall lines. Result: `SMALL TOUCH TARGETS: 0`, `OVERFLOW FAILURES: 0` across all 6 audited viewports. |
-| **AD-22** | `formatRelativeTime()` derives text from `new Date()` at render time, so server HTML and hydrating client can straddle a bucket boundary ("59m ago" → "1h ago") and React reports a recoverable hydration error (#418) on `/omnilert/changelog`. | Added `src/components/shared/RelativeTime.tsx` — a `<time dateTime={iso} suppressHydrationWarning>` wrapper used at all 10 call sites instead of calling `formatRelativeTime()` directly during render. | The drift is expected for clock-derived text; marking it at the element keeps the accessibility semantics of `<time>` and eliminates the console error class instead of chasing individual pages. |
-| **AD-23** | `npm audit` reports 9 advisories on the production dependency graph (3 moderate, 7 high with dev deps) — all inside PostCSS, `postcss-selector-parser`, `postcss-nested`, `braces`/`chokidar`/`micromatch`/`fast-glob`. The only fixes are `next@16` and `tailwindcss@4`. | Accepted as a documented risk: no critical advisories, and every affected package is build-time only (CSS stringification, source-map resolution, glob expansion over first-party files). `SPEC.md` pins Tailwind 3.4.x, and a Next 16 / Tailwind 4 jump is a breaking migration that cannot be validated inside this task. Mitigation: no attacker-controlled CSS, source maps, or glob patterns reach these packages; runtime request paths do not use them. Re-evaluate on the next Next.js major. | Forcing `npm audit fix --force` would violate `SPEC.md`'s Tailwind pin and ship an unverified framework major, which is a worse risk than build-tool advisories that are not reachable in production. |
-| **AD-24** | The injected audit report's `AUD-002` flagged `POST_COMPLETION_AUDIT.md` in the repository root as a violation of the "no other tracking files" rule. | Retained at the repository root as an explicitly owner-requested deliverable (the task directive asks for `POST_COMPLETION_AUDIT.md`), and recorded here as the documented exception. | The file is a requested completion artifact, not an internal scratch/tracking file, and `requirements.yml`'s tracking-file rule only governs self-created bookkeeping. |
+## AD-07 - Honest verification tiers
+`verify:fast` is fully implemented in P0. `verify:browser` and `verify:full` intentionally exit
+non-zero with a clear 'not implemented yet' message until P9/P10; they are never called by
+`verify:fast`, so no gate can pass on a stub.
 
----
+## AD-08 - Zero-env default
+The application must boot with no environment variables: SQLite file in `.data/foundry.db`,
+memory/file KV and blob drivers, seeded studio profile. Live integrations activate only when their
+credentials are present; `.env.example` documents every switch.
 
-## 3. Verification Summary
+## AD-09 - Licence allowlist policy
+`tools/license-audit.ts` evaluates SPDX expressions (AND/OR, parentheses) against an allowlist.
+Permissive licences plus MPL-2.0 (weak copyleft, unmodified use), OFL-1.1 / 'SIL OPEN FONT LICENSE'
+(Geist fonts), CC-BY-3.0 (SPDX exception data) and CC BY-SA 4.0 (cspell dictionary data, dev-only)
+are permitted. LGPL-3.0-or-later is permitted only for the unmodified `sharp` binary shipped by
+Next.js image optimisation, which is dynamically loaded; no LGPL code is modified or statically
+linked. GPL/AGPL and unknown licences fail the audit. `pnpm license:audit` inspects all 1,083
+installed packages and must stay green at every gate.
 
-| Check | Result |
-|---|---|
-| `npm run typecheck` | 0 errors (strict: `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`) |
-| `npm run lint` | 0 errors, 1 warning (`<img>` in the Markdown renderer — intentional, README images) |
-| `npm run test` | 87 tests / 12 files passing |
-| `npm run build` | 30 static pages, 11 API routes, 0 errors |
-| Route crawl (zero env) | 37/37 routes OK, 0 failures (`evidence/audit-routes-locales.log`) |
-| Repo detail pages | 12/12 HTTP 200 (all SSG slugs) |
-| Accessibility (`@axe-core/playwright`) | 11 routes, 0 WCAG violations, 0 console/page errors |
-| Responsive (6 viewports) | 0 horizontal overflow, 0 undersized touch targets |
-| Theme / contrast / network | theme toggle persists, AA contrast clean, 36 requests 0 third-party problems |
-| Webhook scenarios | push/release/repository → 202, bad signature → 401, duplicate → 200 `duplicate` |
-| Enrichment cache | run 1 → 10 generated, run 2 → 10 cached, `PROMPT_VERSION` bump → 10 regenerated |
-| `npm audit` (prod) | 0 critical, 6 high — build-time tooling only, accepted per AD-23 |
+## AD-10 - Legacy npm/Vercel CI removed in P0; pnpm CI lands in P10
+The tracked `.github/workflows/deploy.yml` (legacy npm-based Vercel workflow for the deleted
+portfolio: `npm ci`, `npm run typecheck|lint|test|build`, `amondnet/vercel-action`) and
+`.github/workflows/copilot-instructions.md` (wrong location) were removed in P0. The deploy
+workflow invoked npm scripts that the Atelier Foundry pnpm manifest no longer defines, so it could
+never pass. `.github/copilot-instructions.md` was re-created at the correct path with rules
+identical to `AGENTS.md` (HARNESS.md H14). The brief's CI surface (`.github/workflows/ci.yml`:
+push/PR zero-env `verify:fast` + build + `verify:browser`, plus `audit-full.yml`) is delivered in
+P10, so the repository intentionally has no CI workflow between P0 and P10. Decision owner:
+Captain; recorded by Gatekeeper-Sync at the P0 gate.
+
+## AD-11 - P0 gate records zero PASS entries by design
+The P0 gate ran `pnpm verify:fast` (green), `pnpm report`, `pnpm hygiene:ps` and `pnpm req:check`
+(structural, green: 178 brief tokens = 178 registry entries). No requirement ID is set to PASS at
+this gate: `tests/unit/tooling.test.ts` only asserts structural invariants (100% ID transcription,
+valid phase/status values, STATE.json count consistency), while the 19 P0-phase IDs
+([CON-1]..[CON-9], [VER-1]..[VER-9], [VER-12]) describe executable contracts (continuous execution,
+state-file contents, tier commands, audit scripts) that later phases must verify for real. Marking
+them PASS now would violate HARNESS.md H5. They stay TODO until a verifier genuinely exercises them.
+`pnpm req:check --strict` correctly fails with 178 TODO entries, so it is not a P0 criterion
+(brief 9.1 P0). NOTE for later phases: `tools/req-check.ts` implements brief CON-4(a)(1)-(2) but
+not yet CON-4(a)(3) ("every requirement of a completed phase must be PASS or BLOCKED_OWNER"); add
+that rule once phases start completing.

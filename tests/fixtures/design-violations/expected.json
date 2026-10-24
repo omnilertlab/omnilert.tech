@@ -1,0 +1,8 @@
+{
+  "arbitrary-values.tsx": "no-arbitrary-values",
+  "off-grid-spacing.tsx": "off-grid-spacing",
+  "raw-hex.tsx": "raw-hex-color",
+  "pure-black-white.tsx": "pure-black-white",
+  "viewport.tsx": "viewport-units",
+  "font-family.tsx": "inline-font-family"
+}

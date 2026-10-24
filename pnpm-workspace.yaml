@@ -1,0 +1,11 @@
+packages:
+  - '.'
+
+onlyBuiltDependencies:
+  - esbuild
+  - unrs-resolver
+  - sharp
+  - libxmljs2
+  - '@libsql/client'
+  - libsql
+  - better-sqlite3
