@@ -10,6 +10,7 @@ import path from 'node:path';
 import process from 'node:process';
 import { z } from 'zod';
 import { envFormats } from '@/lib/env-schema';
+import { defaultOwnerEmail } from '@/lib/seed/studio-profile';
 import type { AiProvider, EnvMap, SubsystemModes } from '@/lib/types';
 
 /** Deterministic development encryption key ([CFG-4]); never valid in production. */
@@ -53,11 +54,19 @@ export const ConfigSchema = z.object({
   MASTER_ENCRYPTION_KEY: z.string().regex(HEX64, 'expected 64 hexadecimal characters').optional(),
   SESSION_SECRET: z.string().min(32).optional(),
   ALLOW_DEV_KEYS_IN_BUILD: booleanish.default('false'),
-  ADMIN_EMAIL: z.string().email().default('owner@atelier-foundry.local'),
+  ADMIN_EMAIL: z.string().email().default(defaultOwnerEmail()),
   DEV_LOGIN_ENABLED: booleanish.default('false'),
   /** Opt-in for /api/auth/dev-login outside production (never honoured in production). */
-  ALLOW_DEV_AUTO_LOGIN: booleanish.default('false'),
+  // No default: an unset flag must stay distinguishable from an explicit 'false',
+  // because outside production the quick-login is open by default (AD-40).
+  ALLOW_DEV_AUTO_LOGIN: booleanish.optional(),
   WEBHOOK_TIMESTAMP_TOLERANCE_SECONDS: z.coerce.number().int().positive().default(300),
+  /** GitHub HMAC secret; unset makes /api/webhooks/github answer 503 ([WHK-1]). */
+  GIT_COMMIT: z.string().max(64).optional(),
+  BUILD_TIME: z.string().max(64).optional(),
+  GITHUB_WEBHOOK_SECRET: z.string().min(16).optional(),
+  /** Deploy hook HMAC secret; unset makes /api/webhooks/deploy answer 503 ([WHK-2]). */
+  DEPLOY_WEBHOOK_SECRET: z.string().min(16).optional(),
   RATE_LIMIT_WINDOW_SECONDS: z.coerce.number().int().positive().default(60),
   RATE_LIMIT_MAX_REQUESTS: z.coerce.number().int().positive().default(120),
 });

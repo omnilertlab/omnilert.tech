@@ -8,6 +8,7 @@ import { ForbiddenError, MissingScopeError, requireAuth, UnauthenticatedError } 
 import { createServiceContext } from '@/lib/services/context';
 import { rejectProposal, NoProposalApplierError } from '@/lib/services/proposals';
 import { ServiceError } from '@/lib/services/errors';
+import { ensureBootstrap } from '@/lib/db/bootstrap';
 
 /**
  * POST /api/v1/admin/proposals/[id]/reject - human review of a queued
@@ -30,6 +31,7 @@ interface RouteContext {
 const bodySchema = z.object({ note: z.string().max(2000).optional() }).strict();
 
 export async function POST(request: Request, { params }: RouteContext): Promise<Response> {
+  await ensureBootstrap();
   const db = getDb().db;
   const config = getConfig();
 

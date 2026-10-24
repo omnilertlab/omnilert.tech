@@ -7,6 +7,7 @@ import { issueSession } from '@/lib/auth/session';
 import { attachSessionCookies, jsonError, jsonOk } from '@/lib/auth/http';
 import { getAuthLimits, limitKey } from '@/lib/auth/rate-limits';
 import { checkCsrf } from '@/lib/auth/csrf';
+import { ensureBootstrap } from '@/lib/db/bootstrap';
 
 /**
  * POST /api/auth/login - password step ([SEC-2], [SEC-3], [SEC-4]).
@@ -23,6 +24,7 @@ export const dynamic = 'force-dynamic';
 const bodySchema = z.object({ email: z.string().min(3).max(320), password: z.string().min(1).max(200) });
 
 export async function POST(request: Request): Promise<Response> {
+  await ensureBootstrap();
   const csrf = checkCsrf({ method: 'POST', headers: request.headers });
   if (!csrf.ok) return jsonError(403, 'csrf_failed', { reason: csrf.reason });
 

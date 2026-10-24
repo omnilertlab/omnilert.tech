@@ -43,7 +43,21 @@ export type AuditAction =
   | 'proposal.submit'
   | 'proposal.approve'
   | 'proposal.reject'
-  | 'publishing.scheduled';
+  | 'publishing.scheduled'
+  | 'ai.run'
+  | 'ai.cache_hit'
+  | 'ai.blocked'
+  | 'ai.fallback'
+  | 'webhook.github'
+  | 'webhook.deploy'
+  | 'webhook.delivery'
+  | 'webhook.outbound'
+  | 'waitlist.signup'
+  | 'waitlist.confirm'
+  | 'waitlist.unsubscribe'
+  | 'waitlist.export'
+  | 'waitlist.erase'
+  | 'api.request';
 
 export interface AuditInput {
   readonly action: AuditAction;

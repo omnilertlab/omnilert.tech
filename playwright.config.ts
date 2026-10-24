@@ -35,6 +35,6 @@ export default defineConfig({
         timeout: 180_000,
         stdout: "pipe",
         stderr: "pipe",
-        env: { CI: "1", NODE_ENV: "production" },
+        env: { CI: "1", NODE_ENV: "production", DATA_DIR: ".data-e2e" },
       },
 });

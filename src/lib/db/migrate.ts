@@ -17,6 +17,9 @@ import type { Client } from '@libsql/client';
 import { envFromProcess } from '@/lib/config';
 import { applyPragmas, getDb, type DbHandle } from '@/lib/db/index';
 import { seedStudioDatabase, type SeedSummary } from '@/lib/seed';
+import { applySqlTolerantly, IDEMPOTENT_COLUMNS_DIRECTIVE, splitStatements } from '@/lib/db/sql-split';
+
+export { IDEMPOTENT_COLUMNS_DIRECTIVE, splitStatements };
 
 export const MIGRATIONS_DIR = 'drizzle';
 export const MIGRATIONS_TABLE = '__migrations';
@@ -75,8 +78,11 @@ export async function runMigrations(client: Client, baseDir?: string): Promise<M
       continue;
     }
     const sql = fs.readFileSync(path.join(dir, file), 'utf8');
-    await client.executeMultiple(sql);
-    await client.execute({ sql: `INSERT INTO ${MIGRATIONS_TABLE} (id, applied_at) VALUES (?, ?)`, args: [file, Date.now()] });
+    await applySqlTolerantly(client, sql);
+    // OR IGNORE, not a plain INSERT: a second runner that got past the read above
+    // (two first requests racing on a fresh file) must not fail the whole run with
+    // UNIQUE constraint failed: __migrations.id.
+    await client.execute({ sql: `INSERT OR IGNORE INTO ${MIGRATIONS_TABLE} (id, applied_at) VALUES (?, ?)`, args: [file, Date.now()] });
     applied.push(file);
   }
   return { applied, skipped };
@@ -93,18 +99,32 @@ export async function needsSeed(handle: DbHandle): Promise<boolean> {
 
 /**
  * Bootstraps the database: pragmas, pending migrations, then an idempotent seed
- * when the portfolio is empty. Safe to call concurrently (migration insert is
- * guarded by the primary key and the seed re-checks emptiness inside its
- * transaction).
+ * when the portfolio is empty ([DB-2]).
+ *
+ * Concurrent callers are serialised per client: the first request on a fresh
+ * file starts the work and everyone else awaits that same promise. Without this
+ * two simultaneous first requests could both read "no migrations applied" and
+ * race the runner (`SQLITE_CONSTRAINT_PRIMARYKEY: __migrations.id`) and the
+ * first-launch seed.
  */
-export async function ensureDatabaseReady(
+const inFlight = new WeakMap<Client, Promise<BootstrapResult>>();
+
+export function ensureDatabaseReady(
   options: { baseDir?: string; forceSeed?: boolean; handle?: DbHandle } = {},
 ): Promise<BootstrapResult> {
   const handle = options.handle ?? getDb();
-  const migrations = await runMigrations(handle.client, options.baseDir);
-  const shouldSeed = options.forceSeed === true || (await needsSeed(handle));
-  const seeded = shouldSeed ? await seedStudioDatabase(handle.db) : null;
-  return { migrations, seeded };
+  const running = inFlight.get(handle.client);
+  if (running) return running;
+  const work = (async (): Promise<BootstrapResult> => {
+    const migrations = await runMigrations(handle.client, options.baseDir);
+    const shouldSeed = options.forceSeed === true || (await needsSeed(handle));
+    const seeded = shouldSeed ? await seedStudioDatabase(handle.db) : null;
+    return { migrations, seeded };
+  })().finally(() => {
+    inFlight.delete(handle.client);
+  });
+  inFlight.set(handle.client, work);
+  return work;
 }
 
 /** `pnpm db:migrate` entry point. */

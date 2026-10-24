@@ -5,6 +5,7 @@ import { getConfig } from '@/lib/config';
 import { readSession, revokeSession, SESSION_COOKIE } from '@/lib/auth/session';
 import { checkCsrf } from '@/lib/auth/csrf';
 import { clearSessionCookies, jsonError, jsonOk } from '@/lib/auth/http';
+import { ensureBootstrap } from '@/lib/db/bootstrap';
 
 /**
  * POST /api/auth/logout - revoke the session and clear cookies ([SEC-4]).
@@ -14,6 +15,7 @@ export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 export async function POST(request: Request): Promise<Response> {
+  await ensureBootstrap();
   const jar = await cookies();
   const token = jar.get(SESSION_COOKIE)?.value ?? null;
   const config = getConfig();

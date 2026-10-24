@@ -209,45 +209,45 @@ requirements:
   - id: AI-1
     text: 'Every bracketed requirement ID in this brief (e.g., [CON-1], [ARC-1], [PRJ-1], [ADM-1], [PUB-1], [DSN-1], [AGT-1], [AI-1], [WHK-1], [API-1], [SEC-1], [PRIV-1], [CMP-1], [OPS-1], [VER-1]) MUST be transcribed into requi...'
     phase: P5
-    verifier: 'tests/integration/webhooks-security.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tests/integration/ai-copilot-and-cache.test.ts'
+    status: PASS
+    evidence: 'evidence/p5-platform.log'
+    last_run: '2026-10-24T20:09:16.590Z'
   - id: AI-2
     text: '- [AI-2] Single Prompt Registry (`src/lib/ai/prompts.ts`) with `PROMPT_VERSION`; deterministic cache key `sha256(task:inputHash:PROMPT_VERSION:provider:model)` stored in `ai_runs`.'
     phase: P5
-    verifier: 'tests/integration/webhooks-security.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tests/integration/ai-copilot-and-cache.test.ts'
+    status: PASS
+    evidence: 'evidence/p5-platform.log'
+    last_run: '2026-10-24T20:09:16.590Z'
   - id: AI-3
     text: '- [AI-3] Prompt-Injection Defense: Strip comments, truncate to 12k chars, wrap in `<untrusted_source_data>` delimiters.'
     phase: P5
-    verifier: 'tests/integration/webhooks-security.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tests/integration/ai-copilot-and-cache.test.ts'
+    status: PASS
+    evidence: 'evidence/p5-platform.log'
+    last_run: '2026-10-24T20:09:16.590Z'
   - id: AI-4
     text: '- [AI-4] Five Copilot Tasks: `copywriter`, `seo`, `logo_svg` (passed through `sanitizeSvg()`), `release_notes`, and `doc_summary`.'
     phase: P5
-    verifier: 'tests/integration/webhooks-security.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tests/integration/ai-copilot-and-cache.test.ts'
+    status: PASS
+    evidence: 'evidence/p5-platform.log'
+    last_run: '2026-10-24T20:09:16.590Z'
   - id: AI-5
     text: '- [AI-5] Zod output validation with up to 2 repair retries before deterministic fallback.'
     phase: P5
-    verifier: 'tests/integration/webhooks-security.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tests/integration/ai-copilot-and-cache.test.ts'
+    status: PASS
+    evidence: 'evidence/p5-platform.log'
+    last_run: '2026-10-24T20:09:16.590Z'
   - id: AI-6
     text: '- [AI-6] Daily USD Cost Guard (`site_settings.ai_daily_budget_usd`) halting live LLM calls when reached.'
     phase: P5
-    verifier: 'tests/integration/webhooks-security.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tests/integration/ai-copilot-and-cache.test.ts'
+    status: PASS
+    evidence: 'evidence/p5-platform.log'
+    last_run: '2026-10-24T20:09:16.590Z'
   - id: AI-7
     text: '- [AI-7] Mandatory Human Diff Drawer in Admin UI before applying AI suggestions.'
     phase: P5
@@ -258,24 +258,24 @@ requirements:
   - id: AI-8
     text: '- [AI-8] CLI Enrichment Runner (`pnpm enrich`).'
     phase: P5
-    verifier: 'tests/integration/webhooks-security.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tools/enrich.ts'
+    status: PASS
+    evidence: 'evidence/p5-platform.log'
+    last_run: '2026-10-24T20:09:16.590Z'
   - id: AI-9
     text: '6.4 In-Admin AI Copilot & Webhooks ([AI-1]–[AI-9], [WHK-1]–[WHK-5]):'
     phase: P5
-    verifier: 'tests/integration/webhooks-security.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tests/integration/ai-copilot-and-cache.test.ts'
+    status: PASS
+    evidence: 'evidence/p5-platform.log'
+    last_run: '2026-10-24T20:09:16.590Z'
   - id: API-1
     text: 'Every bracketed requirement ID in this brief (e.g., [CON-1], [ARC-1], [PRJ-1], [ADM-1], [PUB-1], [DSN-1], [AGT-1], [AI-1], [WHK-1], [API-1], [SEC-1], [PRIV-1], [CMP-1], [OPS-1], [VER-1]) MUST be transcribed into requi...'
     phase: P5
-    verifier: 'tests/integration/webhooks-security.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tools/req-check.ts'
+    status: PASS
+    evidence: 'evidence/p5-platform.log'
+    last_run: '2026-10-24T20:09:16.590Z'
   - id: ARC-1
     text: 'Every bracketed requirement ID in this brief (e.g., [CON-1], [ARC-1], [PRJ-1], [ADM-1], [PUB-1], [DSN-1], [AGT-1], [AI-1], [WHK-1], [API-1], [SEC-1], [PRIV-1], [CMP-1], [OPS-1], [VER-1]) MUST be transcribed into requi...'
     phase: P1
@@ -721,31 +721,31 @@ requirements:
   - id: PRIV-1
     text: 'Every bracketed requirement ID in this brief (e.g., [CON-1], [ARC-1], [PRJ-1], [ADM-1], [PUB-1], [DSN-1], [AGT-1], [AI-1], [WHK-1], [API-1], [SEC-1], [PRIV-1], [CMP-1], [OPS-1], [VER-1]) MUST be transcribed into requi...'
     phase: P5
-    verifier: 'tests/integration/webhooks-security.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tools/req-check.ts'
+    status: PASS
+    evidence: 'evidence/p5-platform.log'
+    last_run: '2026-10-24T20:09:16.590Z'
   - id: PRIV-2
     text: '- [PRIV-2] Cookieless First-Party Analytics (`analytics_rollups`) storing only daily aggregates; raw IPs are never stored (hashed with daily rotating salt).'
     phase: P5
-    verifier: 'tests/integration/webhooks-security.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tests/integration/gdpr-data-rights.test.ts'
+    status: PASS
+    evidence: 'evidence/p5-platform.log'
+    last_run: '2026-10-24T20:09:16.590Z'
   - id: PRIV-3
     text: '- [PRIV-3] Waitlist Double Opt-In & Blind Indexing: Waitlist signups encrypt email with `AES-256-GCM`, index by HMAC-SHA256 `email_blind_index`, send a confirmation/unsubscribe link to the configured email driver (`.d...'
     phase: P5
-    verifier: 'tests/integration/webhooks-security.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tests/integration/gdpr-data-rights.test.ts'
+    status: PASS
+    evidence: 'evidence/p5-platform.log'
+    last_run: '2026-10-24T20:09:16.590Z'
   - id: PRIV-4
     text: '- [PRIV-4] Self-Service GDPR Export & Erasure (`/privacy/my-data` & `/api/waitlist`): Instant JSON export and complete erasure by email across all waitlist records.'
     phase: P5
-    verifier: 'tests/integration/webhooks-security.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tests/integration/gdpr-data-rights.test.ts'
+    status: PASS
+    evidence: 'evidence/p5-platform.log'
+    last_run: '2026-10-24T20:09:16.590Z'
   - id: PRIV-5
     text: '- [PRIV-5] Transactional Studio Backup & Restore (`pnpm db:backup` & `pnpm db:restore`) with SHA-256 manifest verification.'
     phase: P5
@@ -1087,10 +1087,10 @@ requirements:
   - id: SEC-12
     text: '- [SEC-12] Hostile Input & HTTP Method Guard (`src/lib/api.ts`): Rejects prototype-pollution keys (`__proto__`, `constructor`, `prototype`), deeply nested JSON (depth $> 16$), oversized payloads ($> 1text{ MB}$ JSON),...'
     phase: P5
-    verifier: 'tests/integration/webhooks-security.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tests/unit/api-guard.test.ts'
+    status: PASS
+    evidence: 'evidence/p5-platform.log'
+    last_run: '2026-10-24T20:09:16.590Z'
   - id: SEC-13
     text: '7.1 Security Hardening ([SEC-1]–[SEC-13]):'
     phase: P5
@@ -1109,19 +1109,19 @@ requirements:
   - id: SEC-3
     text: '- [SEC-3] 5-Role RBAC (`owner`, `admin`, `editor`, `contributor`, `viewer`) + Token Scope guard enforced via `requireAuth()` on every admin route and action.'
     phase: P5
-    verifier: "tests/integration/rbac-and-scopes.test.ts"
-    implementing_files: "src/lib/auth/rbac.ts, src/lib/auth/tokens.ts, middleware.ts"
-    status: TODO
-    evidence: ""
-    last_run: ""
+    verifier: 'tests/integration/middleware-in-path.test.ts'
+    implementing_files: "src/lib/auth/rbac.ts, src/lib/auth/tokens.ts, src/middleware.ts"
+    status: PASS
+    evidence: 'evidence/p5-platform.log'
+    last_run: '2026-10-24T20:09:16.590Z'
   - id: SEC-4
     text: '- [SEC-4] CSRF protection (`Origin`/`Host` match + `X-Requested-With` header) on all cookie-authenticated state-changing requests.'
     phase: P5
     verifier: "tests/integration/csrf-protection.test.ts"
-    implementing_files: "src/lib/auth/csrf.ts, middleware.ts"
+    implementing_files: "src/lib/auth/csrf.ts, src/middleware.ts"
     status: PASS
-    evidence: "evidence/p4-auth.log"
-    last_run: "2026-10-24T16:16:51.532Z"
+    evidence: 'evidence/p5-platform.log'
+    last_run: '2026-10-24T20:09:16.590Z'
   - id: SEC-5
     text: '- [SEC-5] Isomorphic XML-Mode SVG Sanitizer (`src/lib/security/sanitize-svg.ts`) with strict element/attribute allowlist, rejecting scripts, `foreignObject`, `use`, `style`, `on*` handlers, XXE `<!ENTITY>`, external U...'
     phase: P5
@@ -1235,34 +1235,34 @@ requirements:
     text: 'Every bracketed requirement ID in this brief (e.g., [CON-1], [ARC-1], [PRJ-1], [ADM-1], [PUB-1], [DSN-1], [AGT-1], [AI-1], [WHK-1], [API-1], [SEC-1], [PRIV-1], [CMP-1], [OPS-1], [VER-1]) MUST be transcribed into requi...'
     phase: P5
     verifier: 'tests/integration/webhooks-security.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/p5-platform.log'
+    last_run: '2026-10-24T20:09:16.590Z'
   - id: WHK-2
     text: '- [WHK-2] Inbound Deploy Webhook (`/api/webhooks/deploy`): HMAC verification via `DEPLOY_WEBHOOK_SECRET` + `X-Foundry-Delivery` idempotency.'
     phase: P5
     verifier: 'tests/integration/webhooks-security.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/p5-platform.log'
+    last_run: '2026-10-24T20:09:16.590Z'
   - id: WHK-3
     text: '- [WHK-3] Outbound Signed Webhooks (`webhooks_outbound`) with `X-Foundry-Signature-256` and SSRF target validation.'
     phase: P5
     verifier: 'tests/integration/webhooks-security.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/p5-platform.log'
+    last_run: '2026-10-24T20:09:16.590Z'
   - id: WHK-4
     text: '- [WHK-4] Webhook Simulator CLI (`pnpm webhook:simulate`).'
     phase: P5
-    verifier: 'tests/integration/webhooks-security.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tools/webhook-simulate.ts'
+    status: PASS
+    evidence: 'evidence/p5-platform.log'
+    last_run: '2026-10-24T20:09:16.590Z'
   - id: WHK-5
     text: '6.4 In-Admin AI Copilot & Webhooks ([AI-1]–[AI-9], [WHK-1]–[WHK-5]):'
     phase: P5
     verifier: 'tests/integration/webhooks-security.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/p5-platform.log'
+    last_run: '2026-10-24T20:09:16.590Z'

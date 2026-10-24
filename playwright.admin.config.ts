@@ -38,6 +38,6 @@ export default defineConfig({
         timeout: 240_000,
         stdout: "pipe",
         stderr: "pipe",
-        env: { CI: "1", ALLOW_DEV_AUTO_LOGIN: "true", NODE_ENV: "development" },
+        env: { CI: "1", ALLOW_DEV_AUTO_LOGIN: "true", NODE_ENV: "development", DATA_DIR: ".data-e2e-admin" },
       },
 });

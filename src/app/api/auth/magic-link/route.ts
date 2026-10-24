@@ -9,6 +9,7 @@ import { getAuthLimits, limitKey } from '@/lib/auth/rate-limits';
 import { checkCsrf } from '@/lib/auth/csrf';
 import { getMailer } from '@/lib/email';
 import { STUDIO_PROFILE } from '@/lib/seed/studio-profile';
+import { ensureBootstrap } from '@/lib/db/bootstrap';
 
 /**
  * Magic-link login ([SEC-2], [SEC-4]).
@@ -25,6 +26,7 @@ export const dynamic = 'force-dynamic';
 const requestSchema = z.object({ email: z.string().email().max(320) });
 
 export async function POST(request: Request): Promise<Response> {
+  await ensureBootstrap();
   const csrf = checkCsrf({ method: 'POST', headers: request.headers });
   if (!csrf.ok) return jsonError(403, 'csrf_failed', { reason: csrf.reason });
 

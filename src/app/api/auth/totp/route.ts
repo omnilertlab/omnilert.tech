@@ -7,6 +7,7 @@ import { issueSession } from '@/lib/auth/session';
 import { attachSessionCookies, jsonError, jsonOk } from '@/lib/auth/http';
 import { getAuthLimits, limitKey } from '@/lib/auth/rate-limits';
 import { checkCsrf } from '@/lib/auth/csrf';
+import { ensureBootstrap } from '@/lib/db/bootstrap';
 
 /**
  * POST /api/auth/totp - second factor ([SEC-2], [SEC-3], [SEC-4]).
@@ -24,6 +25,7 @@ const bodySchema = z
   .refine((value) => Boolean(value.code ?? value.recoveryCode), { message: 'code or recoveryCode is required' });
 
 export async function POST(request: Request): Promise<Response> {
+  await ensureBootstrap();
   const csrf = checkCsrf({ method: 'POST', headers: request.headers });
   if (!csrf.ok) return jsonError(403, 'csrf_failed', { reason: csrf.reason });
 

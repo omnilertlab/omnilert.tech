@@ -230,19 +230,38 @@ describe('SEC-2/CFG-7: dev quick-login is impossible in production', () => {
     expect(isDevAutoLoginAllowed({ NODE_ENV: 'production' })).toBe(false);
   });
 
-  it('requires an explicit opt-in outside production', () => {
-    expect(isDevAutoLoginAllowed({ NODE_ENV: 'development' })).toBe(false);
-    expect(isDevAutoLoginAllowed({ NODE_ENV: 'development', ALLOW_DEV_AUTO_LOGIN: 'false' })).toBe(false);
+  it('is open outside production unless the flag closes it', () => {
+    // Brief line 67: available when NODE_ENV !== 'production' OR the flag is 'true',
+    // so an unset flag in development means a fresh clone can sign in.
+    expect(isDevAutoLoginAllowed({ NODE_ENV: 'development' })).toBe(true);
     expect(isDevAutoLoginAllowed({ NODE_ENV: 'development', ALLOW_DEV_AUTO_LOGIN: 'true' })).toBe(true);
     expect(isDevAutoLoginAllowed({ NODE_ENV: 'test', ALLOW_DEV_AUTO_LOGIN: 'TRUE' })).toBe(true);
+    expect(isDevAutoLoginAllowed({ NODE_ENV: 'development', ALLOW_DEV_AUTO_LOGIN: 'false' })).toBe(false);
+    expect(isDevAutoLoginAllowed({ NODE_ENV: 'development', ALLOW_DEV_AUTO_LOGIN: false })).toBe(false);
   });
 
-  it('refuses the handler with 403 when the config forbids it', async () => {
-    const { POST } = await withCookieJar({}, () => import('@/app/api/auth/dev-login/route'));
-    const response = await POST(scriptedRequest('/api/auth/dev-login', {}));
-    // The vitest environment has no ALLOW_DEV_AUTO_LOGIN, so the default is closed.
-    expect(response.status).toBe(403);
-    expect((await response.json()).error).toBe('dev_login_disabled');
+  it('signs the owner in on a fresh clone and refuses when the config forbids it', async () => {
+    const allowed = await withCookieJar({}, () => import('@/app/api/auth/dev-login/route'));
+    const response = await allowed.POST(scriptedRequest('/api/auth/dev-login', {}));
+    // The vitest environment is not production and sets no flag, so the policy
+    // allows the quick-login; without an owner account it is a clean 404 rather
+    // than "dev_login_disabled".
+    expect([200, 404]).toContain(response.status);
+    expect(((await response.json()) as { error?: string }).error).not.toBe('dev_login_disabled');
+    vi.resetModules();
+    const previous = process.env.ALLOW_DEV_AUTO_LOGIN;
+    process.env.ALLOW_DEV_AUTO_LOGIN = 'false';
+    resetConfigCache();
+    try {
+      const blocked = await withCookieJar({}, () => import('@/app/api/auth/dev-login/route'));
+      const refused = await blocked.POST(scriptedRequest('/api/auth/dev-login', {}));
+      expect(refused.status).toBe(403);
+      expect((await refused.json()).error).toBe('dev_login_disabled');
+    } finally {
+      if (previous === undefined) delete process.env.ALLOW_DEV_AUTO_LOGIN;
+      else process.env.ALLOW_DEV_AUTO_LOGIN = previous;
+      resetConfigCache();
+    }
   });
 });
 

@@ -17,6 +17,8 @@
     "test:watch": "vitest",
     "coverage:check": "tsx tools/coverage-check.ts",
     "db:generate": "tsx --conditions=react-server tools/db-generate.ts",
+    "enrich": "tsx --conditions=react-server tools/enrich.ts",
+    "webhook:simulate": "tsx tools/webhook-simulate.ts",
     "db:migrate": "tsx --conditions=react-server tools/db-migrate.ts",
     "db:seed": "tsx --conditions=react-server tools/db-seed.ts",
     "design:lint": "tsx tools/design-lint.ts",
@@ -34,7 +36,9 @@
     "verify:browser": "tsx tools/verify-browser.ts",
     "verify:full": "tsx tools/verify-full.ts",
     "verify": "tsx tools/verify-full.ts",
-    "verify:live": "tsx tools/verify-live.ts"
+    "verify:live": "tsx tools/verify-live.ts",
+    "test:e2e": "playwright test",
+    "test:e2e:admin": "playwright test --config playwright.admin.config.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.39.0",

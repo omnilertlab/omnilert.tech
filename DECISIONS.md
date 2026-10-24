@@ -541,3 +541,55 @@ served as static JSON generated from the same content layer the pages use, so th
 the site actually offers. They are deliberately not cached in the HTML shell. `metadataBase` now derives
 from `APP_BASE_URL` instead of a hard-coded localhost origin, so absolute URLs in metadata are correct in
 any deployment while still defaulting sensibly in zero-env mode.
+
+## AD-51 - Two error envelopes, each with one owner
+The platform API answers failures as `application/problem+json` with a nested
+`{ error: { code, message, details?, requestId } }` body, and successes as `{ ok: true, ... }`. The
+P4 auth endpoints keep their older flat `{ ok: false, error: 'code' }` shape because the browser client
+and the P4 tests already consume it. Both are deliberate: the nested envelope carries the correlation id
+that the admin console logs, the flat one is a one-line discriminant the login form already switches on.
+New routes use `src/lib/api/route.ts`, which is the only place that maps exceptions to status codes
+(`missing scope -> 403 insufficient_scope`, `unauthenticated -> 401`, `budget -> 429`,
+`bad signature -> 401`, `AI input -> 422`, `invalid output -> 502`).
+
+## AD-52 - Inbound webhooks reuse `webhook_deliveries`
+An inbound POST from GitHub or the deploy pipeline is recorded in the same table as an outbound attempt,
+against a deterministic endpoint row per kind (`webhook:github`, `webhook:deploy`). The unique
+`(webhookId, idempotencyKey)` pair is the replay guard: the second POST with the same delivery id
+answers 200 with `{ duplicate: true }` and mutates nothing. One table means one retry ladder, one audit
+trail and one admin view for both directions instead of two half-features.
+
+## AD-53 - The cost guard refuses before the call, and fallbacks are typed
+A live AI call checks the day's spend first; a refusal writes an `ai_runs` row with `status='blocked'`
+plus an `ai.blocked` audit and then throws `BudgetExceededError`, which the route turns into 429, so the
+provider is never contacted (proven with a zero-budget test that asserts `calls === 0`). Invalid model
+output is repaired at most twice; after that the deterministic local generator answers with
+`status='fallback'` and a typed reason (`invalid_output` or `provider_error`), and the run is still
+recorded. A cache hit writes no new `ai_runs` row but does write an `ai.cache_hit` audit, so the ledger
+shows every decision including the free ones.
+
+## AD-54 - Every schema change ships as a NEW numbered migration
+`tools/db-generate.ts` replays migrations into a scratch database and writes the next delta, so an
+in-place edit to an already-applied file is invisible to any database that ran the old version. The P5
+column `api_tokens.allowed_project_ids_json` therefore ships as `drizzle/0002_schema_delta.sql`
+(`ADD COLUMN ... DEFAULT '[]'`), not as an edit to `0000`. Existing databases upgrade through the
+tolerant applier; a fresh database gets the same shape in one pass.
+
+## AD-55 - Tasks are the AI registry, jobs are the verbs
+`src/lib/ai/prompts.ts` holds five tasks (`copywriter`, `seo`, `logo_svg`, `release_notes`,
+`doc_summary`) and a job-to-task map. The fifth task was reachable only through that map, so `logo_mark`
+was added as a job: the CLI and the copilot endpoint can now ask for a monogram, and `sanitizeSvg()` on
+that path is covered by a test instead of being dead code. The UI is free to show four buttons; the API
+does not need to hide a capability the brief names.
+
+## AD-56 - `src/middleware.ts` is only trusted because a server-level test proves it runs
+Static assertions (the file exists, the matcher lists the right paths) would have passed for the old
+root-level file too. The regression therefore spawns the real Next.js dev server on an ephemeral port,
+points `DATA_DIR` at a temp directory, and asserts over HTTP: anonymous `GET /admin` redirects to
+`/admin/login` WITH a `next=` parameter (only the middleware writes it), anonymous
+`POST /api/v1/admin/projects` answers 401 JSON, a request without CSRF headers is refused, plain public
+GETs are never 403, and `GET /projects` with `Accept: text/markdown` returns markdown while a browser
+accept still gets HTML. The markdown rewrite is the discriminating probe: without the middleware the same
+URL renders HTML to every client. SEC-3's evidence now cites that test, because its "every admin route and
+action" clause was previously satisfied only by the layout guard.
+

@@ -1,27 +1,29 @@
 {
-  "phase": "P4",
-  "currentTask": "task-9 - auth core, RBAC, scoped tokens, proposals queue, CSRF",
+  "phase": "P5",
+  "currentTask": "task-11 - AI copilot, webhooks, MCP/OpenAPI, privacy API",
   "nextActions": [
-    "P4 gate: Gatekeeper runs verify:fast, report, hygiene:ps, req:check, updates requirements.yml/STATE.json and commits",
-    "P5: src/lib/ai/**, src/lib/github/**, src/lib/webhooks/**, src/lib/api/**, /api/v1/**, /api/mcp, /api/openapi.json (brief 3.5-3.7)",
-    "Open: ADM-18 remains TODO - the admin UI half (role-aware navigation, proposal review screens) belongs to the admin workspace phase; the auth half (five roles + proposal queue) is proven in evidence/p4-auth.log",
-    "Open: ARC-1/ARC-6 still cite tests/unit/security-primitives.test.ts which does not exist; re-point or create it before those IDs flip"
+    "P5 gate: Gatekeeper runs verify:fast twice, report, hygiene:ps, req:check, updates requirements.yml/STATE.json and commits",
+    "P6: src/lib/agents/**, /api/v1/admin/**, /mcp, /.well-known/mcp, AGT-7/AGT-9/AGT-11 flip (MCP + OpenAPI already implemented and proven in evidence/p5-platform.log)",
+    "Open: AI-7 stays TODO - the mandatory diff drawer is admin UI owned by the P8 console",
+    "Open: PRIV-5 (pnpm db:backup/restore), PRIV-6, SEC-9 (IDOR pass), SEC-11 (tools/security-scan.ts), SEC-13 remain TODO for their own phases",
+    "Open: SEC-3 evidence now includes tests/integration/middleware-in-path.test.ts, which boots the real Next server and proves src/middleware.ts is in the request path (the root-level file was silently ignored before)"
   ],
   "lastVerifyTier": "fast",
   "lastVerifyStatus": "PASS",
-  "lastVerifyTimestamp": "2026-10-24T16:17:36.977Z",
-  "commitHash": "16f6c881aaed7c3a97066780312580e221473800",
+  "lastVerifyTimestamp": "2026-10-24T20:44:26.308Z",
+  "commitHash": "f11776f",
   "counts": {
-    "pass": 35,
+    "pass": 55,
     "fail": 0,
-    "todo": 143,
+    "todo": 123,
     "blockedOwner": 0,
-    "tests": 402,
-    "testFiles": 21
+    "tests": 490,
+    "testFiles": 28
   },
   "blockers": [
     "AD-29: root src/app/loading.tsx removed - it committed HTTP 200 before notFound() resolved, so private/missing projects returned 200 with not-found HTML; removal restored real 404s (verified /projects/quantum-ledger 404, unknown slug 404, public 200)",
     "AD-30: design-lint exempts src/lib/brand/og-theme.ts and opengraph-image routes because Satori/next/og only accepts inline styles; exemption is path-scoped and reviewed",
-    "AD-31: 13 stale verifier paths repaired and req-check hardened with an unconditional verifier-existence pass; ARC-1/ARC-6 still point at a non-existent tests/unit/security-primitives.test.ts"
+    "AD-31: 13 stale verifier paths repaired and req-check hardened with an unconditional verifier-existence pass; ARC-1/ARC-6 still point at a non-existent tests/unit/security-primitives.test.ts",
+    "AD-41: middleware was at the repository root, where Next.js silently ignores it in a src/ project; it now lives at src/middleware.ts with an HTTP-level regression test (tests/integration/middleware-in-path.test.ts) that boots the real server"
   ]
 }

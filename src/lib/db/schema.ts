@@ -52,6 +52,8 @@ export const siteSettings = sqliteTable('site_settings', {
   socialLinksJson: text('social_links_json').notNull().default('[]'),
   featureFlagsJson: text('feature_flags_json').notNull().default('{}'),
   seoDefaultsJson: text('seo_defaults_json').notNull().default('{}'),
+  /** Daily USD ceiling for live copilot calls ([AI-6]). */
+  aiDailyBudgetUsd: real('ai_daily_budget_usd').notNull().default(2),
   createdAt: integer('created_at').notNull(),
   updatedAt: integer('updated_at').notNull(),
 }, (table) => ({
@@ -331,6 +333,8 @@ export const apiTokens = sqliteTable('api_tokens', {
   tokenPrefix: text('token_prefix').notNull(),
   tokenHash: text('token_hash').notNull(),
   scopesJson: text('scopes_json').notNull().default('[]'),
+  /** Project ids this token may touch; empty means every project ([AGT-9]). */
+  allowedProjectIdsJson: text('allowed_project_ids_json').notNull().default('[]'),
   rateLimitPerMinute: integer('rate_limit_per_minute').notNull().default(60),
   lastUsedAt: integer('last_used_at'),
   expiresAt: integer('expires_at'),
@@ -407,6 +411,8 @@ export const aiRuns = sqliteTable('ai_runs', {
   provider: text('provider').notNull().default('mock'),
   model: text('model').notNull().default('mock-model'),
   mode: text('mode').notNull().default('mock'),
+  /** Deterministic cache key ([AI-2]): sha256(task:inputHash:PROMPT_VERSION:provider:model). */
+  cacheKey: text('cache_key').notNull().default(''),
   promptTokens: integer('prompt_tokens').notNull().default(0),
   completionTokens: integer('completion_tokens').notNull().default(0),
   costUsd: real('cost_usd').notNull().default(0),
@@ -420,6 +426,7 @@ export const aiRuns = sqliteTable('ai_runs', {
 }, (table) => ({
   createdIdx: index('ai_runs_created_idx').on(table.createdAt),
   projectIdx: index('ai_runs_project_idx').on(table.projectId),
+  cacheKeyIdx: index('ai_runs_cache_key_idx').on(table.cacheKey),
 }));
 
 export const auditLogs = sqliteTable('audit_logs', {

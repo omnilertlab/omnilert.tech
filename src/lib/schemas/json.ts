@@ -146,6 +146,9 @@ export const apiTokenScopesSchema = z.array(z.enum(['read', 'write', 'publish', 
 /** `pending_proposals.before_json` / `proposed_json`. */
 export const proposalPayloadSchema = z.record(z.string(), z.unknown());
 
+/** `api_tokens.allowed_project_ids_json`: the projects a token may read ([AGT-9]). */
+export const apiTokenProjectIdsSchema = z.array(z.string().min(1).max(64)).max(200);
+
 /** `webhooks_outbound.events_json`. */
 export const webhookEventsSchema = z.array(z.string().max(60)).max(24);
 
@@ -189,6 +192,7 @@ export const JSON_COLUMN_SCHEMAS = {
   security_json: { schema: releaseChangeListSchema, fallback: [] },
   breaking_json: { schema: releaseChangeListSchema, fallback: [] },
   scopes_json: { schema: apiTokenScopesSchema, fallback: [] },
+  allowed_project_ids_json: { schema: apiTokenProjectIdsSchema, fallback: [] },
   before_json: { schema: jsonObjectSchema, fallback: {} },
   proposed_json: { schema: jsonObjectSchema, fallback: {} },
   after_json: { schema: jsonObjectSchema, fallback: {} },

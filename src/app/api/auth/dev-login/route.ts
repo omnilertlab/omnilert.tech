@@ -6,7 +6,7 @@ import { issueSession } from '@/lib/auth/session';
 import { attachSessionCookies, jsonError, jsonOk } from '@/lib/auth/http';
 import { checkCsrf } from '@/lib/auth/csrf';
 import { isDevAutoLoginAllowed } from '@/lib/auth/dev-login';
-import { STUDIO_PROFILE } from '@/lib/seed/studio-profile';
+import { ensureBootstrap } from '@/lib/db/bootstrap';
 
 /**
  * POST /api/auth/dev-login - one-click owner login for local development.
@@ -19,6 +19,7 @@ export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 export async function POST(request: Request): Promise<Response> {
+  await ensureBootstrap();
   const config = getConfig();
   if (!isDevAutoLoginAllowed(config.raw)) {
     return jsonError(403, 'dev_login_disabled');
@@ -27,7 +28,7 @@ export async function POST(request: Request): Promise<Response> {
   if (!csrf.ok) return jsonError(403, 'csrf_failed', { reason: csrf.reason });
 
   const db = getDb().db;
-  const user = await findUserByEmail(db, config.raw.ADMIN_EMAIL || 'owner@' + STUDIO_PROFILE.primaryDomain);
+  const user = await findUserByEmail(db, config.raw.ADMIN_EMAIL);
   if (!user) return jsonError(404, 'no_owner_account');
   const issued = await issueSession(db, user.id, { secret: config.security.sessionSecret });
   return attachSessionCookies(jsonOk({ role: user.role }, 200), issued);

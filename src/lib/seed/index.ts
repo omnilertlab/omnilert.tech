@@ -20,6 +20,7 @@ import {
   users,
 } from '@/lib/db/schema';
 import { SEED_EPOCH, stableId } from '@/lib/ids';
+import { getConfig } from '@/lib/config';
 import { assertDocsMatchProjects, buildDocRows } from '@/lib/seed/docs';
 import { SEED_GUIDES } from '@/lib/seed/guides';
 import { buildRelationshipRows, SEED_RELATIONSHIPS } from '@/lib/seed/relationships';
@@ -47,7 +48,17 @@ export const SEED_IDS = {
   project: (slug: string) => stableId('prj_', slug),
 };
 
-const OWNER_EMAIL = 'owner@' + STUDIO_PROFILE.primaryDomain;
+/**
+ * Email of the seeded owner account ([SEC-2], [CFG-2]).
+ *
+ * The resolved `ADMIN_EMAIL` is the single source of truth: when the seed
+ * composed its own address, a fresh database held an owner the dev quick-login
+ * could never find and the first sign-in failed with "no owner account".
+ */
+export function seededOwnerEmail(config: { readonly raw: { readonly ADMIN_EMAIL: string } } = getConfig()): string {
+  return config.raw.ADMIN_EMAIL.trim();
+}
+
 
 /** Counts the rows the seed would create (used by tests and /api/health). */
 export function seedManifest(): SeedSummary {
@@ -67,8 +78,12 @@ export function seedManifest(): SeedSummary {
  * Seeds the studio database. When `site_settings` and `projects` already hold
  * rows the call is a no-op that reports `seeded: false` (idempotency, [DB-2]).
  */
-export async function seedStudioDatabase(db: DbClient, options: { now?: number } = {}): Promise<SeedSummary> {
+export async function seedStudioDatabase(
+  db: DbClient,
+  options: { now?: number; ownerEmail?: string } = {},
+): Promise<SeedSummary> {
   const now = options.now ?? SEED_EPOCH;
+  const ownerEmail = options.ownerEmail ?? seededOwnerEmail();
   assertDocsMatchProjects();
   return db.transaction(async (tx) => {
     const existingSettings = await tx.select({ id: siteSettings.id }).from(siteSettings).limit(1);
@@ -91,7 +106,7 @@ export async function seedStudioDatabase(db: DbClient, options: { now?: number }
       .insert(users)
       .values({
         id: SEED_IDS.owner,
-        email: OWNER_EMAIL,
+        email: ownerEmail,
         displayName: STUDIO_PROFILE.studioShortName + ' owner',
         role: 'owner',
         createdAt: now,

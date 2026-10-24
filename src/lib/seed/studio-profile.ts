@@ -50,6 +50,26 @@ export interface SeedDivision {
 }
 
 /** Four public divisions used by the seeded portfolio. */
+/**
+ * Ink drawn on top of a project brand colour ([AI-4]).
+ *
+ * Lives here because this module is the only place raw colour literals are
+ * allowed; the copilot's generated monogram logo reads it instead of hard-coding
+ * a hex value in `src/lib/ai/`.
+ */
+export const SEED_LOGO_INK = '#ffffff';
+
+/**
+ * Default owner address for a zero-environment install ([SEC-2], [CFG-2]).
+ *
+ * Derived from the studio profile so the seeded owner account and the
+ * `ADMIN_EMAIL` configuration default can never disagree: config imports this,
+ * the seed reads the resolved config back.
+ */
+export function defaultOwnerEmail(): string {
+  return 'owner@' + STUDIO_PROFILE.primaryDomain;
+}
+
 export const SEED_DIVISIONS: readonly SeedDivision[] = [
   {
     slug: 'infrastructure',

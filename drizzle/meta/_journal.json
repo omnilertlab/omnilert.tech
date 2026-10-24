@@ -8,6 +8,20 @@
       "when": 1761291600000,
       "tag": "0000_init",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1761291600001,
+      "tag": "0001_ai_and_schema_repair",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1761291600002,
+      "tag": "0002_schema_delta",
+      "breakpoints": true
     }
   ]
 }
