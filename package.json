@@ -15,6 +15,7 @@
     "lint": "eslint .",
     "test": "vitest run --coverage",
     "test:watch": "vitest",
+    "coverage:check": "tsx tools/coverage-check.ts",
     "design:lint": "tsx tools/design-lint.ts",
     "content:scan": "tsx tools/content-scan.ts",
     "license:audit": "tsx tools/license-audit.ts",

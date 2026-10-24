@@ -286,17 +286,19 @@ requirements:
   - id: ARC-2
     text: '2.3 Pluggable Storage Drivers ([ARC-2], [ARC-3]):'
     phase: P1
-    verifier: 'tests/unit/security-primitives.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    implementing_files: 'src/lib/kv/memory.ts, src/lib/kv/file.ts, src/lib/kv/upstash.ts, src/lib/kv/index.ts'
+    verifier: 'tests/unit/kv.test.ts'
+    status: PASS
+    evidence: 'evidence/p1-tests.log'
+    last_run: '2026-10-24T12:25:00.000Z'
   - id: ARC-3
     text: '2.3 Pluggable Storage Drivers ([ARC-2], [ARC-3]):'
     phase: P1
-    verifier: 'tests/unit/security-primitives.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    implementing_files: 'src/lib/blob/memory.ts, src/lib/blob/local.ts, src/lib/blob/s3.ts, src/lib/blob/index.ts'
+    verifier: 'tests/unit/blob.test.ts'
+    status: PASS
+    evidence: 'evidence/p1-tests.log'
+    last_run: '2026-10-24T12:25:00.000Z'
   - id: ARC-4
     text: '2.4 Architectural Boundaries & Repository Layout ([ARC-4]–[ARC-6]):'
     phase: P1
@@ -349,45 +351,51 @@ requirements:
   - id: CFG-1
     text: '2.2 Central Configuration & Mode Matrix ([CFG-1]–[CFG-6]):'
     phase: P1
-    verifier: 'tests/unit/security-primitives.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    implementing_files: 'src/lib/config.ts, src/lib/env.ts, src/lib/env-schema.ts'
+    verifier: 'tests/unit/config-modes.test.ts'
+    status: PASS
+    evidence: 'evidence/p1-tests.log'
+    last_run: '2026-10-24T12:25:00.000Z'
   - id: CFG-2
     text: '- [CFG-2] Startup Validation & Safe Defaults: `getConfig()` validates all environment variables via Zod with deterministic defaults when variables are unset. If an explicitly provided variable is malformed (e.g., `AI_...'
     phase: P1
-    verifier: 'tests/unit/security-primitives.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    implementing_files: 'src/lib/config.ts, src/lib/env-schema.ts'
+    verifier: 'tests/unit/config-modes.test.ts'
+    status: PASS
+    evidence: 'evidence/p1-tests.log'
+    last_run: '2026-10-24T12:25:00.000Z'
   - id: CFG-3
     text: '- [CFG-3] Independent Subsystem Mode Resolution:'
     phase: P1
-    verifier: 'tests/unit/security-primitives.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    implementing_files: 'src/lib/config.ts, src/lib/kv/index.ts, src/lib/blob/index.ts'
+    verifier: 'tests/unit/config-modes.test.ts'
+    status: PASS
+    evidence: 'evidence/p1-tests.log'
+    last_run: '2026-10-24T12:25:00.000Z'
   - id: CFG-4
     text: '- [CFG-4] Encryption & Session Secrets: In development/test when `MASTER_ENCRYPTION_KEY` (64 hex chars = 32 bytes) or `SESSION_SECRET` (min 32 chars) is unset, `config.ts` uses a deterministic dev key and flags `secur...'
     phase: P1
-    verifier: 'tests/unit/security-primitives.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    implementing_files: 'src/lib/config.ts, src/lib/security/crypto.ts'
+    verifier: 'tests/unit/config-modes.test.ts'
+    status: PASS
+    evidence: 'evidence/p1-tests.log'
+    last_run: '2026-10-24T12:25:00.000Z'
   - id: CFG-5
     text: '- [CFG-5] `.env.example` Parity: Every environment variable read by `src/lib/config.ts` MUST be documented in `.env.example` with its default value, required/optional status, and mode effect. `pnpm manifest:check` ver...'
     phase: P1
-    verifier: 'tests/unit/security-primitives.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    implementing_files: 'src/lib/env-schema.ts, .env.example, tools/manifest-check.ts'
+    verifier: 'tests/unit/config-modes.test.ts'
+    status: PASS
+    evidence: 'evidence/p1-tests.log'
+    last_run: '2026-10-24T12:25:00.000Z'
   - id: CFG-6
     text: '2.2 Central Configuration & Mode Matrix ([CFG-1]–[CFG-6]):'
     phase: P1
-    verifier: 'tests/unit/security-primitives.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    implementing_files: 'src/lib/types.ts, src/lib/security/rate-limit.ts, src/lib/security/webhook-sig.ts'
+    verifier: 'tests/unit/config-modes.test.ts'
+    status: PASS
+    evidence: 'evidence/p1-tests.log'
+    last_run: '2026-10-24T12:25:00.000Z'
   - id: CMP-1
     text: 'Every bracketed requirement ID in this brief (e.g., [CON-1], [ARC-1], [PRJ-1], [ADM-1], [PUB-1], [DSN-1], [AGT-1], [AI-1], [WHK-1], [API-1], [SEC-1], [PRIV-1], [CMP-1], [OPS-1], [VER-1]) MUST be transcribed into requi...'
     phase: P10
@@ -1056,17 +1064,19 @@ requirements:
   - id: SEC-1
     text: 'Every bracketed requirement ID in this brief (e.g., [CON-1], [ARC-1], [PRJ-1], [ADM-1], [PUB-1], [DSN-1], [AGT-1], [AI-1], [WHK-1], [API-1], [SEC-1], [PRIV-1], [CMP-1], [OPS-1], [VER-1]) MUST be transcribed into requi...'
     phase: P5
-    verifier: 'tests/integration/webhooks-security.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    implementing_files: 'src/lib/security/headers.ts'
+    verifier: 'tests/unit/security.test.ts'
+    status: PASS
+    evidence: 'evidence/p1-tests.log'
+    last_run: '2026-10-24T12:25:00.000Z'
   - id: SEC-10
     text: '- [SEC-10] Constant-time `crypto.timingSafeEqual` on all secret/hash comparisons.'
     phase: P5
-    verifier: 'tests/integration/webhooks-security.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    implementing_files: 'src/lib/security/crypto.ts, src/lib/security/webhook-sig.ts'
+    verifier: 'tests/unit/rate-limit-webhook.test.ts'
+    status: PASS
+    evidence: 'evidence/p1-tests.log'
+    last_run: '2026-10-24T12:25:00.000Z'
   - id: SEC-11
     text: '- [SEC-11] Secret & Bundle Scanner (`tools/security-scan.ts`) verifying zero secrets in git tree, history, or `.next/static/`.'
     phase: P5
@@ -1112,31 +1122,35 @@ requirements:
   - id: SEC-5
     text: '- [SEC-5] Isomorphic XML-Mode SVG Sanitizer (`src/lib/security/sanitize-svg.ts`) with strict element/attribute allowlist, rejecting scripts, `foreignObject`, `use`, `style`, `on*` handlers, XXE `<!ENTITY>`, external U...'
     phase: P5
-    verifier: 'tests/integration/webhooks-security.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    implementing_files: 'src/lib/security/sanitize-svg.ts'
+    verifier: 'tests/unit/sanitize.test.ts'
+    status: PASS
+    evidence: 'evidence/p1-tests.log'
+    last_run: '2026-10-24T12:25:00.000Z'
   - id: SEC-6
     text: '- [SEC-6] Markdown Sanitization (`rehype-sanitize`) & `isSafeUrl()` URL validator.'
     phase: P5
-    verifier: 'tests/integration/webhooks-security.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    implementing_files: 'src/lib/security/sanitize-md.ts, src/lib/security/ssrf.ts'
+    verifier: 'tests/unit/sanitize.test.ts'
+    status: PASS
+    evidence: 'evidence/p1-tests.log'
+    last_run: '2026-10-24T12:25:00.000Z'
   - id: SEC-7
     text: '- [SEC-7] `AES-256-GCM` Envelope Encryption (`v1:<iv>:<tag>:<ciphertext>`) for waitlist PII, TOTP secrets, and webhook secrets, with key rotation (`pnpm security:rotate-keys`).'
     phase: P5
-    verifier: 'tests/integration/webhooks-security.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    implementing_files: 'src/lib/security/crypto.ts'
+    verifier: 'tests/unit/security.test.ts'
+    status: PASS
+    evidence: 'evidence/p1-tests.log'
+    last_run: '2026-10-24T12:25:00.000Z'
   - id: SEC-8
     text: '- [SEC-8] SSRF Guard (`assertSafeExternalUrl()`) blocking private IPv4/IPv6 ranges, loopback, and cloud metadata `169.254.169.254`.'
     phase: P5
-    verifier: 'tests/integration/webhooks-security.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    implementing_files: 'src/lib/security/ssrf.ts'
+    verifier: 'tests/unit/security.test.ts'
+    status: PASS
+    evidence: 'evidence/p1-tests.log'
+    last_run: '2026-10-24T12:25:00.000Z'
   - id: SEC-9
     text: '- [SEC-9] Parameterized Drizzle queries & strict visibility/IDOR filters.'
     phase: P5

@@ -1,0 +1,97 @@
+=== P1 coverage gate 2026-10-24T12:28:37Z ===
+
+ RUN  v3.2.7 P:/Old Projects/omnilertlab
+      Coverage enabled with v8
+
+ ✓ tests/unit/tooling.test.ts (3 tests) 50ms
+ ✓ tests/unit/config-modes.test.ts (21 tests) 863ms
+   ✓ CFG-3: independent subsystem mode resolution > property: modes are always independent and total  772ms
+ ✓ tests/unit/design-lint.test.ts (9 tests) 21ms
+ ✓ tests/unit/rate-limit-webhook.test.ts (11 tests) 1489ms
+   ✓ rate limiting ([SEC-3], [CFG-6]) > property: exactly limit requests pass per window  519ms
+   ✓ webhook signatures ([WHK-*], [SEC-10]) > property: only the exact payload/secret pair verifies  630ms
+   ✓ webhook signatures ([WHK-*], [SEC-10]) > compares signatures in constant time  315ms
+ ✓ tests/unit/security.test.ts (46 tests) 2300ms
+   ✓ SEC-7 / SEC-10: AES-256-GCM envelope encryption > round-trips arbitrary unicode plaintext  875ms
+   ✓ SEC-8: SSRF guard > property: anything private is rejected and anything accepted is http(s)  783ms
+ ✓ tests/unit/blob.test.ts (12 tests) 1623ms
+   ✓ MemoryBlobStore ([ARC-3]) > property: payloads round-trip byte-for-byte  560ms
+   ✓ fallback logo ([BRAND-2]) > initials/hash helpers behave for edge inputs  593ms
+ ✓ tests/unit/sanitize.test.ts (27 tests) 985ms
+   ✓ SEC-5: SVG sanitizer > property: script-ish payloads are never accepted  419ms
+ ✓ tests/unit/math.test.ts (21 tests) 3449ms
+   ✓ math: scalar helpers > movingAverage output length matches input and values stay inside the window range  950ms
+   ✓ math: scalar helpers > percentile is monotone and bounded by min/max  300ms
+stderr | tests/unit/kv.test.ts > createKv resolution ([CFG-3.2]) > falls back to memory when the data directory is not writable
+[kv] data directory is not writable, falling back to the memory driver
+
+ ✓ tests/unit/kv.test.ts (19 tests) 2963ms
+   ✓ MemoryKV > property: set/get round-trips JSON-serialisable values  770ms
+   ✓ FileKV > property: file driver round-trips values  1947ms
+
+ Test Files  9 passed (9)
+      Tests  169 passed (169)
+   Start at  15:58:38
+   Duration  6.82s (transform 3.84s, setup 0ms, collect 11.57s, tests 13.74s, environment 6ms, prepare 4.42s)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   64.28 |    90.94 |   85.78 |   64.28 |                   
+ src/lib           |   92.92 |    94.83 |    85.1 |   92.92 |                   
+  config.ts        |     100 |    91.66 |     100 |     100 | ...44,176,203-204 
+  env-schema.ts    |     100 |      100 |     100 |     100 |                   
+  env.ts           |    37.5 |      100 |       0 |    37.5 | 14-16,20-21       
+  math.ts          |     100 |    98.23 |     100 |     100 | 146-147           
+  types.ts         |   19.23 |      100 |      20 |   19.23 | ...34,37-38,52-66 
+  utils.ts         |       0 |        0 |       0 |       0 | 1-3               
+ src/lib/blob      |    94.4 |    85.86 |   94.73 |    94.4 |                   
+  index.ts         |   64.28 |    88.88 |   33.33 |   64.28 | 34-46,50-51       
+  local.ts         |   97.93 |    83.33 |     100 |   97.93 | 67-68             
+  memory.ts        |     100 |      100 |     100 |     100 |                   
+  s3.ts            |     100 |    75.75 |     100 |     100 | ...90,118-121,130 
+ src/lib/brand     |   98.11 |    76.47 |     100 |   98.11 |                   
+  fallback-logo.ts |   98.11 |    76.47 |     100 |   98.11 | 63                
+ src/lib/kv        |      91 |    91.96 |   94.59 |      91 |                   
+  file.ts          |      98 |    95.45 |     100 |      98 | 74-75             
+  index.ts         |   65.85 |      100 |   33.33 |   65.85 | 34-45,49-50       
+  memory.ts        |     100 |    94.44 |     100 |     100 | 62,78             
+  upstash.ts       |   87.14 |    78.26 |     100 |   87.14 | 41-42,50-51,81-85 
+ src/lib/security  |     100 |    95.05 |     100 |     100 |                   
+  crypto.ts        |     100 |      100 |     100 |     100 |                   
+  headers.ts       |     100 |      100 |     100 |     100 |                   
+  rate-limit.ts    |     100 |      100 |     100 |     100 |                   
+  sanitize-md.ts   |     100 |      100 |     100 |     100 |                   
+  sanitize-svg.ts  |     100 |     97.5 |     100 |     100 | 93                
+  ssrf.ts          |     100 |    90.76 |     100 |     100 | ...,78,92,117,129 
+  webhook-sig.ts   |     100 |      100 |     100 |     100 |                   
+ tools             |    5.04 |       50 |   15.78 |    5.04 |                   
+  bundle-check.ts  |       0 |        0 |       0 |       0 | 1-44              
+  ...nroom-sync.ts |       0 |        0 |       0 |       0 | 1-40              
+  content-scan.ts  |       0 |        0 |       0 |       0 | 1-64              
+  ...rage-check.ts |       0 |        0 |       0 |       0 | 1-56              
+  design-lint.ts   |   48.78 |    88.88 |      60 |   48.78 | 65-107            
+  kill-orphans.ts  |       0 |        0 |       0 |       0 | 1-95              
+  license-audit.ts |       0 |        0 |       0 |       0 | 1-79              
+  ...fest-check.ts |       0 |        0 |       0 |       0 | 1-47              
+  report.ts        |       0 |        0 |       0 |       0 | 1-70              
+  req-check.ts     |       0 |        0 |       0 |       0 | 1-109             
+  security-scan.ts |       0 |        0 |       0 |       0 | 1-58              
+  ...fy-browser.ts |       0 |        0 |       0 |       0 | 1-4               
+  verify-fast.ts   |       0 |        0 |       0 |       0 | 1-37              
+  verify-full.ts   |       0 |        0 |       0 |       0 | 1-4               
+  verify-live.ts   |       0 |        0 |       0 |       0 | 1-4               
+-------------------|---------|----------|---------|---------|-------------------
+$ tsx tools/coverage-check.ts
+PASS  src/lib/math.ts                            branches 98.23%  lines 100.00%
+PASS  src/lib/security/crypto.ts                 branches 100.00%  lines 100.00%
+PASS  src/lib/security/headers.ts                branches 100.00%  lines 100.00%
+PASS  src/lib/security/rate-limit.ts             branches 100.00%  lines 100.00%
+PASS  src/lib/security/sanitize-md.ts            branches 100.00%  lines 100.00%
+PASS  src/lib/security/sanitize-svg.ts           branches 97.50%  lines 100.00%
+PASS  src/lib/security/ssrf.ts                   branches 90.76%  lines 100.00%
+PASS  src/lib/security/webhook-sig.ts            branches 100.00%  lines 100.00%
+
+coverage:check OK - 8 modules at or above 90% branch and line coverage
+EXIT=0

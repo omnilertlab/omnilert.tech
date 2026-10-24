@@ -15,12 +15,13 @@ export default defineConfig({
       provider: "v8",
       reporter: ["text", "json-summary"],
       include: ["src/lib/**/*.ts", "tools/**/*.ts"],
-      exclude: ["src/lib/db/migrations/**", "**/*.d.ts"],
+      exclude: ["src/lib/db/migrations/**", "src/lib/seed/**", "**/*.d.ts"],
     },
   },
   resolve: {
     alias: {
       "@": path.resolve(dirname, "./src"),
+      "server-only": path.resolve(dirname, "./tests/helpers/noop-server-only.ts"),
     },
   },
 });

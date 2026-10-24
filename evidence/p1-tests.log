@@ -1,0 +1,171 @@
+=== P1 targeted unit suite 2026-10-24T12:25:48Z ===
+
+ RUN  v3.2.7 P:/Old Projects/omnilertlab
+
+ ✓ tests/unit/security.test.ts > CFG-2: ConfigValidationError shape > formats errors with and without a variable name 7ms
+ ✓ tests/unit/security.test.ts > SEC-1: security headers and CSP > emits the exact required directive set 4ms
+ ✓ tests/unit/security.test.ts > SEC-1: security headers and CSP > supports nonce, extra connect-src and upgrade-insecure-requests 1ms
+ ✓ tests/unit/security.test.ts > SEC-1: security headers and CSP > sets every hardened header 1ms
+ ✓ tests/unit/security.test.ts > SEC-1: security headers and CSP > marks admin surfaces no-store/private 234ms
+ ✓ tests/unit/math.test.ts > math: scalar helpers > clamp keeps values inside the range 275ms
+ ✓ tests/unit/math.test.ts > math: scalar helpers > lerp is monotone and bounded 200ms
+ ✓ tests/unit/config-modes.test.ts > CFG-2: validation and safe defaults > zero-env configuration resolves with deterministic defaults 15ms
+ ✓ tests/unit/config-modes.test.ts > CFG-2: validation and safe defaults > throws ConfigValidationError naming the variable and expected format 19ms
+ ✓ tests/unit/config-modes.test.ts > CFG-2: validation and safe defaults > rejects a short MASTER_ENCRYPTION_KEY 3ms
+ ✓ tests/unit/config-modes.test.ts > CFG-2: validation and safe defaults > rejects malformed booleans and urls 3ms
+ ✓ tests/unit/config-modes.test.ts > CFG-2: validation and safe defaults > parses coerce-able numeric strings 1ms
+ ✓ tests/unit/config-modes.test.ts > CFG-2: validation and safe defaults > every documented key has a human readable format hint 9ms
+ ✓ tests/unit/config-modes.test.ts > CFG-3: independent subsystem mode resolution > db mode requires both Turso variables and respects FORCE_MOCK 1ms
+ ✓ tests/unit/config-modes.test.ts > CFG-3: independent subsystem mode resolution > kv mode honours KV_DRIVER, VITEST and Upstash credentials 2ms
+ ✓ tests/unit/config-modes.test.ts > CFG-3: independent subsystem mode resolution > blob mode requires all four R2 variables 1ms
+ ✓ tests/unit/config-modes.test.ts > CFG-3: independent subsystem mode resolution > ai mode infers the provider in priority order and respects FORCE_MOCK 25ms
+ ✓ tests/unit/config-modes.test.ts > CFG-3: independent subsystem mode resolution > github and email modes fall back to mocks 1ms
+ ✓ tests/unit/config-modes.test.ts > CFG-3: independent subsystem mode resolution > turso mode builds a libsql url and honours DATA_DIR for local mode 1ms
+ ✓ tests/unit/math.test.ts > math: scalar helpers > safeDivide never returns Infinity/NaN 119ms
+ ✓ tests/unit/config-modes.test.ts > CFG-3: independent subsystem mode resolution > property: modes are always independent and total 717ms
+ ✓ tests/unit/config-modes.test.ts > CFG-4: deterministic dev keys and production guard > falls back to the documented dev key in development 1ms
+ ✓ tests/unit/config-modes.test.ts > CFG-4: deterministic dev keys and production guard > marks production without explicit keys as degraded with remediation 1ms
+ ✓ tests/unit/config-modes.test.ts > CFG-4: deterministic dev keys and production guard > production with explicit keys is healthy 1ms
+ ✓ tests/unit/config-modes.test.ts > CFG-4: deterministic dev keys and production guard > ALLOW_DEV_KEYS_IN_BUILD suppresses the degraded state 1ms
+ ✓ tests/unit/config-modes.test.ts > CFG-6: injectable clock configuration > exposes rate limit window configuration 1ms
+ ✓ tests/unit/config-modes.test.ts > CFG-1: process.env isolation > src/lib/config.ts is the only src file reading process.env 33ms
+ ✓ tests/unit/config-modes.test.ts > CFG-1: process.env isolation > config.ts guards server-only import 1ms
+ ✓ tests/unit/config-modes.test.ts > getConfig memoisation > returns a cached instance until reset 4ms
+ ✓ tests/unit/sanitize.test.ts > SEC-5: SVG sanitizer > accepts an allowlisted SVG verbatim 9ms
+ ✓ tests/unit/sanitize.test.ts > SEC-5: SVG sanitizer > rejects <svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg> (forbidden-element) 1ms
+ ✓ tests/unit/sanitize.test.ts > SEC-5: SVG sanitizer > rejects <svg xmlns="http://www.w3.org/2000/svg"><foreignObject><div/></foreignObject></svg> (forbidden-element) 1ms
+ ✓ tests/unit/sanitize.test.ts > SEC-5: SVG sanitizer > rejects <svg xmlns="http://www.w3.org/2000/svg"><use href="#x"/></svg> (forbidden-element) 2ms
+ ✓ tests/unit/sanitize.test.ts > SEC-5: SVG sanitizer > rejects <svg xmlns="http://www.w3.org/2000/svg"><style>body{}</style></svg> (forbidden-element) 1ms
+ ✓ tests/unit/sanitize.test.ts > SEC-5: SVG sanitizer > rejects <svg xmlns="http://www.w3.org/2000/svg" onload="alert(1)"><rect/></svg> (event-handler) 1ms
+ ✓ tests/unit/sanitize.test.ts > SEC-5: SVG sanitizer > rejects <!DOCTYPE svg [<!ENTITY xxe SYSTEM "file:///etc/passwd">]><svg xmlns="http://www.w3.org/2000/svg"><text>&xxe;</text></svg> (xxe-entity) 0ms
+ ✓ tests/unit/sanitize.test.ts > SEC-5: SVG sanitizer > rejects <svg xmlns="http://www.w3.org/2000/svg"><image href="https://evil.com/x.png"/></svg> (forbidden-element) 1ms
+ ✓ tests/unit/sanitize.test.ts > SEC-5: SVG sanitizer > rejects <div><svg xmlns="http://www.w3.org/2000/svg"/></div> (root-element) 0ms
+ ✓ tests/unit/sanitize.test.ts > SEC-5: SVG sanitizer > rejects  (empty) 0ms
+ ✓ tests/unit/sanitize.test.ts > SEC-5: SVG sanitizer > rejects <svg xmlns="http://www.w3.org/2000/svg"><path d="x" href="https://evil.com"/></svg> (external-reference) 1ms
+ ✓ tests/unit/sanitize.test.ts > SEC-5: SVG sanitizer > rejects <svg xmlns="http://www.w3.org/2000/svg"><rect fill="javascript:alert(1)"/></svg> (dangerous-url) 14ms
+ ✓ tests/unit/sanitize.test.ts > SEC-5: SVG sanitizer > rejects <svg xmlns="http://www.w3.org/2000/svg"><unknownThing/></svg> (unknown-element) 0ms
+ ✓ tests/unit/sanitize.test.ts > SEC-5: SVG sanitizer > rejects <svg xmlns="http://www.w3.org/2000/svg"><rect data-x="1"/></svg> (unknown-attribute) 1ms
+ ✓ tests/unit/sanitize.test.ts > SEC-5: SVG sanitizer > rejects <svg xmlns="http://www.w3.org/2000/svg"><rect fill="expression(alert(1))"/></svg> (dangerous-value) 0ms
+ ✓ tests/unit/sanitize.test.ts > SEC-5: SVG sanitizer > rejects <svg xmlns="http://www.w3.org/2000/svg"><rect fill="@import url(x)"/></svg> (dangerous-value) 0ms
+ ✓ tests/unit/sanitize.test.ts > SEC-5: SVG sanitizer > enforces the depth and size limits 2ms
+ ✓ tests/unit/sanitize.test.ts > SEC-5: SVG sanitizer > rejects processing instructions and truncated roots 1ms
+ ✓ tests/unit/sanitize.test.ts > SEC-5: SVG sanitizer > tokenizes markup without executing it 1ms
+ ✓ tests/unit/sanitize.test.ts > SEC-5: SVG sanitizer > property: script-ish payloads are never accepted 507ms
+ ✓ tests/unit/security.test.ts > SEC-7 / SEC-10: AES-256-GCM envelope encryption > round-trips arbitrary unicode plaintext 681ms
+ ✓ tests/unit/math.test.ts > math: scalar helpers > guards non-finite inputs across the scalar helpers 10ms
+ ✓ tests/unit/math.test.ts > math: scalar helpers > roundTo is idempotent 69ms
+ ✓ tests/unit/math.test.ts > math: scalar helpers > percentage is bounded 0..100 and monotone in the part 239ms
+ ✓ tests/unit/kv.test.ts > MemoryKV > round-trips JSON values by value (no aliasing) 5ms
+ ✓ tests/unit/kv.test.ts > MemoryKV > never invents a non-finite value on get 2ms
+ ✓ tests/unit/kv.test.ts > MemoryKV > expires keys using the injected clock 1ms
+ ✓ tests/unit/kv.test.ts > MemoryKV > reports ttl values 1ms
+ ✓ tests/unit/kv.test.ts > MemoryKV > incr creates, increments and keeps the original expiry 1ms
+ ✓ tests/unit/kv.test.ts > MemoryKV > keys filters by prefix and deletes 5ms
+ ✓ tests/unit/kv.test.ts > MemoryKV > property: set/get round-trips JSON-serialisable values 802ms
+ ✓ tests/unit/rate-limit-webhook.test.ts > rate limiting ([SEC-3], [CFG-6]) > allows up to the limit then blocks within the window 6ms
+ ✓ tests/unit/rate-limit-webhook.test.ts > rate limiting ([SEC-3], [CFG-6]) > slides the window with the injected clock 1ms
+ ✓ tests/unit/rate-limit-webhook.test.ts > rate limiting ([SEC-3], [CFG-6]) > defaults to the system clock and blocks when the limit is zero 3ms
+ ✓ tests/unit/rate-limit-webhook.test.ts > rate limiting ([SEC-3], [CFG-6]) > supports reset and fixed-window increments 1ms
+ ✓ tests/unit/rate-limit-webhook.test.ts > rate limiting ([SEC-3], [CFG-6]) > property: exactly limit requests pass per window 685ms
+ ✓ tests/unit/sanitize.test.ts > SEC-5: SVG sanitizer > property: allowlisted primitive shapes are accepted 73ms
+ ✓ tests/unit/sanitize.test.ts > SEC-6: markdown sanitization > exposes a strict allowlist schema 1ms
+ ✓ tests/unit/sanitize.test.ts > SEC-6: markdown sanitization > strips raw HTML blocks, handlers and dangerous protocols 3ms
+ ✓ tests/unit/sanitize.test.ts > SEC-6: markdown sanitization > keeps clean markdown untouched 2ms
+ ✓ tests/unit/sanitize.test.ts > SEC-6: markdown sanitization > removes html comments and iframes 1ms
+ ✓ tests/unit/sanitize.test.ts > SEC-6: markdown sanitization > validates link targets 2ms
+ ✓ tests/unit/sanitize.test.ts > SEC-6: markdown sanitization > property: no javascript: or event handler survives 294ms
+ ✓ tests/unit/security.test.ts > SEC-7 / SEC-10: AES-256-GCM envelope encryption > is non-deterministic but verifiable 3ms
+ ✓ tests/unit/security.test.ts > SEC-7 / SEC-10: AES-256-GCM envelope encryption > rejects tampering, wrong keys and malformed envelopes 4ms
+ ✓ tests/unit/security.test.ts > SEC-7 / SEC-10: AES-256-GCM envelope encryption > rotates envelopes between keys 1ms
+ ✓ tests/unit/security.test.ts > SEC-7 / SEC-10: AES-256-GCM envelope encryption > constant-time comparison and hashing helpers 258ms
+ ✓ tests/unit/kv.test.ts > MemoryKV > withLock serialises critical sections 32ms
+ ✓ tests/unit/math.test.ts > math: scalar helpers > percentChange degrades safely on non-finite input 1ms
+ ✓ tests/unit/math.test.ts > math: scalar helpers > percentChange is antisymmetric in sign 159ms
+ ✓ tests/unit/kv.test.ts > FileKV > persists, reads and lists keys under the data directory 72ms
+ ✓ tests/unit/kv.test.ts > FileKV > rejects traversal-shaped keys 4ms
+ ✓ tests/unit/kv.test.ts > FileKV > expires entries and increments counters 29ms
+ ✓ tests/unit/kv.test.ts > FileKV > survives corrupted JSON on disk 5ms
+ ✓ tests/unit/kv.test.ts > FileKV > withLock serialises callers 17ms
+ ✓ tests/unit/blob.test.ts > MemoryBlobStore ([ARC-3]) > puts, stats, lists and deletes blobs 17ms
+ ✓ tests/unit/blob.test.ts > MemoryBlobStore ([ARC-3]) > property: payloads round-trip byte-for-byte 774ms
+ ✓ tests/unit/rate-limit-webhook.test.ts > webhook signatures ([WHK-*], [SEC-10]) > signs and verifies an untimestamped payload 13ms
+ ✓ tests/unit/rate-limit-webhook.test.ts > webhook signatures ([WHK-*], [SEC-10]) > enforces the timestamp tolerance 1ms
+ ✓ tests/unit/rate-limit-webhook.test.ts > webhook signatures ([WHK-*], [SEC-10]) > verifies timestamped signatures with the system clock and rejects mismatches 1ms
+ ✓ tests/unit/rate-limit-webhook.test.ts > webhook signatures ([WHK-*], [SEC-10]) > builds header pairs and rejects empty secrets 3ms
+ ✓ tests/unit/rate-limit-webhook.test.ts > webhook signatures ([WHK-*], [SEC-10]) > property: only the exact payload/secret pair verifies 330ms
+ ✓ tests/unit/blob.test.ts > key safety > rejects traversal and absolute keys 5ms
+ ✓ tests/unit/blob.test.ts > key safety > property: no accepted key escapes the root 141ms
+ ✓ tests/unit/security.test.ts > SEC-8: SSRF guard > blocks http://localhost/ 2ms
+ ✓ tests/unit/security.test.ts > SEC-8: SSRF guard > blocks http://localhost:3000/x 0ms
+ ✓ tests/unit/security.test.ts > SEC-8: SSRF guard > blocks http://127.0.0.1/ 1ms
+ ✓ tests/unit/security.test.ts > SEC-8: SSRF guard > blocks http://127.1.2.3/ 0ms
+ ✓ tests/unit/security.test.ts > SEC-8: SSRF guard > blocks http://0.0.0.0/ 0ms
+ ✓ tests/unit/security.test.ts > SEC-8: SSRF guard > blocks http://10.0.0.1/ 0ms
+ ✓ tests/unit/security.test.ts > SEC-8: SSRF guard > blocks http://172.16.0.1/ 0ms
+ ✓ tests/unit/security.test.ts > SEC-8: SSRF guard > blocks http://172.31.255.255/ 0ms
+ ✓ tests/unit/security.test.ts > SEC-8: SSRF guard > blocks http://192.168.1.1/ 0ms
+ ✓ tests/unit/security.test.ts > SEC-8: SSRF guard > blocks http://169.254.169.254/latest/meta-data/ 0ms
+ ✓ tests/unit/security.test.ts > SEC-8: SSRF guard > blocks http://100.64.0.1/ 0ms
+ ✓ tests/unit/security.test.ts > SEC-8: SSRF guard > blocks http://198.18.0.1/ 0ms
+ ✓ tests/unit/security.test.ts > SEC-8: SSRF guard > blocks http://224.0.0.1/ 0ms
+ ✓ tests/unit/security.test.ts > SEC-8: SSRF guard > blocks file:///etc/passwd 0ms
+ ✓ tests/unit/security.test.ts > SEC-8: SSRF guard > blocks ftp://example.com/x 0ms
+ ✓ tests/unit/security.test.ts > SEC-8: SSRF guard > blocks gopher://example.com/ 0ms
+ ✓ tests/unit/security.test.ts > SEC-8: SSRF guard > blocks data:text/html,<script> 0ms
+ ✓ tests/unit/security.test.ts > SEC-8: SSRF guard > blocks http://[::1]/ 1ms
+ ✓ tests/unit/security.test.ts > SEC-8: SSRF guard > blocks http://[::ffff:127.0.0.1]/ 0ms
+ ✓ tests/unit/security.test.ts > SEC-8: SSRF guard > blocks http://[fd00::1]/ 0ms
+ ✓ tests/unit/security.test.ts > SEC-8: SSRF guard > blocks http://[fe80::1]/ 0ms
+ ✓ tests/unit/security.test.ts > SEC-8: SSRF guard > blocks http://[ff02::1]/ 0ms
+ ✓ tests/unit/security.test.ts > SEC-8: SSRF guard > blocks http://[::ffff:10.0.0.1]/ 0ms
+ ✓ tests/unit/security.test.ts > SEC-8: SSRF guard > blocks http://[64:ff9b::7f00:1]/ 0ms
+ ✓ tests/unit/security.test.ts > SEC-8: SSRF guard > blocks http://[::2]/ 0ms
+ ✓ tests/unit/security.test.ts > SEC-8: SSRF guard > blocks http://[::]/ 0ms
+ ✓ tests/unit/security.test.ts > SEC-8: SSRF guard > blocks http://metadata.google.internal/ 1ms
+ ✓ tests/unit/security.test.ts > SEC-8: SSRF guard > blocks http://user:pass@example.com/ 0ms
+ ✓ tests/unit/security.test.ts > SEC-8: SSRF guard > blocks http://x.localhost/ 0ms
+ ✓ tests/unit/security.test.ts > SEC-8: SSRF guard > blocks http://service.internal/ 0ms
+ ✓ tests/unit/security.test.ts > SEC-8: SSRF guard > blocks not-a-url 0ms
+ ✓ tests/unit/security.test.ts > SEC-8: SSRF guard > allows public http(s) hosts 1ms
+ ✓ tests/unit/security.test.ts > SEC-8: SSRF guard > exposes the pure IP helpers for direct review 2ms
+ ✓ tests/unit/security.test.ts > SEC-8: SSRF guard > blocks the remaining hostile host forms 1ms
+ ✓ tests/unit/security.test.ts > SEC-8: SSRF guard > isSafeUrl accepts anchors and relative paths 1ms
+ ✓ tests/unit/security.test.ts > SEC-8: SSRF guard > property: anything private is rejected and anything accepted is http(s) 481ms
+ ✓ tests/unit/rate-limit-webhook.test.ts > webhook signatures ([WHK-*], [SEC-10]) > compares signatures in constant time 258ms
+ ✓ tests/unit/math.test.ts > math: scalar helpers > movingAverage output length matches input and values stay inside the window range 712ms
+ ✓ tests/unit/blob.test.ts > LocalBlobStore > writes under the root and lists recursively 130ms
+ ✓ tests/unit/blob.test.ts > LocalBlobStore > stat falls back to raw file metadata when the sidecar is gone 5ms
+ ✓ tests/unit/blob.test.ts > S3BlobStore (fake fetch, signed requests) > signs and issues PUT/GET/DELETE/LIST calls 18ms
+ ✓ tests/unit/blob.test.ts > S3BlobStore (fake fetch, signed requests) > returns null for missing objects and throws on failures 10ms
+ ✓ tests/unit/blob.test.ts > createBlob resolution ([CFG-3.3]) > resolves s3 only with full R2 credentials, local otherwise 1ms
+ ✓ tests/unit/blob.test.ts > fallback logo ([BRAND-2]) > produces deterministic, sanitizable SVG 10ms
+ ✓ tests/unit/blob.test.ts > fallback logo ([BRAND-2]) > escapes markup in initials and keeps output XML-safe 2ms
+ ✓ tests/unit/blob.test.ts > fallback logo ([BRAND-2]) > initials/hash helpers behave for edge inputs 288ms
+ ✓ tests/unit/math.test.ts > math: scalar helpers > standardDeviation is non-negative and zero for constant input 49ms
+ ✓ tests/unit/math.test.ts > math: scalar helpers > percentile is monotone and bounded by min/max 192ms
+ ✓ tests/unit/math.test.ts > math: scalar helpers > compoundGrowth and proration are stable 1ms
+ ✓ tests/unit/math.test.ts > math: scalar helpers > budget math never exceeds the budget 78ms
+ ✓ tests/unit/math.test.ts > math: scalar helpers > tokenEstimate and formatBytes behave 56ms
+ ✓ tests/unit/math.test.ts > math: scalar helpers > parseDuration handles every unit 45ms
+ ✓ tests/unit/math.test.ts > math: UTC date helpers > addDays is DST-safe and additive 46ms
+ ✓ tests/unit/math.test.ts > math: UTC date helpers > addMonths clamps to the last day of the target month 86ms
+ ✓ tests/unit/math.test.ts > math: UTC date helpers > isoWeek matches known ISO weeks 1ms
+ ✓ tests/unit/math.test.ts > math: aggregates and derived metrics > sumBy ignores non-finite values 79ms
+ ✓ tests/unit/math.test.ts > math: aggregates and derived metrics > median handles odd/even/empty 115ms
+ ✓ tests/unit/math.test.ts > math: aggregates and derived metrics > healthScore is bounded and healthGrade is deterministic 180ms
+ ✓ tests/unit/kv.test.ts > FileKV > property: file driver round-trips values 1942ms
+stderr | tests/unit/kv.test.ts > createKv resolution ([CFG-3.2]) > falls back to memory when the data directory is not writable
+[kv] data directory is not writable, falling back to the memory driver
+
+ ✓ tests/unit/kv.test.ts > UpstashKV (fake fetch) > implements the KVStore contract over the REST protocol 13ms
+ ✓ tests/unit/kv.test.ts > UpstashKV (fake fetch) > surfaces transport errors 1ms
+ ✓ tests/unit/kv.test.ts > UpstashKV (fake fetch) > withLock fails fast when the lock is taken 1ms
+ ✓ tests/unit/kv.test.ts > createKv resolution ([CFG-3.2]) > resolves memory, file and upstash drivers from the env 6ms
+ ✓ tests/unit/kv.test.ts > createKv resolution ([CFG-3.2]) > falls back to memory when the data directory is not writable 9ms
+
+ Test Files  7 passed (7)
+      Tests  157 passed (157)
+   Start at  15:55:49
+   Duration  6.78s (transform 3.06s, setup 0ms, collect 13.15s, tests 11.86s, environment 3ms, prepare 6.91s)
+
+EXIT=0

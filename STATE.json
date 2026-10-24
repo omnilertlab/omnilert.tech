@@ -1,19 +1,19 @@
 {
-  "phase": "P0",
-  "currentTask": "P0 complete - gate passed; awaiting P1 build (config, math, KV/blob, security primitives)",
+  "phase": "P1",
+  "currentTask": "P1 complete - gate passed; awaiting P2 build (DB schema, migrations, seeded portfolio)",
   "nextActions": [
-    "P1: implement src/lib/config.ts, types.ts, math.ts, kv/*, blob/*, brand/fallback-logo.ts and security/* per brief 9.1",
-    "P1 tests: unit + fast-check (>=1000 cases) for math, config, kv, blob, sanitize-svg, sanitize-md, crypto, ssrf, rate-limit, design-lint; >=90% branch coverage on src/lib/math.ts",
-    "P1 gate: Gatekeeper runs verify:fast, report, hygiene:ps, req:check, updates requirements.yml/STATE.json and commits"
+    "P2: Drizzle+LibSQL schema, migrations in src/lib/db/migrations, seed module src/lib/seed/* with studio profile and site_settings (brand strings + domain from DB only)",
+    "P2 tests: schema/migration/seed determinism tests; confirm src/lib/seed/** coverage exclusion stays data-only (AD-18)",
+    "P2 gate: Gatekeeper runs verify:fast, report, hygiene:ps, req:check, updates requirements.yml/STATE.json and commits"
   ],
   "lastVerifyTier": "fast",
   "lastVerifyStatus": "PASS",
-  "lastVerifyTimestamp": "2026-10-24T11:24:54.982Z",
-  "commitHash": "44051ecd8859646b07dae932d15c33e8f7e19344",
+  "lastVerifyTimestamp": "2026-10-24T12:34:21.114Z",
+  "commitHash": "",
   "counts": {
-    "pass": 0,
+    "pass": 14,
     "fail": 0,
-    "todo": 178,
+    "todo": 164,
     "blockedOwner": 0
   },
   "blockers": []

@@ -6,7 +6,7 @@ import path from 'node:path';
 import process from 'node:process';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
-const STEPS = ['typecheck', 'lint', 'test', 'design:lint', 'content:scan', 'license:audit', 'req:check', 'hygiene:ps'];
+const STEPS = ['typecheck', 'lint', 'test', 'coverage:check', 'design:lint', 'content:scan', 'license:audit', 'req:check', 'hygiene:ps'];
 const LOG_DIR = path.join(ROOT, 'evidence');
 const LOG_FILE = path.join(LOG_DIR, 'verify-fast.log');
 
