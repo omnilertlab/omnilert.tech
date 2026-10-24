@@ -8,6 +8,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Roadmap",
   description: "What the studio is building next, aggregated across every public project.",
+  alternates: { canonical: "/roadmap", types: { "text/markdown": "/roadmap.md" } },
 };
 
 const ORDER = ["in_progress", "planned", "shipped", "paused", "cancelled"];

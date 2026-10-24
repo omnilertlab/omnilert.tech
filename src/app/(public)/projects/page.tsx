@@ -11,6 +11,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Projects",
   description: "Every public project shipped by the studio: live systems, documentation, releases and telemetry.",
+  alternates: { canonical: "/projects", types: { "text/markdown": "/projects.md" } },
 };
 
 interface PageProps {

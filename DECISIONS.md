@@ -512,3 +512,32 @@ Each dashboard page renders its section heading at level 1 (`SectionHeading leve
 use `h2`, so every page has a single `h1` and the heading outline is a real document outline rather than
 a set of styled divs. This is what the axe rules in the admin suite check; a page-level `h2` would fail
 them.
+
+## AD-47 - `middleware.ts` must live at `src/middleware.ts` in a `src/` project
+Next.js only auto-loads middleware from the project root OR from `src/` when the app directory lives
+under `src/`. This project uses `src/`, so the root-level `middleware.ts` was SILENTLY INERT - it
+compiled, it was tracked in git, and Next never executed a single line of it. The practical consequence
+was that admin protection came only from the dashboard layout guard, and none of the request-level rules
+ran at all. The file now lives at `src/middleware.ts` with a wider matcher covering `/admin`,
+`/api/v1/admin` and the public pages that offer a markdown twin. Lesson recorded because the failure mode
+is invisible: a misplaced middleware produces no error, only an absence of behaviour.
+
+## AD-48 - Markdown negotiation is a middleware rewrite, not a second route
+`GET /projects` with `Accept: text/markdown` is rewritten by the middleware to the existing `/projects.md`
+twin; the same holds for `/projects/[slug]`, `/changelog` and `/roadmap`. HTML and markdown therefore
+share ONE canonical URL and there is no duplicate route to keep in sync - the agent surface and the human
+surface are the same content rendered two ways. A browser `Accept` still receives HTML. The trade-off is
+that the negotiation lives in one place (middleware) and depends on it actually running (AD-47).
+
+## AD-49 - Token estimates use 4 characters per token
+Every agent surface reports `X-Content-Token-Estimate` computed as `ceil(characters / 4)`. It exists so
+an agent can budget how much context a document will consume before fetching it; it is explicitly NOT a
+billing or model-specific prediction, and 4 chars/token is a rough English average rather than a
+measurement. Consumers should treat it as an order-of-magnitude hint, not an exact count.
+
+## AD-50 - Agent discovery documents are built from the live content layer
+`/.well-known/agent.json`, `/.well-known/api-catalog`, `/.well-known/mcp` and the sitemap surfaces are
+served as static JSON generated from the same content layer the pages use, so they cannot drift from what
+the site actually offers. They are deliberately not cached in the HTML shell. `metadataBase` now derives
+from `APP_BASE_URL` instead of a hard-coded localhost origin, so absolute URLs in metadata are correct in
+any deployment while still defaulting sensibly in zero-env mode.

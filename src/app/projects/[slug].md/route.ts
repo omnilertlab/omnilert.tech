@@ -1,4 +1,5 @@
 import { getPublicDocs, getPublicProject, getPublicReleases } from "@/lib/content/projects";
+import { estimateTokens } from "@/lib/content/agent-surfaces";
 
 export const dynamic = "force-dynamic";
 
@@ -39,11 +40,13 @@ export async function GET(_request: Request, context: RouteContext) {
     "",
     ...releases.map((release) => "- " + release.version + " (" + release.releasedAt.toISOString().slice(0, 10) + "): " + release.title),
   ];
-  return new Response(lines.join("\n"), {
+  const text = lines.join("\n");
+  return new Response(text, {
     status: 200,
     headers: {
       "Content-Type": "text/markdown; charset=utf-8",
       "X-Content-Type-Options": "nosniff",
+      "X-Content-Token-Estimate": String(estimateTokens(text)),
       "Cache-Control": "public, max-age=0, s-maxage=60",
     },
   });

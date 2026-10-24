@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Providers } from "@/components/providers";
 import { SkipLink } from "@/components/ui";
+import { getConfig } from "@/lib/config";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
     template: "%s - Independent Software Studio",
   },
   description: "Engineering resilient developer infrastructure, applied AI systems, and autonomous web products.",
-  metadataBase: new URL("http://localhost:3000"),
+  metadataBase: new URL(getConfig().raw.APP_BASE_URL),
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

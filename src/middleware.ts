@@ -15,8 +15,30 @@ import { NextResponse, type NextRequest } from 'next/server';
  */
 
 export const config = {
-  matcher: ['/admin/:path*', '/api/v1/admin/:path*'],
+  // Admin and agent-admin protection plus the public pages that have a markdown
+  // twin ([AGT-5]); everything else has no negotiation surface to serve.
+  matcher: [
+    '/admin/:path*',
+    '/api/v1/admin/:path*',
+    '/projects',
+    '/projects/:path*',
+    '/changelog',
+    '/roadmap',
+  ],
 };
+
+/**
+ * Markdown twin for a public page ([AGT-5]). Returns null when the page has no
+ * markdown route, so the caller falls through to the HTML rendering.
+ */
+function markdownTwin(pathname: string): string | null {
+  if (pathname === '/projects') return '/projects.md';
+  if (pathname === '/changelog') return '/changelog.md';
+  if (pathname === '/roadmap') return '/roadmap.md';
+  if (/^\/projects\/[^/]+$/.test(pathname)) return pathname + '.md';
+  if (/^\/projects\/[^/]+\/docs\/[^/]+$/.test(pathname)) return pathname + '.md';
+  return null;
+}
 
 const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
 
@@ -32,6 +54,19 @@ function hostOf(value: string | null): string | null {
 export function middleware(request: NextRequest): NextResponse {
   const { pathname, search } = request.nextUrl;
   const isApi = pathname.startsWith('/api/');
+
+  // Content negotiation for agents ([AGT-5]): the same URL serves HTML to a
+  // browser and markdown to a client that asks for it, so links stay canonical.
+  const wantsMarkdown = (request.headers.get('accept') ?? '').includes('text/markdown');
+  if (wantsMarkdown && (request.method === 'GET' || request.method === 'HEAD')) {
+    const twin = markdownTwin(pathname);
+    if (twin) {
+      const rewriteUrl = request.nextUrl.clone();
+      rewriteUrl.pathname = twin;
+      rewriteUrl.search = '';
+      return NextResponse.rewrite(rewriteUrl);
+    }
+  }
 
   // CSRF pre-check for cookie-authenticated state changes ([SEC-4]).
   if (!SAFE_METHODS.has(request.method) && !request.headers.get('authorization')) {
@@ -56,6 +91,10 @@ export function middleware(request: NextRequest): NextResponse {
   if (isApi) {
     return NextResponse.json({ ok: false, error: 'unauthenticated' }, { status: 401 });
   }
+
+  // Public pages run through this middleware only for markdown negotiation, so
+  // an anonymous visitor must never be redirected to the console from them.
+  if (!pathname.startsWith('/admin')) return NextResponse.next();
 
   const loginUrl = new URL('/admin/login', request.url);
   loginUrl.searchParams.set('next', pathname + search);

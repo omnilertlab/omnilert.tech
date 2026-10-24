@@ -1,4 +1,5 @@
 import { getPublicChangelog } from "@/lib/content/projects";
+import { estimateTokens } from "@/lib/content/agent-surfaces";
 
 export const dynamic = "force-dynamic";
 
@@ -17,11 +18,13 @@ async function build(): Promise<string> {
 }
 
 export async function GET() {
-  return new Response(await build(), {
+  const text = await build();
+  return new Response(text, {
     status: 200,
     headers: {
       "Content-Type": "text/markdown; charset=utf-8",
       "X-Content-Type-Options": "nosniff",
+      "X-Content-Token-Estimate": String(estimateTokens(text)),
       "Cache-Control": "public, max-age=0, s-maxage=60",
     },
   });

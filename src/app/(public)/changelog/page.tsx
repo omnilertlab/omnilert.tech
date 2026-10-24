@@ -8,6 +8,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Changelog",
   description: "Every release across the studio portfolio, newest first.",
+  alternates: { canonical: "/changelog", types: { "text/markdown": "/changelog.md" } },
 };
 
 export default async function ChangelogPage() {
