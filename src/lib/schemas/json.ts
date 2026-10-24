@@ -160,7 +160,16 @@ export const analyticsBreakdownSchema = z.record(z.string().max(80), z.number().
  * `parseJsonColumn()` in `src/lib/db/json.ts` consumes this map, so adding a
  * column means adding one entry here and nothing else.
  */
+/**
+ * Hashed recovery codes ([SEC-2]): an array of 64-character SHA-256 hex digests.
+ * The plaintext codes are never stored, so the column only ever holds hashes;
+ * a corrupt or legacy value falls back to an empty set, which forces re-enrolment
+ * rather than silently accepting an unverifiable code.
+ */
+export const recoveryCodeHashesSchema = z.array(z.string().regex(/^[0-9a-f]{64}$/)).max(32);
+
 export const JSON_COLUMN_SCHEMAS = {
+  recovery_codes_json: { schema: recoveryCodeHashesSchema, fallback: [] },
   social_links_json: { schema: socialLinksSchema, fallback: [] },
   feature_flags_json: { schema: featureFlagsSchema, fallback: {} },
   seo_defaults_json: { schema: seoDefaultsSchema, fallback: {} },

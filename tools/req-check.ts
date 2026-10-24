@@ -13,7 +13,7 @@
  *  - every PASS entry has a non-empty evidence file on disk
  *
  * Always (any status):
- *  - a declared verifier path must exist on disk (AD-31)
+ *  - a declared verifier path must exist on disk (AD-36)
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -22,6 +22,11 @@ import { parse as parseYaml } from 'yaml';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const STRICT = process.argv.includes('--strict');
+/**
+ * Optional registry override, used ONLY by the negative-control test that plants a
+ * deliberately broken registry in a temp directory. Defaults to the real file.
+ */
+const REGISTRY_PATH = process.env.REQ_REGISTRY ? path.resolve(process.env.REQ_REGISTRY) : path.join(ROOT, 'requirements.yml');
 
 const PHASES = ['P0','P1','P2','P3','P4','P5','P6','P7','P8','P9','P10','P11'];
 const STATUSES = ['TODO','PASS','FAIL','BLOCKED_OWNER'];
@@ -36,7 +41,7 @@ interface Requirement {
   last_run?: string;
 }
 
-/** True when the entry declares a verifier and that path exists on disk (AD-31). */
+/** True when the entry declares a verifier and that path exists on disk (AD-36). */
 function fileExists(requirement: Requirement): boolean {
   if (typeof requirement.verifier !== 'string' || requirement.verifier.trim().length === 0) return true;
   return fs.existsSync(path.join(ROOT, requirement.verifier));
@@ -60,7 +65,7 @@ function main(): void {
   const errors: string[] = [];
   const warnings: string[] = [];
   const briefIds = briefIdTokens();
-  const registryPath = path.join(ROOT, 'requirements.yml');
+  const registryPath = REGISTRY_PATH;
   if (!fs.existsSync(registryPath)) {
     console.error('req:check FAIL - requirements.yml is missing');
     process.exit(1);
@@ -86,14 +91,14 @@ function main(): void {
   }
   for (const id of briefIds) if (!seen.has(id)) errors.push('BRIEF.md id ' + id + ' is missing from requirements.yml');
 
-  // Unconditional verifier-existence pass (AD-31). This runs for EVERY entry that
-  // declares a verifier, whatever its status. It exists because the strict loop below
-  // reports the TODO status with a `continue` before reaching its own existence check,
-  // so a PASS entry whose verifier file had been renamed silently skipped validation
-  // when the registry was renumbered (P3: 13 PASS entries cited
-  // tests/integration/projects-crud.test.ts and tests/unit/security-primitives.test.ts,
-  // neither of which exists). A stale verifier path is a registry defect at any status.
+  // Verifier-existence pass for any entry claiming a result (AD-36). Runs in BOTH modes,
+  // outside the strict-only block, and does NOT skip on status the way the strict loop
+  // below does - that `continue` is what let a renamed verifier hide behind a PASS entry
+  // when the registry was renumbered at P3 (13 PASS rows cited paths that did not exist).
+  // TODO entries are intentionally exempt: the registry names the tests future phases will
+  // create, so only a claim of PASS/BLOCKED_OWNER is required to point at real evidence.
   for (const req of requirements) {
+    if (req.status !== 'PASS' && req.status !== 'BLOCKED_OWNER') continue;
     if (fileExists(req)) continue;
     errors.push(req.id + ': verifier ' + String(req.verifier) + ' does not exist');
   }
@@ -109,11 +114,17 @@ function main(): void {
       }
     }
   } else {
+    // Structural mode keeps its historic tolerance for BOUNDED_OWNER gaps, but a PASS with an
+    // empty evidence path or a missing/empty evidence file is an error in BOTH modes (AD-36).
+    // Before this, an empty `evidence: ""` slipped through every check and a PASS row could cite
+    // no evidence at all while `verify:fast` stayed green - exactly how SEC-3 reached PASS with a
+    // blank evidence field at the P4 gate.
     for (const req of requirements) {
-      if (req.status === 'PASS') {
-        const evidence = typeof req.evidence === 'string' ? req.evidence : '';
-        if (!evidence || !fs.existsSync(path.join(ROOT, evidence))) warnings.push(req.id + ': PASS without an existing evidence file');
-      }
+      if (req.status !== 'PASS') continue;
+      const evidence = typeof req.evidence === 'string' ? req.evidence.trim() : '';
+      if (!evidence) { errors.push(req.id + ': PASS without an evidence path'); continue; }
+      const full = path.join(ROOT, evidence);
+      if (!fs.existsSync(full) || fs.statSync(full).size === 0) errors.push(req.id + ': evidence ' + evidence + ' is missing or empty');
     }
   }
   console.log('req:check - ' + requirements.length + ' requirements (brief tokens: ' + briefIds.size + '), TODO=' + counts.TODO + ' PASS=' + counts.PASS + ' FAIL=' + counts.FAIL + ' BLOCKED_OWNER=' + counts.BLOCKED_OWNER);

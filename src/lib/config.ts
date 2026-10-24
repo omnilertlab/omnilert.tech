@@ -55,6 +55,8 @@ export const ConfigSchema = z.object({
   ALLOW_DEV_KEYS_IN_BUILD: booleanish.default('false'),
   ADMIN_EMAIL: z.string().email().default('owner@atelier-foundry.local'),
   DEV_LOGIN_ENABLED: booleanish.default('false'),
+  /** Opt-in for /api/auth/dev-login outside production (never honoured in production). */
+  ALLOW_DEV_AUTO_LOGIN: booleanish.default('false'),
   WEBHOOK_TIMESTAMP_TOLERANCE_SECONDS: z.coerce.number().int().positive().default(300),
   RATE_LIMIT_WINDOW_SECONDS: z.coerce.number().int().positive().default(60),
   RATE_LIMIT_MAX_REQUESTS: z.coerce.number().int().positive().default(120),

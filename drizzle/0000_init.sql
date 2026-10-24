@@ -270,6 +270,7 @@ CREATE TABLE IF NOT EXISTS "users" (
   "password_hash" text,
   "totp_secret_ciphertext" text,
   "totp_enabled" integer NOT NULL DEFAULT 0,
+  "recovery_codes_json" text NOT NULL DEFAULT '[]',
   "avatar_url" text,
   "last_login_at" integer,
   "disabled_at" integer,

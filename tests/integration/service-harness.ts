@@ -29,13 +29,60 @@ export interface Harness {
 /** Frozen deterministic clock start: 2026-01-15T09:00:00Z. */
 export const CLOCK_START = Date.UTC(2026, 0, 15, 9, 0, 0);
 
+/**
+ * Path of the template database, migrated once per worker process.
+ *
+ * Running the checked-in SQL (21 tables, 18 foreign keys) for every one of ~200
+ * integration tests dominated the suite and made hooks time out under load, so
+ * the migration runs once and each test clones the finished file instead.
+ */
+const TEMPLATE_ENV = 'FOUNDRY_TEST_TEMPLATE_DB';
+let templatePromise: Promise<string> | null = null;
+
+async function migrateInto(file: string, snapshot: string): Promise<void> {
+  const handle = createDb('file:' + file.split(path.sep).join('/'));
+  try {
+    await applyPragmas(handle.client);
+    await runMigrations(handle.client);
+    // VACUUM INTO writes one consistent snapshot file. Copying the .db alone would
+    // miss rows still in the sibling WAL, which is exactly how a clone ends up
+    // with "no such table: users".
+    handle.client.execute('VACUUM INTO ' + quoteSqlString(snapshot.split(path.sep).join('/')));
+  } finally {
+    handle.close();
+  }
+}
+
+function quoteSqlString(value: string): string {
+  return "'" + value.split("'").join("''") + "'";
+}
+
+/** Build (once per process) the migrated template database and return its path. */
+export async function templateDatabase(): Promise<string> {
+  if (templatePromise) return templatePromise;
+  const inherited = process.env[TEMPLATE_ENV];
+  templatePromise = (async () => {
+    if (inherited && fs.existsSync(inherited)) return inherited;
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'foundry-template-'));
+    const file = path.join(dir, 'working.db');
+    const snapshot = path.join(dir, 'template.db');
+    await migrateInto(file, snapshot);
+    process.env[TEMPLATE_ENV] = snapshot;
+    return snapshot;
+  })();
+  return templatePromise;
+}
+
 /** Creates an isolated, migrated database and a service context over it. */
 export async function createHarness(options: { actorLabel?: string } = {}): Promise<Harness> {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'foundry-services-'));
   const url = 'file:' + path.join(dir, 'foundry.db').split(path.sep).join('/');
+  // Clone the migrated template instead of re-running the migrations: identical
+  // schema, a fraction of the cost, so hooks stay far inside their budget.
+  const template = await templateDatabase();
+  fs.copyFileSync(template, path.join(dir, 'foundry.db'));
   const handle = createDb(url);
   await applyPragmas(handle.client);
-  await runMigrations(handle.client);
   let now = CLOCK_START;
   const invalidated: string[] = [];
   const context = createServiceContext(handle.db, {

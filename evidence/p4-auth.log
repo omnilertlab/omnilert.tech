@@ -1,0 +1,97 @@
+=== evidence: p4-auth 2026-10-24T16:15:11.930Z ===
+scope: SEC-2 SEC-3 SEC-4 SEC-7 SEC-10 ADM-18 (auth core + RBAC + proposals + CSRF)
+
+--- npx tsc --noEmit ---
+
+tsc --noEmit exit=0
+
+--- vitest: auth unit + rbac + csrf ---
+
+ RUN  v3.2.7 P:/Old Projects/omnilertlab
+
+ ✓ tests/integration/rbac-and-scopes.test.ts > SEC-2: session lifecycle > issues an opaque token and stores only its HMAC 726ms
+ ✓ tests/integration/rbac-and-scopes.test.ts > SEC-2: session lifecycle > sets HttpOnly + SameSite=Lax cookies, Secure only on https 477ms
+ ✓ tests/integration/rbac-and-scopes.test.ts > SEC-2: session lifecycle > resolves a valid token to an identity and rejects garbage 732ms
+ ✓ tests/integration/rbac-and-scopes.test.ts > SEC-2: session lifecycle > refuses an expired session and one belonging to a disabled user 669ms
+ ✓ tests/integration/rbac-and-scopes.test.ts > SEC-2: session lifecycle > rotates on demand and invalidates the presented token 671ms
+ ✓ tests/integration/rbac-and-scopes.test.ts > SEC-2: session lifecycle > revokes one session, then all sessions for a user 841ms
+ ✓ tests/integration/rbac-and-scopes.test.ts > SEC-2: session lifecycle > purges dead session rows without touching live ones 672ms
+ ✓ tests/integration/rbac-and-scopes.test.ts > SEC-2: password login > accepts the right password and refuses the wrong one 1025ms
+ ✓ tests/integration/rbac-and-scopes.test.ts > SEC-2: password login > answers identically for an unknown account (no enumeration) 760ms
+ ✓ tests/integration/rbac-and-scopes.test.ts > SEC-2: password login > reports totp_required when the second factor is enrolled 871ms
+ ✓ tests/integration/rbac-and-scopes.test.ts > SEC-2: password login > refuses a disabled account and stamps lastLoginAt on success 928ms
+ ✓ tests/integration/rbac-and-scopes.test.ts > SEC-2: password login > never stores the plaintext password 860ms
+ ✓ tests/integration/rbac-and-scopes.test.ts > SEC-7/SEC-2: TOTP secrets are encrypted at rest > stores an AES-256-GCM envelope, never the base32 secret 469ms
+ ✓ tests/integration/rbac-and-scopes.test.ts > SEC-7/SEC-2: TOTP secrets are encrypted at rest > fails to decrypt under the wrong master key (tamper evidence) 445ms
+ ✓ tests/integration/rbac-and-scopes.test.ts > SEC-7/SEC-2: TOTP secrets are encrypted at rest > keeps TOTP disabled until the first code is confirmed 449ms
+ ✓ tests/integration/rbac-and-scopes.test.ts > SEC-7/SEC-2: TOTP secrets are encrypted at rest > issues eight recovery codes, each usable exactly once 848ms
+ ✓ tests/integration/rbac-and-scopes.test.ts > SEC-7/SEC-2: TOTP secrets are encrypted at rest > accepts a live TOTP code and rejects a stale one 468ms
+ ✓ tests/integration/rbac-and-scopes.test.ts > ADM-18: the RBAC matrix over five roles > has exactly the five roles the brief names 437ms
+ ✓ tests/integration/rbac-and-scopes.test.ts > ADM-18: the RBAC matrix over five roles > grants owner everything and viewer only reads 661ms
+ ✓ tests/integration/rbac-and-scopes.test.ts > ADM-18: the RBAC matrix over five roles > lets editor write and publish content but not settings, tokens or users 523ms
+ ✓ tests/integration/rbac-and-scopes.test.ts > ADM-18: the RBAC matrix over five roles > gives contributor reads plus proposal submission and no direct writes 437ms
+ ✓ tests/integration/rbac-and-scopes.test.ts > ADM-18: the RBAC matrix over five roles > reserves settings/user management for owner and admin only 444ms
+ ✓ tests/integration/rbac-and-scopes.test.ts > ADM-18: the RBAC matrix over five roles > models the ordered ladder for requireRole style checks 522ms
+ ✓ tests/integration/rbac-and-scopes.test.ts > ADM-18: the RBAC matrix over five roles > routes contributor and viewer mutations to review, others direct 487ms
+ ✓ tests/integration/rbac-and-scopes.test.ts > ADM-18: the RBAC matrix over five roles > exposes a stable capability list per role for the admin UI 452ms
+ ✓ tests/integration/rbac-and-scopes.test.ts > SEC-10/ADM-18: API tokens and scopes > stores only a hash and a readable prefix 1247ms
+ ✓ tests/integration/rbac-and-scopes.test.ts > SEC-10/ADM-18: API tokens and scopes > requires review unless the token carries auto_apply 757ms
+ ✓ tests/integration/rbac-and-scopes.test.ts > SEC-10/ADM-18: API tokens and scopes > enforces scopes with wildcard support 455ms
+ ✓ tests/integration/rbac-and-scopes.test.ts > SEC-10/ADM-18: API tokens and scopes > refuses a revoked or expired token 833ms
+ ✓ tests/integration/rbac-and-scopes.test.ts > SEC-10/ADM-18: API tokens and scopes > rejects a token that is not in the fnd_ namespace 442ms
+ ✓ tests/integration/rbac-and-scopes.test.ts > ADM-18: the proposals queue > queues a contributor mutation instead of applying it 481ms
+ ✓ tests/integration/rbac-and-scopes.test.ts > ADM-18: the proposals queue > applies an editor mutation directly with no proposal 670ms
+ ✓ tests/integration/rbac-and-scopes.test.ts > ADM-18: the proposals queue > forces even an owner token through review without auto_apply 494ms
+ ✓ tests/integration/rbac-and-scopes.test.ts > ADM-18: the proposals queue > approves a proposal by applying it through the service verb 496ms
+ ✓ tests/integration/rbac-and-scopes.test.ts > ADM-18: the proposals queue > rejects a proposal without applying it, and refuses a second review 669ms
+ ✓ tests/integration/rbac-and-scopes.test.ts > ADM-18: the proposals queue > refuses review from a role without proposal.review 501ms
+ ✓ tests/integration/rbac-and-scopes.test.ts > ADM-18: the proposals queue > leaves the proposal pending when the approved apply throws 492ms
+ ✓ tests/integration/csrf-protection.test.ts > SEC-4: CSRF reject matrix on the real login handler > rejects a cross-origin POST 1034ms
+ ✓ tests/integration/csrf-protection.test.ts > SEC-4: CSRF reject matrix on the real login handler > rejects a missing X-Requested-With header 507ms
+ ✓ tests/integration/csrf-protection.test.ts > SEC-4: CSRF reject matrix on the real login handler > rejects a request with no Origin and no Referer 558ms
+ ✓ tests/integration/csrf-protection.test.ts > SEC-4: CSRF reject matrix on the real login handler > accepts a same-origin scripted POST past the CSRF gate 838ms
+ ✓ tests/integration/csrf-protection.test.ts > SEC-4: CSRF reject matrix on the real login handler > rejects malformed JSON with 400, after the CSRF gate 461ms
+ ✓ tests/integration/csrf-protection.test.ts > SEC-4: CSRF reject matrix on the real login handler > guards the TOTP, magic-link and dev-login handlers with the same policy 780ms
+ ✓ tests/integration/csrf-protection.test.ts > SEC-2: login handler issues HttpOnly SameSite=Lax cookies > sets foundry_session (HttpOnly) and foundry_csrf (script readable) on success 1104ms
+ ✓ tests/integration/csrf-protection.test.ts > SEC-2: login handler issues HttpOnly SameSite=Lax cookies > does not issue a session cookie when TOTP is still required 1753ms
+ ✓ tests/integration/csrf-protection.test.ts > SEC-2: login handler issues HttpOnly SameSite=Lax cookies > answers 401 identically for an unknown account and a wrong password 1013ms
+ ✓ tests/integration/csrf-protection.test.ts > SEC-2: login handler issues HttpOnly SameSite=Lax cookies > rate limits after five failed attempts for one identifier 515ms
+ ✓ tests/integration/csrf-protection.test.ts > SEC-2: logout revokes the session and clears cookies > revokes the row, clears both cookies, and refuses a CSRF-less call 593ms
+ ✓ tests/integration/csrf-protection.test.ts > SEC-2: logout revokes the session and clears cookies > rejects a logout that omits the double-submit token 673ms
+ ✓ tests/integration/csrf-protection.test.ts > SEC-2: session handler > returns the identity and CSRF token, and 401s without a cookie 562ms
+ ✓ tests/integration/csrf-protection.test.ts > SEC-2/CFG-7: dev quick-login is impossible in production > is disabled in production regardless of the flag 512ms
+ ✓ tests/integration/csrf-protection.test.ts > SEC-2/CFG-7: dev quick-login is impossible in production > requires an explicit opt-in outside production 452ms
+ ✓ tests/integration/csrf-protection.test.ts > SEC-2/CFG-7: dev quick-login is impossible in production > refuses the handler with 403 when the config forbids it 476ms
+ ✓ tests/integration/csrf-protection.test.ts > SEC-2/SEC-3: magic-link single use > always answers 202, with no account enumeration 689ms
+ ✓ tests/integration/csrf-protection.test.ts > SEC-2/SEC-3: magic-link single use > consumes the token once and 401s the replay 543ms
+ ✓ tests/integration/csrf-protection.test.ts > SEC-2/SEC-3: magic-link single use > rejects an unknown or malformed token 522ms
+ ✓ tests/unit/auth-crypto.test.ts > SEC-2: RFC 6238 TOTP > matches every published SHA-1 test vector 1ms
+ ✓ tests/unit/auth-crypto.test.ts > SEC-2: RFC 6238 TOTP > produces 6-digit codes for the same counters 1ms
+ ✓ tests/unit/auth-crypto.test.ts > SEC-2: RFC 6238 TOTP > accepts the current step and the +/-1 step drift window only 2ms
+ ✓ tests/unit/auth-crypto.test.ts > SEC-2: RFC 6238 TOTP > rejects malformed codes and reports the matched step for replay tracking 1ms
+ ✓ tests/unit/auth-crypto.test.ts > SEC-2: RFC 6238 TOTP > round-trips base32 and rejects invalid characters 1ms
+ ✓ tests/unit/auth-crypto.test.ts > SEC-2: RFC 6238 TOTP > builds an otpauth URI an authenticator app can parse 1ms
+ ✓ tests/unit/auth-crypto.test.ts > SEC-2: PBKDF2-HMAC-SHA512 known answers > derives the published PBKDF2-HMAC-SHA512 vector (1 iteration, ASCII password) 1ms
+ ✓ tests/unit/auth-crypto.test.ts > SEC-2: PBKDF2-HMAC-SHA512 known answers > uses 210,000 iterations and a 16-byte salt in the stored format 217ms
+ ✓ tests/unit/auth-crypto.test.ts > SEC-2: PBKDF2-HMAC-SHA512 known answers > verifies the right password, rejects the wrong one, and salts differ 969ms
+ ✓ tests/unit/auth-crypto.test.ts > SEC-2: PBKDF2-HMAC-SHA512 known answers > flags a stored hash under the current cost for rehashing 223ms
+ ✓ tests/unit/auth-crypto.test.ts > SEC-2: PBKDF2-HMAC-SHA512 known answers > rejects a salt of the wrong width 2ms
+ ✓ tests/unit/auth-crypto.test.ts > SEC-2: single-use recovery codes > issues eight unique codes and stores only hashes 2ms
+ ✓ tests/unit/auth-crypto.test.ts > SEC-2: single-use recovery codes > burns a code on redemption so it cannot be reused 1ms
+ ✓ tests/unit/auth-crypto.test.ts > SEC-2: single-use recovery codes > accepts lowercase input but not a different code 0ms
+ ✓ tests/unit/auth-crypto.test.ts > SEC-2: single-use recovery codes > tolerates a corrupt stored blob 0ms
+ ✓ tests/unit/auth-crypto.test.ts > SEC-4: CSRF decision table > exempts safe methods 0ms
+ ✓ tests/unit/auth-crypto.test.ts > SEC-4: CSRF decision table > accepts a same-origin request with the required header 0ms
+ ✓ tests/unit/auth-crypto.test.ts > SEC-4: CSRF decision table > falls back to the Referer when Origin is absent 0ms
+ ✓ tests/unit/auth-crypto.test.ts > SEC-4: CSRF decision table > rejects a cross-origin request, a missing origin and a missing header 0ms
+ ✓ tests/unit/auth-crypto.test.ts > SEC-4: CSRF decision table > enforces the double-submit token when the session carries one 0ms
+ ✓ tests/unit/auth-crypto.test.ts > SEC-4: CSRF decision table > exempts bearer-token requests from the cookie CSRF policy 0ms
+ ✓ tests/unit/auth-crypto.test.ts > SEC-4: CSRF decision table > compares CSRF tokens in constant time and rejects empties 0ms
+
+ Test Files  3 passed (3)
+      Tests  78 passed (78)
+   Start at  19:45:22
+   Duration  43.04s (transform 1.11s, setup 0ms, collect 2.90s, tests 38.44s, environment 0ms, prepare 988ms)
+
+
+vitest exit=0

@@ -1,0 +1,155 @@
+$ tsx tools/verify-fast.ts
+
+> typecheck
+$ tsc --noEmit
+
+> lint
+
+P:\Old Projects\omnilertlab\src\lib\security\rate-limit.ts
+  50:11  warning  'expiresAt' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+P:\Old Projects\omnilertlab\src\lib\security\sanitize-md.ts
+  99:118  warning  'suffix' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+
+✖ 2 problems (0 errors, 2 warnings)
+
+$ eslint .
+
+> test
+
+ RUN  v3.2.7 P:/Old Projects/omnilertlab
+      Coverage enabled with v8
+
+ ✓ tests/unit/db6-math.test.ts (17 tests) 2199ms
+   ✓ DB-6.1: project health score > property: the score is always an integer in [0, 100] and deterministic  415ms
+   ✓ DB-6.5: portfolio aggregates > property: totals never decrease when a project is added  886ms
+ ✓ tests/unit/kv.test.ts (19 tests) 2357ms
+   ✓ MemoryKV > property: set/get round-trips JSON-serialisable values  838ms
+   ✓ FileKV > property: file driver round-trips values  1281ms
+ ✓ tests/unit/math.test.ts (21 tests) 3002ms
+   ✓ math: scalar helpers > movingAverage output length matches input and values stay inside the window range  780ms
+ ✓ tests/unit/security.test.ts (46 tests) 1284ms
+   ✓ SEC-7 / SEC-10: AES-256-GCM envelope encryption > round-trips arbitrary unicode plaintext  500ms
+   ✓ SEC-8: SSRF guard > property: anything private is rejected and anything accepted is http(s)  409ms
+ ✓ tests/unit/rate-limit-webhook.test.ts (11 tests) 712ms
+ ✓ tests/unit/blob.test.ts (12 tests) 793ms
+   ✓ fallback logo ([BRAND-2]) > initials/hash helpers behave for edge inputs  330ms
+ ✓ tests/unit/tooling.test.ts (3 tests) 26ms
+ ✓ tests/unit/sanitize.test.ts (27 tests) 676ms
+   ✓ SEC-5: SVG sanitizer > property: script-ish payloads are never accepted  343ms
+ ✓ tests/unit/config-modes.test.ts (21 tests) 605ms
+   ✓ CFG-3: independent subsystem mode resolution > property: modes are always independent and total  507ms
+ ✓ tests/integration/services-cache.test.ts (13 tests) 31ms
+ ✓ tests/unit/design-lint.test.ts (9 tests) 18ms
+ ✓ tests/unit/rel1-inverse-kinds.test.ts (8 tests) 13ms
+ ✓ tests/integration/services-documents.test.ts (15 tests) 17482ms
+   ✓ PRJ-7: document CRUD > creates a doc and derives its token estimate from the body  1607ms
+   ✓ PRJ-7: document CRUD > rejects a duplicate slug inside the same project but allows it elsewhere  1309ms
+   ✓ PRJ-7: document CRUD > rejects a doc for an unknown project  1522ms
+   ✓ PRJ-7: document CRUD > updates a doc and recomputes the token estimate  1165ms
+   ✓ PRJ-7: document CRUD > rejects an update that collides with a sibling slug  1113ms
+   ✓ PRJ-7: document CRUD > rejects an empty update payload  1118ms
+   ✓ PRJ-7: document CRUD > deletes a doc and audits it  1194ms
+   ✓ PRJ-7: document CRUD > refuses to delete an unknown doc  1047ms
+   ✓ PRJ-7: publishing and ordering > toggles publish state and counts published docs for health  1303ms
+   ✓ PRJ-7: publishing and ordering > lists only published docs when asked  877ms
+   ✓ PRJ-7: publishing and ordering > reorders docs and returns the doc tree in sort order  1024ms
+   ✓ PRJ-7: publishing and ordering > aggregates totals, published counts and token sums  1165ms
+   ✓ PRJ-7: publishing and ordering > reads a single doc by slug and by id  963ms
+   ✓ PRJ-7: publishing and ordering > invalidates the docs tag on every write  1144ms
+   ✓ PRJ-7: publishing and ordering > keeps the body and token estimate consistent across a rename  925ms
+ ✓ tests/integration/db-schema.test.ts (24 tests) 18226ms
+   ✓ DB-1: schema and migrations > applies migrations once and records them in __migrations  1418ms
+   ✓ DB-1: schema and migrations > enables foreign keys and WAL via the documented pragmas  1102ms
+   ✓ DB-2: idempotent seed > seeds the documented portfolio then reports a no-op re-run  1261ms
+   ✓ DB-2: idempotent seed > bootstraps migrations and seed on first read, then stays a no-op  1134ms
+   ✓ DB-2: idempotent seed > stores exactly one site settings row with the seeded domain  1227ms
+   ✓ DB-2: idempotent seed > keeps private and unlisted seeds out of the public set  1222ms
+   ✓ DB-2: idempotent seed > spreads seed content across the projects so pages can render  1032ms
+   ✓ DB-3/DB-4: rows and JSON payloads survive a round trip > round-trips every *_json column through JSON.parse  1199ms
+   ✓ DB-3/DB-4: rows and JSON payloads survive a round trip > tolerates corrupt JSON without throwing  1050ms
+   ✓ DB-3/DB-4: rows and JSON payloads survive a round trip > scripts the relationships consistently  1191ms
+   ✓ DB-5: cascade deletes and transactions > deletes child rows when a project is removed  1023ms
+   ✓ DB-5: cascade deletes and transactions > nulls the division reference instead of deleting the project  1131ms
+   ✓ DB-5: cascade deletes and transactions > rolls a transaction back when the callback throws  1075ms
+   ✓ DB-5: cascade deletes and transactions > keeps media assets when their project is deleted  1098ms
+   ✓ DB-3: strict JSON column validation > parses whole rows without mutating non-JSON fields  1037ms
+   ✓ DB-3: strict JSON column validation > degrades a corrupted row to defaults instead of throwing  974ms
+ ✓ tests/integration/services-releases-roadmap.test.ts (24 tests) 25579ms
+   ✓ PRJ-8: release CRUD > creates a release with categorised bullets and derives the body  1546ms
+   ✓ PRJ-8: release CRUD > rejects an invalid semantic version  1300ms
+   ✓ PRJ-8: release CRUD > rejects a duplicate version in the same project  1639ms
+   ✓ PRJ-8: release CRUD > updates categories without dropping untouched ones  1317ms
+   ✓ PRJ-8: release CRUD > publishes and lists releases newest first  1345ms
+   ✓ PRJ-8: release CRUD > refuses to delete a published release  934ms
+   ✓ PRJ-8: release CRUD > keeps the stored release date when an update omits it  1165ms
+   ✓ PRJ-8: release CRUD > compares and parses semantic versions  881ms
+   ✓ PRJ-9: roadmap milestones > creates a milestone with a quarter label and priority  1464ms
+   ✓ PRJ-9: roadmap milestones > stamps shippedAt exactly once when a milestone ships  1028ms
+   ✓ PRJ-9: roadmap milestones > rejects a malformed quarter label  825ms
+   ✓ PRJ-9: roadmap milestones > toggles the public flag and filters the public timeline  1252ms
+   ✓ PRJ-9: roadmap milestones > groups milestones by quarter  1196ms
+   ✓ PRJ-9: roadmap milestones > deletes a milestone and audits it  1168ms
+   ✓ PRJ-9: roadmap milestones > converts a roadmap item into a release draft in one transaction  1094ms
+   ✓ PRJ-9: roadmap milestones > rejects a conversion that would duplicate a version  1344ms
+   ✓ PRJ-9: roadmap milestones > rolls the conversion back completely when it fails  762ms
+   ✓ PRJ-15: site settings and feature-flag tiers > reads the seeded settings row  747ms
+   ✓ PRJ-15: site settings and feature-flag tiers > updates settings with validation and audits the change  785ms
+   ✓ PRJ-15: site settings and feature-flag tiers > rejects an invalid accent colour and an invalid domain  633ms
+   ✓ PRJ-15: site settings and feature-flag tiers > defaults Tier B flags off and Tier A flags on  887ms
+   ✓ PRJ-15: site settings and feature-flag tiers > persists an explicit flag change  829ms
+   ✓ PRJ-15: site settings and feature-flag tiers > survives corrupt feature-flag JSON by falling back to tier defaults  582ms
+   ✓ PRJ-15: site settings and feature-flag tiers > leaves unrelated milestone rows untouched when one is updated  849ms
+ ✓ tests/integration/services-projects.test.ts (30 tests) 28817ms
+   ✓ PRJ-1: project creation > creates a project with defaults and appends the first revision  1570ms
+   ✓ PRJ-1: project creation > rejects an invalid slug with a typed validation error  1147ms
+   ✓ PRJ-1: project creation > rejects a duplicate slug with a conflict  1239ms
+   ✓ PRJ-1: project creation > assigns increasing sort order and audits the creation  1130ms
+   ✓ PRJ-1: project creation > rolls the whole creation back when the audit/revision step fails  920ms
+   ✓ PRJ-2: read, update, clone, delete and restore > reads by id and resolves slugs through redirects  1231ms
+   ✓ PRJ-2: read, update, clone, delete and restore > hides soft-deleted projects from the default read paths  834ms
+   ✓ PRJ-2: read, update, clone, delete and restore > refuses to update a soft-deleted project until it is restored  1183ms
+   ✓ PRJ-2: read, update, clone, delete and restore > records a before/after diff on update  883ms
+   ✓ PRJ-2: read, update, clone, delete and restore > deep-clones docs and roadmap but not published state  1510ms
+   ✓ PRJ-2: read, update, clone, delete and restore > purges a soft-deleted project and cascades to children  1122ms
+   ✓ PRJ-2: read, update, clone, delete and restore > reorders projects in one transaction  999ms
+   ✓ PRJ-3/PRJ-4: status, visibility and featured transitions > allows a legal transition and rejects an illegal one  1102ms
+   ✓ PRJ-3/PRJ-4: status, visibility and featured transitions > requires a password hash before switching to password_protected  1098ms
+   ✓ PRJ-3/PRJ-4: status, visibility and featured transitions > keeps private and unlisted projects out of the public listing  1131ms
+   ✓ PRJ-3/PRJ-4: status, visibility and featured transitions > toggles featured and reflects it in the featured filter  1044ms
+   ✓ PRJ-3/PRJ-4: status, visibility and featured transitions > archives and unarchives inside the legal transition table  1205ms
+   ✓ PRJ-5: revision history is append-only > snapshots every mutation and keeps history immutable  634ms
+   ✓ PRJ-5: revision history is append-only > restores an old revision as a NEW revision without rewriting history  915ms
+   ✓ PRJ-5: revision history is append-only > diffs snapshots field by field  461ms
+   ✓ PRJ-6: publishing is atomic and creates slug redirects > publishes in one transaction with revision, audit and redirect  866ms
+   ✓ PRJ-6: publishing is atomic and creates slug redirects > refuses to publish a private project or a soft-deleted one  839ms
+   ✓ PRJ-6: publishing is atomic and creates slug redirects > rolls back the whole publish when a step fails  618ms
+   ✓ PRJ-6: publishing is atomic and creates slug redirects > unpublishes back to draft  850ms
+   ✓ PRJ-6: publishing is atomic and creates slug redirects > records a redirect when the slug changes through changeSlug  556ms
+   ✓ PRJ-6: scheduled publishing worker > publishes only projects whose schedule is due and public  861ms
+   ✓ PRJ-6: scheduled publishing worker > is idempotent: a second sweep publishes nothing  1134ms
+   ✓ PRJ-6: scheduled publishing worker > rejects a non-finite schedule value  517ms
+   ✓ DB-5: every mutation is audited in the same transaction > writes one audit row per mutation of a project  477ms
+   ✓ DB-5: every mutation is audited in the same transaction > does not leave an audit row behind when the transaction rolls back  734ms
+$ vitest run --coverage
+stderr | tests/unit/kv.test.ts > createKv resolution ([CFG-3.2]) > falls back to memory when the data directory is not writable
+[kv] data directory is not writable, falling back to the memory driver
+
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: Channel closed
+ ❯ target.send node:internal/child_process:823:16
+ ❯ ProcessWorker.send ../../Old%20Projects/omnilertlab/node_modules/.pnpm/tinypool@1.1.1/node_modules/tinypool/dist/index.js:140:41
+ ❯ MessagePort.<anonymous> ../../Old%20Projects/omnilertlab/node_modules/.pnpm/tinypool@1.1.1/node_modules/tinypool/dist/index.js:149:62
+ ❯ [nodejs.internal.kHybridDispatch] node:internal/event_target:869:20
+ ❯ MessagePort.<anonymous> node:internal/per_context/messageport:23:28
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'ERR_IPC_CHANNEL_CLOSED' }
+
+
+
+[ELIFECYCLE] Test failed. See above for more details.
+
+verify:fast FAIL - test (log: evidence/verify-fast.log)
+[ELIFECYCLE] Command failed with exit code 1.

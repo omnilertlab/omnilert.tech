@@ -34,7 +34,7 @@ export const RELATIONSHIP_KINDS = ['powers', 'depends_on', 'companion_to', 'succ
 export type RelationshipKind = (typeof RELATIONSHIP_KINDS)[number];
 
 /** Actor roles ([SEC-2]). */
-export const USER_ROLES = ['owner', 'admin', 'contributor', 'viewer'] as const;
+export const USER_ROLES = ['owner', 'admin', 'editor', 'contributor', 'viewer'] as const;
 export type UserRole = (typeof USER_ROLES)[number];
 
 export const siteSettings = sqliteTable('site_settings', {
@@ -281,6 +281,8 @@ export const users = sqliteTable('users', {
   passwordHash: text('password_hash'),
   totpSecretCiphertext: text('totp_secret_ciphertext'),
   totpEnabled: integer('totp_enabled', { mode: 'boolean' }).notNull().default(false),
+  /** JSON array of SHA-256 recovery-code hashes; plaintext is never stored ([SEC-2]). */
+  recoveryCodesJson: text('recovery_codes_json').notNull().default('[]'),
   avatarUrl: text('avatar_url'),
   lastLoginAt: integer('last_login_at'),
   disabledAt: integer('disabled_at'),

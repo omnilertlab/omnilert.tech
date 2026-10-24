@@ -46,6 +46,7 @@ export const ENV_SPECS = {
   ALLOW_DEV_KEYS_IN_BUILD: { format: 'true or false', zeroEnvDefault: 'false', liveTrigger: 'allows dev keys in production builds (CI only)' },
   ADMIN_EMAIL: { format: 'email address', zeroEnvDefault: 'owner@atelier-foundry.local', liveTrigger: 'receives owner notifications' },
   DEV_LOGIN_ENABLED: { format: 'true or false', zeroEnvDefault: 'false', liveTrigger: 'enables /api/auth/dev-login outside production' },
+  ALLOW_DEV_AUTO_LOGIN: { format: 'true or false', zeroEnvDefault: 'false', liveTrigger: 'enables /api/auth/dev-login outside production (never inside production)' },
   WEBHOOK_TIMESTAMP_TOLERANCE_SECONDS: { format: 'positive integer (seconds)', zeroEnvDefault: '300', liveTrigger: 'webhook replay window' },
   RATE_LIMIT_WINDOW_SECONDS: { format: 'positive integer (seconds)', zeroEnvDefault: '60', liveTrigger: 'rate limit window for admin/API surfaces' },
   RATE_LIMIT_MAX_REQUESTS: { format: 'positive integer', zeroEnvDefault: '120', liveTrigger: 'requests allowed per window' },

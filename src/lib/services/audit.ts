@@ -40,6 +40,9 @@ export type AuditAction =
   | 'roadmap.delete'
   | 'roadmap.convert'
   | 'settings.update'
+  | 'proposal.submit'
+  | 'proposal.approve'
+  | 'proposal.reject'
   | 'publishing.scheduled';
 
 export interface AuditInput {

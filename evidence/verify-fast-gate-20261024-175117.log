@@ -1,0 +1,267 @@
+$ tsx tools/verify-fast.ts
+
+> typecheck
+$ tsc --noEmit
+
+> lint
+
+P:\Old Projects\omnilertlab\src\lib\security\rate-limit.ts
+  50:11  warning  'expiresAt' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+P:\Old Projects\omnilertlab\src\lib\security\sanitize-md.ts
+  99:118  warning  'suffix' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+
+✖ 2 problems (0 errors, 2 warnings)
+
+$ eslint .
+
+> test
+
+ RUN  v3.2.7 P:/Old Projects/omnilertlab
+      Coverage enabled with v8
+
+ ✓ tests/unit/db6-math.test.ts (17 tests) 2289ms
+   ✓ DB-6.1: project health score > property: the score is always an integer in [0, 100] and deterministic  418ms
+   ✓ DB-6.3: percentile rank > property: bounded, monotone and rounded to one decimal  316ms
+   ✓ DB-6.5: portfolio aggregates > property: totals never decrease when a project is added  984ms
+ ✓ tests/unit/math.test.ts (21 tests) 3050ms
+   ✓ math: scalar helpers > movingAverage output length matches input and values stay inside the window range  808ms
+ ✓ tests/unit/kv.test.ts (19 tests) 2656ms
+   ✓ MemoryKV > property: set/get round-trips JSON-serialisable values  780ms
+   ✓ FileKV > property: file driver round-trips values  1683ms
+ ✓ tests/unit/security.test.ts (46 tests) 1303ms
+   ✓ SEC-7 / SEC-10: AES-256-GCM envelope encryption > round-trips arbitrary unicode plaintext  539ms
+   ✓ SEC-8: SSRF guard > property: anything private is rejected and anything accepted is http(s)  422ms
+ ✓ tests/unit/rate-limit-webhook.test.ts (11 tests) 844ms
+   ✓ webhook signatures ([WHK-*], [SEC-10]) > property: only the exact payload/secret pair verifies  340ms
+ ✓ tests/unit/blob.test.ts (12 tests) 968ms
+   ✓ fallback logo ([BRAND-2]) > initials/hash helpers behave for edge inputs  433ms
+ ✓ tests/unit/tooling.test.ts (3 tests) 23ms
+ ✓ tests/unit/sanitize.test.ts (27 tests) 541ms
+ ✓ tests/unit/config-modes.test.ts (21 tests) 476ms
+   ✓ CFG-3: independent subsystem mode resolution > property: modes are always independent and total  404ms
+ ✓ tests/integration/services-cache.test.ts (13 tests) 21ms
+ ✓ tests/unit/design-lint.test.ts (9 tests) 20ms
+ ✓ tests/unit/rel1-inverse-kinds.test.ts (8 tests) 13ms
+ ✓ tests/integration/services-documents.test.ts (15 tests) 17062ms
+   ✓ PRJ-7: document CRUD > creates a doc and derives its token estimate from the body  1536ms
+   ✓ PRJ-7: document CRUD > rejects a duplicate slug inside the same project but allows it elsewhere  1253ms
+   ✓ PRJ-7: document CRUD > rejects a doc for an unknown project  955ms
+   ✓ PRJ-7: document CRUD > updates a doc and recomputes the token estimate  1236ms
+   ✓ PRJ-7: document CRUD > rejects an update that collides with a sibling slug  1350ms
+   ✓ PRJ-7: document CRUD > rejects an empty update payload  1216ms
+   ✓ PRJ-7: document CRUD > deletes a doc and audits it  1092ms
+   ✓ PRJ-7: document CRUD > refuses to delete an unknown doc  1058ms
+   ✓ PRJ-7: publishing and ordering > toggles publish state and counts published docs for health  1010ms
+   ✓ PRJ-7: publishing and ordering > lists only published docs when asked  1093ms
+   ✓ PRJ-7: publishing and ordering > reorders docs and returns the doc tree in sort order  1153ms
+   ✓ PRJ-7: publishing and ordering > aggregates totals, published counts and token sums  1077ms
+   ✓ PRJ-7: publishing and ordering > reads a single doc by slug and by id  1059ms
+   ✓ PRJ-7: publishing and ordering > invalidates the docs tag on every write  969ms
+   ✓ PRJ-7: publishing and ordering > keeps the body and token estimate consistent across a rename  996ms
+ ✓ tests/integration/db-schema.test.ts (24 tests) 18081ms
+   ✓ DB-1: schema and migrations > applies migrations once and records them in __migrations  1266ms
+   ✓ DB-1: schema and migrations > enables foreign keys and WAL via the documented pragmas  1197ms
+   ✓ DB-2: idempotent seed > seeds the documented portfolio then reports a no-op re-run  1211ms
+   ✓ DB-2: idempotent seed > bootstraps migrations and seed on first read, then stays a no-op  1302ms
+   ✓ DB-2: idempotent seed > stores exactly one site settings row with the seeded domain  1306ms
+   ✓ DB-2: idempotent seed > keeps private and unlisted seeds out of the public set  1216ms
+   ✓ DB-2: idempotent seed > spreads seed content across the projects so pages can render  1107ms
+   ✓ DB-3/DB-4: rows and JSON payloads survive a round trip > round-trips every *_json column through JSON.parse  1104ms
+   ✓ DB-3/DB-4: rows and JSON payloads survive a round trip > tolerates corrupt JSON without throwing  1061ms
+   ✓ DB-3/DB-4: rows and JSON payloads survive a round trip > scripts the relationships consistently  1137ms
+   ✓ DB-5: cascade deletes and transactions > deletes child rows when a project is removed  1092ms
+   ✓ DB-5: cascade deletes and transactions > nulls the division reference instead of deleting the project  1213ms
+   ✓ DB-5: cascade deletes and transactions > rolls a transaction back when the callback throws  1047ms
+   ✓ DB-5: cascade deletes and transactions > keeps media assets when their project is deleted  843ms
+   ✓ DB-3: strict JSON column validation > parses whole rows without mutating non-JSON fields  932ms
+   ✓ DB-3: strict JSON column validation > degrades a corrupted row to defaults instead of throwing  1001ms
+ ✓ tests/integration/services-releases-roadmap.test.ts (24 tests) 24610ms
+   ✓ PRJ-8: release CRUD > creates a release with categorised bullets and derives the body  1173ms
+   ✓ PRJ-8: release CRUD > rejects an invalid semantic version  1430ms
+   ✓ PRJ-8: release CRUD > rejects a duplicate version in the same project  1153ms
+   ✓ PRJ-8: release CRUD > updates categories without dropping untouched ones  1348ms
+   ✓ PRJ-8: release CRUD > publishes and lists releases newest first  1289ms
+   ✓ PRJ-8: release CRUD > refuses to delete a published release  1278ms
+   ✓ PRJ-8: release CRUD > keeps the stored release date when an update omits it  1107ms
+   ✓ PRJ-8: release CRUD > compares and parses semantic versions  1090ms
+   ✓ PRJ-9: roadmap milestones > creates a milestone with a quarter label and priority  1091ms
+   ✓ PRJ-9: roadmap milestones > stamps shippedAt exactly once when a milestone ships  1294ms
+   ✓ PRJ-9: roadmap milestones > rejects a malformed quarter label  983ms
+   ✓ PRJ-9: roadmap milestones > toggles the public flag and filters the public timeline  1526ms
+   ✓ PRJ-9: roadmap milestones > groups milestones by quarter  1065ms
+   ✓ PRJ-9: roadmap milestones > deletes a milestone and audits it  1044ms
+   ✓ PRJ-9: roadmap milestones > converts a roadmap item into a release draft in one transaction  1046ms
+   ✓ PRJ-9: roadmap milestones > rejects a conversion that would duplicate a version  1152ms
+   ✓ PRJ-9: roadmap milestones > rolls the conversion back completely when it fails  544ms
+   ✓ PRJ-15: site settings and feature-flag tiers > reads the seeded settings row  874ms
+   ✓ PRJ-15: site settings and feature-flag tiers > updates settings with validation and audits the change  548ms
+   ✓ PRJ-15: site settings and feature-flag tiers > rejects an invalid accent colour and an invalid domain  811ms
+   ✓ PRJ-15: site settings and feature-flag tiers > defaults Tier B flags off and Tier A flags on  592ms
+   ✓ PRJ-15: site settings and feature-flag tiers > persists an explicit flag change  654ms
+   ✓ PRJ-15: site settings and feature-flag tiers > survives corrupt feature-flag JSON by falling back to tier defaults  841ms
+   ✓ PRJ-15: site settings and feature-flag tiers > leaves unrelated milestone rows untouched when one is updated  674ms
+ ✓ tests/integration/services-projects.test.ts (30 tests) 28675ms
+   ✓ PRJ-1: project creation > creates a project with defaults and appends the first revision  1384ms
+   ✓ PRJ-1: project creation > rejects an invalid slug with a typed validation error  1181ms
+   ✓ PRJ-1: project creation > rejects a duplicate slug with a conflict  1046ms
+   ✓ PRJ-1: project creation > assigns increasing sort order and audits the creation  1084ms
+   ✓ PRJ-1: project creation > rolls the whole creation back when the audit/revision step fails  1131ms
+   ✓ PRJ-2: read, update, clone, delete and restore > reads by id and resolves slugs through redirects  1165ms
+   ✓ PRJ-2: read, update, clone, delete and restore > hides soft-deleted projects from the default read paths  952ms
+   ✓ PRJ-2: read, update, clone, delete and restore > refuses to update a soft-deleted project until it is restored  966ms
+   ✓ PRJ-2: read, update, clone, delete and restore > records a before/after diff on update  1028ms
+   ✓ PRJ-2: read, update, clone, delete and restore > deep-clones docs and roadmap but not published state  1074ms
+   ✓ PRJ-2: read, update, clone, delete and restore > purges a soft-deleted project and cascades to children  1312ms
+   ✓ PRJ-2: read, update, clone, delete and restore > reorders projects in one transaction  950ms
+   ✓ PRJ-3/PRJ-4: status, visibility and featured transitions > allows a legal transition and rejects an illegal one  1449ms
+   ✓ PRJ-3/PRJ-4: status, visibility and featured transitions > requires a password hash before switching to password_protected  1019ms
+   ✓ PRJ-3/PRJ-4: status, visibility and featured transitions > keeps private and unlisted projects out of the public listing  1026ms
+   ✓ PRJ-3/PRJ-4: status, visibility and featured transitions > toggles featured and reflects it in the featured filter  1030ms
+   ✓ PRJ-3/PRJ-4: status, visibility and featured transitions > archives and unarchives inside the legal transition table  778ms
+   ✓ PRJ-5: revision history is append-only > snapshots every mutation and keeps history immutable  933ms
+   ✓ PRJ-5: revision history is append-only > restores an old revision as a NEW revision without rewriting history  874ms
+   ✓ PRJ-5: revision history is append-only > diffs snapshots field by field  501ms
+   ✓ PRJ-6: publishing is atomic and creates slug redirects > publishes in one transaction with revision, audit and redirect  873ms
+   ✓ PRJ-6: publishing is atomic and creates slug redirects > refuses to publish a private project or a soft-deleted one  546ms
+   ✓ PRJ-6: publishing is atomic and creates slug redirects > rolls back the whole publish when a step fails  748ms
+   ✓ PRJ-6: publishing is atomic and creates slug redirects > unpublishes back to draft  827ms
+   ✓ PRJ-6: publishing is atomic and creates slug redirects > records a redirect when the slug changes through changeSlug  611ms
+   ✓ PRJ-6: scheduled publishing worker > publishes only projects whose schedule is due and public  1363ms
+   ✓ PRJ-6: scheduled publishing worker > is idempotent: a second sweep publishes nothing  452ms
+   ✓ PRJ-6: scheduled publishing worker > rejects a non-finite schedule value  1233ms
+   ✓ DB-5: every mutation is audited in the same transaction > writes one audit row per mutation of a project  621ms
+   ✓ DB-5: every mutation is audited in the same transaction > does not leave an audit row behind when the transaction rolls back  512ms
+
+ Test Files  16 passed (16)
+      Tests  300 passed (300)
+   Start at  17:51:31
+   Duration  34.45s (transform 2.66s, setup 0ms, collect 19.39s, tests 100.63s, environment 8ms, prepare 6.19s)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   71.27 |    84.63 |   82.73 |   71.27 |                   
+ src/lib           |   93.58 |    92.04 |   90.24 |   93.58 |                   
+  cache.ts         |     100 |    91.66 |     100 |     100 | 75,77             
+  config.ts        |     100 |    91.66 |     100 |     100 | ...44,176,203-204 
+  env-schema.ts    |     100 |      100 |     100 |     100 |                   
+  env.ts           |    37.5 |      100 |       0 |    37.5 | 14-16,20-21       
+  ids.ts           |    92.3 |    77.77 |      80 |    92.3 | 57-59             
+  math.ts          |     100 |    94.47 |     100 |     100 | ...96,402,407-409 
+  publishing.ts    |     100 |    73.33 |     100 |     100 | 51,62,80,116      
+  types.ts         |   19.23 |      100 |      20 |   19.23 | ...34,37-38,52-66 
+  utils.ts         |       0 |        0 |       0 |       0 | 1-23              
+ src/lib/blob      |    94.4 |    85.86 |   94.73 |    94.4 |                   
+  index.ts         |   64.28 |    88.88 |   33.33 |   64.28 | 34-46,50-51       
+  local.ts         |   97.93 |    83.33 |     100 |   97.93 | 67-68             
+  memory.ts        |     100 |      100 |     100 |     100 |                   
+  s3.ts            |     100 |    75.75 |     100 |     100 | ...90,118-121,130 
+ src/lib/brand     |   75.36 |    72.22 |   83.33 |   75.36 |                   
+  fallback-logo.ts |   98.11 |    76.47 |     100 |   98.11 | 63                
+  og-theme.ts      |       0 |        0 |       0 |       0 | 1-16              
+ src/lib/content   |       0 |        0 |       0 |       0 |                   
+  guides.ts        |       0 |        0 |       0 |       0 | 1-49              
+  json.ts          |       0 |        0 |       0 |       0 | 1-23              
+  projects.ts      |       0 |        0 |       0 |       0 | 1-421             
+  schemas.ts       |       0 |        0 |       0 |       0 | 1-64              
+  studio.ts        |       0 |        0 |       0 |       0 | 1-82              
+ src/lib/db        |   93.48 |    80.85 |      44 |   93.48 |                   
+  index.ts         |   55.17 |    53.84 |    62.5 |   55.17 | 52-71,82-84,96-98 
+  json.ts          |   87.62 |    91.66 |    62.5 |   87.62 | ...36-137,141-142 
+  migrate.ts       |   90.54 |     62.5 |    87.5 |   90.54 | 111-117           
+  schema.ts        |     100 |      100 |       0 |     100 |                   
+ src/lib/kv        |      91 |    91.96 |   94.59 |      91 |                   
+  file.ts          |      98 |    95.45 |     100 |      98 | 74-75             
+  index.ts         |   65.85 |      100 |   33.33 |   65.85 | 34-45,49-50       
+  memory.ts        |     100 |    94.44 |     100 |     100 | 62,78             
+  upstash.ts       |   87.14 |    78.26 |     100 |   87.14 | 41-42,50-51,81-85 
+ src/lib/schemas   |     100 |      100 |     100 |     100 |                   
+  json.ts          |     100 |      100 |     100 |     100 |                   
+ src/lib/security  |     100 |    95.05 |     100 |     100 |                   
+  crypto.ts        |     100 |      100 |     100 |     100 |                   
+  headers.ts       |     100 |      100 |     100 |     100 |                   
+  rate-limit.ts    |     100 |      100 |     100 |     100 |                   
+  sanitize-md.ts   |     100 |      100 |     100 |     100 |                   
+  sanitize-svg.ts  |     100 |     97.5 |     100 |     100 | 93                
+  ssrf.ts          |     100 |    90.76 |     100 |     100 | ...,78,92,117,129 
+  webhook-sig.ts   |     100 |      100 |     100 |     100 |                   
+ src/lib/services  |   97.92 |    73.36 |   98.05 |   97.92 |                   
+  audit.ts         |   93.75 |    71.42 |     100 |   93.75 | 60-61             
+  context.ts       |     100 |    42.85 |     100 |     100 | 40-42             
+  documents.ts     |     100 |    86.27 |     100 |     100 | ...42,151,171-175 
+  errors.ts        |     100 |      100 |     100 |     100 |                   
+  projects.ts      |   96.66 |    68.08 |     100 |   96.66 | ...23-524,547-548 
+  releases.ts      |   98.49 |    68.42 |     100 |   98.49 | 162-165           
+  revisions.ts     |   96.29 |       75 |     100 |   96.29 | 161-165           
+  roadmap.ts       |     100 |    78.12 |     100 |     100 | ...,74,94,107,135 
+  schemas.ts       |     100 |      100 |     100 |     100 |                   
+  settings.ts      |   96.63 |    74.19 |     100 |   96.63 | 99-102            
+  tags.ts          |   85.71 |      100 |   71.42 |   85.71 | 23-24             
+  transitions.ts   |     100 |       60 |     100 |     100 | 34,40             
+ tools             |    4.65 |       50 |   17.39 |    4.65 |                   
+  bundle-check.ts  |       0 |        0 |       0 |       0 | 1-44              
+  ...nroom-sync.ts |       0 |        0 |       0 |       0 | 1-40              
+  content-scan.ts  |       0 |        0 |       0 |       0 | 1-64              
+  ...rage-check.ts |       0 |        0 |       0 |       0 | 1-56              
+  db-generate.ts   |       0 |        0 |       0 |       0 | 1-106             
+  db-migrate.ts    |       0 |        0 |       0 |       0 | 1-13              
+  db-seed.ts       |       0 |        0 |       0 |       0 | 1-30              
+  design-lint.ts   |   51.16 |    90.47 |   66.66 |   51.16 | 72-114            
+  kill-orphans.ts  |       0 |        0 |       0 |       0 | 1-95              
+  license-audit.ts |       0 |        0 |       0 |       0 | 1-79              
+  ...fest-check.ts |       0 |        0 |       0 |       0 | 1-47              
+  report.ts        |       0 |        0 |       0 |       0 | 1-70              
+  req-check.ts     |       0 |        0 |       0 |       0 | 1-109             
+  security-scan.ts |       0 |        0 |       0 |       0 | 1-58              
+  ...fy-browser.ts |       0 |        0 |       0 |       0 | 1-4               
+  verify-fast.ts   |       0 |        0 |       0 |       0 | 1-37              
+  verify-full.ts   |       0 |        0 |       0 |       0 | 1-4               
+  verify-live.ts   |       0 |        0 |       0 |       0 | 1-4               
+-------------------|---------|----------|---------|---------|-------------------
+$ vitest run --coverage
+stderr | tests/unit/kv.test.ts > createKv resolution ([CFG-3.2]) > falls back to memory when the data directory is not writable
+[kv] data directory is not writable, falling back to the memory driver
+
+> coverage:check
+PASS  src/lib/math.ts                            branches 94.47%  lines 100.00%
+PASS  src/lib/security/crypto.ts                 branches 100.00%  lines 100.00%
+PASS  src/lib/security/headers.ts                branches 100.00%  lines 100.00%
+PASS  src/lib/security/rate-limit.ts             branches 100.00%  lines 100.00%
+PASS  src/lib/security/sanitize-md.ts            branches 100.00%  lines 100.00%
+PASS  src/lib/security/sanitize-svg.ts           branches 97.50%  lines 100.00%
+PASS  src/lib/security/ssrf.ts                   branches 90.76%  lines 100.00%
+PASS  src/lib/security/webhook-sig.ts            branches 100.00%  lines 100.00%
+
+coverage:check OK - 8 modules at or above 90% branch and line coverage
+$ tsx tools/coverage-check.ts
+
+> design:lint
+design:lint - scanned 118 source file(s)
+design:lint OK
+$ tsx tools/design-lint.ts
+
+> content:scan
+content:scan - scanned 118 file(s)
+content:scan OK
+$ tsx tools/content-scan.ts
+
+> license:audit
+license:audit - 1084 installed package(s) inspected
+  licences: MIT=917, ISC=62, Apache-2.0=45, BSD-2-Clause=21, BSD-3-Clause=14, BlueOak-1.0.0=7, MPL-2.0=3, CC0-1.0=3, SIL OPEN FONT LICENSE=2, WTFPL=1, CC BY-SA 4.0=1, MIT-0=1
+license:audit OK
+$ tsx tools/license-audit.ts
+
+> req:check
+req:check - 178 requirements (brief tokens: 178), TODO=145 PASS=33 FAIL=0 BLOCKED_OWNER=0
+req:check OK
+$ tsx tools/req-check.ts
+
+> hygiene:ps
+hygiene:ps OK - no project-owned orphan processes
+$ tsx tools/kill-orphans.ts
+
+verify:fast OK (log: evidence/verify-fast.log)
+(node:3324) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)

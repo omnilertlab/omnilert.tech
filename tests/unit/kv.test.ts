@@ -146,7 +146,12 @@ describe('FileKV', () => {
   it('property: file driver round-trips values', async () => {
     const dir = tempDir();
     const kv = new FileKV(dir);
-    await fc.assert(fc.asyncProperty(fc.stringMatching(/^[a-z0-9:_]{1,30}$/), fc.jsonValue(), async (key, value) => {
+    // fc.jsonValue() can emit -0, which JSON cannot represent (JSON.stringify(-0) is "0"), so no
+    // JSON-backed store can round-trip it. Serialise the generated value first: what the driver
+    // promises is a faithful round-trip of the JSON representation, and that is what is asserted.
+    const asJson = (value: unknown): unknown => JSON.parse(JSON.stringify(value)) as unknown;
+    await fc.assert(fc.asyncProperty(fc.stringMatching(/^[a-z0-9:_]{1,30}$/), fc.jsonValue(), async (key, generated) => {
+      const value = asJson(generated);
       await kv.set(key, value);
       expect(await kv.get(key)).toEqual(value);
     }), { numRuns: 200 });

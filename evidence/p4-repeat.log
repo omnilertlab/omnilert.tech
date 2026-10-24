@@ -1,0 +1,12 @@
+# P4 loaded-gate proof
+harness: one migrated template DB per worker (VACUUM INTO snapshot) + per-test clone
+projects: unit (parallel) / integration (fileParallelism false, single fork)
+hookTimeout: integration 30s, unit 30s (safety margin; AD-38)
+load: 3 node CPU burners alive for the whole sequence (2026-10-24T21:46:07.0164084+03:30)
+burner pids: 6280,7084,2680
+loaded verify:fast run 1 exit=0 verify:fast OK (log: evidence/verify-fast.log) Tests  402 passed (402)
+loaded verify:fast run 2 exit=0 verify:fast OK (log: evidence/verify-fast.log) Tests  402 passed (402)
+loaded verify:fast run 3 exit=0 verify:fast OK (log: evidence/verify-fast.log) Tests  402 passed (402)
+loaded verify:fast run 4 exit=0 verify:fast OK (log: evidence/verify-fast.log) Tests  402 passed (402)
+loaded verify:fast run 5 exit=0 verify:fast OK (log: evidence/verify-fast.log) Tests  402 passed (402)
+total loaded runs=5 failures=0
