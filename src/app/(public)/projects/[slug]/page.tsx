@@ -1,0 +1,215 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Badge, Metric, MetricGrid, Section, buttonStyles } from "@/components/ui";
+import { HealthBadge } from "@/components/ui/health-badge";
+import { StatusBadge } from "@/components/ui/status-badge";
+import { TagList } from "@/components/ui/tag-list";
+import { CopyButton } from "@/components/ui/copy-button";
+import { Markdown } from "@/components/markdown";
+import {
+  getPublicDocs,
+  getPublicProject,
+  getPublicReleases,
+  getPublicRelationships,
+  getPublicRoadmap,
+} from "@/lib/content/projects";
+import { getPublicDivisions, getStudioProfile } from "@/lib/content/studio";
+
+export const dynamic = "force-dynamic";
+
+interface PageProps {
+  params: Promise<{ slug: string }>;
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const project = await getPublicProject(slug);
+  if (!project) return { title: "Project not found" };
+  return {
+    title: project.name,
+    description: project.summary,
+    alternates: { canonical: "/projects/" + project.slug },
+    openGraph: {
+      title: project.name,
+      description: project.summary,
+      type: "article",
+      url: "/projects/" + project.slug,
+    },
+  };
+}
+
+export default async function ProjectPage({ params }: PageProps) {
+  const { slug } = await params;
+  const project = await getPublicProject(slug);
+  if (!project) notFound();
+
+  const [docs, releases, roadmap, relationships, divisions, studio] = await Promise.all([
+    getPublicDocs(project.id),
+    getPublicReleases(project.id),
+    getPublicRoadmap(project.id),
+    getPublicRelationships(project.id),
+    getPublicDivisions(),
+    getStudioProfile(),
+  ]);
+  const division = divisions.find((entry) => entry.id === project.divisionId);
+  const planned = roadmap.filter((item) => item.status === "planned" || item.status === "in_progress").slice(0, 6);
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    name: project.name,
+    description: project.summary,
+    codeRepository: project.links.find((link) => link.kind === "repository")?.href,
+    programmingLanguage: project.languages.map((language) => language.name),
+    author: { "@type": "Organization", name: studio.studioName },
+  };
+
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <Section className="pt-12">
+        <nav aria-label="Breadcrumb" className="text-xs text-muted">
+          <ol className="flex gap-2">
+            <li><Link href="/" className="hover:text-ink">Home</Link></li>
+            <li aria-hidden="true">/</li>
+            <li><Link href="/projects" className="hover:text-ink">Projects</Link></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" className="text-ink">{project.name}</li>
+          </ol>
+        </nav>
+
+        <div className="mt-8 flex flex-wrap items-start justify-between gap-6">
+          <div className="max-w-3xl">
+            <p className="text-xs font-medium uppercase tracking-widest text-muted">{division?.name ?? "Studio"}</p>
+            <h1 className="mt-3 text-4xl font-semibold tracking-tight text-ink md:text-5xl">{project.name}</h1>
+            <p className="mt-4 max-w-prose text-lg leading-8 text-muted">{project.tagline}</p>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <StatusBadge status={project.status} />
+              <HealthBadge score={project.healthScore} />
+              {project.latestRelease ? (
+                <Badge tone="neutral">{project.latestRelease.version}</Badge>
+              ) : null}
+              <CopyButton value={"/projects/" + project.slug + ".md"} />
+              {project.links.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className={buttonStyles("ghost", "sm")}
+                  rel="noreferrer noopener"
+                  target="_blank"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <MetricGrid className="mt-12">
+          <Metric label="Stars" value={project.stars.toLocaleString("en-US")} />
+          <Metric label="Commits / 30d" value={String(project.commits30d)} />
+          <Metric label="Docs" value={String(project.docsCount)} hint={project.releasesCount + " releases"} />
+          <Metric label="Uptime / 90d" value={project.uptime90dPct.toFixed(2) + "%"} />
+        </MetricGrid>
+      </Section>
+
+      <Section className="border-t border-line pt-12">
+        <div className="grid gap-12 md:grid-cols-12">
+          <div className="md:col-span-8">
+            <Markdown>{project.descriptionMarkdown}</Markdown>
+            {docs.length > 0 ? (
+              <div className="mt-16">
+                <h2 className="text-2xl font-semibold tracking-tight text-ink">Documentation</h2>
+                <ul className="mt-6 divide-y divide-line border-y border-line">
+                  {docs.map((doc) => (
+                    <li key={doc.id} className="py-4">
+                      <Link href={"/projects/" + project.slug + "/docs/" + doc.slug} className="group flex items-start justify-between gap-6">
+                        <div>
+                          <p className="text-sm font-medium text-ink group-hover:underline">{doc.title}</p>
+                          <p className="mt-1 text-sm text-muted">{doc.summary}</p>
+                        </div>
+                        <span className="shrink-0 font-mono text-xs text-muted">{doc.tokenEstimate} tok</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+
+            {releases.length > 0 ? (
+              <div className="mt-16">
+                <div className="flex items-end justify-between gap-4">
+                  <h2 className="text-2xl font-semibold tracking-tight text-ink">Releases</h2>
+                  <Link href={"/projects/" + project.slug + "/changelog"} className={buttonStyles("ghost", "sm")}>All releases</Link>
+                </div>
+                <ol className="mt-6 space-y-4">
+                  {releases.slice(0, 4).map((release) => (
+                    <li key={release.id} className="rounded border border-line p-4">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="font-mono text-sm font-medium text-ink">{release.version}</span>
+                        <span className="text-sm text-muted">{release.title}</span>
+                        <time className="ml-auto text-xs text-muted" dateTime={release.releasedAt.toISOString()}>
+                          {release.releasedAt.toISOString().slice(0, 10)}
+                        </time>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ) : null}
+          </div>
+
+          <aside className="md:col-span-4 md:border-l md:border-line md:pl-8">
+            <h2 className="text-xs font-medium uppercase tracking-widest text-muted">Stack</h2>
+            <TagList tags={project.stack} max={12} className="mt-3" />
+
+            {project.languages.length > 0 ? (
+              <div className="mt-8">
+                <h2 className="text-xs font-medium uppercase tracking-widest text-muted">Languages</h2>
+                <ul className="mt-3 space-y-2">
+                  {project.languages.map((language) => (
+                    <li key={language.name} className="flex items-center justify-between text-sm">
+                      <span className="text-ink">{language.name}</span>
+                      <span className="font-mono text-xs text-muted">{language.percentage.toFixed(1)}%</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+
+            {planned.length > 0 ? (
+              <div className="mt-8">
+                <h2 className="text-xs font-medium uppercase tracking-widest text-muted">Roadmap</h2>
+                <ol className="mt-3 space-y-3">
+                  {planned.map((item) => (
+                    <li key={item.id} className="border-t border-line pt-3">
+                      <p className="text-sm text-ink">{item.title}</p>
+                      <p className="mt-1 text-xs text-muted">{item.quarterLabel ?? item.status}</p>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ) : null}
+
+            {relationships.length > 0 ? (
+              <div className="mt-8">
+                <h2 className="text-xs font-medium uppercase tracking-widest text-muted">Related</h2>
+                <ul className="mt-3 space-y-2">
+                  {relationships.map((relationship) => (
+                    <li key={relationship.slug + relationship.kind}>
+                      <Link href={"/projects/" + relationship.slug} className="text-sm text-ink hover:underline">
+                        {relationship.name}
+                      </Link>
+                      <span className="ml-2 text-xs text-muted">{relationship.label ?? relationship.kind}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+          </aside>
+        </div>
+      </Section>
+    </>
+  );
+}

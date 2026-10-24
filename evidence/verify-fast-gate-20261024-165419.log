@@ -1,0 +1,180 @@
+$ tsx tools/verify-fast.ts
+
+> typecheck
+$ tsc --noEmit
+
+> lint
+
+P:\Old Projects\omnilertlab\src\app\(public)\page.tsx
+  2:17  warning  'Button' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+P:\Old Projects\omnilertlab\src\lib\security\rate-limit.ts
+  50:11  warning  'expiresAt' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+P:\Old Projects\omnilertlab\src\lib\security\sanitize-md.ts
+  99:118  warning  'suffix' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+
+✖ 3 problems (0 errors, 3 warnings)
+
+$ eslint .
+
+> test
+
+ RUN  v3.2.7 P:/Old Projects/omnilertlab
+      Coverage enabled with v8
+
+ ✓ tests/unit/rate-limit-webhook.test.ts (11 tests) 1282ms
+   ✓ rate limiting ([SEC-3], [CFG-6]) > property: exactly limit requests pass per window  522ms
+   ✓ webhook signatures ([WHK-*], [SEC-10]) > property: only the exact payload/secret pair verifies  469ms
+ ✓ tests/unit/blob.test.ts (12 tests) 1273ms
+   ✓ MemoryBlobStore ([ARC-3]) > property: payloads round-trip byte-for-byte  415ms
+   ✓ fallback logo ([BRAND-2]) > initials/hash helpers behave for edge inputs  548ms
+ ✓ tests/unit/security.test.ts (46 tests) 1895ms
+   ✓ SEC-7 / SEC-10: AES-256-GCM envelope encryption > round-trips arbitrary unicode plaintext  760ms
+   ✓ SEC-8: SSRF guard > property: anything private is rejected and anything accepted is http(s)  643ms
+ ✓ tests/unit/db6-math.test.ts (17 tests) 2204ms
+   ✓ DB-6.3: percentile rank > property: bounded, monotone and rounded to one decimal  402ms
+   ✓ DB-6.5: portfolio aggregates > property: totals never decrease when a project is added  1046ms
+ ✓ tests/unit/math.test.ts (21 tests) 3072ms
+   ✓ math: scalar helpers > movingAverage output length matches input and values stay inside the window range  764ms
+ ✓ tests/unit/design-lint.test.ts (9 tests) 21ms
+ ✓ tests/unit/tooling.test.ts (3 tests) 33ms
+ ✓ tests/unit/kv.test.ts (19 tests) 3553ms
+   ✓ MemoryKV > property: set/get round-trips JSON-serialisable values  799ms
+   ✓ FileKV > property: file driver round-trips values  2580ms
+ ✓ tests/unit/sanitize.test.ts (27 tests) 670ms
+ ✓ tests/unit/config-modes.test.ts (21 tests) 592ms
+   ✓ CFG-3: independent subsystem mode resolution > property: modes are always independent and total  513ms
+ ✓ tests/integration/db-schema.test.ts (24 tests) 9318ms
+   ✓ DB-1: schema and migrations > applies migrations once and records them in __migrations  768ms
+   ✓ DB-1: schema and migrations > enables foreign keys and WAL via the documented pragmas  531ms
+   ✓ DB-2: idempotent seed > seeds the documented portfolio then reports a no-op re-run  961ms
+   ✓ DB-2: idempotent seed > bootstraps migrations and seed on first read, then stays a no-op  520ms
+   ✓ DB-2: idempotent seed > stores exactly one site settings row with the seeded domain  525ms
+   ✓ DB-2: idempotent seed > keeps private and unlisted seeds out of the public set  686ms
+   ✓ DB-2: idempotent seed > spreads seed content across the projects so pages can render  466ms
+   ✓ DB-3/DB-4: rows and JSON payloads survive a round trip > round-trips every *_json column through JSON.parse  483ms
+   ✓ DB-3/DB-4: rows and JSON payloads survive a round trip > tolerates corrupt JSON without throwing  486ms
+   ✓ DB-3/DB-4: rows and JSON payloads survive a round trip > scripts the relationships consistently  699ms
+   ✓ DB-5: cascade deletes and transactions > deletes child rows when a project is removed  462ms
+   ✓ DB-5: cascade deletes and transactions > nulls the division reference instead of deleting the project  457ms
+   ✓ DB-5: cascade deletes and transactions > rolls a transaction back when the callback throws  477ms
+   ✓ DB-5: cascade deletes and transactions > keeps media assets when their project is deleted  767ms
+   ✓ DB-3: strict JSON column validation > parses whole rows without mutating non-JSON fields  503ms
+   ✓ DB-3: strict JSON column validation > degrades a corrupted row to defaults instead of throwing  480ms
+
+ Test Files  11 passed (11)
+      Tests  210 passed (210)
+   Start at  16:54:53
+   Duration  14.16s (transform 2.01s, setup 0ms, collect 10.81s, tests 23.91s, environment 6ms, prepare 4.51s)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   59.35 |     89.2 |   75.18 |   59.35 |                   
+ src/lib           |   87.91 |    93.41 |   83.33 |   87.91 |                   
+  config.ts        |     100 |    91.66 |     100 |     100 | ...44,176,203-204 
+  env-schema.ts    |     100 |      100 |     100 |     100 |                   
+  env.ts           |    37.5 |      100 |       0 |    37.5 | 14-16,20-21       
+  ids.ts           |   41.02 |      100 |      20 |   41.02 | 15-31,39-42,57-59 
+  math.ts          |     100 |    94.47 |     100 |     100 | ...96,402,407-409 
+  types.ts         |   19.23 |      100 |      20 |   19.23 | ...34,37-38,52-66 
+  utils.ts         |       0 |        0 |       0 |       0 | 1-23              
+ src/lib/blob      |    94.4 |    85.86 |   94.73 |    94.4 |                   
+  index.ts         |   64.28 |    88.88 |   33.33 |   64.28 | 34-46,50-51       
+  local.ts         |   97.93 |    83.33 |     100 |   97.93 | 67-68             
+  memory.ts        |     100 |      100 |     100 |     100 |                   
+  s3.ts            |     100 |    75.75 |     100 |     100 | ...90,118-121,130 
+ src/lib/brand     |   98.11 |    76.47 |     100 |   98.11 |                   
+  fallback-logo.ts |   98.11 |    76.47 |     100 |   98.11 | 63                
+ src/lib/content   |       0 |        0 |       0 |       0 |                   
+  json.ts          |       0 |        0 |       0 |       0 | 1-23              
+  projects.ts      |       0 |        0 |       0 |       0 | 1-421             
+  schemas.ts       |       0 |        0 |       0 |       0 | 1-64              
+  studio.ts        |       0 |        0 |       0 |       0 | 1-82              
+ src/lib/db        |   93.48 |    80.85 |      44 |   93.48 |                   
+  index.ts         |   55.17 |    53.84 |    62.5 |   55.17 | 52-71,82-84,96-98 
+  json.ts          |   87.62 |    91.66 |    62.5 |   87.62 | ...36-137,141-142 
+  migrate.ts       |   90.54 |     62.5 |    87.5 |   90.54 | 111-117           
+  schema.ts        |     100 |      100 |       0 |     100 |                   
+ src/lib/kv        |      91 |    91.96 |   94.59 |      91 |                   
+  file.ts          |      98 |    95.45 |     100 |      98 | 74-75             
+  index.ts         |   65.85 |      100 |   33.33 |   65.85 | 34-45,49-50       
+  memory.ts        |     100 |    94.44 |     100 |     100 | 62,78             
+  upstash.ts       |   87.14 |    78.26 |     100 |   87.14 | 41-42,50-51,81-85 
+ src/lib/schemas   |     100 |      100 |     100 |     100 |                   
+  json.ts          |     100 |      100 |     100 |     100 |                   
+ src/lib/security  |     100 |    95.05 |     100 |     100 |                   
+  crypto.ts        |     100 |      100 |     100 |     100 |                   
+  headers.ts       |     100 |      100 |     100 |     100 |                   
+  rate-limit.ts    |     100 |      100 |     100 |     100 |                   
+  sanitize-md.ts   |     100 |      100 |     100 |     100 |                   
+  sanitize-svg.ts  |     100 |     97.5 |     100 |     100 | 93                
+  ssrf.ts          |     100 |    90.76 |     100 |     100 | ...,78,92,117,129 
+  webhook-sig.ts   |     100 |      100 |     100 |     100 |                   
+ tools             |    4.24 |    45.71 |   13.63 |    4.24 |                   
+  bundle-check.ts  |       0 |        0 |       0 |       0 | 1-44              
+  ...nroom-sync.ts |       0 |        0 |       0 |       0 | 1-40              
+  content-scan.ts  |       0 |        0 |       0 |       0 | 1-64              
+  ...rage-check.ts |       0 |        0 |       0 |       0 | 1-56              
+  db-generate.ts   |       0 |        0 |       0 |       0 | 1-106             
+  db-migrate.ts    |       0 |        0 |       0 |       0 | 1-13              
+  db-seed.ts       |       0 |        0 |       0 |       0 | 1-30              
+  design-lint.ts   |   48.78 |    88.88 |      60 |   48.78 | 65-107            
+  kill-orphans.ts  |       0 |        0 |       0 |       0 | 1-95              
+  license-audit.ts |       0 |        0 |       0 |       0 | 1-79              
+  ...fest-check.ts |       0 |        0 |       0 |       0 | 1-47              
+  report.ts        |       0 |        0 |       0 |       0 | 1-70              
+  req-check.ts     |       0 |        0 |       0 |       0 | 1-109             
+  security-scan.ts |       0 |        0 |       0 |       0 | 1-58              
+  ...fy-browser.ts |       0 |        0 |       0 |       0 | 1-4               
+  verify-fast.ts   |       0 |        0 |       0 |       0 | 1-37              
+  verify-full.ts   |       0 |        0 |       0 |       0 | 1-4               
+  verify-live.ts   |       0 |        0 |       0 |       0 | 1-4               
+-------------------|---------|----------|---------|---------|-------------------
+$ vitest run --coverage
+stderr | tests/unit/kv.test.ts > createKv resolution ([CFG-3.2]) > falls back to memory when the data directory is not writable
+[kv] data directory is not writable, falling back to the memory driver
+
+> coverage:check
+PASS  src/lib/math.ts                            branches 94.47%  lines 100.00%
+PASS  src/lib/security/crypto.ts                 branches 100.00%  lines 100.00%
+PASS  src/lib/security/headers.ts                branches 100.00%  lines 100.00%
+PASS  src/lib/security/rate-limit.ts             branches 100.00%  lines 100.00%
+PASS  src/lib/security/sanitize-md.ts            branches 100.00%  lines 100.00%
+PASS  src/lib/security/sanitize-svg.ts           branches 97.50%  lines 100.00%
+PASS  src/lib/security/ssrf.ts                   branches 90.76%  lines 100.00%
+PASS  src/lib/security/webhook-sig.ts            branches 100.00%  lines 100.00%
+
+coverage:check OK - 8 modules at or above 90% branch and line coverage
+$ tsx tools/coverage-check.ts
+
+> design:lint
+design:lint - scanned 86 source file(s)
+design:lint OK
+$ tsx tools/design-lint.ts
+
+> content:scan
+content:scan - scanned 86 file(s)
+content:scan OK
+$ tsx tools/content-scan.ts
+
+> license:audit
+license:audit - 1084 installed package(s) inspected
+  licences: MIT=917, ISC=62, Apache-2.0=45, BSD-2-Clause=21, BSD-3-Clause=14, BlueOak-1.0.0=7, MPL-2.0=3, CC0-1.0=3, SIL OPEN FONT LICENSE=2, WTFPL=1, CC BY-SA 4.0=1, MIT-0=1
+license:audit OK
+$ tsx tools/license-audit.ts
+
+> req:check
+req:check - 178 requirements (brief tokens: 178), TODO=158 PASS=20 FAIL=0 BLOCKED_OWNER=0
+req:check OK
+$ tsx tools/req-check.ts
+
+> hygiene:ps
+hygiene:ps OK - no project-owned orphan processes
+$ tsx tools/kill-orphans.ts
+
+verify:fast OK (log: evidence/verify-fast.log)
+(node:13956) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
