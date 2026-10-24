@@ -312,3 +312,24 @@ security-primitives.test.ts` for ARC-1/ARC-6). That is the intended behaviour - 
 allowed to be aspirational, but it may no longer lie about paths that should already exist. If this
 proves too noisy, the correct fix is to point those entries at an existing placeholder verifier, not
 to weaken the check again.
+
+## AD-32 - The `loading.tsx` boundary returned HTTP 200 for a 404 (root cause + regression pin)
+Root cause of a false-positive HTTP status: the root `src/app/loading.tsx` Suspense boundary made
+Next.js commit the response head (HTTP 200) while `notFound()` was still resolving inside the streamed
+payload. A request for a private or missing project therefore answered `200` with not-found HTML - the
+right pixels and the wrong status, which breaks crawlers, caching and API consumers. Deleting the root
+boundary restores real 404 responses; the deletion is a fix, not a regression, and no route-specific
+loading UI was lost.
+The e2e suite now PINS this behaviour so it cannot silently return:
+`tests/e2e/public-smoke.spec.ts` asserts `404` for a private project slug AND for an unknown slug, and
+`200` for a published public project. Verified by Gatekeeper-Sync at the P3 gate: 108/108 Playwright
+tests passed across desktop-chromium, tablet, Pixel 7 and reduced-motion (evidence/p3-browser-smoke.log).
+
+## AD-33 - Browser evidence is a partial P9 artifact, not the P9 gate
+`evidence/p3-browser-smoke.log` records a real run of `tests/e2e/public-smoke.spec.ts` (14 public
+routes, 404 semantics for private/unknown projects, markdown content-type + nosniff, sitemap/robots,
+skip-link focus order) and `tests/e2e/accessibility.spec.ts` (axe with wcag2a/2aa/21a/21aa/22aa tags,
+serious+critical must be zero) across four projects. It proves the suite and the app are healthy today;
+it does NOT make `pnpm verify:browser` implemented - `tools/verify-browser.ts` is still an honest stub
+that exits non-zero, and P9 owns turning it into the real tier. No P7/P9 requirement was flipped on the
+strength of this run.

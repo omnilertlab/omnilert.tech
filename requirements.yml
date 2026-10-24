@@ -279,7 +279,7 @@ requirements:
   - id: ARC-1
     text: 'Every bracketed requirement ID in this brief (e.g., [CON-1], [ARC-1], [PRJ-1], [ADM-1], [PUB-1], [DSN-1], [AGT-1], [AI-1], [WHK-1], [API-1], [SEC-1], [PRIV-1], [CMP-1], [OPS-1], [VER-1]) MUST be transcribed into requi...'
     phase: P1
-    verifier: 'tests/unit/security-primitives.test.ts'
+    verifier: 'tests/unit/arc-stack.test.ts'
     status: TODO
     evidence: ''
     last_run: ''
@@ -316,7 +316,7 @@ requirements:
   - id: ARC-6
     text: '2.4 Architectural Boundaries & Repository Layout ([ARC-4]–[ARC-6]):'
     phase: P1
-    verifier: 'tests/unit/security-primitives.test.ts'
+    verifier: 'tests/unit/arc-stack.test.ts'
     status: TODO
     evidence: ''
     last_run: ''
