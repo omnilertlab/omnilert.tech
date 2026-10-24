@@ -11,6 +11,9 @@
  *  - every requirement is PASS or BLOCKED_OWNER
  *  - verifier path exists for every PASS/BLOCKED_OWNER entry
  *  - every PASS entry has a non-empty evidence file on disk
+ *
+ * Always (any status):
+ *  - a declared verifier path must exist on disk (AD-31)
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -31,6 +34,12 @@ interface Requirement {
   status: string;
   evidence?: string;
   last_run?: string;
+}
+
+/** True when the entry declares a verifier and that path exists on disk (AD-31). */
+function fileExists(requirement: Requirement): boolean {
+  if (typeof requirement.verifier !== 'string' || requirement.verifier.trim().length === 0) return true;
+  return fs.existsSync(path.join(ROOT, requirement.verifier));
 }
 
 function briefIdTokens(): Set<string> {
@@ -76,6 +85,19 @@ function main(): void {
     counts[req.status] = (counts[req.status] ?? 0) + 1;
   }
   for (const id of briefIds) if (!seen.has(id)) errors.push('BRIEF.md id ' + id + ' is missing from requirements.yml');
+
+  // Unconditional verifier-existence pass (AD-31). This runs for EVERY entry that
+  // declares a verifier, whatever its status. It exists because the strict loop below
+  // reports the TODO status with a `continue` before reaching its own existence check,
+  // so a PASS entry whose verifier file had been renamed silently skipped validation
+  // when the registry was renumbered (P3: 13 PASS entries cited
+  // tests/integration/projects-crud.test.ts and tests/unit/security-primitives.test.ts,
+  // neither of which exists). A stale verifier path is a registry defect at any status.
+  for (const req of requirements) {
+    if (fileExists(req)) continue;
+    errors.push(req.id + ': verifier ' + String(req.verifier) + ' does not exist');
+  }
+
   if (STRICT) {
     for (const req of requirements) {
       if (req.status !== 'PASS' && req.status !== 'BLOCKED_OWNER') { errors.push(req.id + ': status ' + req.status + ' (strict requires PASS or BLOCKED_OWNER)'); continue; }

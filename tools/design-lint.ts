@@ -35,7 +35,14 @@ export const RULES = [
 ] as const;
 
 function isSeedPath(relPath: string): boolean {
-  return relPath.replace(/\\/g, '/').startsWith('src/lib/seed/');
+  const normalised = relPath.replace(/\\/g, '/');
+  // Seed data and the sanctioned OG literal tokens are the only places allowed raw colour literals (AD-30).
+  return normalised.startsWith('src/lib/seed/') || normalised.startsWith('src/lib/brand/');
+}
+
+/** Satori (next/og) accepts inline styles only, so OG image routes are exempt from the token rules (AD-30). */
+function isOgImagePath(relPath: string): boolean {
+  return relPath.replace(/\\/g, '/').endsWith('/opengraph-image.tsx') || relPath.replace(/\\/g, '/') === 'src/app/opengraph-image.tsx';
 }
 
 export function lintContent(relPath: string, content: string): Violation[] {
@@ -57,7 +64,7 @@ export function lintContent(relPath: string, content: string): Violation[] {
     if (!seed && /#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})\b/.test(text)) add('raw-hex-color', 'Raw hex colour outside the seed module');
     if (/\b(?:bg|text|border)-(?:white|black)\b/.test(text)) add('pure-black-white', 'Pure black/white utility bypasses palette tokens');
     if (/\b[wh]-screen\b/.test(text)) add('viewport-units', 'w-screen/h-screen breaks the grid container');
-    if (/fontFamily\s*:/.test(text) || /\bfont-\[[^\]]+\]/.test(text)) add('inline-font-family', 'Inline font family bypasses typography tokens');
+    if (!isOgImagePath(relPath) && !seed && (/fontFamily\s*:/.test(text) || /\bfont-\[[^\]]+\]/.test(text))) add('inline-font-family', 'Inline font family bypasses typography tokens');
   });
   return violations;
 }
