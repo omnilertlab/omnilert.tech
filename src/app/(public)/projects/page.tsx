@@ -31,6 +31,7 @@ export default async function ProjectsPage({ searchParams }: PageProps) {
   return (
     <Section className="pt-16">
       <SectionHeading
+        level={1}
         eyebrow="Portfolio"
         title={activeDivision ? activeDivision.name : "Projects"}
         description={activeDivision?.description ?? "Eight public projects and one private draft, all generated from the studio database."}

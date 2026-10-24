@@ -15,7 +15,7 @@ export default async function SearchPage({ searchParams }: PageProps) {
   const results = query ? await listPublicProjects({ query }) : [];
   return (
     <Section className="pt-16">
-      <SectionHeading eyebrow="Search" title="Find a project." description="Server-rendered search. Works without JavaScript." />
+      <SectionHeading level={1} eyebrow="Search" title="Find a project." description="Server-rendered search. Works without JavaScript." />
       <form action="/search" method="get" className="mt-8 flex max-w-xl gap-2" role="search">
         <label htmlFor="q" className="sr-only">Search projects</label>
         <input

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Badge, Button, buttonStyles, Metric, MetricGrid, Section, SectionHeading } from "@/components/ui";
+import { Badge, buttonStyles, Metric, MetricGrid, Section, SectionHeading } from "@/components/ui";
 import { ProjectCard } from "@/components/project-card";
 import { listPublicProjects, type PublicProject } from "@/lib/content/projects";
 import { getPublicDivisions, getStudioProfile } from "@/lib/content/studio";
@@ -16,6 +16,14 @@ function bentoSpan(index: number): "1x1" | "2x1" | "1x2" | "2x2" {
 
 export default async function HomePage() {
   const [studio, divisions, projects] = await Promise.all([getStudioProfile(), getPublicDivisions(), listPublicProjects()]);
+  const organizationLd = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: studio.studioName,
+    url: "https://" + studio.primaryDomain,
+    description: studio.heroSubheadline,
+    email: studio.supportEmail,
+  };
   const featured = projects.filter((project) => project.featured);
   const showcase = (featured.length >= 4 ? featured : projects).slice(0, 5);
   const aggregates = computePortfolioAggregates(
@@ -32,6 +40,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationLd) }} />
       <section className="border-b border-line">
         <div className="mx-auto grid w-full max-w-6xl gap-12 px-6 py-24 md:grid-cols-12">
           <div className="md:col-span-8">

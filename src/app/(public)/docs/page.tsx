@@ -1,23 +1,30 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Badge, Section, SectionHeading } from "@/components/ui";
-import { SEED_GUIDES } from "@/lib/seed/guides";
+import { Badge, Section, SectionHeading, buttonStyles } from "@/components/ui";
+import { listPublicGuides } from "@/lib/content/guides";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Guides",
+  title: "Docs",
   description: "Contracts and operating guides for the studio platform: API, security, accessibility, operations.",
 };
 
-export default function GuidesPage() {
+export default async function DocsPage() {
+  const guides = await listPublicGuides();
   return (
     <Section className="pt-16">
       <SectionHeading
-        eyebrow="Guides"
+        level={1}
+        eyebrow="Docs"
         title="How this platform works."
-        description="Twelve long-form guides describe the contracts implemented across the API, security, agent surfaces and operations."
+        description="Long-form guides describing the contracts implemented across the API, security, agent surfaces and operations."
       />
+      <div className="mt-8">
+        <Link href="/docs/api" className={buttonStyles("secondary", "sm")}>API reference</Link>
+      </div>
       <ul className="mt-12 divide-y divide-line border-y border-line">
-        {SEED_GUIDES.map((guide) => (
+        {guides.map((guide) => (
           <li key={guide.slug} className="py-6">
             <Link href={"/docs/" + guide.slug} className="group grid gap-3 md:grid-cols-12">
               <div className="md:col-span-8">

@@ -15,6 +15,7 @@ export default async function StackExplorerPage() {
   return (
     <Section className="pt-16">
       <SectionHeading
+        level={1}
         eyebrow="Tools"
         title="Stack explorer."
         description="A client-side view over the same public project data. Filter by stack, rank by metric."

@@ -15,6 +15,7 @@ export default async function ChangelogPage() {
   return (
     <Section className="pt-16">
       <SectionHeading
+        level={1}
         eyebrow="Changelog"
         title="Shipping log."
         description="A single stream of every published release across the portfolio."

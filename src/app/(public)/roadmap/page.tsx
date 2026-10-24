@@ -31,6 +31,7 @@ export default async function RoadmapPage() {
   return (
     <Section className="pt-16">
       <SectionHeading
+        level={1}
         eyebrow="Roadmap"
         title="What ships next."
         description="Public milestones across the portfolio. Shipped items link back to their project changelog."

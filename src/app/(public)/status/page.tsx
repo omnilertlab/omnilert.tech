@@ -23,6 +23,7 @@ export default async function StatusPage() {
   return (
     <Section className="pt-16">
       <SectionHeading
+        level={1}
         eyebrow="Status"
         title="System health."
         description="Subsystem modes are resolved at startup from configuration. Zero-env deployments run local drivers."
