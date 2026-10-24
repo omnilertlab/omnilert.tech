@@ -205,3 +205,25 @@ permitted anywhere.
 name to quote. Touching the value through `Reflect.get` keeps the generator honest under
 `exactOptionalPropertyTypes`/strict mode instead of casting to `any`. If a future index uses an
 expression, the generator fails loudly rather than emitting broken SQL.
+
+## AD-19 - P2 gate split the tree into two commits
+The P2 working tree contained two independent workstreams. The gate committed them separately so
+phase history stays honest: `feat(P2): Drizzle schema, migrations, seed and portfolio math`
+(backend only) and `feat(P7): public site shell, content read model and design-system primitives`
+(a PARTIAL P7 landing). No P7 requirement was flipped at P2; all 29 P7 IDs remain TODO, and a
+verify:fast green on a partial tree is NOT a P7 gate.
+
+## AD-20 - Open defects carried out of P2 (must close before the P7 gate)
+1. [REL-1]/[REL-3] inverse-kind mapping: `INVERSE_RELATION_KINDS` in `src/lib/seed/relationships.ts`
+   maps `spin_off_of -> succeeded_by`. The brief's six edge kinds are semantic opposites in pairs
+   (`powers`/`depends_on`, `succeeded_by`/`spin_off_of`), and the file's own comment calls
+   `succeeded_by -> succeeded_by` "the inverse direction" while its implementation returns the same
+   kind; the two entries are mutually inconsistent. The `powers`/`depends_on` pair is correct. Not a
+   P2 requirement (REL-* belongs to P3+), so nothing was flipped on it, but it must be reconciled
+   when [REL-3] bidirectional resolution is implemented.
+2. Single-source-of-truth breach in the partial P7 landing: `src/app/(public)/docs/page.tsx` and
+   `src/app/(public)/docs/[slug]/page.tsx` import `SEED_GUIDES` from `src/lib/seed/guides` directly
+   instead of reading through `src/lib/content/**` (which itself correctly queries Drizzle). 24 other
+   route files use the content layer correctly and no component imports seed constants. The two docs
+   routes must be routed through a content-layer `getGuides()` before the P7 gate; recorded in
+   STATE.json blockers.

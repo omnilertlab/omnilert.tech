@@ -1,13 +1,14 @@
 {
   "phase": "P2",
-  "currentTask": "P2 build complete - pnpm verify:fast exit 0; awaiting GATE P2 (task-6)",
+  "currentTask": "P2 complete - gate passed; awaiting P3 build (revisions, drafts, redirects, cached data layer)",
   "nextActions": [
-    "GATE P2: gatekeeper runs verify:fast/report/hygiene, commits src/lib/db/**, src/lib/seed/**, src/lib/schemas/**, drizzle/**, tools/db-*.ts, tests, requirements.yml, STATE.json, DECISIONS.md",
-    "P3 (task-7) starts only after the P2 gate commit lands"
+    "P3: core services - revisions, drafts/publish workflow, redirects and the cached data layer per brief 9.1",
+    "P3 gate: Gatekeeper runs verify:fast, report, hygiene:ps, req:check, updates requirements.yml/STATE.json and commits",
+    "Resolve ARCs left open by P2 before P7 closure: REL-1 inverse edge kinds (spin_off_of should invert to succeeded_by; powers/depends_on pair is correct), REL-3 resolution once seeded, and the /docs routes that still import SEED_GUIDES directly"
   ],
   "lastVerifyTier": "fast",
   "lastVerifyStatus": "PASS",
-  "lastVerifyTimestamp": "2026-10-24T13:22:45.431Z",
+  "lastVerifyTimestamp": "2026-10-24T13:27:16.616Z",
   "commitHash": "e3925d7ddda18dc3eaf2920f66926e6d0c91d7a9",
   "counts": {
     "pass": 20,
@@ -15,5 +16,7 @@
     "todo": 158,
     "blockedOwner": 0
   },
-  "blockers": []
+  "blockers": [
+    "P7 partial landing: src/app/(public)/docs/page.tsx and docs/[slug]/page.tsx import SEED_GUIDES from src/lib/seed/guides instead of the DB read model in src/lib/content (brief 0/9.1 single-source-of-truth rule); must be routed through content before P7 gate"
+  ]
 }
