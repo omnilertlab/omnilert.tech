@@ -1,6 +1,7 @@
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { getPublicDivisions, getStudioProfile } from "@/lib/content/studio";
+import { listPublicProjects } from "@/lib/content/projects";
 
 const NAV = [
   { label: "Projects", href: "/projects" },
@@ -10,7 +11,22 @@ const NAV = [
 ];
 
 export default async function PublicLayout({ children }: { children: React.ReactNode }) {
-  const [studio, divisions] = await Promise.all([getStudioProfile(), getPublicDivisions()]);
+  const [studio, divisions, projects] = await Promise.all([
+    getStudioProfile(),
+    getPublicDivisions(),
+    listPublicProjects(),
+  ]);
+  // [ADM-2] the public palette searches only pages and public projects, so it can
+  // never surface a draft: the list comes from the same visibility query /projects uses.
+  const paletteItems = [
+    ...NAV.map((item) => ({ label: item.label, href: item.href, group: "Pages" })),
+    ...["/changelog", "/status", "/ecosystem", "/search", "/tools/stack-explorer", "/docs/api"].map((href) => ({
+      label: href.slice(1).split("/").join(" ").replace("-", " "),
+      href,
+      group: "Pages",
+    })),
+    ...projects.map((project) => ({ label: project.name, href: "/projects/" + project.slug, group: "Projects", hint: project.status })),
+  ];
   const footerColumns = [
     {
       title: "Studio",
@@ -37,7 +53,7 @@ export default async function PublicLayout({ children }: { children: React.React
   ];
   return (
     <>
-      <SiteHeader studioName={studio.studioName} nav={NAV} />
+      <SiteHeader studioName={studio.studioName} nav={NAV} paletteItems={paletteItems} />
       <main id="main" className="min-h-dvh">
         {children}
       </main>

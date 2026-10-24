@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
-import { Button, buttonStyles } from "@/components/ui/button";
+import { buttonStyles } from "@/components/ui/button";
+import { CommandPalette, type PaletteItem } from "@/components/admin/command-palette";
 
 export interface NavItem {
   label: string;
@@ -10,10 +11,11 @@ export interface NavItem {
 export interface SiteHeaderProps {
   studioName: string;
   nav: NavItem[];
+  paletteItems?: PaletteItem[];
   className?: string;
 }
 
-export function SiteHeader({ studioName, nav, className }: SiteHeaderProps) {
+export function SiteHeader({ studioName, nav, paletteItems, className }: SiteHeaderProps) {
   return (
     <header className={cn("sticky top-0 z-40 border-b border-line bg-canvas/90 backdrop-blur", className)}>
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-6">
@@ -45,9 +47,13 @@ export function SiteHeader({ studioName, nav, className }: SiteHeaderProps) {
               </ul>
             </div>
           </details>
-          <Button variant="ghost" size="sm" aria-label="Search the studio" disabled>
-            Search
-          </Button>
+          {paletteItems && paletteItems.length > 0 ? (
+            <CommandPalette label="Search" items={paletteItems} />
+          ) : (
+            <Link href="/search" className={buttonStyles("ghost", "sm")}>
+              Search
+            </Link>
+          )}
         </div>
       </div>
     </header>

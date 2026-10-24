@@ -85,6 +85,19 @@ test.describe("admin console", () => {
     expect(missing?.status()).toBe(404);
   });
 
+  test("command palette opens with Ctrl+K and jumps to a console surface", async ({ page }) => {
+    await signIn(page);
+    await page.goto("/admin");
+    await page.keyboard.press("Control+K");
+    const root = page.locator("[cmdk-root]");
+    await expect(root).toBeVisible();
+    await root.locator("[cmdk-input]").fill("tokens");
+    const selected = root.locator('[cmdk-item][data-selected="true"]').first();
+    await expect(selected).toContainText(/tokens/i);
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/\/admin\/tokens$/);
+  });
+
   test("admin pages are not indexable", async ({ page }) => {
     await signIn(page);
     await page.goto("/admin/login");

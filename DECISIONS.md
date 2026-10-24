@@ -601,3 +601,17 @@ Mutations requiring human review (tokens without `auto_apply` scope, explicit `?
 
 ## AD-59 - Dynamic Agent Operating Guide (`/AGENTS.md`) & App Router Markdown Routing
 Dynamic `/AGENTS.md` and `/.well-known/AGENTS.md` routes serve an operational guide listing discovery URLs, Markdown feeds, section slicing parameters, MCP tools, and admin conventions with `X-Content-Token-Estimate`. To avoid App Router routing ambiguity between dynamic page route segments `(public)/projects/[slug]` and `.md` handlers, middleware negotiation rewrites single-project markdown requests to an internal route handler with header and query parameter forwarding.
+
+## AD-60 - The command palette is one client island shared by both surfaces
+The command palette (`src/components/admin/command-palette.tsx`, [ADM-2]) is a single client island
+shared by both the public site and the administration console. Items are rendered by the server from
+the caller's own content query (`listPublicProjects()` for the public layout, admin navigation and
+actions for the console), so filtering is local, instant, and structurally unable to reveal a project
+the visitor cannot already see (e.g. private draft projects remain invisible to unauthenticated visitors).
+cmdk is used as-is; its DOM attributes (`[cmdk-root]`, `[cmdk-item]`, `[cmdk-input]`), not ARIA dialog
+roles, are what the browser suite asserts against.
+
+## AD-61 - Uniform ⌘K trigger across public and admin headers
+The public header's disabled Search button is replaced by the command palette trigger (falling back
+to a `/search` link when no items are supplied), and the console header gains the same trigger, so
+keyboard shortcut ⌘K / Ctrl+K is uniform across both shells.
