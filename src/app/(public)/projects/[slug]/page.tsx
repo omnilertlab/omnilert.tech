@@ -7,6 +7,7 @@ import { StatusBadge } from "@/components/ui/status-badge";
 import { TagList } from "@/components/ui/tag-list";
 import { CopyButton } from "@/components/ui/copy-button";
 import { Markdown } from "@/components/markdown";
+import { ProjectSubnav } from "@/components/project-subnav";
 import {
   getPublicDocs,
   getPublicProject,
@@ -114,12 +115,24 @@ export default async function ProjectPage({ params }: PageProps) {
         </MetricGrid>
       </Section>
 
+      <ProjectSubnav
+        items={[
+          { id: "overview", label: "Overview" },
+          { id: "docs", label: "Docs" },
+          { id: "releases", label: "Releases" },
+          { id: "roadmap", label: "Roadmap" },
+          { id: "related", label: "Related" },
+        ]}
+      />
+
       <Section className="border-t border-line pt-12">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-8">
-            <Markdown>{project.descriptionMarkdown}</Markdown>
+            <div id="overview">
+              <Markdown>{project.descriptionMarkdown}</Markdown>
+            </div>
             {docs.length > 0 ? (
-              <div className="mt-16">
+              <div id="docs" className="mt-16 scroll-mt-32">
                 <h2 className="text-2xl font-semibold tracking-tight text-ink">Documentation</h2>
                 <ul className="mt-6 divide-y divide-line border-y border-line">
                   {docs.map((doc) => (
@@ -138,7 +151,7 @@ export default async function ProjectPage({ params }: PageProps) {
             ) : null}
 
             {releases.length > 0 ? (
-              <div className="mt-16">
+              <div id="releases" className="mt-16 scroll-mt-32">
                 <div className="flex items-end justify-between gap-4">
                   <h2 className="text-2xl font-semibold tracking-tight text-ink">Releases</h2>
                   <Link href={"/projects/" + project.slug + "/changelog"} className={buttonStyles("ghost", "sm")}>All releases</Link>
@@ -179,7 +192,7 @@ export default async function ProjectPage({ params }: PageProps) {
             ) : null}
 
             {planned.length > 0 ? (
-              <div className="mt-8">
+              <div id="roadmap" className="mt-8 scroll-mt-32">
                 <h2 className="text-xs font-medium uppercase tracking-widest text-muted">Roadmap</h2>
                 <ol className="mt-3 space-y-3">
                   {planned.map((item) => (
@@ -193,7 +206,7 @@ export default async function ProjectPage({ params }: PageProps) {
             ) : null}
 
             {relationships.length > 0 ? (
-              <div className="mt-8">
+              <div id="related" className="mt-8 scroll-mt-32">
                 <h2 className="text-xs font-medium uppercase tracking-widest text-muted">Related</h2>
                 <ul className="mt-3 space-y-2">
                   {relationships.map((relationship) => (

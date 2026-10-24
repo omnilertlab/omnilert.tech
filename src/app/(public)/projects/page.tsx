@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { EmptyState, Section, SectionHeading, buttonStyles } from "@/components/ui";
 import { ProjectCard } from "@/components/project-card";
+import { CompareMatrix } from "@/components/compare-matrix";
 import { listPublicProjects, type ProjectFilters } from "@/lib/content/projects";
 import { getPublicDivisions } from "@/lib/content/studio";
 
@@ -83,6 +84,20 @@ export default async function ProjectsPage({ searchParams }: PageProps) {
           ))}
         </div>
       )}
+
+      <CompareMatrix
+        projects={projects.map((project) => ({
+          slug: project.slug,
+          name: project.name,
+          status: project.status,
+          stars: project.stars,
+          commits30d: project.commits30d,
+          healthScore: project.healthScore,
+          docsCount: project.docsCount,
+          releasesCount: project.releasesCount,
+          languages: project.languages.map((language) => language.name),
+        }))}
+      />
     </Section>
   );
 }
