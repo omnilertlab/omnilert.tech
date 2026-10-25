@@ -12,7 +12,11 @@ const PORT = Number(process.env.E2E_ADMIN_PORT ?? 3211);
 const baseURL = process.env.E2E_ADMIN_BASE_URL ?? "http://127.0.0.1:" + PORT;
 
 export default defineConfig({
-  testDir: "tests/e2e-admin",
+  // The console suite plus the cross-surface spec the requirements name
+  // (tests/e2e/public-and-admin.spec.ts). That file needs the dev quick login,
+  // so it belongs to this config, not to the production-build public suite.
+  testDir: ".",
+  testMatch: ["tests/e2e-admin/**/*.spec.ts", "tests/e2e/public-and-admin.spec.ts"],
   fullyParallel: false,
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 1 : 0,

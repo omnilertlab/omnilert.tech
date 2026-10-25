@@ -19,6 +19,8 @@ import { eq } from "drizzle-orm";
 export interface ActionResult {
   readonly ok: boolean;
   readonly message: string;
+  /** Optional destination the client should follow after a successful write. */
+  readonly redirectTo?: string;
 }
 
 type RequireAuthOptions = Parameters<typeof requireAuth>[0] & {};
@@ -58,7 +60,9 @@ export async function createProjectAction(formData: FormData): Promise<ActionRes
       tags,
     });
     revalidatePath("/admin/projects");
-    return { ok: true, message: "Created " + row.name };
+    // Land on the new record instead of leaving the operator on a filled-in form
+    // with only a text message: the detail page is where the next step lives.
+    return { ok: true, message: "Created " + row.name, redirectTo: "/admin/projects/" + row.id };
   } catch (error) {
     return failure(error);
   }

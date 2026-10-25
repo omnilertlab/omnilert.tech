@@ -1,11 +1,14 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 
 export interface ActionResult {
   readonly ok: boolean;
   readonly message: string;
+  /** Optional destination after a successful write, followed by the client. */
+  readonly redirectTo?: string;
 }
 
 /**
@@ -29,6 +32,7 @@ export function ActionForm({
 }) {
   const [pending, startTransition] = useTransition();
   const [result, setResult] = useState<ActionResult | null>(null);
+  const router = useRouter();
 
   return (
     <form
@@ -38,7 +42,11 @@ export function ActionForm({
         if (confirm && !window.confirm(confirm)) return;
         const formData = new FormData(event.currentTarget);
         startTransition(async () => {
-          setResult(await action(formData));
+          const outcome = await action(formData);
+          setResult(outcome);
+          // The action names its destination instead of throwing a framework
+          // redirect, which a programmatic call cannot follow.
+          if (outcome.ok && outcome.redirectTo) router.push(outcome.redirectTo);
         });
       }}
     >

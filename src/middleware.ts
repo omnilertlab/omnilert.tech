@@ -94,12 +94,22 @@ export function middleware(request: NextRequest): NextResponse {
     }
   }
 
-  // CSRF pre-check for cookie-authenticated state changes ([SEC-4]).
+  // CSRF pre-check for cookie-authenticated state changes ([SEC-4], [ADM-6], [ADM-17]).
+  //
+  // A Next.js server action is a POST from the same origin that cannot carry a
+  // custom header: the framework owns the fetch. Those requests are identified by
+  // the `next-action` header they always send, and are held to the Origin/Host
+  // rule alone, which is what actually stops a cross-site form post. Everything
+  // else - API clients, plain browser forms - still needs X-Requested-With, so a
+  // silently failing cross-site form cannot ride the exemption.
   if (!SAFE_METHODS.has(request.method) && !request.headers.get('authorization')) {
     const expectedHost = (request.headers.get('host') ?? '').toLowerCase();
     const originHost = hostOf(request.headers.get('origin')) ?? hostOf(request.headers.get('referer'));
     const requestedWith = (request.headers.get('x-requested-with') ?? '').toLowerCase();
-    if (!originHost || originHost !== expectedHost || requestedWith !== 'xmlhttprequest') {
+    const isServerAction = request.headers.has('next-action');
+    const hostOk = Boolean(originHost) && originHost === expectedHost;
+    const headerOk = isServerAction || requestedWith === 'xmlhttprequest';
+    if (!hostOk || !headerOk) {
       return isApi
         ? NextResponse.json({ ok: false, error: 'csrf_failed' }, { status: 403 })
         : new NextResponse('Forbidden', { status: 403 });

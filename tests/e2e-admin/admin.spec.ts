@@ -119,6 +119,22 @@ test.describe("admin console", () => {
     }
   });
 
+  // [ADM-6] Regression: a server-action POST is same-origin but cannot carry
+  // X-Requested-With, so the CSRF pre-check in middleware used to answer 403 and
+  // every console write form failed silently. This test submits a real form and
+  // asserts the server answered with a redirect/refresh, not an error page.
+  test("a console write form submits successfully", async ({ page }) => {
+    await signIn(page);
+    await page.goto("/admin/settings");
+    const save = page.getByRole("button", { name: /save|update/i }).first();
+    await expect(save).toBeVisible();
+    await Promise.all([
+      page.waitForResponse((response) => response.request().method() === "POST" && response.status() < 400),
+      save.click(),
+    ]);
+    await expect(page.getByText(/something went wrong/i)).toHaveCount(0);
+  });
+
   test("admin pages are not indexable", async ({ page }) => {
     await signIn(page);
     await page.goto("/admin/login");

@@ -23,6 +23,7 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
+import { parseReportFile, summarizeSuite } from './lib/playwright-report';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const LOG_DIR = path.join(ROOT, 'evidence');
@@ -54,63 +55,6 @@ const SUITES: readonly Suite[] = [
   },
 ];
 
-interface PlaywrightStats {
-  expected?: number;
-  unexpected?: number;
-  flaky?: number;
-  skipped?: number;
-}
-
-interface PlaywrightTest {
-  title?: string;
-  status?: string;
-  results?: Array<{ status?: string }>;
-}
-
-interface PlaywrightSuiteNode {
-  title?: string;
-  file?: string;
-  suites?: PlaywrightSuiteNode[];
-  specs?: Array<{ title?: string; tests?: PlaywrightTest[]; ok?: boolean }>;
-}
-
-interface PlaywrightReport {
-  stats?: PlaywrightStats;
-  suites?: PlaywrightSuiteNode[];
-  errors?: unknown[];
-}
-
-function collectFailingSpecs(node: PlaywrightSuiteNode, failures: string[]): void {
-  if (node.specs) {
-    for (const spec of node.specs) {
-      if (spec.ok === false) {
-        failures.push((node.file ? node.file + ' > ' : '') + (spec.title ?? 'unnamed spec'));
-      }
-    }
-  }
-  if (node.suites) {
-    for (const child of node.suites) collectFailingSpecs(child, failures);
-  }
-}
-
-function parseReport(reportPath: string): { passed: number; failed: number; failingSpecs: string[] } {
-  const fullPath = path.resolve(ROOT, reportPath);
-  if (!fs.existsSync(fullPath)) return { passed: 0, failed: 0, failingSpecs: [] };
-  try {
-    const raw = fs.readFileSync(fullPath, 'utf8');
-    const data = JSON.parse(raw) as PlaywrightReport;
-    const passed = data.stats?.expected ?? 0;
-    const failed = data.stats?.unexpected ?? 0;
-    const failingSpecs: string[] = [];
-    if (data.suites) {
-      for (const suite of data.suites) collectFailingSpecs(suite, failingSpecs);
-    }
-    return { passed, failed, failingSpecs };
-  } catch {
-    return { passed: 0, failed: 0, failingSpecs: [] };
-  }
-}
-
 function main(): void {
   fs.mkdirSync(LOG_DIR, { recursive: true });
   const chunks: string[] = [];
@@ -119,6 +63,32 @@ function main(): void {
 
   let failed: string | null = null;
   const summary: string[] = [];
+
+  // Both suites run `next start`, so a production build must exist first. verify:fast
+  // cleans .next on its way out, which is how a previous run reached Playwright with no
+  // build id and surfaced a webServer start failure - a broken gate that looked like a
+  // red test. Build once here rather than depending on leftover artifacts.
+  console.log('\n> build (pnpm build)');
+  const buildStarted = Date.now();
+  const build = spawnSync('pnpm', ['-s', 'run', 'build'], {
+    cwd: ROOT,
+    encoding: 'utf8',
+    shell: true,
+    timeout: 600_000,
+    env: { ...process.env, NODE_ENV: 'production' },
+  });
+  const buildSeconds = ((Date.now() - buildStarted) / 1000).toFixed(1);
+  chunks.push('\n$ pnpm build  (' + buildSeconds + 's, exit ' + String(build.status) + ')');
+  if (build.status !== 0) {
+    const buildOutput = (build.stdout ?? '') + (build.stderr ?? '');
+    chunks.push(buildOutput.trimEnd());
+    chunks.push('\n=== verify:browser FAIL at build ' + new Date().toISOString() + ' ===');
+    fs.writeFileSync(LOG_FILE, chunks.join('\n') + '\n', 'utf8');
+    console.log(buildOutput.trimEnd());
+    console.log('\nverify:browser FAIL - build failed (log: evidence/verify-browser.log)');
+    process.exit(1);
+  }
+  console.log('  build OK (' + buildSeconds + 's)');
 
   for (const suite of SUITES) {
     const stepStarted = Date.now();
@@ -154,23 +124,27 @@ function main(): void {
     chunks.push('# ' + suite.purpose);
     chunks.push(output.trimEnd());
 
-    // Parse counts from the Playwright JSON report
-    const report = parseReport(suite.reportPath);
-    // If the suite exited with an error but the report recorded 0 failed, mark at least 1 failure
-    const actualFailed = result.status !== 0 && report.failed === 0 ? 1 : report.failed;
+    // Counts come from the Playwright JSON report, and the exit code is authoritative:
+    // summarizeSuite refuses to describe a non-zero exit as a pass.
+    const report = parseReportFile(path.resolve(ROOT, suite.reportPath));
+    const verdictInfo = summarizeSuite(report, result.status ?? null);
     summary.push(
-      '  ' + verdict + '  ' + suite.name.padEnd(7) + ' passed=' + String(report.passed) + ' failed=' + String(actualFailed) +
+      '  ' + verdict + '  ' + suite.name.padEnd(7) + ' passed=' + String(verdictInfo.passed) + ' failed=' + String(verdictInfo.failed) +
         '  (' + seconds + 's, DATA_DIR=' + suite.dataDir + ')',
     );
-    if (report.failingSpecs.length > 0) {
-      for (const spec of report.failingSpecs) {
+    if (!verdictInfo.ok) {
+      summary.push('    reason: ' + verdictInfo.reason);
+      chunks.push('# verdict: ' + verdictInfo.reason);
+    }
+    if (verdictInfo.failingSpecs.length > 0) {
+      for (const spec of verdictInfo.failingSpecs) {
         summary.push('    x ' + spec);
         chunks.push('# failure: ' + spec);
       }
     }
 
     if (output.trim().length > 0) console.log(output.trimEnd());
-    if (result.status !== 0) {
+    if (!verdictInfo.ok) {
       failed = suite.name;
       break;
     }

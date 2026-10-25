@@ -208,6 +208,37 @@ describe('SEC-3/SEC-4: guards and CSRF are enforced over HTTP', () => {
     expect([401, 403]).toContain(response.status);
   }, 120_000);
 
+  // [SEC-4] A server action is a same-origin POST the framework issues, so it
+  // cannot carry X-Requested-With. It must pass the Origin/Host rule and nothing
+  // more, or every console write form 403s; a request without `next-action` is
+  // still held to the full header policy.
+  it('separates server-action POSTs from plain cross-site posts', async () => {
+    const base = server.baseUrl;
+    const origin = new URL(base).origin;
+    const bare = await fetch(base + '/admin/login', {
+      method: 'POST',
+      headers: { origin, 'content-type': 'application/x-www-form-urlencoded' },
+      body: 'email=a@b.c',
+      redirect: 'manual',
+    });
+    expect([401, 403]).toContain(bare.status);
+
+    const asAction = await fetch(base + '/admin/login', {
+      method: 'POST',
+      headers: { origin, 'next-action': 'abc123', 'content-type': 'text/plain;charset=UTF-8' },
+      body: '[]',
+      redirect: 'manual',
+    });
+    expect([401, 403]).not.toContain(asAction.status);
+
+    const foreignOrigin = await fetch(base + '/admin/login', {
+      method: 'POST',
+      headers: { origin: 'https://evil.example', 'next-action': 'abc123' },
+      body: '[]',
+      redirect: 'manual',
+    });
+    expect([401, 403]).toContain(foreignOrigin.status);
+  });
   it('lets a plain public GET through the middleware without a CSRF rejection', async () => {
     for (const publicPath of ['/projects', '/changelog', '/roadmap']) {
       const response = await request(server.baseUrl, publicPath);
