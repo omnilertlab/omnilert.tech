@@ -889,10 +889,10 @@ requirements:
   - id: PUB-1
     text: 'Every bracketed requirement ID in this brief (e.g., [CON-1], [ARC-1], [PRJ-1], [ADM-1], [PUB-1], [DSN-1], [AGT-1], [AI-1], [WHK-1], [API-1], [SEC-1], [PRIV-1], [CMP-1], [OPS-1], [VER-1]) MUST be transcribed into requi...'
     phase: P7
-    verifier: 'tests/e2e/public-and-admin.spec.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tools/req-check.ts'
+    status: PASS
+    evidence: 'evidence/verify-browser.log'
+    last_run: '2026-10-25T00:43:16.146Z'
   - id: PUB-10
     text: '- [PUB-10] Studio-Wide Changelog & Live Pulse (`/changelog`): Release feed + visibility-aware `LiveStream` client island polling `/api/pulse` (`ETag` / `304`).'
     phase: P7
@@ -910,17 +910,17 @@ requirements:
   - id: PUB-12
     text: '- [PUB-12] Interactive Stack & Metric Explorer (`/tools/stack-explorer`): Interactive calculator and filter tool where users select languages, categories, or divisions to compute live portfolio sub-aggregates, health ...'
     phase: P7
-    verifier: 'tests/e2e/public-and-admin.spec.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tests/e2e/p7-surfaces.spec.ts'
+    status: PASS
+    evidence: 'evidence/verify-browser.log'
+    last_run: '2026-10-25T00:43:16.146Z'
   - id: PUB-13
     text: '- [PUB-13] Live System Status (`/status`): Component states (DB, KV, Blob, AI, GitHub, Webhooks), 90-day uptime bars, sync-run table, webhook delivery table, and AI cache hit-rate.'
     phase: P7
-    verifier: 'tests/e2e/public-and-admin.spec.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tests/e2e/p7-surfaces.spec.ts'
+    status: PASS
+    evidence: 'evidence/verify-browser.log'
+    last_run: '2026-10-25T00:43:16.146Z'
   - id: PUB-14
     text: '- [PUB-14] No-JS Search Fallback (`/search`) & Required Policy Pages (`/privacy`, `/privacy/my-data`, `/terms`, `/accessibility`, `/disclosures`).'
     phase: P7
@@ -952,10 +952,10 @@ requirements:
   - id: PUB-4
     text: '- [PUB-4] Canonical Project Landing Page (`/projects/[slug]`): Sticky scroll-spy sub-nav (`Overview`, `Architecture`, `Demo`, `Docs`, `Roadmap`, `Releases`, `Ecosystem`), KPI & health score breakdown tiles, server-gen...'
     phase: P7
-    verifier: 'tests/e2e/public-and-admin.spec.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tests/e2e/p7-surfaces.spec.ts'
+    status: PASS
+    evidence: 'evidence/verify-browser.log'
+    last_run: '2026-10-25T00:43:16.146Z'
   - id: PUB-5
     text: '- [PUB-5] Multi-Page Project Documentation Reader (`/projects/[slug]/docs/[[...docSlug]]`): 3-column reader with nested doc tree sidebar, GFM + Shiki body, scroll-spy TOC, token estimate badge, and *"Copy as Markdown"...'
     phase: P7
@@ -966,10 +966,10 @@ requirements:
   - id: PUB-6
     text: '- [PUB-6] Filterable Directory & Side-by-Side Comparison Matrix (`/projects`): Grid/table toggle, instant filter bar, CSV/JSON export links, and side-by-side comparison drawer for up to 3 projects.'
     phase: P7
-    verifier: 'tests/e2e/public-and-admin.spec.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tests/e2e/p7-surfaces.spec.ts'
+    status: PASS
+    evidence: 'evidence/verify-browser.log'
+    last_run: '2026-10-25T00:43:16.146Z'
   - id: PUB-7
     text: '- [PUB-7] Division Hubs (`/division/[divisionSlug]`): Division manifesto, custom geometric SVG motif, division aggregate stats, and filtered `ProjectShowcase`.'
     phase: P7

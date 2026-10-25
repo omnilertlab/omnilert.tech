@@ -40,25 +40,39 @@ export const languageSchema = z.object({
   bytes: z.number().nonnegative(),
   percentage: z.number().min(0).max(100),
 });
-export const languagesSchema = z.array(languageSchema);
 export type LanguageStat = z.infer<typeof languageSchema>;
 
-export const architectureSchema = z.object({
-  summary: z.string().optional(),
-  mermaid: z.string().optional(),
-  layers: z.array(z.object({ name: z.string(), description: z.string() })).default([]),
+const languageRecordSchema = z.record(z.string(), z.number().min(0)).transform((map) => {
+  const total = Object.values(map).reduce((sum, bytes) => sum + bytes, 0);
+  return Object.entries(map).map(([name, bytes]) => ({
+    name,
+    bytes,
+    percentage: total > 0 ? Math.round((bytes / total) * 100) : 0,
+  }));
 });
-export type Architecture = z.infer<typeof architectureSchema>;
+
+/**
+ * Union contract ([AUD-DAT-11]): accepts either the database column shape
+ * (`Record<string, number>` of language -> bytes) or the already-normalised
+ * `LanguageStat[]`, transforming both into `LanguageStat[]`.
+ */
+export const languagesSchema = z.union([languageRecordSchema, z.array(languageSchema)]);
+
+/**
+ * Re-exported from the canonical column contract in `src/lib/schemas/json.ts`.
+ *
+ * This module used to declare its own copy describing `layers`/`mermaid`, which
+ * the seed never wrote: every stored `{nodes, edges, summary}` therefore parsed to
+ * an empty object, `hasArchitectureDiagram` was always false, and no project page
+ * rendered an architecture diagram while the health score silently lost its
+ * architecture bonus. One definition, imported, cannot drift again (AD-60).
+ */
+export { architectureSchema, type Architecture } from "@/lib/schemas/json";
 
 export const customMetricsSchema = z.record(z.union([z.string(), z.number()]));
 export type CustomMetrics = z.infer<typeof customMetricsSchema>;
 
-export const demoSpecSchema = z.object({
-  kind: z.string().optional(),
-  url: z.string().optional(),
-  steps: z.array(z.object({ title: z.string(), detail: z.string() })).default([]),
-});
-export type DemoSpec = z.infer<typeof demoSpecSchema>;
+export { demoSpecSchema, type DemoSpec } from "@/lib/schemas/json";
 
 export const weeklyCommitsSchema = z.array(z.number().nonnegative()).length(12);
 export const stringArraySchema = z.array(z.string());

@@ -93,3 +93,51 @@ export function Checkbox({ label, name, defaultChecked }: { label: string; name:
     </label>
   );
 }
+
+/** Controlled text input for client-side filters ([ADM-14]). */
+export function ControlledField({
+  label,
+  name,
+  value,
+  onChange,
+  placeholder,
+}: {
+  label: string;
+  name: string;
+  value: string;
+  onChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
+  placeholder?: string;
+}) {
+  return (
+    <div>
+      <label htmlFor={name} className={LABEL_CLASS}>{label}</label>
+      <input id={name} name={name} type="search" value={value} onChange={onChange} placeholder={placeholder} className={FIELD_CLASS} />
+    </div>
+  );
+}
+
+/** Controlled select for client-side filters ([ADM-14]). */
+export function ControlledSelect({
+  label,
+  name,
+  value,
+  onChange,
+  options,
+}: {
+  label: string;
+  name: string;
+  value: string;
+  onChange: (event: React.ChangeEvent<HTMLSelectElement>) => void;
+  options: readonly string[];
+}) {
+  return (
+    <div>
+      <label htmlFor={name} className={LABEL_CLASS}>{label}</label>
+      <select id={name} name={name} value={value} onChange={onChange} className={FIELD_CLASS}>
+        {options.map((option) => (
+          <option key={option} value={option}>{option}</option>
+        ))}
+      </select>
+    </div>
+  );
+}

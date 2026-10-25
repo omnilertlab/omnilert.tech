@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { EmptyState, Section, SectionHeading, buttonStyles } from "@/components/ui";
-import { ProjectCard } from "@/components/project-card";
+import { ProjectDirectory } from "@/components/project-directory";
 import { CompareMatrix } from "@/components/compare-matrix";
 import { listPublicProjects, type ProjectFilters } from "@/lib/content/projects";
 import { getPublicDivisions } from "@/lib/content/studio";
@@ -60,10 +60,6 @@ export default async function ProjectsPage({ searchParams }: PageProps) {
         ))}
       </nav>
 
-      <p className="mt-8 text-xs font-medium uppercase tracking-widest text-muted">
-        {projects.length} project{projects.length === 1 ? "" : "s"}
-      </p>
-
       {projects.length === 0 ? (
         <EmptyState
           className="mt-8"
@@ -72,26 +68,20 @@ export default async function ProjectsPage({ searchParams }: PageProps) {
           action={<Link href="/projects" className={buttonStyles("secondary", "sm")}>Clear filters</Link>}
         />
       ) : (
-        <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {projects.map((project) => (
-            <ProjectCard
-              key={project.id}
-              slug={project.slug}
-              name={project.name}
-              tagline={project.tagline}
-              status={project.status}
-              division={divisions.find((division) => division.id === project.divisionId)?.shortName ?? "Studio"}
-              stack={project.stack}
-              languages={project.languages}
-              stars={project.stars}
-              commits30d={project.commits30d}
-              healthScore={project.healthScore}
-              latestRelease={project.latestRelease?.version ?? null}
-              weeklyCommits={project.weeklyCommits}
-              updatedAt={project.updatedAt}
-            />
-          ))}
-        </div>
+        <ProjectDirectory
+          projects={projects.map((project) => ({
+            slug: project.slug,
+            name: project.name,
+            tagline: project.tagline,
+            status: project.status,
+            division: divisions.find((division) => division.id === project.divisionId)?.shortName ?? "Studio",
+            stars: project.stars,
+            commits30d: project.commits30d,
+            healthScore: project.healthScore,
+            latestRelease: project.latestRelease?.version ?? null,
+            languages: project.languages.map((language) => language.name),
+          }))}
+        />
       )}
 
       <CompareMatrix

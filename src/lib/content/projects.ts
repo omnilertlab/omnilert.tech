@@ -123,13 +123,13 @@ function healthStatusFor(status: string): ProjectHealthInput["healthStatus"] {
 
 export function toPublicProject(row: ProjectRow, extras: { docsCount: number; releasesCount: number; latestRelease: ProjectRelease | null }): PublicProject {
   const weeklyCommits = parseJsonColumn(weeklyCommitsSchema, row.weeklyCommits12wJson, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] as number[]);
-  const architecture = parseJsonColumn(architectureSchema, row.architectureJson, { layers: [] });
+  const architecture = parseJsonColumn(architectureSchema, row.architectureJson, { nodes: [], edges: [], summary: "" });
   const healthInput: ProjectHealthInput = {
     healthStatus: healthStatusFor(row.status),
     uptime90dPct: row.uptime90dPct,
     commits30d: row.commits30d,
     publishedDocsCount: extras.docsCount,
-    hasArchitectureDiagram: architecture.layers.length > 0,
+    hasArchitectureDiagram: architecture.nodes.length > 0,
     publishedReleasesCount: extras.releasesCount,
   };
   const healthScore = computeProjectHealthScore(healthInput);
@@ -160,7 +160,7 @@ export function toPublicProject(row: ProjectRow, extras: { docsCount: number; re
     features: parseJsonColumn(stringArraySchema, row.featureFlagsJson, []),
     architecture,
     customMetrics: parseJsonColumn(customMetricsSchema, row.customMetricsJson, {}),
-    demoSpec: parseJsonColumn(demoSpecSchema, row.demoSpecJson, { steps: [] }),
+    demoSpec: parseJsonColumn(demoSpecSchema, row.demoSpecJson, { kind: 'none' as const }),
     publishedAt: row.publishedAt === null ? null : toDate(row.publishedAt),
     updatedAt: toDate(row.updatedAt),
     healthScore,

@@ -98,6 +98,27 @@ test.describe("admin console", () => {
     await expect(page).toHaveURL(/\/admin\/tokens$/);
   });
 
+  test("audit explorer filters, opens a diff and offers exports", async ({ page }) => {
+    await signIn(page);
+    await page.goto("/admin/activity");
+    await expect(page.getByRole("heading", { level: 1, name: /Activity/i })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Export CSV" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Export JSON" })).toBeVisible();
+    await page.getByLabel("Search", { exact: true }).fill("zzz-no-such-entry");
+    await expect(page.getByText(/0 of \d+ entries shown/)).toBeVisible();
+    await page.getByLabel("Search", { exact: true }).fill("");
+    const firstDiff = page.getByRole("button", { name: "diff" }).first();
+    if (await firstDiff.count() > 0) {
+      await firstDiff.click();
+      const dialog = page.getByRole("dialog");
+      await expect(dialog).toBeVisible();
+      await expect(dialog.getByRole("heading", { name: /Before|After/ }).first()).toBeVisible();
+      await page.keyboard.press("Escape");
+      await dialog.getByRole("button", { name: "Close" }).click();
+      await expect(dialog).toBeHidden();
+    }
+  });
+
   test("admin pages are not indexable", async ({ page }) => {
     await signIn(page);
     await page.goto("/admin/login");

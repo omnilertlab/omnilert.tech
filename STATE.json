@@ -1,30 +1,31 @@
 {
-  "phase": "P6",
-  "currentTask": "task-13 - P6: Machine-readable agent surfaces, MCP, and scoped admin API",
+  "phase": "P7",
+  "currentTask": "task-14 - P7: Design system, shared primitives, and public website",
   "nextActions": [
-    "P6 gate: Gatekeeper verifies AGT-1..11, fast tier green twice, commits and advances to P7",
-    "P7: Public portfolio presentation, showcase matrix, search, docs reader, and responsive audit",
-    "P7 note: ProjectSubnav and CompareMatrix already exist in src/components; audit and wire rather than rewrite",
+    "P7 gate: Gatekeeper verifies PUB-1/4/6/12/13, DSN-*, fast tier green twice, commits and advances to P8",
+    "P8: Admin console - project CRUD, revisions diff, AI copilot, webhooks, token management",
     "Open: AI-7 stays TODO - the mandatory diff drawer is admin UI owned by the P8 console",
-    "Open: PRIV-5 (pnpm db:backup/restore), PRIV-6, SEC-9 (IDOR pass), SEC-11 (tools/security-scan.ts), SEC-13 remain TODO for their own phases"
+    "Open: PRIV-5 (pnpm db:backup/restore), PRIV-6, SEC-9 (IDOR pass), SEC-10, SEC-11 (tools/security-scan.ts), SEC-13 remain TODO for their own phases"
   ],
-  "lastVerifyTier": "fast",
+  "lastVerifyTier": "browser",
   "lastVerifyStatus": "PASS",
-  "lastVerifyTimestamp": "2026-10-24T22:19:09.142Z",
-  "commitHash": "e111d79",
+  "lastVerifyTimestamp": "2026-10-25T00:43:50.952Z",
+  "commitHash": "90ab7c9",
   "counts": {
-    "pass": 66,
+    "pass": 71,
     "fail": 0,
-    "todo": 112,
+    "todo": 107,
     "blockedOwner": 0,
-    "tests": 548,
-    "testFiles": 31
+    "tests": 601,
+    "testFiles": 34
   },
   "blockers": [
     "AD-29: root src/app/loading.tsx removed - it committed HTTP 200 before notFound() resolved, so private/missing projects returned 200 with not-found HTML; removal restored real 404s (verified /projects/quantum-ledger 404, unknown slug 404, public 200)",
     "AD-30: design-lint exempts src/lib/brand/og-theme.ts and opengraph-image routes because Satori/next/og only accepts inline styles; exemption is path-scoped and reviewed",
     "AD-31: 13 stale verifier paths repaired and req-check hardened with an unconditional verifier-existence pass; ARC-1/ARC-6 still point at a non-existent tests/unit/security-primitives.test.ts",
     "AD-41: middleware was at the repository root, where Next.js silently ignores it in a src/ project; it now lives at src/middleware.ts with an HTTP-level regression test (tests/integration/middleware-in-path.test.ts) that boots the real server",
-    "AD-59: Next.js App Router dynamic segment collision between (public)/projects/[slug] and [slug].md resolved via Edge Middleware rewrite to /md/project"
+    "AD-59: Next.js App Router dynamic segment collision between (public)/projects/[slug] and [slug].md resolved via Edge Middleware rewrite to /md/project",
+    "AD-62: content-layer JSON schemas (architecture, demo_spec, languages) were parallel copies that had drifted from the seed contract; they are now re-exported from src/lib/schemas/json.ts so drift is impossible, with languages as the one deliberate union normalisation",
+    "P7 note: unlisted projects (e.g. aether-queue) are reachable only through admin surfaces, not /projects/[slug]; the public demo runner is therefore exercised against an api demo (chronicle-db) and a config demo (specter-eval)"
   ]
 }

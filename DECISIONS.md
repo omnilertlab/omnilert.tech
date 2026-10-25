@@ -615,3 +615,68 @@ roles, are what the browser suite asserts against.
 The public header's disabled Search button is replaced by the command palette trigger (falling back
 to a `/search` link when no items are supplied), and the console header gains the same trigger, so
 keyboard shortcut ⌘K / Ctrl+K is uniform across both shells.
+
+## AD-62 - JSON columns have exactly one schema, and the content layer re-exports it
+`src/lib/schemas/json.ts` is the contract the seed writes against (`json-contract` tests pin it),
+yet `src/lib/content/schemas.ts` had grown its own parallel copies for `architecture`, `demo_spec`
+and `languages`. Every copy drifted: the seed wrote `{components, connections, summary}` and
+`{kind, title, prompt, lines}`, the content layer expected `{nodes, edges}` and `{kind, steps}`,
+and `parseJsonColumn` silently substituted its fallback. The visible symptom was a project page with
+no architecture diagram and a "No language data." message; the invisible one was a health score
+missing its architecture bonus. The content layer now does
+`export { architectureSchema, demoSpecSchema, languagesSchema, type ... } from "@/lib/schemas/json"`.
+One definition cannot drift from itself, so a seed change that breaks a reader fails the type check
+or the schema test instead of degrading a page quietly.
+
+The one genuine difference is `languages_json`: the seed stores bytes per language
+(`{"TypeScript": 48213}`) because relative share is a function of bytes, while every reader wants
+`{name, bytes, percentage}`. That is a real normalisation, not a second contract, so
+`languagesSchema` is a `z.union([languageRecordSchema, z.array(languageSchema)])` whose record arm
+computes the percentages. Both stored and normalised shapes parse, and no fallback is needed.
+
+## AD-63 - The stack explorer computes; it does not illustrate
+[PUB-12] asks for a working calculator, so `explorer.tsx` owns a reducer over the seven public
+projects and recomputes every aggregate from the current selection: mean uptime, median stars,
+summed docs and releases, mean commits, grade distribution, language share, and rank. Two-way
+filtering (division, language, status) drives both the aggregate strip and the ranked list, so the
+numbers a visitor reads are always the numbers behind the rows they can see. Percentiles are
+computed against the full public set, not the filtered subset, so they stay stable while filtering.
+
+Server-side rendering is the no-JS story rather than a duplicate implementation: the page reads its
+own `searchParams` and renders the same selection the client island hydrates into. With JS off, a
+`<form method="get">` reproduces the calculator by navigation; with JS on, state updates in place.
+Every filter is a real `input`/`select` inside a labelled fieldset, so the keyboard path is the
+native control path, and the browser suite walks it with Tab/arrow keys.
+
+## AD-64 - /status measures what it can measure and labels everything else
+[PUB-13] forbids inventing uptime numbers. The data layer behind `/status` therefore has three
+honest states per signal - measured, unmeasured, and not configured - and the page prints which one
+applies instead of substituting a plausible value:
+
+- Postgres/LibSQL, KV and Blob are probed with a real round-trip and report latency or the driver error.
+- AI runs and cache hit rate come from the `ai_runs` ledger; "hit rate" is stored hits over stored
+  calls, so a zero-call window renders "no calls recorded" rather than 0%.
+- Webhooks and sync runs come from `webhook_deliveries` and `github_sync_runs`, and the tables are
+  empty when nothing has run, with a caption saying so.
+- The 90-day bar strip renders 90 marks, and a day with no sample renders as an explicit gap
+  (`aria-label="no data"`) rather than a zero-height bar that reads as downtime.
+
+Sync-run and webhook tables are the audit trail, not decoration: every row carries the run id, start
+time, duration and outcome, so a reader can reconcile the bars above against the runs below.
+
+## AD-65 - The project page's seven sections always exist; the demo is a spec, not a script
+[PUB-4]/[PUB-6] name Overview, Architecture, Demo, Docs, Roadmap, Releases and Ecosystem as the
+project sub-nav. Rendering a section only when its data is non-empty meant the tablist could
+advertise a target that is not in the DOM - a broken in-page link for a project with no roadmap or
+no ecosystem edges. All seven anchors now render unconditionally with an explicit empty state, so
+the seven tabs and the seven targets are one invariant, and the browser suite asserts exactly that.
+
+The demo runner renders the seeded `demo_spec` by kind (`terminal` prompt and line stepper,
+`api` endpoint list, `config` template, `none` hidden). It is driven by the shape the database
+actually stores, which is why AD-62 had to land first: the previous component took a `steps` prop
+that no seeded row ever contained.
+
+Selection state for [PUB-6] is a reducer capping the comparison at three, and the drawer is a real
+dialog: it moves focus in on open, traps Tab within its panel, restores focus to the trigger on
+close, and closes on Escape via the same path as the close button - the Escape branch used to call
+`setOpen(false)` directly and left focus on the removed panel, which the browser suite caught.

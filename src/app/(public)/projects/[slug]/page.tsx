@@ -8,6 +8,8 @@ import { TagList } from "@/components/ui/tag-list";
 import { CopyButton } from "@/components/ui/copy-button";
 import { Markdown } from "@/components/markdown";
 import { ProjectSubnav } from "@/components/project-subnav";
+import { DemoRunner } from "@/components/demo-runner";
+import { layoutArchitecture, renderArchitectureSvg } from "@/lib/content/architecture";
 import {
   getPublicDocs,
   getPublicProject,
@@ -22,6 +24,17 @@ export const dynamic = "force-dynamic";
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
+
+/** The seven sections the brief names for the project landing sub-nav ([PUB-4]). */
+const SUBNav_ITEMS = [
+  { id: "overview", label: "Overview" },
+  { id: "architecture", label: "Architecture" },
+  { id: "demo", label: "Demo" },
+  { id: "docs", label: "Docs" },
+  { id: "roadmap", label: "Roadmap" },
+  { id: "releases", label: "Releases" },
+  { id: "ecosystem", label: "Ecosystem" },
+];
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
@@ -58,6 +71,12 @@ export default async function ProjectPage({ params }: PageProps) {
   ]);
   const division = divisions.find((entry) => entry.id === project.divisionId);
   const planned = roadmap.filter((item) => item.status === "planned" || item.status === "in_progress").slice(0, 6);
+  const architecture = project.architecture;
+  const architectureLayout = layoutArchitecture(architecture.nodes, architecture.edges);
+  const architectureSvg = architectureLayout.nodes.length > 0
+    ? renderArchitectureSvg(architectureLayout, "Architecture of " + project.name)
+    : null;
+
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -119,20 +138,74 @@ export default async function ProjectPage({ params }: PageProps) {
       </Section>
 
       <ProjectSubnav
-        items={[
-          { id: "overview", label: "Overview" },
-          { id: "docs", label: "Docs" },
-          { id: "releases", label: "Releases" },
-          { id: "roadmap", label: "Roadmap" },
-          { id: "related", label: "Related" },
-        ]}
+        items={SUBNav_ITEMS}
       />
 
       <Section className="border-t border-line pt-12">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-8">
-            <div id="overview">
+            <div id="overview" className="scroll-mt-32">
               <Markdown>{project.descriptionMarkdown}</Markdown>
+            </div>
+
+            <div id="architecture" className="mt-16 scroll-mt-32">
+              <h2 className="text-2xl font-semibold tracking-tight text-ink">Architecture</h2>
+              {architecture.summary.length > 0 ? (
+                <p className="mt-3 max-w-prose text-sm leading-7 text-muted">{architecture.summary}</p>
+              ) : null}
+              {architectureSvg === null ? (
+                <p className="mt-4 text-sm text-muted">No architecture diagram is recorded for this project.</p>
+              ) : (
+                <>
+                  <div
+                    data-testid="architecture-diagram"
+                    className="mt-6 overflow-x-auto rounded border border-line p-4 text-ink"
+                    dangerouslySetInnerHTML={{ __html: architectureSvg }}
+                  />
+                  <table data-testid="architecture-table" className="mt-6 w-full border-collapse text-sm">
+                    <caption className="text-left text-xs text-muted">
+                      Companion table for the diagram above: every component and every connection it draws.
+                    </caption>
+                    <thead>
+                      <tr className="border-b border-line text-left text-xs uppercase tracking-widest text-muted">
+                        <th scope="col" className="py-2 pr-4 font-medium">Component</th>
+                        <th scope="col" className="py-2 pr-4 font-medium">Column</th>
+                        <th scope="col" className="py-2 font-medium">Connections</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {architectureLayout.nodes.map((node) => {
+                        const outgoing = architectureLayout.edges.filter((edge) => edge.from === node.name);
+                        const incoming = architectureLayout.edges.filter((edge) => edge.to === node.name);
+                        const connections = [
+                          ...incoming.map((edge) => edge.from + " \u2192 this" + (edge.label === null ? "" : " (" + edge.label + ")")),
+                          ...outgoing.map((edge) => "this \u2192 " + edge.to + (edge.label === null ? "" : " (" + edge.label + ")")),
+                        ];
+                        return (
+                          <tr key={node.name} className="border-b border-line align-top">
+                            <th scope="row" className="py-2 pr-4 text-left font-mono text-xs text-ink">{node.label}</th>
+                            <td className="py-2 pr-4 font-mono text-xs text-muted">{node.column + 1}</td>
+                            <td className="py-2 text-xs text-muted">
+                              {connections.length === 0 ? "none recorded" : connections.join("; ")}
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </>
+              )}
+            </div>
+
+            <div id="demo" className="mt-16 scroll-mt-32">
+              <h2 className="text-2xl font-semibold tracking-tight text-ink">Demo</h2>
+              {project.demoSpec.kind === "none" ? (
+                <p className="mt-4 text-sm text-muted">No interactive demo recorded for this project.</p>
+              ) : (
+                <div className="mt-6">
+                  <DemoRunner spec={project.demoSpec} />
+                </div>
+              )}
             </div>
             {docs.length > 0 ? (
               <div id="docs" className="mt-16 scroll-mt-32">
@@ -194,9 +267,9 @@ export default async function ProjectPage({ params }: PageProps) {
               </div>
             ) : null}
 
-            {planned.length > 0 ? (
-              <div id="roadmap" className="mt-8 scroll-mt-32">
-                <h2 className="text-xs font-medium uppercase tracking-widest text-muted">Roadmap</h2>
+            <div id="roadmap" className="mt-8 scroll-mt-32">
+              <h2 className="text-xs font-medium uppercase tracking-widest text-muted">Roadmap</h2>
+              {planned.length > 0 ? (
                 <ol className="mt-3 space-y-3">
                   {planned.map((item) => (
                     <li key={item.id} className="border-t border-line pt-3">
@@ -205,12 +278,14 @@ export default async function ProjectPage({ params }: PageProps) {
                     </li>
                   ))}
                 </ol>
-              </div>
-            ) : null}
+              ) : (
+                <p className="mt-3 text-xs text-muted">No roadmap items currently planned.</p>
+              )}
+            </div>
 
-            {relationships.length > 0 ? (
-              <div id="related" className="mt-8 scroll-mt-32">
-                <h2 className="text-xs font-medium uppercase tracking-widest text-muted">Related</h2>
+            <div id="ecosystem" className="mt-8 scroll-mt-32">
+              <h2 className="text-xs font-medium uppercase tracking-widest text-muted">Ecosystem</h2>
+              {relationships.length > 0 ? (
                 <ul className="mt-3 space-y-2">
                   {relationships.map((relationship) => (
                     <li key={relationship.slug + relationship.kind}>
@@ -221,8 +296,10 @@ export default async function ProjectPage({ params }: PageProps) {
                     </li>
                   ))}
                 </ul>
-              </div>
-            ) : null}
+              ) : (
+                <p className="mt-3 text-xs text-muted">No ecosystem dependencies or related projects recorded.</p>
+              )}
+            </div>
           </aside>
         </div>
       </Section>

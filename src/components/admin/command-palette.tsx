@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Command } from "cmdk";
+import { cn } from "@/lib/utils";
 
 /**
  * Command palette ([ADM-2]): ⌘K on macOS, Ctrl+K elsewhere.
@@ -74,7 +75,7 @@ export function CommandPalette({ items, label = "Search" }: { items: PaletteItem
                           setOpen(false);
                           router.push(item.href);
                         }}
-                        className="cursor-pointer rounded px-3 py-2 text-sm text-ink data-[selected=true]:bg-canvas"
+                        className={cn("cursor-pointer rounded px-3 py-2 text-sm text-ink", "aria-selected:bg-line")}
                       >
                         <span>{item.label}</span>
                         {item.hint ? <span className="ml-2 font-mono text-2xs text-muted">{item.hint}</span> : null}

@@ -1,130 +1,292 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { cn } from "@/lib/utils";
+import { useId, useMemo, useState, type FormEvent } from "react";
+import Link from "next/link";
+import {
+  aggregate,
+  divisionFacets,
+  filterProjects,
+  healthBreakdown,
+  languageFacets,
+  languageShare,
+  rankProjects,
+  statusFacets,
+  type ExplorerProject,
+  type ExplorerSelection,
+} from "@/lib/tools/stack-explorer";
 
-export interface ExplorerProject {
-  slug: string;
-  name: string;
-  stack: string[];
-  languages: { name: string; percentage: number }[];
-  stars: number;
-  commits30d: number;
-  healthScore: number;
+const initialState: ExplorerSelection = { languages: [], divisions: [], statuses: [], query: "" };
+
+function toggle(values: readonly string[], value: string): string[] {
+  return values.includes(value) ? values.filter((entry) => entry !== value) : [...values, value];
 }
 
-const METRICS = ["stars", "commits30d", "healthScore"] as const;
-type Metric = (typeof METRICS)[number];
+export interface StackExplorerProps {
+  projects: ExplorerProject[];
+  /** Server-rendered state so the no-JS form can drive the same calculation. */
+  initialSelection: ExplorerSelection;
+}
 
-const METRIC_LABELS: Record<Metric, string> = {
-  stars: "Stars",
-  commits30d: "Commits / 30d",
-  healthScore: "Health score",
-};
+export function StackExplorer({ projects, initialSelection }: StackExplorerProps) {
+  const [selection, setSelection] = useState<ExplorerSelection>(initialSelection);
+  const [queryDraft, setQueryDraft] = useState(initialSelection.query);
+  const uid = useId();
 
-export function StackExplorer({ projects }: { projects: ExplorerProject[] }) {
-  const [metric, setMetric] = useState<Metric>("healthScore");
-  const [selectedStack, setSelectedStack] = useState<string | null>(null);
+  const languages = useMemo(() => languageFacets(projects), [projects]);
+  const divisions = useMemo(() => divisionFacets(projects), [projects]);
+  const statuses = useMemo(() => statusFacets(projects), [projects]);
 
-  const stacks = useMemo(() => {
-    const counts = new Map<string, number>();
-    for (const project of projects) {
-      for (const item of project.stack) counts.set(item, (counts.get(item) ?? 0) + 1);
-    }
-    return [...counts.entries()].sort((a, b) => b[1] - a[1]);
-  }, [projects]);
+  const members = useMemo(() => filterProjects(projects, selection), [projects, selection]);
+  const totals = useMemo(() => aggregate(members), [members]);
+  const ranked = useMemo(() => rankProjects(members), [members]);
+  const share = useMemo(() => languageShare(members), [members]);
 
-  const languages = useMemo(() => {
-    const totals = new Map<string, number>();
-    for (const project of projects) {
-      for (const language of project.languages) {
-        totals.set(language.name, (totals.get(language.name) ?? 0) + language.percentage);
-      }
-    }
-    return [...totals.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10);
-  }, [projects]);
+  const applyQuery = (event: FormEvent<HTMLFormElement>): void => {
+    event.preventDefault();
+    setSelection((current) => ({ ...current, query: queryDraft }));
+  };
 
-  const visible = selectedStack ? projects.filter((project) => project.stack.includes(selectedStack)) : projects;
-  const max = Math.max(1, ...visible.map((project) => project[metric]));
+  const reset = (): void => {
+    setSelection(initialState);
+    setQueryDraft("");
+  };
 
   return (
     <div className="mt-10 grid gap-10 md:grid-cols-12">
-      <div className="md:col-span-4">
-        <fieldset>
-          <legend className="text-xs font-medium uppercase tracking-widest text-muted">Rank by</legend>
+      <form
+        className="md:col-span-4"
+        method="get"
+        action="/tools/stack-explorer"
+        onSubmit={applyQuery}
+        aria-labelledby={uid + "-filters"}
+      >
+        <p id={uid + "-filters"} className="text-xs font-medium uppercase tracking-widest text-muted">
+          Filters
+        </p>
+
+        <div className="mt-4">
+          <label htmlFor={uid + "-query"} className="block text-xs font-medium text-muted">
+            Search projects
+          </label>
+          <input
+            id={uid + "-query"}
+            name="q"
+            type="search"
+            value={queryDraft}
+            onChange={(event) => setQueryDraft(event.target.value)}
+            placeholder="name, tagline or tag"
+            className="mt-2 w-full rounded border border-line bg-canvas px-3 py-2 text-sm text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          />
+        </div>
+
+        <fieldset className="mt-6">
+          <legend className="text-xs font-medium uppercase tracking-widest text-muted">Languages</legend>
           <div className="mt-3 flex flex-wrap gap-2">
-            {METRICS.map((option) => (
-              <button
-                key={option}
-                type="button"
-                onClick={() => setMetric(option)}
-                aria-pressed={metric === option}
-                className={cn(
-                  "rounded border px-3 py-1.5 text-xs font-medium",
-                  metric === option ? "border-ink bg-ink text-canvas" : "border-line text-muted hover:text-ink",
-                )}
-              >
-                {METRIC_LABELS[option]}
-              </button>
-            ))}
+            {languages.length === 0 ? <p className="text-xs text-muted">No language data.</p> : null}
+            {languages.map((facet) => {
+              const pressed = selection.languages.includes(facet.value);
+              return (
+                <label
+                  key={facet.value}
+                  className={
+                    "cursor-pointer rounded border px-2 py-1 text-xs " +
+                    (pressed ? "border-ink bg-ink text-canvas" : "border-line text-muted hover:text-ink")
+                  }
+                >
+                  <input
+                    type="checkbox"
+                    name="language"
+                    value={facet.value}
+                    checked={pressed}
+                    onChange={() => setSelection((current) => ({ ...current, languages: toggle(current.languages, facet.value) }))}
+                    className="sr-only"
+                  />
+                  {facet.label} <span className={pressed ? "text-canvas/70" : "text-muted"}>({facet.count})</span>
+                </label>
+              );
+            })}
           </div>
         </fieldset>
 
-        <div className="mt-8">
-          <p className="text-xs font-medium uppercase tracking-widest text-muted">Filter by stack</p>
+        <fieldset className="mt-6">
+          <legend className="text-xs font-medium uppercase tracking-widest text-muted">Divisions</legend>
           <div className="mt-3 flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => setSelectedStack(null)}
-              aria-pressed={selectedStack === null}
-              className={cn("rounded border px-2 py-1 text-xs", selectedStack === null ? "border-ink text-ink" : "border-line text-muted hover:text-ink")}
-            >
-              All
-            </button>
-            {stacks.map(([name, count]) => (
-              <button
-                key={name}
-                type="button"
-                onClick={() => setSelectedStack(name)}
-                aria-pressed={selectedStack === name}
-                className={cn("rounded border px-2 py-1 text-xs", selectedStack === name ? "border-ink text-ink" : "border-line text-muted hover:text-ink")}
-              >
-                {name} <span className="text-muted">({count})</span>
-              </button>
-            ))}
+            {divisions.map((facet) => {
+              const pressed = selection.divisions.includes(facet.value);
+              return (
+                <label
+                  key={facet.value}
+                  className={
+                    "cursor-pointer rounded border px-2 py-1 text-xs " +
+                    (pressed ? "border-ink bg-ink text-canvas" : "border-line text-muted hover:text-ink")
+                  }
+                >
+                  <input
+                    type="checkbox"
+                    name="division"
+                    value={facet.value}
+                    checked={pressed}
+                    onChange={() => setSelection((current) => ({ ...current, divisions: toggle(current.divisions, facet.value) }))}
+                    className="sr-only"
+                  />
+                  {facet.label} <span className={pressed ? "text-canvas/70" : "text-muted"}>({facet.count})</span>
+                </label>
+              );
+            })}
           </div>
-        </div>
+        </fieldset>
 
-        <div className="mt-8">
-          <p className="text-xs font-medium uppercase tracking-widest text-muted">Language footprint</p>
-          <ul className="mt-3 space-y-2">
-            {languages.map(([name, total]) => (
-              <li key={name} className="flex items-center gap-3 text-xs">
-                <span className="w-24 shrink-0 text-ink">{name}</span>
-                <span className="h-1.5 flex-1 overflow-hidden rounded bg-line">
-                  <span className="block h-full bg-ink" style={{ width: Math.min(100, total) + "%" }} />
-                </span>
+        <fieldset className="mt-6">
+          <legend className="text-xs font-medium uppercase tracking-widest text-muted">Status</legend>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {statuses.map((facet) => {
+              const pressed = selection.statuses.includes(facet.value);
+              return (
+                <label
+                  key={facet.value}
+                  className={
+                    "cursor-pointer rounded border px-2 py-1 text-xs " +
+                    (pressed ? "border-ink bg-ink text-canvas" : "border-line text-muted hover:text-ink")
+                  }
+                >
+                  <input
+                    type="checkbox"
+                    name="status"
+                    value={facet.value}
+                    checked={pressed}
+                    onChange={() => setSelection((current) => ({ ...current, statuses: toggle(current.statuses, facet.value) }))}
+                    className="sr-only"
+                  />
+                  {facet.label} <span className={pressed ? "text-canvas/70" : "text-muted"}>({facet.count})</span>
+                </label>
+              );
+            })}
+          </div>
+        </fieldset>
+
+        <div className="mt-6 flex flex-wrap gap-2">
+          <button
+            type="submit"
+            className="rounded border border-ink bg-ink px-3 py-1.5 text-xs font-medium text-canvas focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            Apply filters
+          </button>
+          <button
+            type="button"
+            onClick={reset}
+            className="rounded border border-line px-3 py-1.5 text-xs font-medium text-muted hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            Reset
+          </button>
+        </div>
+      </form>
+
+      <div className="md:col-span-8">
+        <section aria-labelledby={uid + "-totals"}>
+          <h2 id={uid + "-totals"} className="text-xs font-medium uppercase tracking-widest text-muted">
+            Live sub-aggregates
+          </h2>
+          <dl data-testid="explorer-aggregates" className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3">
+            {[
+              ["Projects", String(totals.projectCount)],
+              ["Total stars", totals.totalStars.toLocaleString("en-US")],
+              ["Commits / 30d", totals.totalCommits30d.toLocaleString("en-US")],
+              ["Mean health", totals.meanHealth.toFixed(1)],
+              ["Mean uptime", totals.meanUptime.toFixed(1) + "%"],
+              ["Median stars", totals.medianStars.toLocaleString("en-US")],
+              ["Docs", String(totals.totalDocs)],
+              ["Releases", String(totals.totalReleases)],
+              ["Mean commits", totals.meanCommits.toFixed(1)],
+            ].map(([label, value]) => (
+              <div key={label} className="rounded border border-line p-3">
+                <dt className="text-xs text-muted">{label}</dt>
+                <dd className="mt-1 font-mono text-lg text-ink">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <section aria-labelledby={uid + "-grades"} className="mt-8">
+          <h2 id={uid + "-grades"} className="text-xs font-medium uppercase tracking-widest text-muted">
+            Grade distribution
+          </h2>
+          <ul className="mt-3 flex flex-wrap gap-2 text-xs">
+            {(["A", "B", "C", "D", "F"] as const).map((grade) => (
+              <li key={grade} className="rounded border border-line px-2 py-1 text-muted">
+                <span className="font-mono text-ink">{grade}</span> {totals.gradeHistogram[grade]}
               </li>
             ))}
           </ul>
-        </div>
-      </div>
+        </section>
 
-      <div className="md:col-span-8">
-        <ol className="space-y-3">
-          {[...visible].sort((a, b) => b[metric] - a[metric]).map((project) => (
-            <li key={project.slug} className="rounded border border-line p-4">
-              <div className="flex items-center justify-between gap-4">
-                <span className="text-sm font-medium text-ink">{project.name}</span>
-                <span className="font-mono text-sm text-ink">{project[metric].toLocaleString("en-US")}</span>
-              </div>
-              <div className="mt-2 h-1.5 overflow-hidden rounded bg-line">
-                <div className="h-full bg-accent" style={{ width: Math.round((project[metric] / max) * 100) + "%" }} />
-              </div>
-            </li>
-          ))}
-        </ol>
-        {visible.length === 0 ? <p className="text-sm text-muted">No projects use that stack entry.</p> : null}
+        {share.length > 0 ? (
+          <section aria-labelledby={uid + "-langs"} className="mt-8">
+            <h2 id={uid + "-langs"} className="text-xs font-medium uppercase tracking-widest text-muted">
+              Language share of the selection
+            </h2>
+            <ul className="mt-3 space-y-2">
+              {share.slice(0, 8).map((facet) => (
+                <li key={facet.value} className="flex items-center gap-3 text-xs">
+                  <span className="w-24 shrink-0 text-ink">{facet.label}</span>
+                  <span className="h-1.5 flex-1 overflow-hidden rounded bg-line">
+                    <span className="block h-full bg-ink" style={{ width: Math.min(100, facet.count) + "%" }} />
+                  </span>
+                  <span className="w-10 shrink-0 text-right font-mono text-muted">{facet.count}%</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+
+        <section aria-labelledby={uid + "-ranking"} className="mt-8">
+          <h2 id={uid + "-ranking"} className="text-xs font-medium uppercase tracking-widest text-muted">Ranked by health</h2>
+          {ranked.length === 0 ? (
+            <p className="mt-3 text-sm text-muted">No project matches those filters.</p>
+          ) : (
+            <ol className="mt-4 space-y-3">
+              {ranked.map(({ project, healthPercentile, starsPercentile }) => {
+                const breakdown = healthBreakdown(project);
+                return (
+                  <li key={project.slug} className="rounded border border-line p-4">
+                    <div className="flex flex-wrap items-baseline justify-between gap-3">
+                      <Link href={"/projects/" + project.slug} className="text-sm font-medium text-ink hover:underline">
+                        {project.name}
+                      </Link>
+                      <span className="font-mono text-sm text-ink">
+                        {project.healthScore} <span className="text-muted">({project.healthGrade})</span>
+                      </span>
+                    </div>
+                    <div className="mt-2 h-1.5 overflow-hidden rounded bg-line">
+                      <div className="h-full bg-accent" style={{ width: Math.min(100, project.healthScore) + "%" }} />
+                    </div>
+                    <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1 text-xs text-muted sm:grid-cols-4">
+                      <div className="flex justify-between gap-2">
+                        <dt>Uptime</dt>
+                        <dd className="font-mono text-ink">{breakdown.uptime}</dd>
+                      </div>
+                      <div className="flex justify-between gap-2">
+                        <dt>Activity</dt>
+                        <dd className="font-mono text-ink">{breakdown.activity}</dd>
+                      </div>
+                      <div className="flex justify-between gap-2">
+                        <dt>Docs</dt>
+                        <dd className="font-mono text-ink">{breakdown.docs}</dd>
+                      </div>
+                      <div className="flex justify-between gap-2">
+                        <dt>Releases</dt>
+                        <dd className="font-mono text-ink">{breakdown.releases}</dd>
+                      </div>
+                    </dl>
+                    <p className="mt-2 text-xs text-muted">
+                      Health percentile <span className="font-mono text-ink">{healthPercentile}</span> · Stars percentile{" "}
+                      <span className="font-mono text-ink">{starsPercentile}</span> · {project.stars.toLocaleString("en-US")} stars
+                    </p>
+                  </li>
+                );
+              })}
+            </ol>
+          )}
+        </section>
       </div>
     </div>
   );
