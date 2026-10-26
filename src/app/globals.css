@@ -48,6 +48,22 @@
     @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-canvas;
   }
 
+
+  /*
+   * A horizontal scroller is only usable if it can be reached and scrolled from the
+   * keyboard: axe reports `scrollable-region-focusable` otherwise, and a table that
+   * overflows on a phone becomes unreachable content ([DSN-1], [PUB-1]). One rule,
+   * applied where the overflow actually is, instead of a tabindex sprinkled on every
+   * table that happens to be wide. The focus ring is the standard one above.
+   */
+  .scroll-region {
+    scrollbar-width: thin;
+  }
+
+  .scroll-region:focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-canvas;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;

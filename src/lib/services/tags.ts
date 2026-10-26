@@ -12,6 +12,8 @@ export const TAGS = {
   project: (id: string): string => 'project:id:' + id,
   projectSlug: (slug: string): string => 'project:slug:' + slug,
   docs: (projectId: string): string => 'docs:project:' + projectId,
+  /** Studio guides have no project, so they invalidate on their own tag ([PUB-11]). */
+  guides: 'docs:guides',
   releases: (projectId: string): string => 'releases:project:' + projectId,
   roadmap: (projectId: string): string => 'roadmap:project:' + projectId,
   revisions: (projectId: string): string => 'revisions:project:' + projectId,

@@ -22,3 +22,14 @@ Every step below is optional. The platform runs fully in zero-env mode without a
 8. Optional deployment webhook: set `DEPLOY_WEBHOOK_URL` and point GitHub/CI at
    `/api/webhooks/deploy` with `DEPLOY_WEBHOOK_SECRET`.
 9. Run `pnpm verify:live` after adding credentials to smoke-test the live paths.
+
+## Before the first production deploy (not optional)
+1. Rotate the committed fallback secrets: `MASTER_ENCRYPTION_KEY`, `SESSION_SECRET`,
+   `CRON_SECRET`, `GITHUB_WEBHOOK_SECRET`, `DEPLOY_WEBHOOK_SECRET`. Zero-env mode uses
+   deterministic development keys, which are public knowledge by definition.
+2. Decide the `DATA_DIR` volume and schedule `pnpm db:backup` (cron: daily is fine for this
+   write volume). A backup you have never restored is a hope, not a backup — rehearse
+   `pnpm db:restore` once on a copy.
+3. Add the CI workflow secrets so `.github/workflows/ci.yml` and `audit-full.yml` can run.
+4. Enable branch protection on `main`: the fast tier must be green before merge.
+5. Run `pnpm keys:rotate` and store the new key only in the deployment environment.

@@ -22,7 +22,7 @@ import {
 import { SEED_EPOCH, stableId } from '@/lib/ids';
 import { getConfig } from '@/lib/config';
 import { assertDocsMatchProjects, buildDocRows } from '@/lib/seed/docs';
-import { SEED_GUIDES } from '@/lib/seed/guides';
+import { SEED_GUIDES, buildGuideRows } from '@/lib/seed/guides';
 import { buildRelationshipRows, SEED_RELATIONSHIPS } from '@/lib/seed/relationships';
 import { buildReleaseRows, SEED_RELEASES } from '@/lib/seed/releases';
 import { buildRoadmapRows, SEED_ROADMAP_ITEMS } from '@/lib/seed/roadmap';
@@ -129,6 +129,11 @@ export async function seedStudioDatabase(
 
     const docRows = buildDocRows(projectIdBySlug, now);
     if (docRows.length > 0) await tx.insert(projectDocs).values(docRows).onConflictDoNothing();
+    // Studio-wide guides are documentation rows with no project ([PUB-11]). They used
+    // to be seeded only in the per-project reset path, so a fresh database had none
+    // and /docs listed a single page against twelve seeded guides.
+    const guideRows = buildGuideRows(now);
+    if (guideRows.length > 0) await tx.insert(projectDocs).values(guideRows).onConflictDoNothing();
     const releaseRows = buildReleaseRows(projectIdBySlug, now);
     if (releaseRows.length > 0) await tx.insert(projectReleases).values(releaseRows).onConflictDoNothing();
     const roadmapRows = buildRoadmapRows(projectIdBySlug, now);
@@ -141,7 +146,7 @@ export async function seedStudioDatabase(
       siteSettings: 1,
       divisions: divisionRows.length,
       projects: projectRows.length,
-      docs: docRows.length,
+      docs: docRows.length + guideRows.length,
       releases: releaseRows.length,
       roadmapItems: roadmapRows.length,
       relationships: relationshipRows.length,

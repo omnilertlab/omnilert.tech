@@ -572,7 +572,7 @@ export const SEED_PROJECTS: readonly SeedProject[] = [
     tagline: 'Double-entry accounting primitives (private draft)',
     summary: 'Unreleased double-entry ledger primitives. Private draft used to prove non-public work never leaks into public surfaces.',
     divisionSlug: 'operations',
-    status: 'concept',
+    status: 'in_development',
     visibility: 'private',
     featured: false,
     sortOrder: 9,

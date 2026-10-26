@@ -58,7 +58,11 @@ export function ProjectCard({
   return (
     <article
       className={cn(
-        "group relative flex flex-col rounded border border-line bg-surface p-6 transition-colors hover:border-ink",
+        // A grid item defaults to `min-width: auto`, so one wide child (the
+        // sparkline, the stack list) silently stretches the track and the whole
+        // page scrolls sideways on a phone ([DSN-1]). `min-w-0` makes the card
+        // shrink to its track and lets the children wrap or truncate instead.
+        "group relative flex min-w-0 flex-col rounded border border-line bg-surface p-6 transition-colors hover:border-ink",
         SPAN_CLASSES[span],
         className,
       )}
@@ -101,8 +105,11 @@ export function ProjectCard({
         </div>
       ) : null}
 
-      <div className="mt-6 flex items-end justify-between gap-4 border-t border-line pt-4">
-        <dl className="flex gap-4 text-xs text-muted">
+      {/* `flex-wrap` + `min-w-0`: at a narrow card a 128px sparkline beside two
+          stat pairs cannot fit on one line, and without wrapping the row pushed the
+          page sideways instead of stacking ([DSN-1], [PUB-1]). */}
+      <div className="mt-6 flex flex-wrap items-end justify-between gap-4 border-t border-line pt-4">
+        <dl className="flex min-w-0 flex-wrap gap-4 text-xs text-muted">
           <div>
             <dt className="sr-only">Stars</dt>
             <dd>{stars.toLocaleString("en-US")} stars</dd>
@@ -112,7 +119,7 @@ export function ProjectCard({
             <dd>{commits30d} commits / 30d</dd>
           </div>
         </dl>
-        <div className="text-ink">
+        <div className="min-w-0 shrink-0 text-ink">
           <Sparkline values={weeklyCommits} label={"12-week commit trend for " + name} />
         </div>
       </div>

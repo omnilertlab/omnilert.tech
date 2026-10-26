@@ -41,6 +41,18 @@ export function StackExplorer({ projects, initialSelection }: StackExplorerProps
   const ranked = useMemo(() => rankProjects(members), [members]);
   const share = useMemo(() => languageShare(members), [members]);
 
+  // The selection is reproducible from a URL: the shareable link encodes exactly the
+  // facets the panel is currently using, so a filtered view survives a copy ([PUB-12]).
+  const shareHref = useMemo(() => {
+    const params = new URLSearchParams();
+    for (const language of selection.languages) params.append("language", language);
+    for (const division of selection.divisions) params.append("division", division);
+    for (const status of selection.statuses) params.append("status", status);
+    if (selection.query.length > 0) params.append("q", selection.query);
+    const query = params.toString();
+    return "/tools/stack-explorer" + (query.length > 0 ? "?" + query : "");
+  }, [selection]);
+
   const applyQuery = (event: FormEvent<HTMLFormElement>): void => {
     event.preventDefault();
     setSelection((current) => ({ ...current, query: queryDraft }));
@@ -178,6 +190,13 @@ export function StackExplorer({ projects, initialSelection }: StackExplorerProps
           >
             Reset
           </button>
+          <a
+            href={shareHref}
+            data-testid="explorer-share-link"
+            className="rounded border border-line px-3 py-1.5 text-xs font-medium text-muted hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            Shareable link
+          </a>
         </div>
       </form>
 

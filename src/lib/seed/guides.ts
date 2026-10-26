@@ -1,3 +1,5 @@
+import type { NewProjectDocRow } from '@/lib/db/schema';
+
 /**
  * Studio-wide documentation guides: 12 long-form pages rendered on /docs.
  * They describe contracts (API, security, operations) that later phases implement.
@@ -166,6 +168,29 @@ export const SEED_GUIDES: readonly SeedGuide[] = [
     ]),
   },
 ];
+
+/**
+ * Studio guides as `project_docs` rows with `projectId = null` ([PUB-11]).
+ *
+ * Deterministic ids, so reseeding is idempotent and a guide link never changes
+ * between environments.
+ */
+export function buildGuideRows(now: number): NewProjectDocRow[] {
+  return SEED_GUIDES.map((guide) => ({
+    id: 'doc__guide_' + guide.slug,
+    projectId: null,
+    slug: guide.slug,
+    title: guide.title,
+    summary: guide.summary,
+    bodyMarkdown: guide.bodyMarkdown,
+    section: guide.section,
+    sortOrder: guide.sortOrder,
+    isPublished: true,
+    tokenEstimate: Math.ceil(guide.bodyMarkdown.length / 4),
+    createdAt: now,
+    updatedAt: now,
+  }));
+}
 
 export function findGuide(slug: string): SeedGuide | null {
   return SEED_GUIDES.find((guide) => guide.slug === slug) ?? null;

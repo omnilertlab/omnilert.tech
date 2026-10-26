@@ -81,11 +81,11 @@ async function projectMarkdown(target: string): Promise<Response> {
 
 async function docMarkdown(targetSlug: string, targetDoc: string): Promise<Response> {
   const route = await loadRoute<{ GET: (request: Request, context: unknown) => Promise<Response> }>(
-    '@/app/projects/[slug]/docs/[docSlug].md/route',
+    '@/app/md/project-doc/[slug]/[doc]/route',
   );
   return route.GET(
     new Request('http://localhost:3000/projects/' + targetSlug + '/docs/' + targetDoc + '.md'),
-    { params: Promise.resolve({ slug: targetSlug, docSlug: targetDoc }) },
+    { params: Promise.resolve({ slug: targetSlug, doc: targetDoc }) },
   );
 }
 

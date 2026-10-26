@@ -2,10 +2,15 @@ import { listPublicProjects } from "@/lib/content/projects";
 
 export const dynamic = "force-dynamic";
 
-/** Quote a CSV field, doubling embedded quotes ([PUB-6] export). */
+/**
+ * Quote a CSV field, doubling embedded quotes ([PUB-6] export), and neutralise
+ * spreadsheet formula injection ([PRJ-17]): a cell that begins with a formula
+ * trigger is prefixed so a spreadsheet keeps it as text instead of evaluating it.
+ */
 function field(value: string | number | boolean): string {
   const text = String(value);
-  return /[",\n]/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
+  const safe = /^[=+\-@\t\r]/.test(text) ? "'" + text : text;
+  return /[",\n]/.test(safe) ? '"' + safe.replace(/"/g, '""') + '"' : safe;
 }
 
 /**

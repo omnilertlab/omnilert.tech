@@ -137,13 +137,15 @@ export default async function ProjectPage({ params }: PageProps) {
         </MetricGrid>
       </Section>
 
-      <ProjectSubnav
-        items={SUBNav_ITEMS}
-      />
+      <Section className="border-t border-line py-0">
+        <div className="-mx-6">
+          <ProjectSubnav items={SUBNav_ITEMS} />
+        </div>
+      </Section>
 
       <Section className="border-t border-line pt-12">
         <div className="grid gap-12 md:grid-cols-12">
-          <div className="md:col-span-8">
+          <div className="min-w-0 md:col-span-8">
             <div id="overview" className="scroll-mt-32">
               <Markdown>{project.descriptionMarkdown}</Markdown>
             </div>
@@ -159,7 +161,8 @@ export default async function ProjectPage({ params }: PageProps) {
                 <>
                   <div
                     data-testid="architecture-diagram"
-                    className="mt-6 overflow-x-auto rounded border border-line p-4 text-ink"
+                    className="mt-6 scroll-region overflow-x-auto rounded border border-line p-4 text-ink"
+                    tabIndex={0}
                     dangerouslySetInnerHTML={{ __html: architectureSvg }}
                   />
                   <table data-testid="architecture-table" className="mt-6 w-full border-collapse text-sm">
@@ -249,7 +252,7 @@ export default async function ProjectPage({ params }: PageProps) {
             ) : null}
           </div>
 
-          <aside className="md:col-span-4 md:border-l md:border-line md:pl-8">
+          <aside className="min-w-0 md:col-span-4 md:border-l md:border-line md:pl-8">
             <h2 className="text-xs font-medium uppercase tracking-widest text-muted">Stack</h2>
             <TagList tags={project.stack} max={12} className="mt-3" />
 

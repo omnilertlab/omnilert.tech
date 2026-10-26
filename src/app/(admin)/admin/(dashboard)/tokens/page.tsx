@@ -15,6 +15,27 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = { title: "API tokens" };
 
+/** Scopes are stored as JSON; show them the way an operator writes them. */
+function labels(raw: string): string {
+  try {
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) && parsed.length > 0 ? parsed.join(", ") : "none";
+  } catch {
+    return raw || "none";
+  }
+}
+
+/** An empty allow-list means the token reaches every project. */
+function projectScope(raw: string): string {
+  try {
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed) || parsed.length === 0) return "all projects";
+    return parsed.length + " project(s)";
+  } catch {
+    return "all projects";
+  }
+}
+
 export default async function TokensPage() {
   await requireAuth({ capability: "token.manage" });
   await ensureDatabaseReady();
@@ -28,7 +49,7 @@ export default async function TokensPage() {
           <caption className="sr-only">API tokens</caption>
           <thead className="bg-surface text-left">
             <tr>
-              {["Name", "Prefix", "Scopes", "Created", "Expires", "State"].map((label) => (
+              {["Name", "Prefix", "Scopes", "Projects", "Rate", "Created", "Expires", "State"].map((label) => (
                 <th key={label} scope="col" className="border-b border-line px-4 py-3 font-medium text-ink">{label}</th>
               ))}
             </tr>
@@ -38,7 +59,9 @@ export default async function TokensPage() {
               <tr key={token.id}>
                 <th scope="row" className="border-b border-line px-4 py-3 text-left font-normal text-ink">{token.name}</th>
                 <td className="border-b border-line px-4 py-3 font-mono text-2xs text-muted">{token.tokenPrefix}</td>
-                <td className="border-b border-line px-4 py-3 text-muted">{token.scopesJson}</td>
+                <td className="border-b border-line px-4 py-3 font-mono text-2xs text-muted">{labels(token.scopesJson)}</td>
+                <td className="border-b border-line px-4 py-3 text-muted">{projectScope(token.allowedProjectIdsJson)}</td>
+                <td className="border-b border-line px-4 py-3 font-mono text-2xs text-muted">{token.rateLimitPerMinute}/min</td>
                 <td className="border-b border-line px-4 py-3 text-muted">{formatRelativeTime(new Date(token.createdAt))}</td>
                 <td className="border-b border-line px-4 py-3 text-muted">{token.expiresAt ? new Date(token.expiresAt).toISOString().slice(0, 10) : "never"}</td>
                 <td className="border-b border-line px-4 py-3"><Badge tone={token.revokedAt ? "danger" : "success"}>{token.revokedAt ? "revoked" : "active"}</Badge></td>
@@ -53,6 +76,8 @@ export default async function TokensPage() {
         <ActionForm action={createTokenAction} submitLabel="Create token" className="mt-6 space-y-4">
           <Field label="Name" name="name" required hint="What this agent is for." />
           <Field label="Scopes" name="scopes" hint="e.g. project.read, project.write, proposal.submit" />
+          <Field label="Allowed project ids" name="allowedProjectIds" hint="Comma separated. Leave empty to allow every project." />
+          <Field label="Rate limit per minute" name="rateLimitPerMinute" defaultValue={60} hint="Requests per minute for this token." />
         </ActionForm>
       </section>
 

@@ -47,3 +47,9 @@ export const getPublicGuide = cache(async (slug: string): Promise<PublicGuide | 
   const guides = await listPublicGuides();
   return guides.find((guide) => guide.slug === slug) ?? null;
 });
+
+/** Markdown twin body for a guide ([AGT-5], [PUB-15]). */
+export function guideMarkdown(guide: PublicGuide): string {
+  const body = guide.bodyMarkdown.trim();
+  return body.startsWith('#') ? body + '\n' : '# ' + guide.title + '\n\n> ' + guide.summary + '\n\n' + body + '\n';
+}

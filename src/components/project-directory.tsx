@@ -67,7 +67,7 @@ export function ProjectDirectory({ projects }: { projects: DirectoryProject[] })
       </div>
 
       {view === "table" ? (
-        <div className="mt-4 overflow-x-auto rounded border border-line">
+        <div className="mt-4 scroll-region overflow-x-auto rounded border border-line" tabIndex={0}>
           <table data-testid="directory-table" className="w-full border-collapse text-sm">
             <caption className="sr-only">Every public project with its headline metrics</caption>
             <thead className="bg-surface text-left">

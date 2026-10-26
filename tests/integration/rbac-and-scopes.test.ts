@@ -7,7 +7,7 @@
  */
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { and, eq } from 'drizzle-orm';
-import { auditLogs, pendingProposals, sessions, users } from '@/lib/db/schema';
+import { apiTokens, auditLogs, pendingProposals, sessions, users } from '@/lib/db/schema';
 import { USER_ROLES, type UserRole } from '@/lib/db/schema';
 import type { DbHandle } from '@/lib/db/index';
 import { isEnvelope } from '@/lib/security/crypto';
@@ -320,6 +320,27 @@ describe('SEC-10/ADM-18: API tokens and scopes', () => {
     expect(identity).toMatchObject({ userId, role: 'owner' });
     expect(identity!.scopes).toEqual(['projects:read']);
     expect(created.token.startsWith('fnd_')).toBe(true);
+  });
+
+  it('[ADM-16] records the project allow-list and per-token rate limit it was created with', async () => {
+    const userId = await makeUser('owner');
+    const scoped = await createApiToken(handle.db, SECRET, {
+      userId,
+      name: 'scoped',
+      scopes: ['projects:read'],
+      allowedProjectIds: ['prj_a', 'prj_b'],
+      rateLimitPerMinute: 15,
+    });
+    const rows = await handle.db.select().from(apiTokens).where(eq(apiTokens.id, scoped.id));
+    expect(JSON.parse(String(rows[0]!.allowedProjectIdsJson))).toEqual(['prj_a', 'prj_b']);
+    expect(rows[0]!.rateLimitPerMinute).toBe(15);
+
+    // The defaults stay unchanged for every caller that does not ask: an
+    // unrestricted token and the documented 60 requests per minute.
+    const plain = await createApiToken(handle.db, SECRET, { userId, name: 'plain', scopes: ['projects:read'] });
+    const plainRows = await handle.db.select().from(apiTokens).where(eq(apiTokens.id, plain.id));
+    expect(JSON.parse(String(plainRows[0]!.allowedProjectIdsJson))).toEqual([]);
+    expect(plainRows[0]!.rateLimitPerMinute).toBe(60);
   });
 
   it('requires review unless the token carries auto_apply', async () => {

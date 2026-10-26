@@ -43,6 +43,10 @@ export interface CreateTokenInput {
   readonly name: string;
   readonly scopes?: readonly string[];
   readonly expiresAt?: number | null;
+  /** Project ids this token may touch; empty means every project ([AGT-9]). */
+  readonly allowedProjectIds?: readonly string[];
+  /** Per-minute request ceiling for this token ([ADM-16]). */
+  readonly rateLimitPerMinute?: number;
 }
 
 /** Mint a token. Requires the caller to have already checked `token.manage`. */
@@ -63,6 +67,8 @@ export async function createApiToken(
     tokenPrefix: tokenPrefix(token),
     tokenHash: hashApiToken(secret, token),
     scopesJson: JSON.stringify(scopes),
+    allowedProjectIdsJson: JSON.stringify(input.allowedProjectIds ?? []),
+    rateLimitPerMinute: input.rateLimitPerMinute ?? 60,
     lastUsedAt: null,
     expiresAt: input.expiresAt ?? null,
     revokedAt: null,

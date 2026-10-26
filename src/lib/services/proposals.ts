@@ -217,10 +217,16 @@ export async function rejectProposal(context: ServiceContext, input: ReviewInput
   if (proposal.status !== 'pending') throw conflict('proposal ' + input.proposalId + ' is already ' + proposal.status);
   const now = nowMs(context);
   await withTransaction(context.db, async (tx) => {
-    await tx
+    const rejectedRow = await tx
       .update(pendingProposals)
       .set({ status: 'rejected', reviewedBy: input.reviewerLabel, reviewNote: input.note ?? '', reviewedAt: now })
       .where(and(eq(pendingProposals.id, input.proposalId), eq(pendingProposals.status, 'pending')));
+    // A decision that matched no pending row changed nothing, so reporting it as
+    // rejected would leave the proposal in the queue while the history said
+    // otherwise. The same guard approveProposal applies ([ADM-9]).
+    if (Number((rejectedRow as unknown as { rowsAffected?: number }).rowsAffected ?? 1) === 0) {
+      throw conflict('proposal ' + input.proposalId + ' was reviewed by someone else');
+    }
     await recordAudit(tx, context, {
       action: 'proposal.reject',
       entityType: proposal.entityType,

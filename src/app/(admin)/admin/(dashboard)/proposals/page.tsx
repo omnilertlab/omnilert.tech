@@ -23,7 +23,8 @@ export default async function ProposalsPage() {
     <div className="max-w-5xl">
       <SectionHeading level={1} eyebrow="Human in the loop" title="Proposals" description="Contributor and agent writes wait here until a reviewer applies or rejects them." />
 
-      <h2 className="mt-10 text-lg font-semibold text-ink">Pending ({pending.length})</h2>
+      <section aria-labelledby="proposals-pending-heading">
+      <h2 id="proposals-pending-heading" className="mt-10 text-lg font-semibold text-ink">Pending ({pending.length})</h2>
       {pending.length === 0 ? (
         <p className="mt-3 text-sm text-muted">Nothing waiting for review.</p>
       ) : (
@@ -57,6 +58,7 @@ export default async function ProposalsPage() {
           })}
         </ul>
       )}
+      </section>
 
       <h2 className="mt-12 text-lg font-semibold text-ink">Recent decisions</h2>
       {history.length === 0 ? (

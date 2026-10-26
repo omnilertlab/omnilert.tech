@@ -24,7 +24,7 @@ const components: Components = {
   code: ({ children, className }) => {
     const isBlock = typeof className === "string" && className.includes("language-");
     return isBlock ? (
-      <code className="block overflow-x-auto rounded border border-line bg-surface p-4 font-mono text-xs leading-6 text-ink">
+      <code className="block scroll-region overflow-x-auto rounded border border-line bg-surface p-4 font-mono text-xs leading-6 text-ink" tabIndex={0}>
         {children}
       </code>
     ) : (
@@ -33,7 +33,7 @@ const components: Components = {
   },
   pre: ({ children }) => <pre className="mt-4">{children}</pre>,
   table: ({ children }) => (
-    <div className="mt-6 overflow-x-auto rounded border border-line">
+    <div className="mt-6 scroll-region overflow-x-auto rounded border border-line" tabIndex={0}>
       <table className="w-full border-collapse text-sm">{children}</table>
     </div>
   ),

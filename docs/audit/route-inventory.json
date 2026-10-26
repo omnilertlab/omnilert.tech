@@ -1,0 +1,1135 @@
+{
+  "generatedBy": "tools/audit-traceability.ts",
+  "generatedAt": "2026-10-25T11:03:52.651Z",
+  "commit": "52feb4be834c98d78cefdd4091f773d2ddb823a2",
+  "appRouterRoot": "src/app",
+  "statusRules": {
+    "adminPage": 307,
+    "adminApi": 401,
+    "handlerWithoutGet": 405,
+    "otherwise": 200,
+    "note": "Statuses are what an anonymous request should receive before any fixture arguments; AUD-FUN-2 crawls the real server."
+  },
+  "sitemap": {
+    "file": "src/app/sitemap.ts",
+    "staticRoutes": [
+      "/",
+      "/about",
+      "/accessibility",
+      "/changelog",
+      "/disclosures",
+      "/docs",
+      "/ecosystem",
+      "/privacy",
+      "/privacy/my-data",
+      "/projects",
+      "/roadmap",
+      "/search",
+      "/status",
+      "/terms",
+      "/tools/stack-explorer"
+    ],
+    "dynamicPatterns": [
+      "/docs/[x]",
+      "/projects/[x]",
+      "/projects/[x]/changelog"
+    ],
+    "unmatched": []
+  },
+  "routes": [
+    {
+      "route": "/",
+      "kind": "static",
+      "access": "public",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 200,
+      "file": "src/app/(public)/page.tsx",
+      "inSitemap": true,
+      "notes": []
+    },
+    {
+      "route": "/.well-known/agent.json",
+      "kind": "api",
+      "access": "public",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 200,
+      "file": "src/app/.well-known/agent.json/route.ts",
+      "inSitemap": false,
+      "notes": []
+    },
+    {
+      "route": "/.well-known/AGENTS.md",
+      "kind": "api",
+      "access": "public",
+      "methods": [],
+      "expectedStatus": 405,
+      "file": "src/app/.well-known/AGENTS.md/route.ts",
+      "inSitemap": false,
+      "notes": []
+    },
+    {
+      "route": "/.well-known/api-catalog",
+      "kind": "api",
+      "access": "public",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 200,
+      "file": "src/app/.well-known/api-catalog/route.ts",
+      "inSitemap": false,
+      "notes": []
+    },
+    {
+      "route": "/.well-known/llms-full.txt",
+      "kind": "api",
+      "access": "public",
+      "methods": [],
+      "expectedStatus": 405,
+      "file": "src/app/.well-known/llms-full.txt/route.ts",
+      "inSitemap": false,
+      "notes": []
+    },
+    {
+      "route": "/.well-known/llms.txt",
+      "kind": "api",
+      "access": "public",
+      "methods": [],
+      "expectedStatus": 405,
+      "file": "src/app/.well-known/llms.txt/route.ts",
+      "inSitemap": false,
+      "notes": []
+    },
+    {
+      "route": "/.well-known/mcp",
+      "kind": "api",
+      "access": "public",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 200,
+      "file": "src/app/.well-known/mcp/route.ts",
+      "inSitemap": false,
+      "notes": []
+    },
+    {
+      "route": "/.well-known/sitemap.md",
+      "kind": "api",
+      "access": "public",
+      "methods": [],
+      "expectedStatus": 405,
+      "file": "src/app/.well-known/sitemap.md/route.ts",
+      "inSitemap": false,
+      "notes": []
+    },
+    {
+      "route": "/about",
+      "kind": "static",
+      "access": "public",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 200,
+      "file": "src/app/(public)/about/page.tsx",
+      "inSitemap": true,
+      "notes": []
+    },
+    {
+      "route": "/accessibility",
+      "kind": "static",
+      "access": "public",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 200,
+      "file": "src/app/(public)/accessibility/page.tsx",
+      "inSitemap": true,
+      "notes": []
+    },
+    {
+      "route": "/admin",
+      "kind": "admin",
+      "access": "admin",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 307,
+      "file": "src/app/(admin)/admin/(dashboard)/page.tsx",
+      "inSitemap": false,
+      "notes": [
+        "middleware redirects anonymous callers to /admin/login with ?next= (AD-41)"
+      ]
+    },
+    {
+      "route": "/admin/account",
+      "kind": "admin",
+      "access": "admin",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 307,
+      "file": "src/app/(admin)/admin/(dashboard)/account/page.tsx",
+      "inSitemap": false,
+      "notes": [
+        "middleware redirects anonymous callers to /admin/login with ?next= (AD-41)"
+      ]
+    },
+    {
+      "route": "/admin/activity",
+      "kind": "admin",
+      "access": "admin",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 307,
+      "file": "src/app/(admin)/admin/(dashboard)/activity/page.tsx",
+      "inSitemap": false,
+      "notes": [
+        "middleware redirects anonymous callers to /admin/login with ?next= (AD-41)"
+      ]
+    },
+    {
+      "route": "/admin/analytics",
+      "kind": "admin",
+      "access": "admin",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 307,
+      "file": "src/app/(admin)/admin/(dashboard)/analytics/page.tsx",
+      "inSitemap": false,
+      "notes": [
+        "middleware redirects anonymous callers to /admin/login with ?next= (AD-41)"
+      ]
+    },
+    {
+      "route": "/admin/dev-mailbox",
+      "kind": "admin",
+      "access": "admin",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 307,
+      "file": "src/app/(admin)/admin/(dashboard)/dev-mailbox/page.tsx",
+      "inSitemap": false,
+      "notes": [
+        "middleware redirects anonymous callers to /admin/login with ?next= (AD-41)"
+      ]
+    },
+    {
+      "route": "/admin/divisions",
+      "kind": "admin",
+      "access": "admin",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 307,
+      "file": "src/app/(admin)/admin/(dashboard)/divisions/page.tsx",
+      "inSitemap": false,
+      "notes": [
+        "middleware redirects anonymous callers to /admin/login with ?next= (AD-41)"
+      ]
+    },
+    {
+      "route": "/admin/login",
+      "kind": "admin",
+      "access": "public",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 200,
+      "file": "src/app/(admin)/admin/login/page.tsx",
+      "inSitemap": false,
+      "notes": [
+        "unauthenticated entry point for the admin console"
+      ]
+    },
+    {
+      "route": "/admin/media",
+      "kind": "admin",
+      "access": "admin",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 307,
+      "file": "src/app/(admin)/admin/(dashboard)/media/page.tsx",
+      "inSitemap": false,
+      "notes": [
+        "middleware redirects anonymous callers to /admin/login with ?next= (AD-41)"
+      ]
+    },
+    {
+      "route": "/admin/projects",
+      "kind": "admin",
+      "access": "admin",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 307,
+      "file": "src/app/(admin)/admin/(dashboard)/projects/page.tsx",
+      "inSitemap": false,
+      "notes": [
+        "middleware redirects anonymous callers to /admin/login with ?next= (AD-41)"
+      ]
+    },
+    {
+      "route": "/admin/projects/[id]",
+      "kind": "admin",
+      "access": "admin",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 307,
+      "file": "src/app/(admin)/admin/(dashboard)/projects/[id]/page.tsx",
+      "inSitemap": false,
+      "notes": [
+        "middleware redirects anonymous callers to /admin/login with ?next= (AD-41)",
+        "dynamic segment: needs fixture params; unknown identifiers return 404"
+      ]
+    },
+    {
+      "route": "/admin/projects/[id]/revisions",
+      "kind": "admin",
+      "access": "admin",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 307,
+      "file": "src/app/(admin)/admin/(dashboard)/projects/[id]/revisions/page.tsx",
+      "inSitemap": false,
+      "notes": [
+        "middleware redirects anonymous callers to /admin/login with ?next= (AD-41)",
+        "dynamic segment: needs fixture params; unknown identifiers return 404"
+      ]
+    },
+    {
+      "route": "/admin/projects/[id]/roadmap",
+      "kind": "admin",
+      "access": "admin",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 307,
+      "file": "src/app/(admin)/admin/(dashboard)/projects/[id]/roadmap/page.tsx",
+      "inSitemap": false,
+      "notes": [
+        "middleware redirects anonymous callers to /admin/login with ?next= (AD-41)",
+        "dynamic segment: needs fixture params; unknown identifiers return 404"
+      ]
+    },
+    {
+      "route": "/admin/projects/new",
+      "kind": "admin",
+      "access": "admin",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 307,
+      "file": "src/app/(admin)/admin/(dashboard)/projects/new/page.tsx",
+      "inSitemap": false,
+      "notes": [
+        "middleware redirects anonymous callers to /admin/login with ?next= (AD-41)"
+      ]
+    },
+    {
+      "route": "/admin/proposals",
+      "kind": "admin",
+      "access": "admin",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 307,
+      "file": "src/app/(admin)/admin/(dashboard)/proposals/page.tsx",
+      "inSitemap": false,
+      "notes": [
+        "middleware redirects anonymous callers to /admin/login with ?next= (AD-41)"
+      ]
+    },
+    {
+      "route": "/admin/settings",
+      "kind": "admin",
+      "access": "admin",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 307,
+      "file": "src/app/(admin)/admin/(dashboard)/settings/page.tsx",
+      "inSitemap": false,
+      "notes": [
+        "middleware redirects anonymous callers to /admin/login with ?next= (AD-41)"
+      ]
+    },
+    {
+      "route": "/admin/team",
+      "kind": "admin",
+      "access": "admin",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 307,
+      "file": "src/app/(admin)/admin/(dashboard)/team/page.tsx",
+      "inSitemap": false,
+      "notes": [
+        "middleware redirects anonymous callers to /admin/login with ?next= (AD-41)"
+      ]
+    },
+    {
+      "route": "/admin/tokens",
+      "kind": "admin",
+      "access": "admin",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 307,
+      "file": "src/app/(admin)/admin/(dashboard)/tokens/page.tsx",
+      "inSitemap": false,
+      "notes": [
+        "middleware redirects anonymous callers to /admin/login with ?next= (AD-41)"
+      ]
+    },
+    {
+      "route": "/admin/webhooks",
+      "kind": "admin",
+      "access": "admin",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 307,
+      "file": "src/app/(admin)/admin/(dashboard)/webhooks/page.tsx",
+      "inSitemap": false,
+      "notes": [
+        "middleware redirects anonymous callers to /admin/login with ?next= (AD-41)"
+      ]
+    },
+    {
+      "route": "/AGENTS.md",
+      "kind": "api",
+      "access": "public",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 200,
+      "file": "src/app/AGENTS.md/route.ts",
+      "inSitemap": false,
+      "notes": []
+    },
+    {
+      "route": "/api/auth/dev-login",
+      "kind": "api",
+      "access": "public",
+      "methods": [
+        "POST"
+      ],
+      "expectedStatus": 405,
+      "file": "src/app/api/auth/dev-login/route.ts",
+      "inSitemap": false,
+      "notes": []
+    },
+    {
+      "route": "/api/auth/login",
+      "kind": "api",
+      "access": "public",
+      "methods": [
+        "POST"
+      ],
+      "expectedStatus": 405,
+      "file": "src/app/api/auth/login/route.ts",
+      "inSitemap": false,
+      "notes": []
+    },
+    {
+      "route": "/api/auth/logout",
+      "kind": "api",
+      "access": "public",
+      "methods": [
+        "POST"
+      ],
+      "expectedStatus": 405,
+      "file": "src/app/api/auth/logout/route.ts",
+      "inSitemap": false,
+      "notes": []
+    },
+    {
+      "route": "/api/auth/magic-link",
+      "kind": "api",
+      "access": "public",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "expectedStatus": 200,
+      "file": "src/app/api/auth/magic-link/route.ts",
+      "inSitemap": false,
+      "notes": []
+    },
+    {
+      "route": "/api/auth/session",
+      "kind": "api",
+      "access": "public",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 200,
+      "file": "src/app/api/auth/session/route.ts",
+      "inSitemap": false,
+      "notes": []
+    },
+    {
+      "route": "/api/auth/totp",
+      "kind": "api",
+      "access": "public",
+      "methods": [
+        "POST"
+      ],
+      "expectedStatus": 405,
+      "file": "src/app/api/auth/totp/route.ts",
+      "inSitemap": false,
+      "notes": []
+    },
+    {
+      "route": "/api/health",
+      "kind": "api",
+      "access": "public",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 200,
+      "file": "src/app/api/health/route.ts",
+      "inSitemap": false,
+      "notes": []
+    },
+    {
+      "route": "/api/mcp",
+      "kind": "api",
+      "access": "public",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "expectedStatus": 200,
+      "file": "src/app/api/mcp/route.ts",
+      "inSitemap": false,
+      "notes": []
+    },
+    {
+      "route": "/api/media/[...key]",
+      "kind": "api",
+      "access": "public",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 200,
+      "file": "src/app/api/media/[...key]/route.ts",
+      "inSitemap": false,
+      "notes": [
+        "dynamic segment: needs fixture params; unknown identifiers return 404"
+      ]
+    },
+    {
+      "route": "/api/openapi.json",
+      "kind": "api",
+      "access": "public",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 200,
+      "file": "src/app/api/openapi.json/route.ts",
+      "inSitemap": false,
+      "notes": []
+    },
+    {
+      "route": "/api/pulse",
+      "kind": "api",
+      "access": "public",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 200,
+      "file": "src/app/api/pulse/route.ts",
+      "inSitemap": false,
+      "notes": []
+    },
+    {
+      "route": "/api/search-index",
+      "kind": "api",
+      "access": "public",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 200,
+      "file": "src/app/api/search-index/route.ts",
+      "inSitemap": false,
+      "notes": []
+    },
+    {
+      "route": "/api/telemetry",
+      "kind": "api",
+      "access": "public",
+      "methods": [
+        "POST"
+      ],
+      "expectedStatus": 405,
+      "file": "src/app/api/telemetry/route.ts",
+      "inSitemap": false,
+      "notes": []
+    },
+    {
+      "route": "/api/v1/admin/ai/copilot",
+      "kind": "api",
+      "access": "admin",
+      "methods": [
+        "POST"
+      ],
+      "expectedStatus": 401,
+      "file": "src/app/api/v1/admin/ai/copilot/route.ts",
+      "inSitemap": false,
+      "notes": []
+    },
+    {
+      "route": "/api/v1/admin/github/sync",
+      "kind": "api",
+      "access": "admin",
+      "methods": [
+        "POST"
+      ],
+      "expectedStatus": 401,
+      "file": "src/app/api/v1/admin/github/sync/route.ts",
+      "inSitemap": false,
+      "notes": []
+    },
+    {
+      "route": "/api/v1/admin/projects",
+      "kind": "api",
+      "access": "admin",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "expectedStatus": 401,
+      "file": "src/app/api/v1/admin/projects/route.ts",
+      "inSitemap": false,
+      "notes": []
+    },
+    {
+      "route": "/api/v1/admin/projects/[id]",
+      "kind": "api",
+      "access": "admin",
+      "methods": [
+        "DELETE",
+        "GET",
+        "PATCH"
+      ],
+      "expectedStatus": 401,
+      "file": "src/app/api/v1/admin/projects/[id]/route.ts",
+      "inSitemap": false,
+      "notes": [
+        "dynamic segment: needs fixture params; unknown identifiers return 404"
+      ]
+    },
+    {
+      "route": "/api/v1/admin/proposals",
+      "kind": "api",
+      "access": "admin",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 401,
+      "file": "src/app/api/v1/admin/proposals/route.ts",
+      "inSitemap": false,
+      "notes": []
+    },
+    {
+      "route": "/api/v1/admin/proposals/[id]/approve",
+      "kind": "api",
+      "access": "admin",
+      "methods": [
+        "POST"
+      ],
+      "expectedStatus": 401,
+      "file": "src/app/api/v1/admin/proposals/[id]/approve/route.ts",
+      "inSitemap": false,
+      "notes": [
+        "dynamic segment: needs fixture params; unknown identifiers return 404"
+      ]
+    },
+    {
+      "route": "/api/v1/admin/proposals/[id]/reject",
+      "kind": "api",
+      "access": "admin",
+      "methods": [
+        "POST"
+      ],
+      "expectedStatus": 401,
+      "file": "src/app/api/v1/admin/proposals/[id]/reject/route.ts",
+      "inSitemap": false,
+      "notes": [
+        "dynamic segment: needs fixture params; unknown identifiers return 404"
+      ]
+    },
+    {
+      "route": "/api/v1/admin/settings",
+      "kind": "api",
+      "access": "admin",
+      "methods": [
+        "GET",
+        "PATCH"
+      ],
+      "expectedStatus": 401,
+      "file": "src/app/api/v1/admin/settings/route.ts",
+      "inSitemap": false,
+      "notes": []
+    },
+    {
+      "route": "/api/v1/admin/webhooks",
+      "kind": "api",
+      "access": "admin",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "expectedStatus": 401,
+      "file": "src/app/api/v1/admin/webhooks/route.ts",
+      "inSitemap": false,
+      "notes": []
+    },
+    {
+      "route": "/api/waitlist",
+      "kind": "api",
+      "access": "public",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "expectedStatus": 200,
+      "file": "src/app/api/waitlist/route.ts",
+      "inSitemap": false,
+      "notes": []
+    },
+    {
+      "route": "/api/waitlist/data",
+      "kind": "api",
+      "access": "public",
+      "methods": [
+        "DELETE",
+        "GET",
+        "POST"
+      ],
+      "expectedStatus": 200,
+      "file": "src/app/api/waitlist/data/route.ts",
+      "inSitemap": false,
+      "notes": []
+    },
+    {
+      "route": "/api/webhooks/deploy",
+      "kind": "api",
+      "access": "public",
+      "methods": [
+        "POST"
+      ],
+      "expectedStatus": 405,
+      "file": "src/app/api/webhooks/deploy/route.ts",
+      "inSitemap": false,
+      "notes": []
+    },
+    {
+      "route": "/api/webhooks/github",
+      "kind": "api",
+      "access": "public",
+      "methods": [
+        "POST"
+      ],
+      "expectedStatus": 405,
+      "file": "src/app/api/webhooks/github/route.ts",
+      "inSitemap": false,
+      "notes": []
+    },
+    {
+      "route": "/changelog",
+      "kind": "static",
+      "access": "public",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 200,
+      "file": "src/app/(public)/changelog/page.tsx",
+      "inSitemap": true,
+      "notes": []
+    },
+    {
+      "route": "/changelog.md",
+      "kind": "api",
+      "access": "public",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 200,
+      "file": "src/app/changelog.md/route.ts",
+      "inSitemap": false,
+      "notes": []
+    },
+    {
+      "route": "/changelog.xml",
+      "kind": "api",
+      "access": "public",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 200,
+      "file": "src/app/changelog.xml/route.ts",
+      "inSitemap": false,
+      "notes": []
+    },
+    {
+      "route": "/disclosures",
+      "kind": "static",
+      "access": "public",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 200,
+      "file": "src/app/(public)/disclosures/page.tsx",
+      "inSitemap": true,
+      "notes": []
+    },
+    {
+      "route": "/division/[divisionSlug]",
+      "kind": "dynamic",
+      "access": "public",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 200,
+      "file": "src/app/(public)/division/[divisionSlug]/page.tsx",
+      "inSitemap": false,
+      "notes": [
+        "dynamic segment: needs fixture params; unknown identifiers return 404"
+      ]
+    },
+    {
+      "route": "/docs",
+      "kind": "static",
+      "access": "public",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 200,
+      "file": "src/app/(public)/docs/page.tsx",
+      "inSitemap": true,
+      "notes": []
+    },
+    {
+      "route": "/docs/[slug]",
+      "kind": "dynamic",
+      "access": "public",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 200,
+      "file": "src/app/(public)/docs/[slug]/page.tsx",
+      "inSitemap": true,
+      "notes": [
+        "dynamic segment: needs fixture params; unknown identifiers return 404"
+      ]
+    },
+    {
+      "route": "/docs/api",
+      "kind": "static",
+      "access": "public",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 200,
+      "file": "src/app/(public)/docs/api/page.tsx",
+      "inSitemap": false,
+      "notes": []
+    },
+    {
+      "route": "/ecosystem",
+      "kind": "static",
+      "access": "public",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 200,
+      "file": "src/app/(public)/ecosystem/page.tsx",
+      "inSitemap": true,
+      "notes": []
+    },
+    {
+      "route": "/llms-full.txt",
+      "kind": "api",
+      "access": "public",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 200,
+      "file": "src/app/llms-full.txt/route.ts",
+      "inSitemap": false,
+      "notes": []
+    },
+    {
+      "route": "/llms.txt",
+      "kind": "api",
+      "access": "public",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 200,
+      "file": "src/app/llms.txt/route.ts",
+      "inSitemap": false,
+      "notes": []
+    },
+    {
+      "route": "/md/project",
+      "kind": "api",
+      "access": "public",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 200,
+      "file": "src/app/md/project/route.ts",
+      "inSitemap": false,
+      "notes": [
+        "middleware rewrite target for /projects/[slug].md (AD-59)"
+      ]
+    },
+    {
+      "route": "/privacy",
+      "kind": "static",
+      "access": "public",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 200,
+      "file": "src/app/(public)/privacy/page.tsx",
+      "inSitemap": true,
+      "notes": []
+    },
+    {
+      "route": "/privacy/my-data",
+      "kind": "static",
+      "access": "public",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 200,
+      "file": "src/app/(public)/privacy/my-data/page.tsx",
+      "inSitemap": true,
+      "notes": []
+    },
+    {
+      "route": "/projects",
+      "kind": "static",
+      "access": "public",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 200,
+      "file": "src/app/(public)/projects/page.tsx",
+      "inSitemap": true,
+      "notes": []
+    },
+    {
+      "route": "/projects.csv",
+      "kind": "api",
+      "access": "public",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 200,
+      "file": "src/app/projects.csv/route.ts",
+      "inSitemap": false,
+      "notes": []
+    },
+    {
+      "route": "/projects.json",
+      "kind": "api",
+      "access": "public",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 200,
+      "file": "src/app/projects.json/route.ts",
+      "inSitemap": false,
+      "notes": []
+    },
+    {
+      "route": "/projects.md",
+      "kind": "api",
+      "access": "public",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 200,
+      "file": "src/app/projects.md/route.ts",
+      "inSitemap": false,
+      "notes": []
+    },
+    {
+      "route": "/projects/[slug]",
+      "kind": "dynamic",
+      "access": "public",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 200,
+      "file": "src/app/(public)/projects/[slug]/page.tsx",
+      "inSitemap": true,
+      "notes": [
+        "dynamic segment: needs fixture params; unknown identifiers return 404"
+      ]
+    },
+    {
+      "route": "/projects/[slug].md",
+      "kind": "api",
+      "access": "public",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 200,
+      "file": "src/app/projects/[slug].md/route.ts",
+      "inSitemap": false,
+      "notes": [
+        "dynamic segment: needs fixture params; unknown identifiers return 404",
+        "middleware rewrites this to /md/project?slug=... (AD-59)"
+      ]
+    },
+    {
+      "route": "/projects/[slug]/changelog",
+      "kind": "dynamic",
+      "access": "public",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 200,
+      "file": "src/app/(public)/projects/[slug]/changelog/page.tsx",
+      "inSitemap": true,
+      "notes": [
+        "dynamic segment: needs fixture params; unknown identifiers return 404"
+      ]
+    },
+    {
+      "route": "/projects/[slug]/docs/[docSlug]",
+      "kind": "dynamic",
+      "access": "public",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 200,
+      "file": "src/app/(public)/projects/[slug]/docs/[docSlug]/page.tsx",
+      "inSitemap": false,
+      "notes": [
+        "dynamic segment: needs fixture params; unknown identifiers return 404"
+      ]
+    },
+    {
+      "route": "/projects/[slug]/docs/[docSlug].md",
+      "kind": "api",
+      "access": "public",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 200,
+      "file": "src/app/projects/[slug]/docs/[docSlug].md/route.ts",
+      "inSitemap": false,
+      "notes": [
+        "dynamic segment: needs fixture params; unknown identifiers return 404"
+      ]
+    },
+    {
+      "route": "/roadmap",
+      "kind": "static",
+      "access": "public",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 200,
+      "file": "src/app/(public)/roadmap/page.tsx",
+      "inSitemap": true,
+      "notes": []
+    },
+    {
+      "route": "/roadmap.md",
+      "kind": "api",
+      "access": "public",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 200,
+      "file": "src/app/roadmap.md/route.ts",
+      "inSitemap": false,
+      "notes": []
+    },
+    {
+      "route": "/search",
+      "kind": "static",
+      "access": "public",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 200,
+      "file": "src/app/(public)/search/page.tsx",
+      "inSitemap": true,
+      "notes": []
+    },
+    {
+      "route": "/sitemap.md",
+      "kind": "api",
+      "access": "public",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 200,
+      "file": "src/app/sitemap.md/route.ts",
+      "inSitemap": false,
+      "notes": []
+    },
+    {
+      "route": "/status",
+      "kind": "static",
+      "access": "public",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 200,
+      "file": "src/app/(public)/status/page.tsx",
+      "inSitemap": true,
+      "notes": []
+    },
+    {
+      "route": "/terms",
+      "kind": "static",
+      "access": "public",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 200,
+      "file": "src/app/(public)/terms/page.tsx",
+      "inSitemap": true,
+      "notes": []
+    },
+    {
+      "route": "/tools/stack-explorer",
+      "kind": "static",
+      "access": "public",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 200,
+      "file": "src/app/(public)/tools/stack-explorer/page.tsx",
+      "inSitemap": true,
+      "notes": []
+    }
+  ],
+  "counts": {
+    "total": 85,
+    "pages": 39,
+    "routeHandlers": 42,
+    "admin": 26,
+    "public": 59,
+    "inSitemap": 18
+  }
+}

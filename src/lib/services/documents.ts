@@ -126,9 +126,18 @@ export async function createDoc(context: ServiceContext, projectId: string, inpu
       before: null,
       after: { slug: created.slug, title: created.title, projectId, tokenEstimate: created.tokenEstimate },
     });
-    await invalidate(context, [TAGS.docs(projectId), TAGS.project(projectId)]);
+    await invalidate(context, docTags(projectId));
     return created;
   });
+}
+
+/**
+ * The cache tags a doc mutation invalidates. A studio guide has no project, and
+ * every per-project tag builder refuses a null id, so the two cases get different
+ * tags rather than a cast ([PUB-11]).
+ */
+function docTags(projectId: string | null): string[] {
+  return projectId === null ? [TAGS.guides] : [TAGS.docs(projectId), TAGS.project(projectId)];
 }
 
 /** Updates a doc and recomputes its token estimate ([PRJ-7]). */
@@ -140,7 +149,10 @@ export async function updateDoc(context: ServiceContext, docId: string, input: u
     const beforeRows = await executor.select().from(projectDocs).where(eq(projectDocs.id, docId)).limit(1);
     const before = beforeRows[0];
     if (!before) throw notFound('project_doc', docId);
-    if (data.slug && data.slug !== before.slug) await assertDocSlugFree(executor, before.projectId, data.slug, docId);
+    // A studio guide has no project, so there is no project scope to collide in.
+    if (data.slug && data.slug !== before.slug && before.projectId !== null) {
+      await assertDocSlugFree(executor, before.projectId, data.slug, docId);
+    }
     const body = data.bodyMarkdown ?? before.bodyMarkdown;
     await tx
       .update(projectDocs)
@@ -156,7 +168,7 @@ export async function updateDoc(context: ServiceContext, docId: string, input: u
       before: { slug: before.slug, title: before.title, tokenEstimate: before.tokenEstimate },
       after: { slug: after.slug, title: after.title, tokenEstimate: after.tokenEstimate },
     });
-    await invalidate(context, [TAGS.docs(before.projectId), TAGS.project(before.projectId)]);
+    await invalidate(context, docTags(before.projectId));
     return after;
   });
 }
@@ -180,7 +192,7 @@ export async function setDocPublished(context: ServiceContext, docId: string, is
       before: { isPublished: before.isPublished },
       after: { isPublished: after.isPublished },
     });
-    await invalidate(context, [TAGS.docs(before.projectId), TAGS.project(before.projectId)]);
+    await invalidate(context, docTags(before.projectId));
     return after;
   });
 }
@@ -201,7 +213,7 @@ export async function deleteDoc(context: ServiceContext, docId: string): Promise
       before: { slug: before.slug, title: before.title, projectId: before.projectId },
       after: null,
     });
-    await invalidate(context, [TAGS.docs(before.projectId), TAGS.project(before.projectId)]);
+    await invalidate(context, docTags(before.projectId));
   });
 }
 

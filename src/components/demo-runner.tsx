@@ -30,7 +30,7 @@ export function DemoRunner({ spec }: { spec: DemoSpec }) {
             <span className="text-accent">$</span> {spec.prompt}
           </div>
         ) : null}
-        <div className="mt-4 space-y-1 rounded bg-canvas p-3">
+        <div className="mt-4 space-y-1 overflow-x-auto rounded bg-canvas p-3">
           {lines.slice(0, activeStep + 1).map((line, idx) => (
             <div
               key={idx}
@@ -75,9 +75,9 @@ export function DemoRunner({ spec }: { spec: DemoSpec }) {
         <div className="mt-3 space-y-2">
           {spec.endpoints.map((ep, idx) => (
             <div key={idx} className="rounded border border-line p-2">
-              <div className="flex items-center gap-2 font-mono">
+              <div className="flex flex-wrap items-center gap-2 font-mono">
                 <span className="rounded bg-ink px-1.5 py-0.5 text-canvas">{ep.method}</span>
-                <span className="text-ink">{ep.path}</span>
+                <span className="min-w-0 break-all text-ink">{ep.path}</span>
               </div>
               {ep.description ? <p className="mt-1 text-muted">{ep.description}</p> : null}
             </div>
@@ -91,7 +91,7 @@ export function DemoRunner({ spec }: { spec: DemoSpec }) {
     return (
       <div data-testid="demo-runner" className="rounded border border-line bg-surface p-4 text-xs">
         <p className="font-semibold text-ink">{spec.title ?? "Configuration"}</p>
-        <pre className="mt-3 overflow-x-auto rounded bg-canvas p-3 font-mono text-muted">
+        <pre className="mt-3 scroll-region overflow-x-auto rounded bg-canvas p-3 font-mono text-muted" tabIndex={0}>
           {spec.template}
         </pre>
       </div>

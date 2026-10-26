@@ -72,7 +72,7 @@ export function ProjectSubnav({ items }: { items: SubnavItem[] }) {
             focusAt(items.length - 1);
           }
         }}
-        className="mx-auto flex w-full max-w-6xl gap-6 overflow-x-auto px-6 py-3"
+        className="scroll-region mx-auto flex w-full max-w-6xl gap-6 overflow-x-auto px-6 py-3" tabIndex={0}
       >
         {items.map((item, index) => (
           <li key={item.id} role="presentation">

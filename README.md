@@ -52,6 +52,24 @@ and use the magic-link or password form; outbound mail is written to
 | `pnpm verify:browser` | Public and admin browser suites against real servers |
 | `pnpm verify` | Everything, including a production build |
 | `pnpm db:migrate` / `pnpm db:seed` | Apply migrations / reseed manually |
+| `pnpm db:backup` / `pnpm db:restore` | Timestamped database backup / reversible restore |
+| `pnpm keys:rotate` | Re-encrypt every envelope under a new master key |
+| `pnpm ai:enrich` | Enrich one project (`--project <id>`) or all unenriched projects |
+| `pnpm webhook:simulate:cli` | Send a signed sample webhook delivery |
+
+## Deploying
+
+```bash
+docker compose up --build     # http://localhost:3000, state in the foundry-data volume
+```
+
+The image is multi-stage and runs as a non-root user; `DATA_DIR=/data` is the only
+state, and `/api/health` is the health check. CI runs the fast tier on every push and
+the full tier nightly (`.github/workflows/ci.yml`, `.github/workflows/audit-full.yml`).
+
+Before a real deployment, read `OWNER_TODO.md`: the zero-env fallback secrets must be
+rotated, and `pnpm db:backup` should be on a schedule. `RUNBOOK.md` has the restore,
+rollback and rotation procedures.
 
 ## How it is put together
 

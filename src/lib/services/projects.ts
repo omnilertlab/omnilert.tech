@@ -160,7 +160,10 @@ async function commitProjectChange(
   await createRevision(context.db, context, {
     projectId: input.after.id,
     changeSummary: input.changeSummary,
-    snapshot: snapshotOf(input.after as unknown as Record<string, unknown>),
+    // A revision records the state the project is LEAVING, so the history shows
+    // what an edit changed ([PRJ-5]); the new state is its own revision and the
+    // audit row below carries both sides.
+    snapshot: snapshotOf((input.before ?? input.after) as unknown as Record<string, unknown>),
   });
   await recordAudit(context.db, context, {
     action: input.action,

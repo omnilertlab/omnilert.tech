@@ -137,8 +137,9 @@ describe('DB-2: idempotent seed', () => {
     expect(first.siteSettings).toBe(1);
     expect(first.divisions).toBe(4);
     expect(first.projects).toBe(9);
-    expect(first.docs).toBe(seededDocCount());
-    expect(first.docs).toBe(24);
+    // Project docs plus the twelve studio guides ([PUB-11]).
+    expect(first.docs).toBe(seededDocCount() + SEED_GUIDES.length);
+    expect(first.docs).toBe(36);
     expect(first.releases).toBe(18);
     expect(first.roadmapItems).toBe(20);
     expect(first.relationships).toBe(11);
@@ -146,7 +147,7 @@ describe('DB-2: idempotent seed', () => {
     expect(second.seeded).toBe(false);
     expect(await needsSeed(db)).toBe(false);
     expect(await db.db.select().from(projects)).toHaveLength(9);
-    expect(await db.db.select().from(projectDocs)).toHaveLength(24);
+    expect(await db.db.select().from(projectDocs)).toHaveLength(36);
   });
 
   it('bootstraps migrations and seed on first read, then stays a no-op', async () => {
@@ -192,9 +193,13 @@ describe('DB-2: idempotent seed', () => {
     await seedStudioDatabase(db.db);
     const docs = await db.db.select().from(projectDocs);
     const releases = await db.db.select().from(projectReleases);
-    expect(new Set(docs.map((row) => row.projectId)).size).toBe(8);
+    // Studio guides are documentation rows with no project ([PUB-11]); project docs
+    // still have to reach every project that ships documentation.
+    const projectDocsRows = docs.filter((row) => row.projectId !== null);
+    expect(projectDocsRows.length).toBe(docs.length - SEED_GUIDES.length);
+    expect(new Set(projectDocsRows.map((row) => row.projectId)).size).toBe(8);
     expect(new Set(releases.map((row) => row.projectId)).size).toBe(7);
-    for (const row of docs) {
+    for (const row of projectDocsRows) {
       expect(row.isPublished).toBe(true);
       expect(row.tokenEstimate).toBeGreaterThan(0);
       expect(row.bodyMarkdown.startsWith('# ')).toBe(true);

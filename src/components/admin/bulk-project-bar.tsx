@@ -108,11 +108,13 @@ export function BulkProjectBar({ projects }: { projects: readonly BulkProject[] 
                   type="checkbox"
                   name="projectIds"
                   value={project.id}
-                  checked={isSelected}
-                  onChange={() => undefined}
-                  onClick={(event) => {
-                    event.preventDefault();
-                    toggle(index, event.shiftKey);
+                  // A controlled checkbox whose onChange is a no-op and whose onClick
+                  // calls preventDefault never changes its DOM state, so it lies to
+                  // assistive tech and to anyone clicking the row ([ADM-6]). Drive the
+                  // state from onChange, which fires for mouse, keyboard and
+                  // programmatic activation alike; shift still means range-select.
+                  onChange={(event) => {
+                    toggle(index, (event.nativeEvent as MouseEvent).shiftKey === true);
                   }}
                   className="h-4 w-4 rounded border border-line"
                   aria-label={"Select " + project.name}

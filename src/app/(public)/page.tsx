@@ -60,9 +60,9 @@ export default async function HomePage() {
               </Link>
             </div>
           </div>
-          <aside className="md:col-span-4 md:border-l md:border-line md:pl-8">
+          <aside className="min-w-0 md:col-span-4 md:border-l md:border-line md:pl-8">
             <p className="text-xs font-medium uppercase tracking-widest text-muted">Studio telemetry</p>
-            <MetricGrid className="mt-4 grid-cols-2">
+            <MetricGrid className="mt-4 grid-cols-1 sm:grid-cols-2">
               <Metric label="Public projects" value={String(aggregates.totalPublicProjects)} />
               <Metric label="Live in production" value={String(aggregates.liveProductionCount)} />
               <Metric label="Stars" value={aggregates.totalStars.toLocaleString("en-US")} />
@@ -86,7 +86,7 @@ export default async function HomePage() {
             View all {projects.length} projects
           </Link>
         </div>
-        <div className="mt-12 grid gap-4 md:auto-rows-fr md:grid-cols-4">
+        <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 md:auto-rows-fr lg:grid-cols-4">
           {showcase.map((project: PublicProject, index: number) => (
             <ProjectCard
               key={project.id}
@@ -126,7 +126,7 @@ export default async function HomePage() {
 
       <Section>
         <div className="grid gap-12 md:grid-cols-12">
-          <div className="md:col-span-5">
+          <div className="min-w-0 md:col-span-5">
             <SectionHeading eyebrow="The studio" title={studio.tagline} />
           </div>
           <div className="md:col-span-7">

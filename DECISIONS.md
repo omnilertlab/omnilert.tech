@@ -680,3 +680,61 @@ Selection state for [PUB-6] is a reducer capping the comparison at three, and th
 dialog: it moves focus in on open, traps Tab within its panel, restores focus to the trigger on
 close, and closes on Escape via the same path as the close button - the Escape branch used to call
 `setOpen(false)` directly and left focus on the removed panel, which the browser suite caught.
+
+## AD-64 - The public relationship graph must filter its target, not just its edge
+
+A relationship row carries its own `is_public` flag, which made the edge look like the
+whole permission decision. It is not: the target project carries its own visibility,
+publication and archive state, and a public edge to a private project rendered that
+project's name and tagline on the public detail page ([REL-5]). The query now requires the
+edge to be public **and** the joined project to be public, published, not deleted and not
+archived - four conditions because each one is a distinct way a project stops being
+addressable.
+
+## AD-65 - The CSV export neutralises formulas instead of trusting the data
+
+`/projects.csv` quoted fields correctly but left a leading `=`, `+`, `-` or `@` intact, so a
+project name could instruct a spreadsheet to evaluate a formula ([PRJ-17], [SEC-13]). Every
+such cell is now prefixed with an apostrophe before quoting, which keeps the value readable
+and makes it inert. The quoting rule stays: prefixing inside quotes keeps embedded commas,
+quotes and newlines parseable.
+
+## AD-66 - `custom_metrics_json` has one schema, imported
+
+The content layer declared its own record schema for a column the seed writes as an array of
+tile objects, so `PublicProject.customMetrics` was always `{}` and no project page could show
+its KPI tiles ([PRJ-10]). This is the same failure AD-60 described for the architecture
+schema, so it gets the same fix: the canonical array schema in `src/lib/schemas/json.ts` is
+re-exported rather than re-declared. A schema that can drift from the column it parses is a
+latent silent-data bug, and two of them were one too many.
+
+## AD-67 - The seeded private draft is `in_development`
+
+`quantum-ledger` exists to prove private work never reaches a public surface; the brief says
+it is private and in development, while the seed said `concept` ([PRJ-16]). Corrected. The
+requirement's point is the visibility, but a seed that disagrees with the brief on the field
+the brief names is a contradiction an auditor is right to flag.
+
+## AD-68 - E2E admin flows run under the admin config, not a production backdoor
+
+The console's only passwordless sign-in is the development quick login, which the product
+refuses whenever `NODE_ENV` is production - a guarantee worth keeping. So
+`tests/e2e/public-and-admin.spec.ts`, which covers both public and admin surfaces, runs under
+`playwright.admin.config.ts` (a development server) and is excluded from the production-build
+public suite by `testIgnore`. Six viewports are covered without weakening that rule: the three
+core viewports run every spec, and the wider audit set (390x844, 1280x800, 1920x1080 and
+reduced motion) runs the accessibility and responsive spec, which is the only spec whose
+assertions are viewport-shaped.
+
+## AD-69: Archiving is a lifecycle status, not a visibility change
+
+[PRJ-2] states the public-directory gate verbatim: a project appears when
+`visibility === 'public'`, `published_at IS NOT NULL` and `deleted_at IS NULL`. Archived is
+one of the eight `status` values, and status is not part of that gate. So an archived project
+stays in `/projects`, `/projects.md` and the sitemap, and the console keeps showing it.
+
+An e2e assertion asserted the opposite - that archiving removes the project from the public
+directory - which contradicts [PRJ-2] and is why it never passed. The product keeps the
+documented behaviour; the assertion was corrected to match the requirement rather than
+narrowing the public query to satisfy a test. Hiding archived projects from the public site
+would need a brief change, not a code change.

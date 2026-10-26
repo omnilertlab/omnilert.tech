@@ -125,6 +125,7 @@ export async function getRevision(
   };
 }
 
+
 export interface SnapshotDiff {
   readonly changedFields: readonly string[];
   readonly summary: string;

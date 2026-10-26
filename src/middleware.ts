@@ -25,6 +25,11 @@ export const config = {
     '/projects/:path*',
     '/changelog',
     '/roadmap',
+    '/docs',
+    '/docs/:path*',
+    // Path-to-regexp's :path* does not match through a dot, so the guide twins
+    // need their own entry ([PUB-15]).
+    '/docs/:slug.md',
   ],
 };
 
@@ -38,7 +43,7 @@ function markdownTwin(pathname: string): string | null {
   if (pathname === '/changelog') return '/changelog.md';
   if (pathname === '/roadmap') return '/roadmap.md';
   if (/^\/projects\/[^/]+$/.test(pathname)) return pathname + '.md';
-  if (/^\/projects\/[^/]+\/docs\/[^/]+$/.test(pathname)) return pathname + '.md';
+
   return null;
 }
 
@@ -57,6 +62,18 @@ export function middleware(request: NextRequest): NextResponse {
   const { pathname, search } = request.nextUrl;
   const isApi = pathname.startsWith('/api/');
 
+  // Twins are reachable two ways ([AGT-5]):
+  //  - a client that asks for markdown (Accept or x-agent-client) gets markdown from
+  //    the page URL it already links to, so agent links stay canonical;
+  //  - a ".md" URL always means markdown, because a browser pasting that URL sends
+  //    text/html and would otherwise be handed the HTML page ([PUB-15]).
+  // A browser requesting the page URL with text/html gets the page, which is what
+  // [PUB-5] caught: the twin rewrite used to answer the plain URL in markdown.
+  const explicitMarkdown = pathname.endsWith('.md');
+  // The catch-all that serves guide twins lives under /docs/twin; rewriting it again
+  // would loop, so its own URLs are left alone.
+  const isTwinRoute = pathname.startsWith('/docs/twin/');
+
   // Dedicated single-project .md twin ([AGT-5], [AGT-6]) routes around App Router dynamic page collision.
   const projectMd = /^\/projects\/([^/]+)\.md$/.exec(pathname);
   if (projectMd && projectMd[1]) {
@@ -69,12 +86,39 @@ export function middleware(request: NextRequest): NextResponse {
     return NextResponse.rewrite(url, { request: { headers: requestHeaders } });
   }
 
-  // Content negotiation for agents ([AGT-5]): the same URL serves HTML to a
-  // browser and markdown to a client that asks for it, so links stay canonical.
+
+  // A project doc twin is answered here ([PUB-5], [AGT-5]).
+  //
+  // App Router normalised "app/projects/[slug]/docs/[docSlug].md/route.ts" to the same
+  // path as the reader page, so the route handler shadowed the page and the page
+  // component never ran. That literal route is gone; this branch is the twin, and a
+  // plain page request falls through untouched to the page.
+  // A project documentation page is also reachable as markdown from its own URL
+  // when a client asks for it ([AGT-5], [PUB-5]); a browser asking for HTML gets
+  // the reader page untouched.
+  const projectDocPath = /^\/projects\/([^/]+)\/docs\/([^/]+?)(\.md)?$/.exec(pathname);
+  if (projectDocPath?.[1] !== undefined && projectDocPath[2] !== undefined
+    && (request.method === 'GET' || request.method === 'HEAD')) {
+    const explicitTwin = projectDocPath[3] === '.md';
+    const wantsMarkdownDoc = (request.headers.get('accept') ?? '').includes('text/markdown')
+      || request.headers.get('x-agent-client') === 'true';
+    if (explicitTwin || wantsMarkdownDoc) {
+      const twinUrl = request.nextUrl.clone();
+      twinUrl.pathname = '/md/project-doc/' + projectDocPath[1] + '/' + projectDocPath[2];
+      twinUrl.search = '';
+      return NextResponse.rewrite(twinUrl);
+    }
+  }
+
+  // Content negotiation for agents ([AGT-5]): the page URL serves HTML to a browser
+  // and markdown to a client that asks for it, so agent links stay canonical.
+  // A project documentation page is excluded from negotiation by the guard below:
+  // its HTML is the reader-facing page, and the twin lives on the ".md" URL.
   const accept = request.headers.get('accept') ?? '';
   const agentClient = request.headers.get('x-agent-client') === 'true';
   const wantsMarkdown = accept.includes('text/markdown') || agentClient;
-  if (wantsMarkdown && (request.method === 'GET' || request.method === 'HEAD')) {
+  if ((wantsMarkdown || explicitMarkdown) && (request.method === 'GET' || request.method === 'HEAD')
+    && !/^\/projects\/[^/]+\/docs\/[^/]+$/.test(pathname)) {
     const singleProject = /^\/projects\/([^/]+)$/.exec(pathname);
     if (singleProject && singleProject[1]) {
       const slug = singleProject[1];
@@ -85,7 +129,18 @@ export function middleware(request: NextRequest): NextResponse {
       requestHeaders.set('x-project-slug', slug);
       return NextResponse.rewrite(url, { request: { headers: requestHeaders } });
     }
-    const twin = markdownTwin(pathname);
+    // A guide twin is a catch-all route, because Next strips the trailing ".md"
+    // from a dynamic segment's value, so a `[slug].md` route matches nothing ([PUB-15]).
+    if (!isTwinRoute && /^\/docs\/[^/]+\.md$/.test(pathname)) {
+      const rewriteUrl = request.nextUrl.clone();
+      rewriteUrl.pathname = '/docs/twin' + pathname;
+      // The catch-all route needs the literal segment name, and path-to-regexp has
+      // already stripped the ".md" from the parameter by the time the handler runs.
+      const requestHeaders = new Headers(request.headers);
+      requestHeaders.set('x-twin-segment', pathname.slice('/docs/'.length));
+      return NextResponse.rewrite(rewriteUrl, { request: { headers: requestHeaders } });
+    }
+    const twin = markdownTwin(explicitMarkdown ? pathname.replace(/\.md$/, '') : pathname);
     if (twin) {
       const rewriteUrl = request.nextUrl.clone();
       rewriteUrl.pathname = twin;

@@ -1,0 +1,21 @@
+ DEPRECATED  The workspace file is deprecated and will be removed in the next major. Please, use the `test.projects` field in P:/Old Projects/omnilertlab/vitest.config.ts instead.
+
+ RUN  v3.2.7 P:/Old Projects/omnilertlab
+
+ ✓ |integration| tests/integration/projects-crud.test.ts (26 tests) 9489ms
+   ✓ PRJ-10: created rows, derived metrics and custom KPI tiles > creates the row with the documented defaults, one revision and one audit entry  1459ms
+   ✓ PRJ-10: created rows, derived metrics and custom KPI tiles > exposes the stored custom KPI tiles through the public content layer  359ms
+   ✓ read and list: visibility filtering ([PRJ-2]) > lists only public, live rows by default and widens for the admin filter  316ms
+   ✓ read and list: visibility filtering ([PRJ-2]) > requires public, published and not-deleted for the public content layer  630ms
+   ✓ update: partial patches, revisions and audit ([PRJ-2]) > rejects an empty patch, an unknown id and an illegal status jump  339ms
+   ✓ archive and unarchive ([PRJ-1], [PRJ-2]) > archives a project out of the working list and unarchives it back to live  598ms
+   ✓ delete semantics: trash, restore, permanent purge ([PRJ-1], [PRJ-2]) > moves a project to Trash, restores it, then purges it with its children  603ms
+   ✓ PRJ-11: data-driven demo specs > round-trips terminal, api and config specs through the public content layer  312ms
+   ✓ PRJ-17: CSV export of the public portfolio > exports only public rows and neutralises spreadsheet formulas  1049ms
+   ✓ REL-5: edges to non-public projects on public views > suppresses a relationship whose target is private, archived or deleted  316ms
+
+ Test Files  1 passed (1)
+      Tests  26 passed (26)
+   Start at  14:22:45
+   Duration  14.42s (transform 1.26s, setup 0ms, collect 3.42s, tests 9.49s, environment 0ms, prepare 431ms)
+

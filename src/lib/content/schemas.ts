@@ -68,9 +68,15 @@ export const languagesSchema = z.union([languageRecordSchema, z.array(languageSc
  * architecture bonus. One definition, imported, cannot drift again (AD-60).
  */
 export { architectureSchema, type Architecture } from "@/lib/schemas/json";
-
-export const customMetricsSchema = z.record(z.union([z.string(), z.number()]));
-export type CustomMetrics = z.infer<typeof customMetricsSchema>;
+/**
+ * Custom KPI tiles ([PRJ-10]).
+ *
+ * Same lesson as the architecture schema above (AD-60): the stored column is an
+ * array of tile objects, so the locally invented record schema parsed every row
+ * to `{}` and no project page ever showed its KPI tiles. One definition, imported.
+ */
+export { customMetricsSchema, type CustomMetric } from "@/lib/schemas/json";
+export type CustomMetrics = readonly import("@/lib/schemas/json").CustomMetric[];
 
 export { demoSpecSchema, type DemoSpec } from "@/lib/schemas/json";
 

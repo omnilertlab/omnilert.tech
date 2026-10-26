@@ -127,6 +127,7 @@ export const customMetricSchema = z.object({
   isPublic: z.boolean(),
 });
 export const customMetricsSchema = z.array(customMetricSchema).max(8);
+export type CustomMetric = z.infer<typeof customMetricSchema>;
 
 /** `projects.github_sync_lock_fields_json` ([PRJ-13]). */
 export const githubSyncLockFieldsSchema = z.array(z.string().max(60)).max(40);

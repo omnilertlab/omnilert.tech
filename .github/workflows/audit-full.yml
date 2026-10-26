@@ -1,0 +1,58 @@
+# Full verification and the release audit ([VER-3], [AUD-STT-1]).
+#
+# Runs nightly and on demand, and it is the only workflow allowed to claim the
+# release gate: every step writes evidence the audit reads, so a failure here is
+# never cosmetic.
+name: audit-full
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+    inputs:
+      run_audit:
+        description: "Also run pnpm audit:check and pnpm audit:report"
+        type: boolean
+        default: true
+
+concurrency:
+  group: audit-full
+  cancel-in-progress: false
+
+env:
+  CI: "1"
+  NEXT_TELEMETRY_DISABLED: "1"
+
+jobs:
+  full:
+    name: verify:full
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium firefox webkit
+      - run: pnpm verify:full
+      - name: audit registries
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_audit }}
+        run: |
+          pnpm audit:check
+          pnpm audit:report
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evidence-full
+          path: |
+            evidence/
+            AUDIT_REPORT.md
+            VERIFICATION_REPORT.md
+          if-no-files-found: warn

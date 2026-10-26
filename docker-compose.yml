@@ -1,0 +1,34 @@
+# One-command local production stack ([P10], [OPS-1]).
+#
+#   docker compose up --build
+#
+# The volume keeps DATA_DIR between restarts, which is the only state the
+# application has: SQLite file, media and KV snapshots.
+
+services:
+  foundry:
+    build: .
+    image: atelier-foundry:local
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      APP_BASE_URL: ${APP_BASE_URL:-http://localhost:3000}
+      DATA_DIR: /data
+      FORCE_MOCK: ${FORCE_MOCK:-false}
+    volumes:
+      - foundry-data:/data
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/api/health').then((r)=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 40s
+
+volumes:
+  foundry-data:

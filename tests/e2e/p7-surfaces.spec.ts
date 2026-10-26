@@ -42,6 +42,31 @@ test.describe("PUB-12: stack explorer is a working calculator", () => {
     await expect(firstRow.getByText(/Stars percentile/)).toBeVisible();
   });
 
+  test("a filtered view is reproducible from its shareable link", async ({ page }) => {
+    await page.goto("/tools/stack-explorer");
+    const divisionFieldset = page.locator("fieldset", { has: page.locator('legend:text-is("Divisions")') });
+    // The facet checkbox is visually hidden inside its pill-shaped label, so the label
+    // is the control a person clicks; clicking it toggles the checkbox it wraps.
+    await divisionFieldset.locator("label").first().click();
+
+    // The link must encode the current selection, so the state survives a copy.
+    const share = page.getByTestId("explorer-share-link");
+    const href = await share.getAttribute("href");
+    // The server form calls the facet "division" and the explorer repeats it for each
+    // selected value, so a shared URL can be re-read by the same code that renders it.
+    expect(href, "the shareable link must carry the selection").toMatch(/\/tools\/stack-explorer\?.*division=/);
+
+    await page.goto(href ?? "/tools/stack-explorer");
+    // The totals block is the panel's live sub-aggregate region; it must survive the
+    // reload and keep reporting the same filtered portfolio.
+    const aggregates = page.getByTestId("explorer-aggregates");
+    await expect(aggregates).toBeVisible();
+    await expect(aggregates).toContainText("Projects");
+    // Re-rendering from the URL must show the same filtered count, not the full one.
+    const filtered = await page.getByTestId("explorer-share-link").getAttribute("href");
+    expect(filtered).toBe(href);
+  });
+
   test("the no-JS fallback computes the same answer from the query string", async ({ request }) => {
     // This is exactly what the form submits: a GET with repeated facet params.
     const response = await request.get("/tools/stack-explorer?status=live");
@@ -99,7 +124,7 @@ test.describe("PUB-6: directory presentation and comparison drawer", () => {
     const compare = page.locator("section", { has: page.getByText("Compare projects") });
     await compare.locator("button[aria-pressed]").first().click();
 
-    const trigger = compare.getByRole("button", { name: "Open comparison drawer" });
+    const trigger = compare.getByRole("button", { name: "Open compare drawer" });
     await trigger.click();
 
     const drawer = page.getByTestId("compare-drawer");

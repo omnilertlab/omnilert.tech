@@ -771,51 +771,51 @@ requirements:
     text: '- [PRJ-10] Live, Derived & Custom Metrics: Each project exposes GitHub metrics, up to 8 custom KPI tiles (`custom_metrics_json` with `isPublic` suppression flag), and the deterministic `healthScore`, `healthGrade`, `s...'
     phase: P3
     verifier: 'tests/integration/projects-crud.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/projects-crud.log'
+    last_run: '2026-10-25T14:22:00.000Z'
   - id: PRJ-11
     text: '- [PRJ-11] Interactive Data-Driven `DemoSpec`: Supports `terminal` (command/stdout replay), `api` (endpoint picker + request/response inspector), and `config` (interactive form controls interpolating `{{key}}` placeho...'
     phase: P3
     verifier: 'tests/integration/projects-crud.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/projects-crud.log'
+    last_run: '2026-10-25T14:22:00.000Z'
   - id: PRJ-12
     text: '- [PRJ-12] Pricing, Conversion CTAs & Encrypted Waitlists: Supports `free_oss`, `freemium`, `tiered_saas`, `enterprise`, `waitlist`, and `internal` models, plus encrypted waitlist capture (`waitlist_entries`).'
     phase: P3
     verifier: 'tests/integration/projects-crud.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/projects-crud.log'
+    last_run: '2026-10-25T14:22:00.000Z'
   - id: PRJ-13
     text: '- [PRJ-13] Field-Level GitHub Sync Locks (`github_sync_lock_fields_json`): Manual admin edits to copy fields automatically lock those fields against being overwritten by future automated GitHub syncs until explicitly ...'
     phase: P3
     verifier: 'tests/integration/projects-crud.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/projects-crud.log'
+    last_run: '2026-10-25T14:22:00.000Z'
   - id: PRJ-14
     text: '- [PRJ-14] One-Click Project Cloning: Clone any project''s structure, stack, demo template, and pricing tiers into a new draft project.'
     phase: P3
     verifier: 'tests/integration/projects-crud.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/projects-crud.log'
+    last_run: '2026-10-25T14:22:00.000Z'
   - id: PRJ-15
     text: '- [PRJ-15] Atomic Bulk Actions: Multi-select projects in `/admin/projects` to batch-update status, division, visibility, featured flag, AI enrichment, JSON export, archive, or Trash.'
     phase: P3
     verifier: 'tests/integration/projects-crud.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/projects-crud.log'
+    last_run: '2026-10-25T14:22:00.000Z'
   - id: PRJ-16
     text: '- [PRJ-16] Seeded 8-Project Portfolio (`src/lib/seed/sample-projects.ts`): Seed the 8 realistic projects (`vaulthouse`, `chronicle-db`, `specter-eval`, `lattice-ui`, `edge-pulse`, `wireframe-mcp`, `aether-queue` [unli...'
     phase: P3
     verifier: 'tests/integration/projects-crud.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/projects-crud.log'
+    last_run: '2026-10-25T14:22:00.000Z'
   - id: PRJ-17
     text: '- [PRJ-17] Per-Project & Portfolio CSV/JSON Data Export (`/api/v1/admin/projects/[idOrSlug]/export` & `/projects?format=csv|json`): Public portfolio summary table can be downloaded as clean CSV or JSON (with CSV formu...'
     phase: P3
@@ -1002,9 +1002,9 @@ requirements:
     text: '- [REL-2] Rejects self-links, duplicates, and dependency cycles.'
     phase: P3
     verifier: 'tests/integration/projects-crud.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/projects-crud.log'
+    last_run: '2026-10-25T14:22:00.000Z'
   - id: REL-3
     text: '- [REL-3] Bidirectional resolution (`outbound` and inverse `inbound` edges) rendered on every project page.'
     phase: P3
@@ -1016,16 +1016,16 @@ requirements:
     text: '- [REL-4] Server-rendered interactive SVG dependency graph + accessible HTML table alternative on `/ecosystem` and `/admin/projects/[id]/relations` (`AUD-A11-7`).'
     phase: P3
     verifier: 'tests/integration/projects-crud.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/projects-crud.log'
+    last_run: '2026-10-25T14:22:00.000Z'
   - id: REL-5
     text: '3.2 Project-Management Core Requirements ([PRJ-1]–[PRJ-18], [REL-1]–[REL-5]):'
     phase: P3
     verifier: 'tests/integration/projects-crud.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/projects-crud.log'
+    last_run: '2026-10-25T14:22:00.000Z'
   - id: REV-1
     text: '4.2 Revision History & Media Library ([REV-1]–[REV-5], [MED-1]–[MED-6]):'
     phase: P8

@@ -1,0 +1,10 @@
+node_modules
+.next
+.data
+.data-*
+evidence
+test-results
+playwright-report
+coverage
+*.log
+tmp-*

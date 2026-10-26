@@ -159,7 +159,7 @@ export function toPublicProject(row: ProjectRow, extras: { docsCount: number; re
     pricingTiers: parseJsonColumn(pricingTiersSchema, row.pricingTiersJson, []),
     features: parseJsonColumn(stringArraySchema, row.featureFlagsJson, []),
     architecture,
-    customMetrics: parseJsonColumn(customMetricsSchema, row.customMetricsJson, {}),
+    customMetrics: parseJsonColumn(customMetricsSchema, row.customMetricsJson, []),
     demoSpec: parseJsonColumn(demoSpecSchema, row.demoSpecJson, { kind: 'none' as const }),
     publishedAt: row.publishedAt === null ? null : toDate(row.publishedAt),
     updatedAt: toDate(row.updatedAt),
@@ -192,7 +192,7 @@ async function countsFor(projectIds: string[]): Promise<Map<string, { docs: numb
     .from(schema.projectReleases)
     .where(and(inArray(schema.projectReleases.projectId, projectIds), eq(schema.projectReleases.isPublished, true)));
   for (const id of projectIds) map.set(id, { docs: 0, releases: 0 });
-  for (const row of docs) { const entry = map.get(row.projectId); if (entry) entry.docs += 1; }
+  for (const row of docs) { const entry = row.projectId === null ? undefined : map.get(row.projectId); if (entry) entry.docs += 1; }
   for (const row of releases) { const entry = map.get(row.projectId); if (entry) entry.releases += 1; }
   return map;
 }
@@ -361,7 +361,17 @@ export const getPublicRelationships = cache(async (projectId: string): Promise<P
     })
     .from(schema.projectRelationships)
     .innerJoin(schema.projects, eq(schema.projects.id, schema.projectRelationships.targetProjectId))
-    .where(and(eq(schema.projectRelationships.sourceProjectId, projectId), eq(schema.projectRelationships.isPublic, true)))
+    // A public edge to a hidden target would leak the target: the relationship is
+    // only addressable when BOTH the edge and the target project are public ([REL-5]).
+    .where(
+      and(
+        eq(schema.projectRelationships.sourceProjectId, projectId),
+        eq(schema.projectRelationships.isPublic, true),
+        eq(schema.projects.visibility, "public"),
+        isNotNull(schema.projects.publishedAt),
+        isNull(schema.projects.deletedAt),
+      ),
+    )
     .orderBy(asc(schema.projectRelationships.sortOrder));
   return rows;
 });

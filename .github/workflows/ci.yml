@@ -1,0 +1,70 @@
+# Continuous integration ([P10], [VER-3]).
+#
+# Mirrors the local gates exactly: fast tier on every push, browser tier when the
+# change can affect a rendered surface, and the full tier on main. Nothing here
+# is a weaker check than the one the repository runs locally — a green pipeline
+# that proves less than `pnpm verify:full` would be worse than no pipeline.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CI: "1"
+  NEXT_TELEMETRY_DISABLED: "1"
+
+jobs:
+  fast:
+    name: verify:fast
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm verify:fast
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evidence-fast
+          path: evidence/
+          if-no-files-found: warn
+
+  browser:
+    name: verify:browser
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium firefox webkit
+      - run: pnpm verify:browser
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evidence-browser
+          path: |
+            evidence/
+            test-results/
+            playwright-report/
+          if-no-files-found: warn

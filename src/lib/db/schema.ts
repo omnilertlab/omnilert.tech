@@ -222,7 +222,12 @@ export const projectReleases = sqliteTable('project_releases', {
 
 export const projectDocs = sqliteTable('project_docs', {
   id: text('id').primaryKey(),
-  projectId: text('project_id').notNull().references(() => projects.id, { onDelete: 'cascade' }),
+  // Nullable on purpose ([PUB-11]): a guide is documentation the studio owns, not a
+  // document hanging off a project. The original schema made every doc belong to a
+  // project, so the twelve studio guides had nowhere to live and /docs rendered a
+  // single page. SQLite cannot drop a NOT NULL constraint in place, so the migration
+  // rebuilds the table.
+  projectId: text('project_id').references(() => projects.id, { onDelete: 'cascade' }),
   slug: text('slug').notNull(),
   title: text('title').notNull(),
   summary: text('summary').notNull().default(''),

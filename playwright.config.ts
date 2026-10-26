@@ -23,11 +23,43 @@ export default defineConfig({
     colorScheme: "dark",
     reducedMotion: "reduce",
   },
+  // [VER-2] the three core viewports run every spec; [P9] the wider audit set
+  // (1920x1080, 1280x800, 390x844 and reduced motion) runs the accessibility and
+  // responsive spec only, so six viewports are proven without multiplying the
+  // slower interaction suites by six.
   projects: [
-    { name: "desktop-chromium", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },
-    { name: "tablet-chromium", use: { ...devices["Desktop Chrome"], viewport: { width: 834, height: 1112 }, isMobile: false } },
-    { name: "mobile-chromium", use: { ...devices["Pixel 7"] } },
-    { name: "reduced-motion", use: { ...devices["Desktop Chrome"], reducedMotion: "reduce" } },
+    {
+      name: "mobile-360",
+      use: { ...devices["Desktop Chrome"], viewport: { width: 360, height: 740 }, isMobile: false },
+    },
+    {
+      name: "tablet-768",
+      use: { ...devices["Desktop Chrome"], viewport: { width: 768, height: 1024 }, isMobile: false },
+    },
+    {
+      name: "desktop-1440",
+      use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } },
+    },
+    {
+      name: "phone-390",
+      testMatch: ["**/a11y-and-responsive.spec.ts"],
+      use: { ...devices["Pixel 7"], viewport: { width: 390, height: 844 } },
+    },
+    {
+      name: "laptop-1280",
+      testMatch: ["**/a11y-and-responsive.spec.ts"],
+      use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 800 } },
+    },
+    {
+      name: "wide-1920",
+      testMatch: ["**/a11y-and-responsive.spec.ts"],
+      use: { ...devices["Desktop Chrome"], viewport: { width: 1920, height: 1080 } },
+    },
+    {
+      name: "reduced-motion",
+      testMatch: ["**/a11y-and-responsive.spec.ts"],
+      use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" },
+    },
   ],
   webServer: process.env.E2E_BASE_URL
     ? undefined

@@ -162,6 +162,13 @@ export async function createTokenAction(formData: FormData): Promise<CreateToken
       .split(",")
       .map((scope) => scope.trim())
       .filter((scope) => scope.length > 0);
+    const allowed = String(formData.get("allowedProjectIds") ?? "")
+      .split(",")
+      .map((id) => id.trim())
+      .filter((id) => id.length > 0);
+    // A rate limit of 0 would lock the token out entirely; treat junk as the default.
+    const parsedRate = Number(String(formData.get("rateLimitPerMinute") ?? "").trim());
+    const rateLimit = Number.isInteger(parsedRate) && parsedRate > 0 && parsedRate <= 6000 ? parsedRate : 60;
     const issued = await createApiToken(
       getDb().db,
       authSecrets().sessionSecret,
@@ -169,6 +176,8 @@ export async function createTokenAction(formData: FormData): Promise<CreateToken
         userId: actor.userId,
         name: String(formData.get("name") ?? "").trim() || "Untitled token",
         scopes: scopes.length > 0 ? scopes : ["read"],
+        allowedProjectIds: allowed,
+        rateLimitPerMinute: rateLimit,
       },
     );
     revalidatePath("/admin/tokens");

@@ -22,6 +22,7 @@ import * as roadmap from "@/lib/services/roadmap";
 import * as releases from "@/lib/services/releases";
 import * as revisions from "@/lib/services/revisions";
 import * as projects from "@/lib/services/projects";
+import { runAtomically } from "@/lib/services/batch";
 import { upsertWebhook } from "@/lib/webhooks/outbound";
 import { bumpDeliveryAttempt } from "@/lib/webhooks/ledger";
 
@@ -270,6 +271,8 @@ export async function replayDeliveryAction(formData: FormData): Promise<ActionRe
 
 /* ------------------------------------------------------- batch operations */
 
+
+
 /** Applies one field change to many projects ([ADM-6]). */
 export async function batchUpdateProjectsAction(formData: FormData): Promise<ActionResult> {
   try {
@@ -283,9 +286,13 @@ export async function batchUpdateProjectsAction(formData: FormData): Promise<Act
     const context = await contextFor("project.write");
     const patch: Record<string, unknown> = {};
     patch[field] = field === "featured" ? value === "true" : value;
-    for (const id of selected) {
-      await projects.updateProject(context, id, patch);
-    }
+    // One transaction, not one per row: a batch that fails half way must leave
+    // every project as it was, which is what "atomic bulk action" means ([PRJ-15]).
+    await runAtomically(getDb().db, context, async (scoped) => {
+      for (const id of selected) {
+        await projects.updateProject(scoped, id, patch);
+      }
+    });
     revalidatePath("/admin/projects");
     return { ok: true, message: "Updated " + String(selected.length) + " project(s)" };
   } catch (error) {
@@ -299,9 +306,11 @@ export async function batchArchiveProjectsAction(formData: FormData): Promise<Ac
     const selected = ids(formData);
     if (selected.length === 0) return { ok: false, message: "Select at least one project." };
     const context = await contextFor("project.write");
-    for (const id of selected) {
-      await projects.archiveProject(context, id);
-    }
+    await runAtomically(getDb().db, context, async (scoped) => {
+      for (const id of selected) {
+        await projects.archiveProject(scoped, id);
+      }
+    });
     revalidatePath("/admin/projects");
     return { ok: true, message: "Archived " + String(selected.length) + " project(s)" };
   } catch (error) {

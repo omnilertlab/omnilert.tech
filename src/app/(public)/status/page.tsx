@@ -109,7 +109,8 @@ export default async function StatusPage() {
             {summary.syncRuns.reason}
           </p>
         ) : (
-          <table data-testid="sync-runs" className="mt-4 w-full border-collapse text-sm">
+          <div className="scroll-region mt-4 overflow-x-auto" tabIndex={0}>
+          <table data-testid="sync-runs" className="w-full border-collapse text-sm">
             <caption className="sr-only">Most recent background runs</caption>
             <thead>
               <tr className="border-b border-line text-left text-xs uppercase tracking-widest text-muted">
@@ -134,6 +135,7 @@ export default async function StatusPage() {
               ))}
             </tbody>
           </table>
+        </div>
         )}
         <p className="mt-3 text-xs text-muted">
           Total recorded runs: <span className="font-mono text-ink">{numberFormat.format(summary.syncRuns.totalRuns)}</span>
@@ -149,7 +151,8 @@ export default async function StatusPage() {
             {summary.webhooks.reason}
           </p>
         ) : (
-          <table data-testid="webhook-deliveries" className="mt-4 w-full border-collapse text-sm">
+          <div className="scroll-region mt-4 overflow-x-auto" tabIndex={0}>
+          <table data-testid="webhook-deliveries" className="w-full border-collapse text-sm">
             <caption className="sr-only">Most recent outbound webhook deliveries</caption>
             <thead>
               <tr className="border-b border-line text-left text-xs uppercase tracking-widest text-muted">
@@ -175,6 +178,7 @@ export default async function StatusPage() {
               ))}
             </tbody>
           </table>
+        </div>
         )}
         <p className="mt-3 text-xs text-muted">
           Success rate:{" "}

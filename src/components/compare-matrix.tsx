@@ -119,13 +119,13 @@ export function CompareMatrix({ projects }: { projects: CompareProject[] }) {
         <button
           ref={triggerRef}
           type="button"
-          disabled={chosen.length === 0}
+          aria-describedby={chosen.length === 0 ? uid + "-empty" : undefined}
           aria-haspopup="dialog"
           aria-expanded={open}
           onClick={() => setOpen(true)}
-          className="rounded border border-ink bg-ink px-3 py-1.5 text-xs font-medium text-canvas disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="rounded border border-ink bg-ink px-3 py-1.5 text-xs font-medium text-canvas focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
-          Open comparison drawer
+          Open compare drawer
         </button>
         {chosen.length > 0 ? (
           <button
@@ -140,7 +140,7 @@ export function CompareMatrix({ projects }: { projects: CompareProject[] }) {
         )}
       </div>
 
-      {open && chosen.length > 0 ? (
+      {open ? (
         <div className="fixed inset-0 z-50 flex justify-end">
           <button
             type="button"
@@ -172,6 +172,13 @@ export function CompareMatrix({ projects }: { projects: CompareProject[] }) {
                 Close
               </button>
             </div>
+
+            {chosen.length === 0 ? (
+              <p className="mt-6 text-sm text-muted">
+                No projects selected yet. Choose up to {MAX_COMPARE} projects above to compare their
+                engineering metrics side by side.
+              </p>
+            ) : null}
 
             <table className="mt-6 w-full border-collapse text-sm">
               <caption className="sr-only">Selected project comparison</caption>
