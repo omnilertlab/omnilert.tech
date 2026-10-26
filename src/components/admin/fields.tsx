@@ -11,6 +11,7 @@ export function Field({
   required,
   type = "text",
   placeholder,
+  idSuffix,
 }: {
   label: string;
   name: string;
@@ -19,12 +20,19 @@ export function Field({
   required?: boolean;
   type?: "text" | "email" | "url";
   placeholder?: string;
+  /**
+   * Distinguishes one form's `name` from another form's on the same page: two forms
+   * both using `name="title"` would otherwise emit the same element id, and a
+   * `<label for>` can point at only one of them.
+   */
+  idSuffix?: string;
 }) {
+  const fieldId = idSuffix ? name + "-" + idSuffix : name;
   return (
     <div>
-      <label htmlFor={name} className={LABEL_CLASS}>{label}</label>
+      <label htmlFor={fieldId} className={LABEL_CLASS}>{label}</label>
       <input
-        id={name}
+        id={fieldId}
         name={name}
         type={type}
         required={required}
@@ -43,17 +51,21 @@ export function TextArea({
   rows = 6,
   defaultValue,
   hint,
+  idSuffix,
 }: {
   label: string;
   name: string;
   rows?: number;
   defaultValue?: string | null | undefined;
   hint?: string;
+  /** See `Field.idSuffix`: keeps repeated forms on one page distinguishable. */
+  idSuffix?: string;
 }) {
+  const fieldId = idSuffix ? name + "-" + idSuffix : name;
   return (
     <div>
-      <label htmlFor={name} className={LABEL_CLASS}>{label}</label>
-      <textarea id={name} name={name} rows={rows} defaultValue={defaultValue ?? undefined} className={FIELD_CLASS} />
+      <label htmlFor={fieldId} className={LABEL_CLASS}>{label}</label>
+      <textarea id={fieldId} name={name} rows={rows} defaultValue={defaultValue ?? undefined} className={FIELD_CLASS} />
       {hint ? <p className="mt-1 text-xs text-muted">{hint}</p> : null}
     </div>
   );
@@ -107,6 +119,11 @@ export function ControlledField({
   value: string;
   onChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
   placeholder?: string;
+  /**
+   * Distinguishes one form's `name` from another form's on the same page: two forms
+   * both using `name="title"` would otherwise emit the same element id, and a
+   * `<label for>` can point at only one of them.
+   */
 }) {
   return (
     <div>

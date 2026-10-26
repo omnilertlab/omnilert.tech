@@ -453,6 +453,48 @@ test.describe("admin console", () => {
     await expect(page.locator('input[name="name"]')).toHaveValue(original);
   });
 
+  test("ADM-9 releases manager creates, edits and publishes a release that reaches the changelog", async ({ page }) => {
+    const slug = "e2e-release-" + stamp();
+    const id = await createProject(page, slug, "E2E Release " + slug, "Release subject");
+    // [PUB-10] streams releases of public projects only, so the project is published first.
+    await page.selectOption('select[name="visibility"]', "public");
+    await page.getByRole("button", { name: "Save changes" }).click();
+    await expect(page.getByText("Saved").first()).toBeVisible();
+    await page.getByRole("button", { name: "publish", exact: true }).click();
+    await expect(page.getByText("publish done").first()).toBeVisible();
+    const version = "9.9." + (Date.now() % 1000).toString();
+    const title = "Shipped " + stamp();
+
+    await page.goto("/admin/projects/" + id + "/releases");
+    await expect(page.getByRole("heading", { name: /Releases/ }).first()).toBeVisible();
+
+    await page.getByLabel("Version").fill(version);
+    await page.getByLabel("Title").fill(title);
+    await page.getByLabel("Added (one per line)").fill("first addition");
+    await page.getByRole("button", { name: "Create release" }).click();
+    await expect(page.getByText("Release saved")).toBeVisible();
+
+    const row = page.getByTestId("release-row").filter({ hasText: version });
+    await expect(row).toContainText(title);
+    await expect(row).toContainText("published");
+
+    // The editor writes through the release service, so the public changelog sees it.
+    await page.goto("/changelog");
+    await expect(page.getByText(title).first()).toBeVisible();
+
+    // Editing flips the title without creating a second row for the same version.
+    const edited = "Edited " + stamp();
+    await page.goto("/admin/projects/" + id + "/releases");
+    const editRow = page.getByTestId("release-row").filter({ hasText: version });
+    // The editor lives inside a <details>; open it explicitly so the fields are visible.
+    await editRow.locator("summary").click();
+    await expect(editRow.getByLabel("Title")).toBeVisible();
+    await editRow.getByLabel("Title").fill(edited);
+    await editRow.getByRole("button", { name: "Save release" }).click();
+    await expect(page.getByText("Release updated")).toBeVisible();
+    await expect(page.getByTestId("release-row").filter({ hasText: version })).toContainText(edited);
+  });
+
   test("ADM-10 milestone created in the console appears on the public roadmap and converts to a release draft", async ({ page }) => {
     const slug = "e2e-roadmap-" + stamp();
     const title = "Milestone " + stamp();

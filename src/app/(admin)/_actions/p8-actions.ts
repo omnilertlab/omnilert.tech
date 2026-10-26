@@ -331,3 +331,86 @@ export async function exportProjectsAction(formData: FormData): Promise<ActionRe
     return failure(error);
   }
 }
+
+/** Form value that is either "on" (checked) or absent, for optional booleans. */
+function checked(formData: FormData, key: string): boolean {
+  return formData.get(key) === "on";
+}
+
+/** Split a textarea of one-bullet-per-line into the category arrays the schema takes. */
+function bullets(formData: FormData, key: string): string[] {
+  return str(formData, key)
+    .split(/\r?\n/)
+    .map((line) => line.replace(/^\s*[-*]\s*/, "").trim())
+    .filter((line) => line.length > 0);
+}
+
+/** Create a release from the console editor ([ADM-9]). */
+export async function createReleaseAction(formData: FormData): Promise<ActionResult> {
+  try {
+    const projectId = str(formData, "projectId");
+    const version = str(formData, "version");
+    const title = str(formData, "title");
+    if (version.length === 0) return { ok: false, message: "A release needs a version." };
+    if (title.length === 0) return { ok: false, message: "A release needs a title." };
+    const context = await contextFor("project.write");
+    await releases.createRelease(context, projectId, {
+      version,
+      title,
+      bodyMarkdown: str(formData, "bodyMarkdown"),
+      added: bullets(formData, "added"),
+      changed: bullets(formData, "changed"),
+      fixed: bullets(formData, "fixed"),
+      security: bullets(formData, "security"),
+      breaking: bullets(formData, "breaking"),
+      isPrerelease: checked(formData, "isPrerelease"),
+      isPublished: checked(formData, "isPublished"),
+    });
+    revalidatePath("/admin/projects/" + projectId + "/releases");
+    revalidatePath("/admin/projects/" + projectId);
+    revalidatePath("/changelog");
+    return { ok: true, message: "Release saved" };
+  } catch (error) {
+    return failure(error);
+  }
+}
+
+/** Edit an existing release's categories, notes and visibility ([ADM-9]). */
+export async function updateReleaseAction(formData: FormData): Promise<ActionResult> {
+  try {
+    const projectId = str(formData, "projectId");
+    const releaseId = str(formData, "releaseId");
+    const context = await contextFor("project.write");
+    await releases.updateRelease(context, releaseId, {
+      title: str(formData, "title"),
+      bodyMarkdown: str(formData, "bodyMarkdown"),
+      added: bullets(formData, "added"),
+      changed: bullets(formData, "changed"),
+      fixed: bullets(formData, "fixed"),
+      security: bullets(formData, "security"),
+      breaking: bullets(formData, "breaking"),
+      isPrerelease: checked(formData, "isPrerelease"),
+      isPublished: checked(formData, "isPublished"),
+    });
+    revalidatePath("/admin/projects/" + projectId + "/releases");
+    revalidatePath("/changelog");
+    return { ok: true, message: "Release updated" };
+  } catch (error) {
+    return failure(error);
+  }
+}
+
+/** Delete a release ([ADM-9]). */
+export async function deleteReleaseAction(formData: FormData): Promise<ActionResult> {
+  try {
+    const projectId = str(formData, "projectId");
+    const releaseId = str(formData, "releaseId");
+    const context = await contextFor("project.write");
+    await releases.deleteRelease(context, releaseId);
+    revalidatePath("/admin/projects/" + projectId + "/releases");
+    revalidatePath("/changelog");
+    return { ok: true, message: "Release deleted" };
+  } catch (error) {
+    return failure(error);
+  }
+}

@@ -126,9 +126,9 @@ requirements:
     text: '- [ADM-9] Release & Changelog Manager (`/admin/projects/[id]/releases`): Structured release editor with `Added`/`Changed`/`Fixed`/`Security`/`Breaking` bullet builders and AI commit categorizer.'
     phase: P8
     verifier: 'tests/e2e/public-and-admin.spec.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/verify-browser.log'
+    last_run: '2026-10-26T15:59:04.609Z'
   - id: AGT-1
     text: 'Every bracketed requirement ID in this brief (e.g., [CON-1], [ARC-1], [PRJ-1], [ADM-1], [PUB-1], [DSN-1], [AGT-1], [AI-1], [WHK-1], [API-1], [SEC-1], [PRIV-1], [CMP-1], [OPS-1], [VER-1]) MUST be transcribed into requi...'
     phase: P6
