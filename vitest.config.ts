@@ -26,6 +26,10 @@ const coverage = {
   // fails if a concurrent cleanup removed it mid-run.
   reportsDirectory: "coverage",
   reporter: ["text", "json-summary"] as const,
+  // Shards are written by worker processes and merged by the main one. On a suite this
+  // size the default cleanup races the workers and the run dies with
+  // ERR_IPC_CHANNEL_CLOSED, so a fresh directory is created per run instead of reused.
+  clean: true,
   include: ["src/lib/**/*.ts", "tools/**/*.ts"],
   exclude: ["src/lib/db/migrations/**", "src/lib/seed/**", "**/*.d.ts"],
 };

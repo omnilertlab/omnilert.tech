@@ -7,16 +7,16 @@ requirements:
     text: 'Every bracketed requirement ID in this brief (e.g., [CON-1], [ARC-1], [PRJ-1], [ADM-1], [PUB-1], [DSN-1], [AGT-1], [AI-1], [WHK-1], [API-1], [SEC-1], [PRIV-1], [CMP-1], [OPS-1], [VER-1]) MUST be transcribed into requi...'
     phase: P8
     verifier: 'tests/e2e/public-and-admin.spec.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/verify-browser.log'
+    last_run: '2026-10-26T15:10:45.713Z'
   - id: ADM-10
     text: '- [ADM-10] Roadmap Milestone Manager (`/admin/projects/[id]/roadmap`): Milestone Kanban/list editor with quarter tags, priority, public toggle, and one-click conversion of a shipped milestone into a release draft.'
     phase: P8
     verifier: 'tests/e2e/public-and-admin.spec.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/verify-browser.log'
+    last_run: '2026-10-26T15:10:45.713Z'
   - id: ADM-11
     text: '- [ADM-11] Human-in-the-Loop Proposals Queue (`/admin/proposals`): Side-by-side diff review (`before` vs. `proposed`) for mutations staged by scoped Agent API tokens, `contributor` users, or batch AI runs, with one-cl...'
     phase: P8
@@ -28,44 +28,44 @@ requirements:
     text: '- [ADM-12] Executive Overview (`/admin`): Portfolio KPIs, health score distribution, action-required alerts (drafts, proposals, scheduled publishes, webhook failures), recent audit feed, and AI daily budget gauge.'
     phase: P8
     verifier: 'tests/e2e/public-and-admin.spec.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/verify-browser.log'
+    last_run: '2026-10-26T15:10:45.713Z'
   - id: ADM-13
     text: '- [ADM-13] First-Party Analytics Console (`/admin/analytics`): Cookieless daily rollups showing pageviews, CTA clicks, demo runs, doc reads, and Human vs. AI Agent traffic (`/llms.txt`, `.md` routes, MCP calls).'
     phase: P8
     verifier: 'tests/e2e/public-and-admin.spec.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/verify-browser.log'
+    last_run: '2026-10-26T15:10:45.713Z'
   - id: ADM-14
     text: '- [ADM-14] Immutable Audit Log Explorer (`/admin/activity`): Filterable audit trail with JSON diff inspector modal (`before` vs. `after`), actor metadata, and CSV/JSON export.'
     phase: P8
     verifier: 'tests/e2e/public-and-admin.spec.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/verify-browser.log'
+    last_run: '2026-10-26T15:10:45.713Z'
   - id: ADM-15
     text: '- [ADM-15] White-Label Studio Settings (`/admin/settings`): Edit studio name, tagline, hero copy, manifesto, primary domain, accent colors, navigation links, feature flags (enforcing Tier B legal-gate rules), AI daily...'
     phase: P8
     verifier: 'tests/e2e/public-and-admin.spec.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/verify-browser.log'
+    last_run: '2026-10-26T15:10:45.713Z'
   - id: ADM-16
     text: '- [ADM-16] Scoped Agent API Token Manager (`/admin/tokens`): Create, scope (`read:projects`, `write:projects`, `publish:projects`, etc.), project-restrict, rate-limit, and revoke `fnd_live_*` Bearer tokens.'
     phase: P8
     verifier: 'tests/e2e/public-and-admin.spec.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/verify-browser.log'
+    last_run: '2026-10-26T15:10:45.713Z'
   - id: ADM-17
     text: '- [ADM-17] Webhook Manager (`/admin/webhooks`): Configure outbound webhooks, inspect inbound/outbound delivery logs, and replay deliveries.'
     phase: P8
     verifier: 'tests/e2e/public-and-admin.spec.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/verify-browser.log'
+    last_run: '2026-10-26T15:10:45.713Z'
   - id: ADM-18
     text: '4.1 Admin Workspace & Ergonomics ([ADM-1]–[ADM-18]):'
     phase: P8
@@ -77,16 +77,16 @@ requirements:
     text: '- [ADM-2] Admin & Public Command Palette (`⌘K` / `Ctrl+K`): Instant fuzzy search across projects, docs, releases, settings, and actions (`Create Project`, `Publish Drafts`, `Run AI Copilot`, `Sync GitHub`, `Export Bac...'
     phase: P8
     verifier: 'tests/e2e/public-and-admin.spec.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/verify-browser.log'
+    last_run: '2026-10-26T15:10:45.713Z'
   - id: ADM-3
     text: '- [ADM-3] Keyboard Navigation & Shortcuts Dialog (`?`): Supports `g d` (Overview), `g p` (Projects), `g m` (Media), `g a` (Activity), `g s` (Settings), `c` (New Project), `/` (Focus Search), `⌘S` (Save Draft), `⌘Enter...'
     phase: P8
     verifier: 'tests/e2e/public-and-admin.spec.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/verify-browser.log'
+    last_run: '2026-10-26T15:10:45.713Z'
   - id: ADM-4
     text: '- [ADM-4] Multi-View Projects Workspace (`/admin/projects`): Synchronized Table View, Kanban Status Board (accessible `@dnd-kit` drag-and-drop + keyboard movement), and Visual Bento Grid Composer (live `1x1` / `2x1` /...'
     phase: P8
@@ -925,30 +925,30 @@ requirements:
     text: '- [PUB-14] No-JS Search Fallback (`/search`) & Required Policy Pages (`/privacy`, `/privacy/my-data`, `/terms`, `/accessibility`, `/disclosures`).'
     phase: P7
     verifier: 'tests/e2e/public-and-admin.spec.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/verify-browser.log'
+    last_run: '2026-10-26T15:10:45.713Z'
   - id: PUB-15
     text: '5.1 Public Routes & Content Requirements ([PUB-1]–[PUB-15]):'
     phase: P7
     verifier: 'tests/e2e/public-and-admin.spec.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/verify-browser.log'
+    last_run: '2026-10-26T15:10:45.713Z'
   - id: PUB-2
     text: '- [PUB-2] Studio Hub Homepage (`/`): Architectural hero with live `StudioPulse` telemetry (total public projects, live systems, total stars, 30d commits, mean health score, 12-week sparkline), Division Bento cards, fi...'
     phase: P7
     verifier: 'tests/e2e/public-and-admin.spec.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/verify-browser.log'
+    last_run: '2026-10-26T15:10:45.713Z'
   - id: PUB-3
     text: '- [PUB-3] Container-Query `ProjectCard`: Adapts to `1x1`, `2x1`, `1x2`, and `2x2` spans; displays sanitized `RepoLogo`, name, status badge (icon + text), division badge, tagline, top-3 stack pills + language bar, star...'
     phase: P7
     verifier: 'tests/e2e/public-and-admin.spec.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/verify-browser.log'
+    last_run: '2026-10-26T15:10:45.713Z'
   - id: PUB-4
     text: '- [PUB-4] Canonical Project Landing Page (`/projects/[slug]`): Sticky scroll-spy sub-nav (`Overview`, `Architecture`, `Demo`, `Docs`, `Roadmap`, `Releases`, `Ecosystem`), KPI & health score breakdown tiles, server-gen...'
     phase: P7
@@ -974,23 +974,23 @@ requirements:
     text: '- [PUB-7] Division Hubs (`/division/[divisionSlug]`): Division manifesto, custom geometric SVG motif, division aggregate stats, and filtered `ProjectShowcase`.'
     phase: P7
     verifier: 'tests/e2e/public-and-admin.spec.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/verify-browser.log'
+    last_run: '2026-10-26T15:10:45.713Z'
   - id: PUB-8
     text: '- [PUB-8] Interactive Ecosystem Dependency Graph (`/ecosystem`): Server-generated interactive SVG node/edge graph + accessible data table showing all public projects and their directed relationships.'
     phase: P7
     verifier: 'tests/e2e/public-and-admin.spec.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/verify-browser.log'
+    last_run: '2026-10-26T15:10:45.713Z'
   - id: PUB-9
     text: '- [PUB-9] Studio-Wide Roadmap (`/roadmap`): Cross-project milestone board grouped by quarter and status with project filters.'
     phase: P7
     verifier: 'tests/e2e/public-and-admin.spec.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/verify-browser.log'
+    last_run: '2026-10-26T15:10:45.713Z'
   - id: REL-1
     text: '3.2 Project-Management Core Requirements ([PRJ-1]–[PRJ-18], [REL-1]–[REL-5]):'
     phase: P3
