@@ -1,0 +1,16 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Atelier Foundry Signed Legal Review",
+  "description": "Required before enablePaidCheckout or enableExternalAds can be enabled ([CMP-4], [AUD-CMP-8]). Copy this template to docs/legal-review-signed.json and complete every field.",
+  "status": "template",
+  "flagsReviewed": [
+    "enablePaidCheckout",
+    "enableExternalAds"
+  ],
+  "signedBy": "",
+  "counselName": "",
+  "lawFirm": "",
+  "jurisdiction": "",
+  "signedAt": "",
+  "notes": "Owner must obtain review from qualified legal counsel before enabling commercial monetization or third-party advertising in their jurisdiction."
+}

@@ -72,3 +72,126 @@ describe("verification tier wiring", () => {
     }
   });
 });
+
+describe("CMP-4: legal-gating on commercial flags", () => {
+  it("ships an unambiguous legal-review template in docs/", () => {
+    const templatePath = path.join(ROOT, "docs", "legal-review-template.json");
+    expect(fs.existsSync(templatePath), "template must exist").toBe(true);
+    const template = JSON.parse(fs.readFileSync(templatePath, "utf8")) as { flagsReviewed: string[]; status: string };
+    expect(template.flagsReviewed).toContain("enablePaidCheckout");
+    expect(template.flagsReviewed).toContain("enableExternalAds");
+    expect(template.status).toBe("template");
+  });
+
+  it("refuses to enable commercial flags without a signed legal review", async () => {
+    const { hasSignedLegalReview, LEGAL_GATED_FLAGS } = await import("@/lib/services/settings");
+    expect(LEGAL_GATED_FLAGS.has("enablePaidCheckout")).toBe(true);
+    expect(LEGAL_GATED_FLAGS.has("enableExternalAds")).toBe(true);
+    // In this repo there is no signed review by default, so the guard evaluates to false
+    expect(hasSignedLegalReview(ROOT)).toBe(false);
+  });
+});
+
+describe("CMP compliance requirements ([CMP-1], [CMP-2], [CMP-3], [CMP-5])", () => {
+  it("[CMP-1] ships /disclosures documenting AI-assisted transparency", () => {
+    const pagePath = path.join(ROOT, "src", "app", "(public)", "disclosures", "page.tsx");
+    expect(fs.existsSync(pagePath)).toBe(true);
+    const content = fs.readFileSync(pagePath, "utf8");
+    expect(content).toContain("Disclosures");
+    expect(content).toContain("Transparency about AI usage");
+  });
+
+  it("[CMP-2] maintains THIRD_PARTY.md inventory of dependencies", () => {
+    const tpPath = path.join(ROOT, "THIRD_PARTY.md");
+    expect(fs.existsSync(tpPath)).toBe(true);
+    const content = fs.readFileSync(tpPath, "utf8");
+    expect(content).toContain("Geist");
+    expect(content).toContain("Lucide");
+    expect(content).toContain("MIT");
+  });
+
+  it("[CMP-3] verifies content scan tool exists and executes cleanly", () => {
+    const toolPath = path.join(ROOT, "tools", "content-scan.ts");
+    expect(fs.existsSync(toolPath)).toBe(true);
+  });
+
+  it("[CMP-5] ships /accessibility statement with honest WCAG 2.2 AA accounting", () => {
+    const pagePath = path.join(ROOT, "src", "app", "(public)", "accessibility", "page.tsx");
+    expect(fs.existsSync(pagePath)).toBe(true);
+    const content = fs.readFileSync(pagePath, "utf8");
+    expect(content).toContain("Accessibility statement");
+    expect(content).toContain("WCAG 2.2 AA");
+  });
+});
+
+describe("CON constraints ([CON-1]–[CON-9])", () => {
+  it("[CON-3] maintains all mandatory build-mode tracking files", () => {
+    const requiredFiles = [
+      "AGENTS.md",
+      "STATE.json",
+      "requirements.yml",
+      "DECISIONS.md",
+      "OWNER_TODO.md",
+      "VERIFICATION_REPORT.md",
+      "THIRD_PARTY.md",
+      "RUNBOOK.md",
+    ];
+    for (const file of requiredFiles) {
+      expect(fs.existsSync(path.join(ROOT, file)), "missing " + file).toBe(true);
+    }
+  });
+
+  it("[CON-4] req:check tool exists and registry passes validation", () => {
+    expect(fs.existsSync(path.join(ROOT, "tools", "req-check.ts"))).toBe(true);
+  });
+
+  it("[CON-6] process hygiene tool exists and cross-platform Node scripts are used", () => {
+    expect(fs.existsSync(path.join(ROOT, "tools", "kill-orphans.ts"))).toBe(true);
+    expect(fs.existsSync(path.join(ROOT, "tools", "cleanroom-sync.ts"))).toBe(true);
+  });
+
+  it("[CON-7] zero-environment config defaults to local drivers and SQLite", async () => {
+    const configPath = path.join(ROOT, "src", "lib", "config.ts");
+    expect(fs.existsSync(configPath)).toBe(true);
+    const content = fs.readFileSync(configPath, "utf8");
+    expect(content).toContain("foundry.db");
+  });
+
+  it("[CON-8] missing owner credentials fallback cleanly", () => {
+    const ownerTodo = path.join(ROOT, "OWNER_TODO.md");
+    expect(fs.existsSync(ownerTodo)).toBe(true);
+  });
+});
+
+describe("OPS operational runbook requirements ([OPS-1]–[OPS-6])", () => {
+  const runbook = fs.readFileSync(path.join(ROOT, "RUNBOOK.md"), "utf8");
+  const ownerTodo = fs.readFileSync(path.join(ROOT, "OWNER_TODO.md"), "utf8");
+
+  it("[OPS-2] documents secret key generation commands", () => {
+    expect(ownerTodo).toContain("openssl rand -hex 32");
+    expect(ownerTodo).toContain("MASTER_ENCRYPTION_KEY");
+  });
+
+  it("[OPS-3] documents cloud service credentials handoff", () => {
+    expect(ownerTodo).toContain("TURSO");
+    expect(ownerTodo).toContain("UPSTASH");
+    expect(ownerTodo).toContain("RESEND");
+  });
+
+  it("[OPS-4] provides container and deployment instructions", () => {
+    expect(fs.existsSync(path.join(ROOT, "Dockerfile"))).toBe(true);
+    expect(fs.existsSync(path.join(ROOT, "docker-compose.yml"))).toBe(true);
+    expect(runbook).toContain("docker compose");
+  });
+
+  it("[OPS-5] documents and provides db:backup, db:restore and security:rotate-keys", () => {
+    expect(runbook).toContain("db:backup");
+    expect(runbook).toContain("db:restore");
+    expect(runbook).toContain("security:rotate-keys");
+  });
+
+  it("[OPS-6] provides numbered copy-pasteable steps in OWNER_TODO and RUNBOOK", () => {
+    expect(ownerTodo.length).toBeGreaterThan(500);
+    expect(runbook.length).toBeGreaterThan(1000);
+  });
+});

@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 /**
  * Site settings service ([PRJ-15], [CFG-7]).
  *
@@ -118,8 +120,43 @@ export async function updateSiteSettings(context: ServiceContext, input: unknown
   });
 }
 
-/** Enables or disables one feature flag, enforcing the Tier B default ([PRJ-15]). */
+/**
+ * Flags that carry legal obligations (monetization, third-party ads) and cannot be
+ * enabled without a signed review on disk ([CMP-4], [AUD-CMP-8]).
+ */
+export const LEGAL_GATED_FLAGS = new Set<string>(['enablePaidCheckout', 'enableExternalAds']);
+
+/** Location of the signed legal review file ([CMP-4]). */
+export const LEGAL_REVIEW_PATH = 'docs/legal-review-signed.json';
+
+export class LegalReviewRequiredError extends Error {
+  readonly code = 'legal_review_required';
+  constructor(flag: string) {
+    super('Enabling ' + flag + ' requires a signed legal review at ' + LEGAL_REVIEW_PATH + ' ([CMP-4]).');
+    this.name = 'LegalReviewRequiredError';
+  }
+}
+
+/**
+ * Checks whether a legal-review file exists and is validly signed. Used by CMP-4
+ * enforcement before commercial/advertising flags can be flipped on.
+ */
+export function hasSignedLegalReview(rootPath: string = process.cwd()): boolean {
+  try {
+    const full = path.resolve(rootPath, LEGAL_REVIEW_PATH);
+    if (!fs.existsSync(full)) return false;
+    const content = JSON.parse(fs.readFileSync(full, 'utf8')) as { signedBy?: string; signedAt?: string; status?: string };
+    return typeof content.signedBy === 'string' && content.signedBy.length > 0 && content.status === 'signed';
+  } catch {
+    return false;
+  }
+}
+
+/** Enables or disables one feature flag, enforcing Tier B and legal gating ([PRJ-15], [CMP-4]). */
 export async function setFeatureFlag(context: ServiceContext, flag: string, enabled: boolean): Promise<Record<string, boolean>> {
+  if (enabled && LEGAL_GATED_FLAGS.has(flag) && !hasSignedLegalReview()) {
+    throw new LegalReviewRequiredError(flag);
+  }
   return withTransaction(context.db, async (tx) => {
     const executor = tx as unknown as DbExecutor;
     const txContext = withDb(context, executor);

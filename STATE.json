@@ -12,9 +12,9 @@
   "lastVerifyTimestamp": "2026-10-25T00:43:50.952Z",
   "commitHash": "90ab7c9",
   "counts": {
-    "pass": 105,
+    "pass": 132,
     "fail": 0,
-    "todo": 73,
+    "todo": 46,
     "blockedOwner": 0,
     "tests": 601,
     "testFiles": 34

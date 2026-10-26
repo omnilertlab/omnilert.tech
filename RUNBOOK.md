@@ -84,3 +84,18 @@ pnpm webhook:simulate:cli --help       # signed sample delivery to a configured 
 1. Check `/api/health` and application logs.
 2. Run `pnpm hygiene:ps` to confirm no orphan processes are exhausting ports.
 3. Roll back using the procedure above if the incident correlates with a deploy.
+
+## Key Rotation (`pnpm security:rotate-keys`)
+
+To rotate the envelope master encryption key without service downtime ([SEC-7], [OPS-5]):
+
+1. Generate a new 32-byte (64 hex characters) encryption key:
+   ```bash
+   openssl rand -hex 32
+   ```
+2. Execute the atomic rotation script:
+   ```bash
+   pnpm security:rotate-keys --new-key <NEW_64_HEX_KEY>
+   ```
+3. Update `MASTER_ENCRYPTION_KEY` in your environment or secrets manager with the new key value.
+4. Verify the database remains readable and passes `pnpm verify:fast`.

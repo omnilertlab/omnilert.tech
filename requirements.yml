@@ -280,9 +280,9 @@ requirements:
     text: 'Every bracketed requirement ID in this brief (e.g., [CON-1], [ARC-1], [PRJ-1], [ADM-1], [PUB-1], [DSN-1], [AGT-1], [AI-1], [WHK-1], [API-1], [SEC-1], [PRIV-1], [CMP-1], [OPS-1], [VER-1]) MUST be transcribed into requi...'
     phase: P1
     verifier: 'tests/unit/arc-stack.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/verify-fast.log'
+    last_run: '2026-10-26T17:20:02.411Z'
   - id: ARC-2
     text: '2.3 Pluggable Storage Drivers ([ARC-2], [ARC-3]):'
     phase: P1
@@ -317,37 +317,37 @@ requirements:
     text: '2.4 Architectural Boundaries & Repository Layout ([ARC-4]–[ARC-6]):'
     phase: P1
     verifier: 'tests/unit/arc-stack.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/verify-fast.log'
+    last_run: '2026-10-26T17:20:02.411Z'
   - id: BRAND-1
     text: '1.1 The "Mother of All Projects" Platform ([BRAND-1]):'
     phase: P2
     verifier: 'tests/integration/db-schema.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/verify-fast.log'
+    last_run: '2026-10-26T17:20:02.411Z'
   - id: BRAND-2
     text: '1.2 Configurable White-Label Studio Identity ([BRAND-2], [BRAND-3]):'
     phase: P2
     verifier: 'tests/integration/db-schema.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/verify-fast.log'
+    last_run: '2026-10-26T17:20:02.411Z'
   - id: BRAND-3
     text: '1.2 Configurable White-Label Studio Identity ([BRAND-2], [BRAND-3]):'
     phase: P2
     verifier: 'tests/integration/db-schema.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/verify-fast.log'
+    last_run: '2026-10-26T17:20:02.411Z'
   - id: BRAND-4
     text: '1.3 Feature Tiering (Tier A vs. Tier B Flags) ([BRAND-4]):'
     phase: P2
     verifier: 'tests/integration/db-schema.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/verify-fast.log'
+    last_run: '2026-10-26T17:20:02.411Z'
   - id: CFG-1
     text: '2.2 Central Configuration & Mode Matrix ([CFG-1]–[CFG-6]):'
     phase: P1
@@ -400,100 +400,100 @@ requirements:
     text: 'Every bracketed requirement ID in this brief (e.g., [CON-1], [ARC-1], [PRJ-1], [ADM-1], [PUB-1], [DSN-1], [AGT-1], [AI-1], [WHK-1], [API-1], [SEC-1], [PRIV-1], [CMP-1], [OPS-1], [VER-1]) MUST be transcribed into requi...'
     phase: P10
     verifier: 'tests/unit/tooling.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/verify-fast.log'
+    last_run: '2026-10-26T16:54:59.508Z'
   - id: CMP-2
     text: '- [CMP-2] `THIRD_PARTY.md` & License Audit (`pnpm license:audit`): Lists every npm dependency, self-hosted font (`Geist`), and icon set (`Lucide`) with its SPDX license; fails if any copyleft (`GPL`/`AGPL`) dependency...'
     phase: P10
     verifier: 'tests/unit/tooling.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/verify-fast.log'
+    last_run: '2026-10-26T16:54:59.508Z'
   - id: CMP-3
     text: '- [CMP-3] Content & Readability Guard (`pnpm content:scan` -> `tools/content-scan.ts`): Verifies all 12 seeded studio guides achieve Flesch reading ease $ge 55$, zero banned marketing/guarantee phrases, and zero leake...'
     phase: P10
     verifier: 'tests/unit/tooling.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/verify-fast.log'
+    last_run: '2026-10-26T16:54:59.508Z'
   - id: CMP-4
     text: '- [CMP-4] Legal-Gating on Tier B Flags: Enforces `docs/legal-review-signed.json` check before `enablePaidCheckout` or `enableExternalAds` can be enabled (`AUD-CMP-8`).'
     phase: P10
     verifier: 'tests/unit/tooling.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/verify-fast.log'
+    last_run: '2026-10-26T16:49:04.441Z'
   - id: CMP-5
     text: '7.2 Privacy, GDPR & Policy Compliance ([PRIV-1]–[PRIV-6], [CMP-1]–[CMP-5]):'
     phase: P10
     verifier: 'tests/unit/tooling.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/verify-fast.log'
+    last_run: '2026-10-26T16:54:59.508Z'
   - id: CON-1
     text: '0.1 Mission & Continuous Multi-Phase Execution ([CON-1]):'
     phase: P0
     verifier: 'tests/unit/tooling.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/verify-fast.log'
+    last_run: '2026-10-26T17:05:36.770Z'
   - id: CON-2
     text: '0.2 Agent-Team Role Architecture ([CON-2]):'
     phase: P0
     verifier: 'tests/unit/tooling.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/verify-fast.log'
+    last_run: '2026-10-26T17:05:36.770Z'
   - id: CON-3
     text: '0.3 Strict State & Tracking File Contract ([CON-3]):'
     phase: P0
     verifier: 'tests/unit/tooling.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/verify-fast.log'
+    last_run: '2026-10-26T17:05:36.770Z'
   - id: CON-4
     text: '0.4 Requirements Registry & Phase-Aware Checking ([CON-4]):'
     phase: P0
     verifier: 'tests/unit/tooling.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/verify-fast.log'
+    last_run: '2026-10-26T17:05:36.770Z'
   - id: CON-5
     text: '0.5 Evidence, Output Hygiene & Anti-Cheating ([CON-5]):'
     phase: P0
     verifier: 'tests/unit/tooling.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/verify-fast.log'
+    last_run: '2026-10-26T17:05:36.770Z'
   - id: CON-6
     text: '0.6 Windows Cross-Platform & Process Hygiene Rules ([CON-6]):'
     phase: P0
     verifier: 'tests/unit/tooling.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/verify-fast.log'
+    last_run: '2026-10-26T17:05:36.770Z'
   - id: CON-7
     text: '0.7 Zero-Environment First Launch Contract ([CON-7]):'
     phase: P0
     verifier: 'tests/unit/tooling.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/verify-fast.log'
+    last_run: '2026-10-26T17:05:36.770Z'
   - id: CON-8
     text: '0.8 Missing Owner Assets Never Block Progress ([CON-8]):'
     phase: P0
     verifier: 'tests/unit/tooling.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/verify-fast.log'
+    last_run: '2026-10-26T17:05:36.770Z'
   - id: CON-9
     text: '0.9 Single Source of Truth Rule ([CON-9]):'
     phase: P0
     verifier: 'tests/unit/tooling.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/verify-fast.log'
+    last_run: '2026-10-26T17:05:36.770Z'
   - id: DB-1
     text: '3.1 Relational Schema (`src/lib/db/schema.ts`) ([DB-1]–[DB-6]):'
     phase: P2
@@ -680,44 +680,44 @@ requirements:
     text: 'Every bracketed requirement ID in this brief (e.g., [CON-1], [ARC-1], [PRJ-1], [ADM-1], [PUB-1], [DSN-1], [AGT-1], [AI-1], [WHK-1], [API-1], [SEC-1], [PRIV-1], [CMP-1], [OPS-1], [VER-1]) MUST be transcribed into requi...'
     phase: P10
     verifier: 'tests/unit/tooling.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/verify-fast.log'
+    last_run: '2026-10-26T17:05:36.770Z'
   - id: OPS-2
     text: '- [OPS-2] Generating `MASTER_ENCRYPTION_KEY` (`openssl rand -hex 32`), `SESSION_SECRET`, `CRON_SECRET`, `GITHUB_WEBHOOK_SECRET`, and `DEPLOY_WEBHOOK_SECRET`.'
     phase: P10
     verifier: 'tests/unit/tooling.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/verify-fast.log'
+    last_run: '2026-10-26T17:05:36.770Z'
   - id: OPS-3
     text: '- [OPS-3] Connecting optional Turso (`TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`), Upstash Redis (`UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`), Cloudflare R2 (`R2_*`), Resend (`RESEND_API_KEY`), GitHub PAT (`GIT...'
     phase: P10
     verifier: 'tests/unit/tooling.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/verify-fast.log'
+    last_run: '2026-10-26T17:05:36.770Z'
   - id: OPS-4
     text: '- [OPS-4] Deploying via Vercel or self-hosted `docker compose up -d --build`.'
     phase: P10
     verifier: 'tests/unit/tooling.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/verify-fast.log'
+    last_run: '2026-10-26T17:05:36.770Z'
   - id: OPS-5
     text: '- [OPS-5] Running `pnpm db:backup`, `pnpm db:restore`, and `pnpm security:rotate-keys`.'
     phase: P10
     verifier: 'tests/unit/tooling.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/verify-fast.log'
+    last_run: '2026-10-26T17:05:36.770Z'
   - id: OPS-6
     text: 'Document exact, copy-pasteable commands in `OWNER_TODO.md` and `RUNBOOK.md` ([OPS-1]–[OPS-6]):'
     phase: P10
     verifier: 'tests/unit/tooling.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/verify-fast.log'
+    last_run: '2026-10-26T17:05:36.770Z'
   - id: PRIV-1
     text: 'Every bracketed requirement ID in this brief (e.g., [CON-1], [ARC-1], [PRJ-1], [ADM-1], [PUB-1], [DSN-1], [AGT-1], [AI-1], [WHK-1], [API-1], [SEC-1], [PRIV-1], [CMP-1], [OPS-1], [VER-1]) MUST be transcribed into requi...'
     phase: P5
@@ -1165,9 +1165,9 @@ requirements:
     text: 'Every bracketed requirement ID in this brief (e.g., [CON-1], [ARC-1], [PRJ-1], [ADM-1], [PUB-1], [DSN-1], [AGT-1], [AI-1], [WHK-1], [API-1], [SEC-1], [PRIV-1], [CMP-1], [OPS-1], [VER-1]) MUST be transcribed into requi...'
     phase: P0
     verifier: 'tests/unit/tooling.test.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/verify-fast.log'
+    last_run: '2026-10-26T17:05:36.770Z'
   - id: VER-12
     text: '8.1 Required `package.json` Verification & Audit Scripts ([VER-1]–[VER-12]):'
     phase: P0

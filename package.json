@@ -33,7 +33,7 @@
     "report": "tsx tools/report.ts",
     "hygiene:ps": "tsx tools/kill-orphans.ts",
     "security:scan": "tsx tools/security-scan.ts",
-    "security:rotate-keys": "tsx tools/security-rotate-keys.ts",
+    "security:rotate-keys": "tsx --conditions=react-server scripts/rotate-keys.ts",
     "keys:rotate": "tsx --conditions=react-server scripts/rotate-keys.ts",
     "bundle:check": "tsx tools/bundle-check.ts",
     "cleanroom:sync": "tsx tools/cleanroom-sync.ts",

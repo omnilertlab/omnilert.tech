@@ -357,3 +357,33 @@ describe('DB-3: strict JSON column validation', () => {
     expect(parsed.slug).toBe('lattice-ui');
   });
 });
+
+describe('BRAND requirements ([BRAND-1]–[BRAND-4])', () => {
+  it('[BRAND-1]/[BRAND-2] seeds the default white-label studio profile', async () => {
+    const db = await freshHandle();
+    await seedStudioDatabase(db.db);
+    const settings = await db.db.select().from(siteSettings).limit(1);
+    expect(settings).toHaveLength(1);
+    const row = settings[0];
+    expect(row?.studioName).toBe('Atelier Foundry');
+    expect(row?.primaryDomain).toBe('foundry.studio');
+    expect(row?.accentHex).toBeTruthy();
+  });
+
+  it('[BRAND-3] allows white-label updates without touching code', async () => {
+    const db = await freshHandle();
+    await seedStudioDatabase(db.db);
+    await db.db.update(siteSettings).set({ studioName: 'Custom Studio', primaryDomain: 'custom.studio' });
+    const updated = await db.db.select().from(siteSettings).limit(1);
+    expect(updated[0]?.studioName).toBe('Custom Studio');
+    expect(updated[0]?.primaryDomain).toBe('custom.studio');
+  });
+
+  it('[BRAND-4] configures Tier A flags as active and Tier B as opt-in', async () => {
+    const { resolveFeatureFlags } = await import('@/lib/services/settings');
+    const flags = resolveFeatureFlags({});
+    expect(flags.publicSiteEnabled).toBe(true);
+    expect(flags.roadmapEnabled).toBe(true);
+    expect(flags.waitlistEnabled).toBe(false);
+  });
+});
