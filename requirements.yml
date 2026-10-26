@@ -21,9 +21,9 @@ requirements:
     text: '- [ADM-11] Human-in-the-Loop Proposals Queue (`/admin/proposals`): Side-by-side diff review (`before` vs. `proposed`) for mutations staged by scoped Agent API tokens, `contributor` users, or batch AI runs, with one-cl...'
     phase: P8
     verifier: 'tests/e2e/public-and-admin.spec.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/verify-browser.log'
+    last_run: '2026-10-26T13:39:18.120Z'
   - id: ADM-12
     text: '- [ADM-12] Executive Overview (`/admin`): Portfolio KPIs, health score distribution, action-required alerts (drafts, proposals, scheduled publishes, webhook failures), recent audit feed, and AI daily budget gauge.'
     phase: P8
@@ -105,16 +105,16 @@ requirements:
     text: '- [ADM-6] Floating Multi-Select Bulk Action Bar: Range-select (`Shift+Click`) or select-all (`⌘A`) projects to batch-change status, division, visibility, featured state, AI enrich, export, archive, or delete.'
     phase: P8
     verifier: 'tests/e2e/public-and-admin.spec.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/verify-browser.log'
+    last_run: '2026-10-26T13:39:18.120Z'
   - id: ADM-7
     text: '- [ADM-7] 6-Tab Project Editor (`/admin/projects/[id]`):'
     phase: P8
     verifier: 'tests/e2e/public-and-admin.spec.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/verify-browser.log'
+    last_run: '2026-10-26T13:39:18.120Z'
   - id: ADM-8
     text: '- [ADM-8] Hierarchical Documentation Tree Editor (`/admin/projects/[id]/docs`): Nested page tree with drag reordering, split-pane GFM Markdown editor, live Shiki preview, TOC outline, and token counter.'
     phase: P8
@@ -904,9 +904,9 @@ requirements:
     text: '- [PUB-11] Global Docs Hub (`/docs`) & Interactive OpenAPI Explorer (`/docs/api`): `/docs` hosts cross-project documentation and 12 seeded studio engineering & operational guides (each $ge 400$ words, Flesch reading e...'
     phase: P7
     verifier: 'tests/e2e/public-and-admin.spec.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/verify-browser.log'
+    last_run: '2026-10-26T13:39:18.120Z'
   - id: PUB-12
     text: '- [PUB-12] Interactive Stack & Metric Explorer (`/tools/stack-explorer`): Interactive calculator and filter tool where users select languages, categories, or divisions to compute live portfolio sub-aggregates, health ...'
     phase: P7
@@ -960,9 +960,9 @@ requirements:
     text: '- [PUB-5] Multi-Page Project Documentation Reader (`/projects/[slug]/docs/[[...docSlug]]`): 3-column reader with nested doc tree sidebar, GFM + Shiki body, scroll-spy TOC, token estimate badge, and *"Copy as Markdown"...'
     phase: P7
     verifier: 'tests/e2e/public-and-admin.spec.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/verify-browser.log'
+    last_run: '2026-10-26T13:39:18.120Z'
   - id: PUB-6
     text: '- [PUB-6] Filterable Directory & Side-by-Side Comparison Matrix (`/projects`): Grid/table toggle, instant filter bar, CSV/JSON export links, and side-by-side comparison drawer for up to 3 projects.'
     phase: P7
@@ -1037,9 +1037,9 @@ requirements:
     text: '- [REV-2] Side-by-side field and line diff viewer at `/admin/projects/[id]/revisions`.'
     phase: P8
     verifier: 'tests/e2e/public-and-admin.spec.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/verify-browser.log'
+    last_run: '2026-10-26T13:39:18.120Z'
   - id: REV-3
     text: '- [REV-3] One-click rollback to any revision `#N`, creating revision `#(current + 1)` with `trigger_source: ''rollback''`.'
     phase: P8

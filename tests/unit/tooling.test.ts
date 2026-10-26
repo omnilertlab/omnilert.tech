@@ -36,3 +36,39 @@ describe("requirements registry", () => {
     expect(state.counts.pass).toBe(requirements.filter((requirement) => requirement.status === "PASS").length);
   });
 });
+
+describe("verification tier wiring", () => {
+  const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8")) as { scripts: Record<string, string> };
+
+  it("exposes every script the [VER-3] full chain runs", () => {
+    // [VER-3] names the chain in order; each link has to exist as a real script or the
+    // tier would silently skip a stage.
+    const chain = [
+      "verify:fast",
+      "build",
+      "security:scan",
+      "bundle:check",
+      "verify:browser",
+      "audit:perf",
+      "audit:privacy",
+      "req:check",
+      "hygiene:ps",
+    ];
+    for (const script of chain) expect(pkg.scripts[script], "missing script " + script).toBeTruthy();
+  });
+
+  it("keeps the full tier and its alias on the same entry point", () => {
+    // [VER-4] defines `pnpm verify` as an alias for the full tier.
+    expect(pkg.scripts["verify:full"]).toContain("verify-full");
+    expect(pkg.scripts["verify"]).toBe(pkg.scripts["verify:full"]);
+  });
+
+  it("points every audit script at a tool file that exists", () => {
+    const auditScripts = Object.entries(pkg.scripts).filter(([name]) => name.startsWith("audit:"));
+    expect(auditScripts.length).toBeGreaterThanOrEqual(6);
+    for (const [name, command] of auditScripts) {
+      const toolPath = command.split(" ").pop() ?? "";
+      expect(fs.existsSync(path.join(ROOT, toolPath)), name + " -> " + toolPath).toBe(true);
+    }
+  });
+});

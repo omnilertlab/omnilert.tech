@@ -43,7 +43,13 @@
     "verify": "tsx tools/verify-full.ts",
     "verify:live": "tsx tools/verify-live.ts",
     "test:e2e": "playwright test",
-    "test:e2e:admin": "playwright test --config playwright.admin.config.ts"
+    "test:e2e:admin": "playwright test --config playwright.admin.config.ts",
+    "audit:perf": "tsx tools/audit-perf.ts",
+    "audit:privacy": "tsx tools/audit-privacy.ts",
+    "audit:check": "tsx tools/audit-check.ts",
+    "audit:report": "tsx tools/audit-report.ts",
+    "audit:traceability": "tsx tools/audit-traceability.ts",
+    "audit:sbom": "tsx tools/audit-sbom.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.39.0",
