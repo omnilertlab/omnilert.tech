@@ -64,7 +64,8 @@
     "audit:flaky": "tsx tools/audit-flaky.ts",
     "audit:a0-preflight": "tsx tools/audit-a0-preflight.ts",
     "audit:a1-test-quality": "tsx tools/audit-a1-test-quality.ts",
-    "audit:a2-code": "tsx tools/audit-a2-code.ts"
+    "audit:a2-code": "tsx tools/audit-a2-code.ts",
+    "audit:a3-data": "tsx --conditions=react-server tools/audit-a3-data.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.39.0",

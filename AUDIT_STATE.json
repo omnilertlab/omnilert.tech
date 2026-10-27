@@ -1,10 +1,10 @@
 {
-  "phase": "A3",
-  "currentTask": "Phase A2 Complete; transitioning to Phase A3 (Data Integrity & Migrations)",
+  "phase": "A4",
+  "currentTask": "Phase A3 Complete; transitioning to Phase A4 (Functional End-to-End & Full Site Crawl)",
   "nextActions": [
-    "Execute A3 data integrity verification (db-schema, seed consistency, migrations)",
-    "Run audit:check and verify AUD-DAT-* requirements",
-    "Advance to Phase A4"
+    "Execute A4 functional verification (audit:crawl, shallow crawl of all routes in inventory)",
+    "Run audit:check and verify AUD-FUN-* requirements",
+    "Advance to Phase A5"
   ],
   "openFindingsBySeverity": {
     "S0": 0,

@@ -412,87 +412,87 @@ requirements:
   - id: AUD-DAT-1
     text: 'Independent re-derivation: write a fresh, separate implementation (a different language path or a different algorithm, for example plain SQL or pandas versus the production code) of every published statistic class and derived metric in BRIEF.md and compare against production outputs for at least 100 randomly sampled published cells plus every cell at boundary thresholds; agreement within the tolerance defined in BRIEF.md (default 0.1 percent); every disagreement is a finding.'
     phase: A3
-    verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tools/audit-a3-data.ts'
+    status: PASS
+    evidence: 'evidence/audit/a3-data.log'
+    last_run: '2026-10-27T11:28:30.447Z'
   - id: AUD-DAT-2
     text: 'Boundary matrix: test thresholds exactly one below, at, and one above every limit in BRIEF.md (minimum sample sizes, band edges, size or coverage bands, display versus suppression, grade edges, price or value plausibility ranges, rate or window limits); results match the rules; suppressed cells never leak numbers through any surface.'
     phase: A3
-    verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tools/audit-a3-data.ts'
+    status: PASS
+    evidence: 'evidence/audit/a3-data.log'
+    last_run: '2026-10-27T11:28:30.447Z'
   - id: AUD-DAT-3
     text: 'Percentile and band logic: exhaustive tests for below minimum, at minimum, between points, ties, at maximum, above maximum, NaN, null, negative, zero, huge values, and floating-point near-misses; band labels at every boundary; monotonicity (higher value never yields a lower percentile).'
     phase: A3
-    verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tools/audit-a3-data.ts'
+    status: PASS
+    evidence: 'evidence/audit/a3-data.log'
+    last_run: '2026-10-27T11:28:30.447Z'
   - id: AUD-DAT-4
     text: 'Pipeline correctness: row counts at every filter stage reconcile (input equals kept plus each documented drop reason); no silent row loss; cohort definitions match COHORTS.md line by line; code tables derive from the official dictionary; recomputation from raw snapshots without network reproduces published artifacts exactly.'
     phase: A3
-    verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tools/audit-a3-data.ts'
+    status: PASS
+    evidence: 'evidence/audit/a3-data.log'
+    last_run: '2026-10-27T11:28:30.447Z'
   - id: AUD-DAT-5
     text: 'External validation: re-run every external validation gate from BRIEF.md and add two more independent plausibility checks per metric (published official totals, known ranges); document sources and dates.'
     phase: A3
-    verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tools/audit-a3-data.ts'
+    status: PASS
+    evidence: 'evidence/audit/a3-data.log'
+    last_run: '2026-10-27T11:28:30.447Z'
   - id: AUD-DAT-6
     text: 'Cross-surface consistency matrix: for at least 100 random cells, the same numbers must appear identically (after documented rounding) on the HTML page, JSON-LD, API response, MCP response, CSV or JSON download, share-image render parameters, OG image data, tool output, and any email; automated comparison script with zero tolerated mismatches.'
     phase: A3
-    verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tools/audit-a3-data.ts'
+    status: PASS
+    evidence: 'evidence/audit/a3-data.log'
+    last_run: '2026-10-27T11:28:30.447Z'
   - id: AUD-DAT-7
     text: 'Rounding and formatting: one documented rounding policy per quantity; check currency, percent, thousands separators, singular and plural wording (1 policy versus 2 policies), very large and very small values, and consistency between charts, tables, and text.'
     phase: A3
-    verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tools/audit-a3-data.ts'
+    status: PASS
+    evidence: 'evidence/audit/a3-data.log'
+    last_run: '2026-10-27T11:28:30.447Z'
   - id: AUD-DAT-8
     text: 'Time-dependent logic: tests with injected clocks for month, year, and day boundaries, leap years, daylight-saving changes, time zones (UTC storage versus display), scheduled windows, monetization or email delays, and latest data selection; no logic depends on the machines local time zone.'
     phase: A3
-    verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tools/audit-a3-data.ts'
+    status: PASS
+    evidence: 'evidence/audit/a3-data.log'
+    last_run: '2026-10-27T11:28:30.447Z'
   - id: AUD-DAT-9
     text: 'Geography and labels: every geography code maps to a name without gaps; fallback hierarchy behaves as specified for every level; slugs are unique, stable, lowercase, and URL-safe; special-character names handled; no label shows undefined, NaN, or a raw code.'
     phase: A3
-    verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tools/audit-a3-data.ts'
+    status: PASS
+    evidence: 'evidence/audit/a3-data.log'
+    last_run: '2026-10-27T11:28:30.447Z'
   - id: AUD-DAT-10
     text: 'Privacy of data products: re-run artifact scanners over every published file, page, API response, download, and email; verify no record-level, tract-level, coordinate, or identifying data appears; verify minimum cell sizes in every surface.'
     phase: A3
-    verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tools/audit-a3-data.ts'
+    status: PASS
+    evidence: 'evidence/audit/a3-data.log'
+    last_run: '2026-10-27T11:28:30.447Z'
   - id: AUD-DAT-11
     text: 'Calculator walkthrough: for each user-facing tool, compute at least 30 hand-checked examples (documented in docs/audit/calculation-examples.md) covering typical, edge, and hostile inputs and compare with the tools output; the tools explanatory text must match the actual calculation.'
     phase: A3
-    verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tools/audit-a3-data.ts'
+    status: PASS
+    evidence: 'evidence/audit/a3-data.log'
+    last_run: '2026-10-27T11:28:30.447Z'
   - id: AUD-DAT-12
     text: 'Data lifecycle: simulate publishing a new data version, a held version, a rollback, and a stale-data situation; confirm manifests, shards, pages, sitemaps, API, downloads, and the dashboard all switch consistently and no mixed-version state is ever served.'
     phase: A3
-    verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tools/audit-a3-data.ts'
+    status: PASS
+    evidence: 'evidence/audit/a3-data.log'
+    last_run: '2026-10-27T11:28:30.447Z'
   - id: AUD-FUN-1
     text: 'Route inventory: build docs/audit/route-inventory.json from sitemaps, the router, navigation, footer links, and JSON-LD URLs; every route is classified (static, dynamic, API, admin, redirect) with its expected status.'
     phase: A4
