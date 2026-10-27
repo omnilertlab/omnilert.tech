@@ -1,10 +1,10 @@
 {
-  "phase": "A2",
-  "currentTask": "Phase A1 Complete; transitioning to Phase A2 (Code & Architecture)",
+  "phase": "A3",
+  "currentTask": "Phase A2 Complete; transitioning to Phase A3 (Data Integrity & Migrations)",
   "nextActions": [
-    "Execute A2 code and architecture verification (audit:security, knip, madge, strict TS)",
-    "Run audit:check and verify AUD-COD-* requirements",
-    "Advance to Phase A3"
+    "Execute A3 data integrity verification (db-schema, seed consistency, migrations)",
+    "Run audit:check and verify AUD-DAT-* requirements",
+    "Advance to Phase A4"
   ],
   "openFindingsBySeverity": {
     "S0": 0,

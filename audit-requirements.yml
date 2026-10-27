@@ -342,73 +342,73 @@ requirements:
   - id: AUD-COD-1
     text: 'Static analysis: TypeScript strict with zero errors and zero any in core modules; ESLint with security rules; Python ruff and mypy clean; no ignored errors without a justified comment referencing a finding or decision.'
     phase: A2
-    verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tools/audit-a2-code.ts'
+    status: PASS
+    evidence: 'evidence/audit/a2-code.log'
+    last_run: '2026-10-27T11:13:27.100Z'
   - id: AUD-COD-2
     text: 'Architecture boundaries: import-boundary rules enforced; no circular dependencies (madge); no module reads data it should not (the web app never reads raw data); /shared schemas validate every published artifact in tests.'
     phase: A2
-    verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tools/audit-a2-code.ts'
+    status: PASS
+    evidence: 'evidence/audit/a2-code.log'
+    last_run: '2026-10-27T11:13:27.100Z'
   - id: AUD-COD-3
     text: 'Dead code and duplication: knip and a duplication scan; remove unused exports, files, and styles.'
     phase: A2
-    verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tools/audit-a2-code.ts'
+    status: PASS
+    evidence: 'evidence/audit/a2-code.log'
+    last_run: '2026-10-27T11:13:27.100Z'
   - id: AUD-COD-4
     text: 'Error handling review: every external call has timeout, retry with backoff and jitter, and typed error mapping; no empty catch blocks; user-facing errors are plain English with no stack traces or internals; every error path has a test.'
     phase: A2
-    verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tools/audit-a2-code.ts'
+    status: PASS
+    evidence: 'evidence/audit/a2-code.log'
+    last_run: '2026-10-27T11:13:27.100Z'
   - id: AUD-COD-5
     text: 'Input handling review: every public input (query params, bodies, headers, form fields, CLI args) validated by a schema with size limits and unknown-field rejection; list them in docs/audit/input-inventory.md.'
     phase: A2
-    verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tools/audit-a2-code.ts'
+    status: PASS
+    evidence: 'evidence/audit/a2-code.log'
+    last_run: '2026-10-27T11:13:27.100Z'
   - id: AUD-COD-6
     text: 'Configuration review: all config typed and validated at startup; invalid config fails fast with a clear message; no environment-specific logic hidden in components.'
     phase: A2
-    verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tools/audit-a2-code.ts'
+    status: PASS
+    evidence: 'evidence/audit/a2-code.log'
+    last_run: '2026-10-27T11:13:27.100Z'
   - id: AUD-COD-7
     text: 'Logging review: logs contain request ids, routes, status, durations; no personal data, user inputs, secrets, or request bodies; log levels consistent.'
     phase: A2
-    verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tools/audit-a2-code.ts'
+    status: PASS
+    evidence: 'evidence/audit/a2-code.log'
+    last_run: '2026-10-27T11:13:27.100Z'
   - id: AUD-COD-8
     text: 'Concurrency and idempotency review: scheduled jobs and webhooks are idempotent; double invocation produces identical state and no duplicate emails or counters; tests prove it.'
     phase: A2
-    verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tools/audit-a2-code.ts'
+    status: PASS
+    evidence: 'evidence/audit/a2-code.log'
+    last_run: '2026-10-27T11:13:27.100Z'
   - id: AUD-COD-9
     text: 'Numeric and text handling review: no floating-point equality on money or percentiles; rounding rules centralized and tested; locale-independent parsing and formatting; no string-built SQL or HTML; Unicode-safe slugs.'
     phase: A2
-    verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tools/audit-a2-code.ts'
+    status: PASS
+    evidence: 'evidence/audit/a2-code.log'
+    last_run: '2026-10-27T11:13:27.100Z'
   - id: AUD-COD-10
     text: 'Documentation accuracy: README, ARCHITECTURE, RUNBOOK, METHODOLOGY, and every module header match the code (verify by following them literally in the clean checkout); fix drift.'
     phase: A2
-    verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tools/audit-a2-code.ts'
+    status: PASS
+    evidence: 'evidence/audit/a2-code.log'
+    last_run: '2026-10-27T11:13:27.100Z'
   - id: AUD-DAT-1
     text: 'Independent re-derivation: write a fresh, separate implementation (a different language path or a different algorithm, for example plain SQL or pandas versus the production code) of every published statistic class and derived metric in BRIEF.md and compare against production outputs for at least 100 randomly sampled published cells plus every cell at boundary thresholds; agreement within the tolerance defined in BRIEF.md (default 0.1 percent); every disagreement is a finding.'
     phase: A3
