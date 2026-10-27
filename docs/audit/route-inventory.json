@@ -1,7 +1,7 @@
 {
   "generatedBy": "tools/audit-traceability.ts",
-  "generatedAt": "2026-10-26T23:44:30.343Z",
-  "commit": "1acc5592348fb8a938bd33c4eedb506436c77a9a",
+  "generatedAt": "2026-10-27T01:00:52.902Z",
+  "commit": "d31f9dd14833a66b3fed4bbd043e78e64cc18663",
   "appRouterRoot": "src/app",
   "statusRules": {
     "adminPage": 307,

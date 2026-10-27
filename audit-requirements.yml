@@ -1,0 +1,1391 @@
+# Audit requirements registry - auto-derived from AUDIT.md [AUD-*] tokens.
+# Managed by the post-build audit protocol (AUDIT.md) and validated by tools/audit-check.ts.
+# status: TODO | PASS | FAIL | BLOCKED_OWNER
+version: 1
+requirements:
+  - id: AUD-PRE-1
+    text: 'Purpose: independently re-test the finished product end to end (security, design, UI/UX, page loads, calculations and logic, accessibility, performance, SEO, content, compliance, operations), find every defect, fix it, prove the fix with a regression test, and only then release. The audit succeeds only when the exit criteria in Section 5 are met and AUDIT_PASSED.flag is created.'
+    phase: A0
+    verifier: 'tools/audit-a0-preflight.ts'
+    status: PASS
+    evidence: 'evidence/audit/a0-preflight.log'
+    last_run: '2026-10-27T01:04:01.238Z'
+  - id: AUD-PRE-2
+    text: 'Precondition: DONE_CODE.flag exists in the repository root. If it does not, print Build not complete: DONE_CODE.flag is missing in AUDIT_STATE.json, do nothing else, and stop. Never create DONE_CODE.flag yourself.'
+    phase: A0
+    verifier: 'tools/audit-a0-preflight.ts'
+    status: PASS
+    evidence: 'evidence/audit/a0-preflight.log'
+    last_run: '2026-10-27T01:04:01.238Z'
+  - id: AUD-PRE-3
+    text: 'Scope: the product described in BRIEF.md. Derive the feature inventory from BRIEF.md itself (every page type, tool, form, endpoint, MCP tool, scheduled job, flag, email, config file, calculation, and policy page). Nothing in BRIEF.md is out of scope for the audit except items explicitly marked Tier B and left OFF; Tier B items are audited only to prove their flags default OFF and cannot be enabled without their prerequisites.'
+    phase: A0
+    verifier: 'tools/audit-a0-preflight.ts'
+    status: PASS
+    evidence: 'evidence/audit/a0-preflight.log'
+    last_run: '2026-10-27T01:04:01.238Z'
+  - id: AUD-PRE-4
+    text: 'HARNESS.md rules apply unchanged: one phase per session (H2), evidence rule (H5), anti-cheating (H6), verification tiers and output hygiene (H7, H8), stuck rule (H9), missing owner assets (H10), source access (H11), environment (H14), secrets (H16), no invented data (H17).'
+    phase: A0
+    verifier: 'tools/audit-a0-preflight.ts'
+    status: PASS
+    evidence: 'evidence/audit/a0-preflight.log'
+    last_run: '2026-10-27T01:04:01.238Z'
+  - id: AUD-PRE-5
+    text: 'You may change code, tests, tooling, and documentation to fix defects. You may NOT change BRIEF.md, lower any threshold, delete or weaken any existing test, or mark anything PASS without running its verifier in this session.'
+    phase: A0
+    verifier: 'tools/audit-a0-preflight.ts'
+    status: PASS
+    evidence: 'evidence/audit/a0-preflight.log'
+    last_run: '2026-10-27T01:04:01.238Z'
+  - id: AUD-PRE-6
+    text: 'Independence mindset: every earlier PASS status, evidence file, and claim in VERIFICATION_REPORT.md is an unverified claim until you reproduce it. Do not copy results from earlier sessions.'
+    phase: A0
+    verifier: 'tools/audit-a0-preflight.ts'
+    status: PASS
+    evidence: 'evidence/audit/a0-preflight.log'
+    last_run: '2026-10-27T01:04:01.238Z'
+  - id: AUD-PRE-7
+    text: 'Environment: the owner works on Windows. Use cross-platform tooling (Node, Python, PowerShell, Playwright). Do not rely on bash-only commands. Long commands run in the background with output redirected to evidence/audit/*.log and only summaries printed (H8).'
+    phase: A0
+    verifier: 'tools/audit-a0-preflight.ts'
+    status: PASS
+    evidence: 'evidence/audit/a0-preflight.log'
+    last_run: '2026-10-27T01:04:01.238Z'
+  - id: AUD-PRE-8
+    text: 'If BRIEF.md contains an ambiguity or a flaw discovered during the audit (for example a statistically unsound rule or a contradiction), record it as a finding of type brief-defect, apply the most conservative safe behavior, log the decision in DECISIONS.md, and continue.'
+    phase: A0
+    verifier: 'tools/audit-a0-preflight.ts'
+    status: PASS
+    evidence: 'evidence/audit/a0-preflight.log'
+    last_run: '2026-10-27T01:04:01.238Z'
+  - id: AUD-PRN-1
+    text: 'Clean room: audits run against a fresh checkout built from lockfiles with no caches, never against a developer working tree (see CLN).'
+    phase: A0
+    verifier: 'tools/audit-a0-preflight.ts'
+    status: PASS
+    evidence: 'evidence/audit/a0-preflight.log'
+    last_run: '2026-10-27T01:04:01.238Z'
+  - id: AUD-PRN-2
+    text: 'Black box and white box: test each feature from the outside as a user or attacker would, and from the inside by reading code and data flows.'
+    phase: A0
+    verifier: 'tools/audit-a0-preflight.ts'
+    status: PASS
+    evidence: 'evidence/audit/a0-preflight.log'
+    last_run: '2026-10-27T01:04:01.238Z'
+  - id: AUD-PRN-3
+    text: 'Breadth first, then depth: shallow checks on every page, route, endpoint, and cell; deep checks on stratified samples and on every high-risk item (calculations, privacy, money, admin).'
+    phase: A0
+    verifier: 'tools/audit-a0-preflight.ts'
+    status: PASS
+    evidence: 'evidence/audit/a0-preflight.log'
+    last_run: '2026-10-27T01:04:01.238Z'
+  - id: AUD-PRN-4
+    text: 'Evidence: every PASS has a log, report, screenshot, or recorded output under evidence/audit/ with a timestamp and the commit hash.'
+    phase: A0
+    verifier: 'tools/audit-a0-preflight.ts'
+    status: PASS
+    evidence: 'evidence/audit/a0-preflight.log'
+    last_run: '2026-10-27T01:04:01.238Z'
+  - id: AUD-PRN-5
+    text: 'Fix, then prove: every defect gets a finding record, a root-cause fix, a regression test that fails before the fix and passes after, and a re-run of the affected suites.'
+    phase: A0
+    verifier: 'tools/audit-a0-preflight.ts'
+    status: PASS
+    evidence: 'evidence/audit/a0-preflight.log'
+    last_run: '2026-10-27T01:04:01.238Z'
+  - id: AUD-PRN-6
+    text: 'Determinism: fixed seeds, injected clocks, and recorded fixtures; any non-deterministic result is itself a defect.'
+    phase: A0
+    verifier: 'tools/audit-a0-preflight.ts'
+    status: PASS
+    evidence: 'evidence/audit/a0-preflight.log'
+    last_run: '2026-10-27T01:04:01.238Z'
+  - id: AUD-PRN-7
+    text: 'Skepticism about tests: a green test that asserts nothing is worse than a missing test. Audit the tests (TQ) before trusting them.'
+    phase: A0
+    verifier: 'tools/audit-a0-preflight.ts'
+    status: PASS
+    evidence: 'evidence/audit/a0-preflight.log'
+    last_run: '2026-10-27T01:04:01.238Z'
+  - id: AUD-PRN-8
+    text: 'Honesty: report what could not be verified (BLOCKED_OWNER) with proof that the code path works under test doubles; never overstate.'
+    phase: A0
+    verifier: 'tools/audit-a0-preflight.ts'
+    status: PASS
+    evidence: 'evidence/audit/a0-preflight.log'
+    last_run: '2026-10-27T01:04:01.238Z'
+  - id: AUD-PRN-9
+    text: 'Minimal, safe fixes: no unrelated refactors; small commits; Conventional Commits in the form fix(audit): FND-012 short description.'
+    phase: A0
+    verifier: 'tools/audit-a0-preflight.ts'
+    status: PASS
+    evidence: 'evidence/audit/a0-preflight.log'
+    last_run: '2026-10-27T01:04:01.238Z'
+  - id: AUD-PRN-10
+    text: 'Fail closed: when unsure whether something is safe, correct, or compliant, treat it as a defect until proven otherwise.'
+    phase: A0
+    verifier: 'tools/audit-a0-preflight.ts'
+    status: PASS
+    evidence: 'evidence/audit/a0-preflight.log'
+    last_run: '2026-10-27T01:04:01.238Z'
+  - id: AUD-STT-1
+    text: 'Create in A0 and maintain (only these tracking files): AUDIT_STATE.json (phase, current task, next 3 actions, counts of open findings by severity, last full-run result, blockers), audit-requirements.yml (every AUD ID in this file with verifier, status TODO|PASS|FAIL|BLOCKED_OWNER, evidence path, last_run), AUDIT_FINDINGS.yml (defect register), and the generated AUDIT_REPORT.md (never hand-edited). Existing DECISIONS.md and OWNER_TODO.md are reused.'
+    phase: A0
+    verifier: 'tools/audit-a0-preflight.ts'
+    status: PASS
+    evidence: 'evidence/audit/a0-preflight.log'
+    last_run: '2026-10-27T01:04:01.238Z'
+  - id: AUD-STT-2
+    text: 'pnpm audit:check fails if any AUD ID is missing from audit-requirements.yml, any verifier does not exist, or any status is not PASS or BLOCKED_OWNER at completion. pnpm audit:report regenerates AUDIT_REPORT.md from the registry, findings, and evidence. Add both scripts in A0.'
+    phase: A0
+    verifier: 'tools/audit-a0-preflight.ts'
+    status: PASS
+    evidence: 'evidence/audit/a0-preflight.log'
+    last_run: '2026-10-27T01:04:01.238Z'
+  - id: AUD-STT-3
+    text: 'Finding schema (AUDIT_FINDINGS.yml): id (FND-001...), title, severity (S0 to S4), type (bug, security, accessibility, performance, design, ux, content, seo, compliance, data, ops, test-gap, brief-defect, docs), phase found, location (file, route, or component), requirement IDs affected, reproduction steps, expected versus actual, root cause, fix commit, regression test path, status (OPEN, FIXED, VERIFIED, WONTFIX-WITH-JUSTIFICATION), verified_at.'
+    phase: A0
+    verifier: 'tools/audit-a0-preflight.ts'
+    status: PASS
+    evidence: 'evidence/audit/a0-preflight.log'
+    last_run: '2026-10-27T01:04:01.238Z'
+  - id: AUD-STT-4
+    text: 'Severity: S0 blocker (wrong published number or percentile, exposure of private data or secrets, exploitable security flaw, legal or compliance violation, page or tool that fails to load or crashes, data corruption, publishing of unverified data); S1 critical (major user flow broken or misleading, accessibility failure that blocks a task, performance budget miss on a key page, admin protection weakness, broken money-path disclosure); S2 major (functional defect with a workaround, layout break on a supported viewport, missing required state or message, failing required test, broken internal link); S3 minor (small visual or copy defect, inconsistent formatting, non-blocking console warning); S4 polish (nice-to-have). WONTFIX is allowed only for S4 with a written justification.'
+    phase: A0
+    verifier: 'tools/audit-a0-preflight.ts'
+    status: PASS
+    evidence: 'evidence/audit/a0-preflight.log'
+    last_run: '2026-10-27T01:04:01.238Z'
+  - id: AUD-STT-5
+    text: 'Phase gate: a phase ends only when all its AUD IDs are PASS or BLOCKED_OWNER, every finding raised in the phase is VERIFIED, pnpm verify:fast is green, AUDIT_STATE.json and the registry are updated, changes are committed, and AUDIT_REPORT.md is regenerated. Then STOP; a fresh session starts the next phase.'
+    phase: A0
+    verifier: 'tools/audit-a0-preflight.ts'
+    status: PASS
+    evidence: 'evidence/audit/a0-preflight.log'
+    last_run: '2026-10-27T01:04:01.238Z'
+  - id: AUD-STT-6
+    text: 'Any code change after a phase is signed off requires re-running verify:fast and the affected suites at once, and the final regression (A13) re-runs everything.'
+    phase: A0
+    verifier: 'tools/audit-a0-preflight.ts'
+    status: PASS
+    evidence: 'evidence/audit/a0-preflight.log'
+    last_run: '2026-10-27T01:04:01.238Z'
+  - id: AUD-TLS-1
+    text: 'Install only as development dependencies (pnpm and pip), pinned by lockfiles, and record the choices in DECISIONS.md. Recommended (use equivalents if unavailable): coverage via Vitest (v8) and pytest-cov; mutation testing via Stryker (TypeScript) and mutmut or cosmic-ray (Python); Playwright with Chromium, Firefox, and WebKit; @axe-core/playwright; Lighthouse CI; autocannon or k6 for load; a link crawler (linkinator or a custom Playwright crawler); html-validate; stylelint; ESLint with security and import-boundary plugins; knip and madge for dead code and cycles; cspell and markdownlint; schemathesis for OpenAPI fuzzing; the MCP SDK client; gitleaks or detect-secrets (including history); pnpm audit, pip-audit, and osv-scanner; a licence checker; CycloneDX for SBOMs; a bundle analyzer; optional OWASP ZAP baseline scan if the owners machine supports it.'
+    phase: A0
+    verifier: 'tools/audit-a0-preflight.ts'
+    status: PASS
+    evidence: 'evidence/audit/a0-preflight.log'
+    last_run: '2026-10-27T01:04:01.238Z'
+  - id: AUD-TLS-2
+    text: 'Every tool invocation has a script in package.json under an audit: prefix (for example audit:coverage, audit:mutation, audit:crawl, audit:a11y, audit:perf, audit:load, audit:security, audit:links, audit:seo, audit:secrets, audit:sbom, audit:flaky, audit:chaos). A fresh clone must run each with one command.'
+    phase: A0
+    verifier: 'tools/audit-a0-preflight.ts'
+    status: PASS
+    evidence: 'evidence/audit/a0-preflight.log'
+    last_run: '2026-10-27T01:04:01.238Z'
+  - id: AUD-TLS-3
+    text: 'Tools that cannot run on the owners platform are replaced by equivalent scripts; the substitution and its coverage of the same checks are logged in DECISIONS.md.'
+    phase: A0
+    verifier: 'tools/audit-a0-preflight.ts'
+    status: PASS
+    evidence: 'evidence/audit/a0-preflight.log'
+    last_run: '2026-10-27T01:04:01.238Z'
+  - id: AUD-CLN-1
+    text: 'Create a clean checkout of the current commit in a new directory (git worktree or fresh clone). Install with frozen lockfiles (pnpm install --frozen-lockfile; pip install with hashes or pinned requirements), no cache reuse, no copied .env or build output.'
+    phase: A0
+    verifier: 'tools/audit-a0-preflight.ts'
+    status: PASS
+    evidence: 'evidence/audit/a0-preflight.log'
+    last_run: '2026-10-27T01:04:01.238Z'
+  - id: AUD-CLN-2
+    text: 'Run build, typecheck, lint, and pnpm verify:fast in the clean checkout; all must pass without any file from the original working tree. Record the commit hash.'
+    phase: A0
+    verifier: 'tools/audit-a0-preflight.ts'
+    status: PASS
+    evidence: 'evidence/audit/a0-preflight.log'
+    last_run: '2026-10-27T01:04:01.238Z'
+  - id: AUD-CLN-3
+    text: 'Reproducibility: run the production build twice; the published artifacts (HTML, JS, CSS, data shards, manifests) must be byte-identical except for documented timestamps; otherwise fix nondeterminism.'
+    phase: A0
+    verifier: 'tools/audit-a0-preflight.ts'
+    status: PASS
+    evidence: 'evidence/audit/a0-preflight.log'
+    last_run: '2026-10-27T01:04:01.238Z'
+  - id: AUD-CLN-4
+    text: 'Environment inventory: list every environment variable and secret in .env.example versus code usage; each used variable is documented, validated at startup, and has a safe failure message; no variable is read but undocumented; no secret appears in the repo, history, build output, source maps, or logs.'
+    phase: A0
+    verifier: 'tools/audit-a0-preflight.ts'
+    status: PASS
+    evidence: 'evidence/audit/a0-preflight.log'
+    last_run: '2026-10-27T01:04:01.238Z'
+  - id: AUD-CLN-5
+    text: 'Dependency inventory: lockfiles consistent with manifests; no unused or duplicate dependencies (knip, depcheck); licence audit passes; SBOM (CycloneDX) generated for JavaScript and Python to evidence/audit/sbom/.'
+    phase: A0
+    verifier: 'tools/audit-a0-preflight.ts'
+    status: PASS
+    evidence: 'evidence/audit/a0-preflight.log'
+    last_run: '2026-10-27T01:04:01.238Z'
+  - id: AUD-CLN-6
+    text: 'Build output inspection: no source maps in production output (unless the brief requires them), no test routes, fixtures, debug flags, console.log of data, TODO or FIXME strings, or placeholder content in the bundle.'
+    phase: A0
+    verifier: 'tools/audit-a0-preflight.ts'
+    status: PASS
+    evidence: 'evidence/audit/a0-preflight.log'
+    last_run: '2026-10-27T01:04:01.238Z'
+  - id: AUD-INV-1
+    text: 'Feature inventory: generate docs/audit/feature-inventory.md by reading BRIEF.md: every page type and URL pattern, tool and form field, API route, MCP tool, scheduled job, flag, email, config file, calculation or derived metric, policy and legal page, and admin function, each with the BRIEF IDs that define it.'
+    phase: A0
+    verifier: 'tools/audit-a0-preflight.ts'
+    status: PASS
+    evidence: 'evidence/audit/a0-preflight.log'
+    last_run: '2026-10-27T01:04:01.238Z'
+  - id: AUD-INV-2
+    text: 'Traceability matrix: docs/audit/traceability.csv with one row per BRIEF ID: implementing files, tests, evidence path, status. pnpm audit:check verifies there is no BRIEF ID without at least one implementing file and one test or documented verifier.'
+    phase: A0
+    verifier: 'tools/audit-a0-preflight.ts'
+    status: PASS
+    evidence: 'evidence/audit/a0-preflight.log'
+    last_run: '2026-10-27T01:04:01.238Z'
+  - id: AUD-INV-3
+    text: 'Orphan detection: list code and tests not linked to any BRIEF ID; justify or remove (dead code).'
+    phase: A0
+    verifier: 'tools/audit-a0-preflight.ts'
+    status: PASS
+    evidence: 'evidence/audit/a0-preflight.log'
+    last_run: '2026-10-27T01:04:01.238Z'
+  - id: AUD-INV-4
+    text: 'Re-run pnpm req:check and pnpm manifest:check in the clean checkout; verify every evidence file referenced in requirements.yml exists, is non-empty, and has a timestamp; any stale or missing evidence resets that requirement to TODO for re-verification in later phases.'
+    phase: A0
+    verifier: 'tools/audit-a0-preflight.ts'
+    status: PASS
+    evidence: 'evidence/audit/a0-preflight.log'
+    last_run: '2026-10-27T01:04:01.238Z'
+  - id: AUD-INV-5
+    text: 'Create audit-requirements.yml from this file and set up the audit scripts (STT-2 and TLS-2).'
+    phase: A0
+    verifier: 'tools/audit-a0-preflight.ts'
+    status: PASS
+    evidence: 'evidence/audit/a0-preflight.log'
+    last_run: '2026-10-27T01:04:01.238Z'
+  - id: AUD-TQ-1
+    text: 'Coverage: measure line and branch coverage for TypeScript and Python; thresholds: branch coverage at least 90 percent for core pure logic modules (statistics, percentile, banding, geometry or formatting helpers, thresholds, cohort filters, derivations, geography fallback, validators) and line coverage at least 80 percent overall excluding generated code. Uncovered branches in core logic each get a test or a justification.'
+    phase: A1
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-TQ-2
+    text: 'Mutation testing on core logic modules: mutation score at least 70 percent; every surviving mutant is either killed by a new test or documented as equivalent. Boundary-condition mutants (off-by-one, less-than versus less-than-or-equal, threshold constants) must all be killed.'
+    phase: A1
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-TQ-3
+    text: 'Assertion density: static scan flags tests with no assertions, tests that only check does not throw, snapshot tests without review, and tests that mock the unit under test; fix or replace each.'
+    phase: A1
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-TQ-4
+    text: 'Positive and negative coverage: for every BRIEF ID with behavior, at least one positive test and one negative or edge test exist (traceability shows both).'
+    phase: A1
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-TQ-5
+    text: 'Negative controls: re-run every negative-control fixture the build created (design-lint, privacy scan, content scan, SEO gates, threshold and suppression rules, admin token rejection); each must fail when the violation is present. Add missing negative controls for any verifier that has none.'
+    phase: A1
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-TQ-6
+    text: 'Flakiness: run each automated suite (unit, integration, browser, accessibility, API, operations simulations) three times consecutively on the clean checkout; any inconsistent result is a defect to fix (never to retry away).'
+    phase: A1
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-TQ-7
+    text: 'Test independence: tests pass in random order and in isolation; no shared mutable state; injected clocks; no reliance on network except marked live tests.'
+    phase: A1
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-TQ-8
+    text: 'Cross-language parity: any logic implemented in both Python and TypeScript (for example quantiles, percentile, banding) passes a shared test-vector file with at least 500 vectors including edge cases; outputs identical.'
+    phase: A1
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-TQ-9
+    text: 'Property-based tests for core math (random arrays, monotonicity, idempotence, symmetry, bounds) with at least 1,000 generated cases per property and recorded seeds.'
+    phase: A1
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-TQ-10
+    text: 'Test data realism: golden fixtures are real or schema-correct samples, documented; no fixture is used in a production path (static scan).'
+    phase: A1
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-COD-1
+    text: 'Static analysis: TypeScript strict with zero errors and zero any in core modules; ESLint with security rules; Python ruff and mypy clean; no ignored errors without a justified comment referencing a finding or decision.'
+    phase: A2
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-COD-2
+    text: 'Architecture boundaries: import-boundary rules enforced; no circular dependencies (madge); no module reads data it should not (the web app never reads raw data); /shared schemas validate every published artifact in tests.'
+    phase: A2
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-COD-3
+    text: 'Dead code and duplication: knip and a duplication scan; remove unused exports, files, and styles.'
+    phase: A2
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-COD-4
+    text: 'Error handling review: every external call has timeout, retry with backoff and jitter, and typed error mapping; no empty catch blocks; user-facing errors are plain English with no stack traces or internals; every error path has a test.'
+    phase: A2
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-COD-5
+    text: 'Input handling review: every public input (query params, bodies, headers, form fields, CLI args) validated by a schema with size limits and unknown-field rejection; list them in docs/audit/input-inventory.md.'
+    phase: A2
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-COD-6
+    text: 'Configuration review: all config typed and validated at startup; invalid config fails fast with a clear message; no environment-specific logic hidden in components.'
+    phase: A2
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-COD-7
+    text: 'Logging review: logs contain request ids, routes, status, durations; no personal data, user inputs, secrets, or request bodies; log levels consistent.'
+    phase: A2
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-COD-8
+    text: 'Concurrency and idempotency review: scheduled jobs and webhooks are idempotent; double invocation produces identical state and no duplicate emails or counters; tests prove it.'
+    phase: A2
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-COD-9
+    text: 'Numeric and text handling review: no floating-point equality on money or percentiles; rounding rules centralized and tested; locale-independent parsing and formatting; no string-built SQL or HTML; Unicode-safe slugs.'
+    phase: A2
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-COD-10
+    text: 'Documentation accuracy: README, ARCHITECTURE, RUNBOOK, METHODOLOGY, and every module header match the code (verify by following them literally in the clean checkout); fix drift.'
+    phase: A2
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-DAT-1
+    text: 'Independent re-derivation: write a fresh, separate implementation (a different language path or a different algorithm, for example plain SQL or pandas versus the production code) of every published statistic class and derived metric in BRIEF.md and compare against production outputs for at least 100 randomly sampled published cells plus every cell at boundary thresholds; agreement within the tolerance defined in BRIEF.md (default 0.1 percent); every disagreement is a finding.'
+    phase: A3
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-DAT-2
+    text: 'Boundary matrix: test thresholds exactly one below, at, and one above every limit in BRIEF.md (minimum sample sizes, band edges, size or coverage bands, display versus suppression, grade edges, price or value plausibility ranges, rate or window limits); results match the rules; suppressed cells never leak numbers through any surface.'
+    phase: A3
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-DAT-3
+    text: 'Percentile and band logic: exhaustive tests for below minimum, at minimum, between points, ties, at maximum, above maximum, NaN, null, negative, zero, huge values, and floating-point near-misses; band labels at every boundary; monotonicity (higher value never yields a lower percentile).'
+    phase: A3
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-DAT-4
+    text: 'Pipeline correctness: row counts at every filter stage reconcile (input equals kept plus each documented drop reason); no silent row loss; cohort definitions match COHORTS.md line by line; code tables derive from the official dictionary; recomputation from raw snapshots without network reproduces published artifacts exactly.'
+    phase: A3
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-DAT-5
+    text: 'External validation: re-run every external validation gate from BRIEF.md and add two more independent plausibility checks per metric (published official totals, known ranges); document sources and dates.'
+    phase: A3
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-DAT-6
+    text: 'Cross-surface consistency matrix: for at least 100 random cells, the same numbers must appear identically (after documented rounding) on the HTML page, JSON-LD, API response, MCP response, CSV or JSON download, share-image render parameters, OG image data, tool output, and any email; automated comparison script with zero tolerated mismatches.'
+    phase: A3
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-DAT-7
+    text: 'Rounding and formatting: one documented rounding policy per quantity; check currency, percent, thousands separators, singular and plural wording (1 policy versus 2 policies), very large and very small values, and consistency between charts, tables, and text.'
+    phase: A3
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-DAT-8
+    text: 'Time-dependent logic: tests with injected clocks for month, year, and day boundaries, leap years, daylight-saving changes, time zones (UTC storage versus display), scheduled windows, monetization or email delays, and latest data selection; no logic depends on the machines local time zone.'
+    phase: A3
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-DAT-9
+    text: 'Geography and labels: every geography code maps to a name without gaps; fallback hierarchy behaves as specified for every level; slugs are unique, stable, lowercase, and URL-safe; special-character names handled; no label shows undefined, NaN, or a raw code.'
+    phase: A3
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-DAT-10
+    text: 'Privacy of data products: re-run artifact scanners over every published file, page, API response, download, and email; verify no record-level, tract-level, coordinate, or identifying data appears; verify minimum cell sizes in every surface.'
+    phase: A3
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-DAT-11
+    text: 'Calculator walkthrough: for each user-facing tool, compute at least 30 hand-checked examples (documented in docs/audit/calculation-examples.md) covering typical, edge, and hostile inputs and compare with the tools output; the tools explanatory text must match the actual calculation.'
+    phase: A3
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-DAT-12
+    text: 'Data lifecycle: simulate publishing a new data version, a held version, a rollback, and a stale-data situation; confirm manifests, shards, pages, sitemaps, API, downloads, and the dashboard all switch consistently and no mixed-version state is ever served.'
+    phase: A3
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-FUN-1
+    text: 'Route inventory: build docs/audit/route-inventory.json from sitemaps, the router, navigation, footer links, and JSON-LD URLs; every route is classified (static, dynamic, API, admin, redirect) with its expected status.'
+    phase: A4
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-FUN-2
+    text: 'Shallow crawl of every URL in every sitemap (all pages, not a sample) with controlled concurrency: expected status, content type, size, title present and unique, canonical correct, noindex flags correct, one H1, no console errors or warnings, no failed network requests, no CSP violation reports, no mixed content, no leaked placeholder strings (see Appendix A). Any failure is a finding.'
+    phase: A4
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-FUN-3
+    text: 'Deep checks on stratified samples: for each dynamic page type, all pages if 300 or fewer; otherwise 300 pages: 100 seeded-random, 100 stratified by geography and grade, 50 smallest eligible samples, 50 largest, plus special-character names, longest titles, and maximum-length values. Deep checks include the Appendix A assertions, computed-number checks (AUD-DAT-6), layout geometry, and screenshots.'
+    phase: A4
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-FUN-4
+    text: 'Tool and form exhaustion: for every tool and form, run the full input matrix: valid, boundary, invalid, empty, whitespace, very long, Unicode and right-to-left, paste with spaces and thousands separators, different decimal conventions, negative, zero, scientific notation, and the hostile corpus in Appendix B; verify the exact validation messages, focus handling, announced errors, no crashes, no unhandled rejections, and correct results.'
+    phase: A4
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-FUN-5
+    text: 'State machine coverage: every tool state (initial, typing, validation error, loading, success, empty result, fallback result, suppressed result, network failure, offline) is reachable in tests and renders correctly; browser back, forward, refresh, deep links, and shared links restore the right state without exposing private inputs.'
+    phase: A4
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-FUN-6
+    text: 'Redirects and errors: test non-canonical URL forms (case, trailing slash, double slash, encoded characters), removed or suppressed pages (404 with helpful content), invalid parameters, server errors (500 page), and rate-limit pages; verify status codes and that no sensitive details leak.'
+    phase: A4
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-FUN-7
+    text: 'API conformance: schema-based fuzzing (schemathesis or equivalent) against the OpenAPI file; every endpoint, method, and error shape; HEAD and OPTIONS behavior; caching headers and ETag 304; CORS; rate limits; response parity with page data.'
+    phase: A4
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-FUN-8
+    text: 'MCP conformance: using the MCP client SDK, call every tool with valid, invalid, and hostile inputs; verify schemas, errors, citations and as-of fields, suppression behavior, and that bodies are never logged.'
+    phase: A4
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-FUN-9
+    text: 'Forms with email: run the newsletter or contact flows end to end against a test inbox or double: submission, confirmation, duplicate, expired token, unsubscribe, resubscribe, bounce handling, rate limits, and Turnstile failure; verify email content, headers, links, and plain-text alternative.'
+    phase: A4
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-FUN-10
+    text: 'Scheduled jobs and webhooks: invoke every cron handler and webhook directly with injected clocks and fixtures; verify outputs, heartbeats, retries, idempotency, and alert emails.'
+    phase: A4
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-FUN-11
+    text: 'Admin: every admin route and action tested with valid and invalid credentials, expired and wrong-audience tokens, missing CSRF, and role boundaries; every dashboard number reconciles with its source.'
+    phase: A4
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-FUN-12
+    text: 'Feature flags: every flag tested in both states; flags that must default OFF are OFF in production builds; prerequisites that gate enabling are enforced.'
+    phase: A4
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-FUN-13
+    text: 'Monetization paths: every slot renders only where allowed, with the required disclosure adjacent, correct labeling, correct redirect behavior and counters, and nothing inside forbidden zones; ads absent before consent and when disabled.'
+    phase: A4
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-FUN-14
+    text: 'Sharing: generated images (all sizes), share URLs, and embeds checked for correct dimensions, legibility, correct data, absence of private inputs, correct file names, and download behavior.'
+    phase: A4
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-FUN-15
+    text: 'Cross-browser: Chromium, Firefox, and WebKit run the complete functional suite; mobile emulations (small phone, large phone, tablet) run the tool and navigation suites; results identical.'
+    phase: A4
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-UIX-1
+    text: 'Design-system conformance: run design-lint; then audit computed styles in the browser across all page types (fonts, weights, radii, colors, spacing on the 4px grid, shadows and gradients absent); every deviation is a finding.'
+    phase: A5
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-UIX-2
+    text: 'Visual matrix: Playwright screenshots of every page type and every tool state at 360x740, 390x844, 768x1024, 1024x768, 1280x800, 1440x900, and 1920x1080; assertions for no horizontal overflow, no clipped or overlapping elements (bounding boxes), no text truncation where not designed, images and charts rendered with non-zero size, fonts loaded, consistent spacing between sections.'
+    phase: A5
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-UIX-3
+    text: 'Visual review: if you can view images, inspect every screenshot and record defects in docs/audit/visual-qa-log.md (alignment, hierarchy, contrast, density, consistency, awkward wrapping, orphaned words, broken charts); fix and re-capture; if you cannot view images, perform DOM-geometry and computed-style audits and state this limitation in the log.'
+    phase: A5
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-UIX-4
+    text: 'Heuristic evaluation: score each page type and each tool against the ten usability heuristics (visibility of status, match with real world, user control, consistency, error prevention, recognition over recall, flexibility, minimalist design, error recovery, help); score 1 to 5 with notes in docs/audit/heuristics.md; average at least 4.0 and no heuristic below 3 for any page; fix everything below 4 where feasible and log the rest.'
+    phase: A5
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-UIX-5
+    text: 'Task walkthroughs: automate the top user journeys derived from BRIEF.md (for example land on home, complete the main tool, understand the result, share it, find the methodology, subscribe, open a detail page); measure steps and time at 4G throttle; thresholds: first meaningful result within 4 interactions and 10 seconds from landing; no dead ends; clear next step on every result.'
+    phase: A5
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-UIX-6
+    text: 'Microcopy and tone: review every string (including errors, empty states, tooltips, buttons, emails) for clarity, plain English, consistency of terms, correct disclaimers, and absence of banned words or verdict language defined in BRIEF.md; spelling and grammar via cspell and a manual read-through; fix inconsistencies (for example two names for the same concept).'
+    phase: A5
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-UIX-7
+    text: 'State design: loading, empty, error, offline, and suppressed states exist for every data-driven component and are visually consistent, actionable, and accessible; no spinners without text; no layout jumps when states change (CLS under 0.05).'
+    phase: A5
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-UIX-8
+    text: 'Responsive behavior: layouts reflow correctly at every breakpoint and at intermediate widths (sweep 320 to 1920 in 40px steps and assert no overflow); touch targets at least 44x44 CSS px (buttons and inputs at least 48px tall where the brief says so); forms usable with mobile keyboards (inputmode, autocomplete, autocapitalize attributes correct).'
+    phase: A5
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-UIX-9
+    text: 'Typography rendering: fonts load with swap and size-adjusted fallbacks without layout shift; line lengths and line heights follow the design spec; tabular figures where specified; no text below minimum sizes.'
+    phase: A5
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-UIX-10
+    text: 'Motion: every animation respects prefers-reduced-motion, runs under the specified durations, never blocks interaction, and has no flashing content; verify with motion enabled and reduced.'
+    phase: A5
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-UIX-11
+    text: 'Media queries and user settings: test prefers-reduced-motion, prefers-color-scheme (if supported by the design), prefers-contrast, forced-colors, text-spacing overrides (WCAG 1.4.12), browser zoom 200 and 400 percent, and minimum font-size settings; nothing breaks.'
+    phase: A5
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-UIX-12
+    text: 'Charts and graphics: every chart and signature graphic renders correctly for extreme values (0, 100, tiny, huge, missing), has an accessible table or text alternative, correct units and labels, and does not rely on color alone.'
+    phase: A5
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-UIX-13
+    text: 'Emails and share images: render emails at 600px width in Playwright, check HTML validity, plain-text alternative, link correctness, alt text, and dark-mode safety; share images checked at pixel level for legibility, safe margins, and correct branding.'
+    phase: A5
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-UIX-14
+    text: 'Brand and attribution: every page shows the required brand footer and attribution; naming, logo or wordmark usage, and parent-site link correct everywhere.'
+    phase: A5
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-UIX-15
+    text: 'Consistency audit: spacing, button styles, form controls, link styles, table styles, and iconography are identical across pages; produce a component usage report and fix outliers.'
+    phase: A5
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-A11-1
+    text: 'Automated: axe-core on every page type, every tool state, and every modal or banner with zero serious or critical violations and zero moderate violations unless justified; also run Lighthouse accessibility (at least 95) and a second engine (pa11y or equivalent) and reconcile differences.'
+    phase: A6
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-A11-2
+    text: 'WCAG 2.2 AA manual checklist, each criterion recorded pass or fail with evidence in docs/audit/a11y-conformance.md, explicitly including: 1.3.5 input purpose, 1.4.3 and 1.4.11 contrast (computed for every token pair in use and for states: hover, focus, disabled, error), 1.4.10 reflow at 320px, 1.4.12 text spacing, 1.4.13 content on hover or focus, 2.1.1 keyboard, 2.1.2 no trap, 2.4.1 bypass blocks, 2.4.3 focus order, 2.4.7 focus visible, 2.4.11 focus not obscured, 2.5.7 dragging alternatives, 2.5.8 target size, 3.2.6 consistent help, 3.3.1 to 3.3.4 errors and labels, 3.3.7 redundant entry, 3.3.8 accessible authentication (admin), 4.1.2 name role value, 4.1.3 status messages.'
+    phase: A6
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-A11-3
+    text: 'Keyboard-only: complete every user journey and every tool using only the keyboard; focus always visible and never lost; logical order; skip link works; modal and banner focus management; no keyboard traps; Escape and Enter behave predictably.'
+    phase: A6
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-A11-4
+    text: 'Accessibility tree review: dump the accessibility tree for each page type and tool state; verify roles, names, states, landmarks, heading hierarchy, table headers and captions, list semantics, and live regions announce results and errors once, politely, and with the right content.'
+    phase: A6
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-A11-5
+    text: 'Screen-reader plausibility: since a screen reader may not be available, verify announcements via accessibility-tree snapshots and aria-live observation scripts; document the limitation and any items requiring owner testing in OWNER_TODO.md.'
+    phase: A6
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-A11-6
+    text: 'Forms: visible labels, programmatic associations, descriptive error messages tied by aria-describedby, error summaries, input purpose attributes, no placeholder-only labels, required fields marked accessibly.'
+    phase: A6
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-A11-7
+    text: 'SVG and charts: titles and descriptions or adjacent tables; no information by color alone; patterns or icons and text labels for categories; sufficient contrast for graphical objects.'
+    phase: A6
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-A11-8
+    text: 'Content: language attributes, descriptive link text, no click here, consistent navigation, readable reading level (Flesch reading ease at least 55 for guides and key copy).'
+    phase: A6
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-A11-9
+    text: 'Accessibility statement is accurate versus the audit results and states known limitations honestly.'
+    phase: A6
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-PRF-1
+    text: 'Lighthouse mobile (simulated 4G, 4x CPU slowdown) on every page type (three runs, median) and Lighthouse desktop on the home page and one page of each type; thresholds from BRIEF.md (default: performance at least 90, accessibility at least 95, best practices at least 95, SEO at least 95); LCP under 2.0s, CLS under 0.05, INP under 200ms, TTFB per brief.'
+    phase: A7
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-PRF-2
+    text: 'Bundle audit: JavaScript, CSS, fonts, and image budgets from BRIEF.md met on every page type; analyze bundles for duplicated or unused code; code-split heavy components; verify caching headers (immutable for hashed assets, correct revalidation for HTML and data).'
+    phase: A7
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-PRF-3
+    text: 'Data delivery: shard and artifact sizes within budget; verify gzip or brotli; verify the tool fetches only the shards it needs; verify no waterfalls longer than two requests for core tools.'
+    phase: A7
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-PRF-4
+    text: 'Load tests: API at 50 requests per second for 60 seconds (p95 under the briefs limit, zero errors), a spike of 200 requests per second for 20 seconds (graceful degradation with 429 rather than errors), server-rendered pages at 25 requests per second for 60 seconds, results saved to evidence/audit/perf/.'
+    phase: A7
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-PRF-5
+    text: 'Soak and leak tests: repeat the main tool interaction 500 times in a single browser session and run a 5-minute low-rate soak on the local server; heap growth, DOM node growth, and listener counts stay flat within 10 percent.'
+    phase: A7
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-PRF-6
+    text: 'Stress inputs: very large inputs, maximum lengths, many rapid submissions, and slow network (3G) and offline conditions behave gracefully with clear messages.'
+    phase: A7
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-PRF-7
+    text: 'Cache behavior: verify cold versus warm cache timings, cache-control and ETag correctness, no caching of private or admin responses, no cache poisoning through host or query variations, and correct vary headers.'
+    phase: A7
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-PRF-8
+    text: 'Third-party impact: with ads and analytics test doubles enabled, verify CLS, main-thread blocking, and that consent gating prevents loading before consent.'
+    phase: A7
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-PRF-9
+    text: 'Cost review: estimate request, storage, and email volumes versus the briefs budget and report headroom in docs/audit/perf-report.md.'
+    phase: A7
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-SEC-1
+    text: 'Threat model: write docs/audit/threat-model.md (assets, actors, entry points, trust boundaries, STRIDE per component, mitigations, residual risks) and map controls to OWASP ASVS Level 2 requirements relevant to this product; every unmitigated threat is a finding.'
+    phase: A8
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-SEC-2
+    text: 'Headers and transport: verify HSTS, CSP (strict, nonce-based, no unsafe-inline or unsafe-eval unless documented), X-Content-Type-Options, Referrer-Policy, Permissions-Policy, frame protections, COOP and CORP, cache-control on sensitive routes; CSP must not break any page (check violation reports across the crawl); TLS and redirects HTTP to HTTPS verified in staging or production if available.'
+    phase: A8
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-SEC-3
+    text: 'Injection and XSS: run the hostile corpus (Appendix B) through every input, URL segment, query parameter, header, and form; check stored, reflected, and DOM XSS, HTML and attribute injection, JSON and JSON-LD injection, template and markdown injection, CSV and formula injection in downloads, email header injection, log injection, and unsafe innerHTML usage (static scan).'
+    phase: A8
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-SEC-4
+    text: 'Server-side risks: SSRF (the Worker never fetches user-supplied URLs), open redirects (redirect endpoints validate targets), path traversal, prototype pollution (keys like __proto__ and constructor), ReDoS (static scan of regexes plus tests with pathological strings), request smuggling-style inputs, oversized bodies, unexpected methods, HTTP parameter pollution, host header and forwarded-header abuse, range requests.'
+    phase: A8
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-SEC-5
+    text: 'Authentication and sessions (admin): token verification (signature, issuer, audience, expiry, not-before, algorithm confusion), JWKS handling and caching, missing or malformed tokens, replay, role checks on every admin route, CSRF protection on state-changing admin requests, audit logging, rate limiting on admin routes, dev-only token mode disabled in production builds (prove by building production and probing).'
+    phase: A8
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-SEC-6
+    text: 'Abuse and rate limiting: verify limits per route group, bot protection on forms, email enumeration resistance on newsletter or account endpoints, signup flooding, API scraping behavior, and that limit responses leak nothing.'
+    phase: A8
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-SEC-7
+    text: 'Secrets and configuration: secret scan across the full git history and build artifacts; confirm no secrets in client bundles or error pages; least-privilege scopes for tokens; environment bindings only; .env ignored; CI secrets not echoed.'
+    phase: A8
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-SEC-8
+    text: 'Supply chain: dependency vulnerability scans (pnpm audit, pip-audit, osv-scanner) with zero high or critical; lockfile integrity; pinned GitHub Actions by commit SHA; minimal workflow permissions; no postinstall scripts from untrusted packages without review; licence audit; SBOM stored.'
+    phase: A8
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-SEC-9
+    text: 'Cloud configuration review: Worker and storage bindings follow least privilege; public buckets expose only public artifacts; private prefixes are not publicly readable (probe); KV keys use validated prefixes and hashed identifiers; no wildcard CORS on state-changing routes; scheduled triggers authenticated.'
+    phase: A8
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-SEC-10
+    text: 'Data protection and privacy: build a data-flow inventory (what is collected, where stored, retention, deletion path, processors); compare to the privacy policy; test consent gating (no non-essential cookies, scripts, or network calls before consent; Global Privacy Control honored); verify that user inputs never leave the browser except as the brief allows (network capture assertions on every tool); verify deletion and unsubscribe flows actually delete or suppress data.'
+    phase: A8
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-SEC-11
+    text: 'Information leakage: error pages, 404 and 500 bodies, headers (server and version banners), robots.txt, sitemaps, source maps, API error details, admin discoverability, debug endpoints, and directory listings reveal nothing sensitive.'
+    phase: A8
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-SEC-12
+    text: 'Email and domain security: SPF, DKIM, and DMARC guidance documented and testable with the provider; unsubscribe and header correctness; no user-controlled content in headers; links use HTTPS and tracking is minimal.'
+    phase: A8
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-SEC-13
+    text: 'Dynamic scan: run OWASP ZAP baseline (or an equivalent custom probe suite) against the staging or local deployment; triage every alert; fix or document false positives.'
+    phase: A8
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-SEC-14
+    text: 'Clickjacking, CSRF, and cache attacks: verify framing policy, SameSite cookie behavior if any cookies exist, cache deception and cache poisoning probes on dynamic routes.'
+    phase: A8
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-SEC-15
+    text: 'Write docs/audit/security-assessment.md summarizing methods, findings, fixes, residual risks, and owner actions.'
+    phase: A8
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-SEO-1
+    text: 'Full crawl metrics: titles and descriptions present, unique, within length limits; one H1; heading hierarchy; canonical self-reference; no redirect chains over one hop; no soft 404s; no orphan pages; click depth of 4 or less for all indexable pages; internal link graph report in docs/audit/seo-report.md.'
+    phase: A9
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-SEO-2
+    text: 'Sitemaps: every sitemap URL returns 200 and is indexable; every indexable page is in a sitemap (when eligible); segment size limits; lastmod correct; wave-release schedule (if specified) enforced; robots.txt consistent with sitemaps and noindex rules.'
+    phase: A9
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-SEO-3
+    text: 'Structured data: validate every JSON-LD block (syntax, required properties, URL correctness, no unrelated claims, FAQ content visible on page); no markup for hidden or absent content.'
+    phase: A9
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-SEO-4
+    text: 'Duplicate and thin content: recompute the similarity matrix per page type; confirm thresholds from BRIEF.md; scan for boilerplate-heavy pages; confirm each indexable page has the required minimum number of distinct data facts.'
+    phase: A9
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-SEO-5
+    text: 'Content accuracy: for every guide and static claim, trace each factual statement and number to a citation or data reference; verify each cited URL returns success and the cited page still supports the claim (record as-checked date); no copied text beyond the briefs quote limit (similarity check against the fetched sources).'
+    phase: A9
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-SEO-6
+    text: 'Language quality: spelling and grammar pass (cspell plus read-through); consistent terminology; reading ease thresholds met; no banned phrases or verdict language; consistent number formatting and capitalization.'
+    phase: A9
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-SEO-7
+    text: 'Social metadata: Open Graph and Twitter tags present and correct; share images load, have correct dimensions and alt text.'
+    phase: A9
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-SEO-8
+    text: 'Indexation hygiene: noindex applied to private, result, parameterized, admin, and suppressed pages; no indexable duplicates through parameters or case or slash variants; hreflang absent unless needed.'
+    phase: A9
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-SEO-9
+    text: 'Technical SEO: HTTP status behavior for removed pages, correct 301s, correct caching of sitemaps, valid robots.txt syntax, mobile-friendly viewport, and Core Web Vitals within targets.'
+    phase: A9
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-SEO-10
+    text: 'Content completeness: all required policy and methodology pages exist, are accurate relative to the products real behavior, and are linked in the footer.'
+    phase: A9
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-CMP-1
+    text: 'DO NOT conformance: for every item in the briefs DO NOT section, produce proof (test, scan, or inspection) that the product does not violate it; record in docs/audit/compliance-matrix.md with evidence paths.'
+    phase: A10
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-CMP-2
+    text: 'Disclaimer matrix: for every page type and tool, verify the required disclaimers appear, are visible without interaction, and are accurate; verify wording matches the briefs required text where specified.'
+    phase: A10
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-CMP-3
+    text: 'Disclosure and labeling: every monetized element carries the correct label and adjacent disclosure; sponsored and affiliate relationships are disclosed on the disclosures page; no deceptive patterns (fake urgency, hidden costs, disguised ads); official consumer-protection links appear where required.'
+    phase: A10
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-CMP-4
+    text: 'Consent and tracking: compare actual network and storage behavior (cookies, local storage, third-party calls) before consent, after consent, and after withdrawal with the cookie policy; verify Global Privacy Control; verify consent banner accessibility and persistence.'
+    phase: A10
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-CMP-5
+    text: 'Email compliance: unsubscribe, sender identification placeholders, double opt-in, suppression after unsubscribe, bounce and complaint handling, and retention behavior.'
+    phase: A10
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-CMP-6
+    text: 'Licence and attribution: verify every dataset, font, library, and image licence and required attribution text appears where required (footers, data pages, downloads); THIRD_PARTY.md complete and accurate; no restricted-licence components bundled.'
+    phase: A10
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-CMP-7
+    text: 'Safety-sensitive content: verify tone and safety rules from the brief (for example emergency banners, no fear marketing, no unsafe instructions) with a content scan and manual review.'
+    phase: A10
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-CMP-8
+    text: 'Legal-gating: every flag that requires a legal review file cannot be enabled without it (prove by attempting to enable); the legal-review template and OWNER_TODO items are complete and unambiguous.'
+    phase: A10
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-CMP-9
+    text: 'Accuracy of claims: every product claim on the site (for example real prices, counts of records, update cadence, coverage) is verified against the data and the pipeline.'
+    phase: A10
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-CMP-10
+    text: 'Brand and ownership: publisher name, parent site references, copyright lines, and contact placeholders are consistent and ready for the owner to fill.'
+    phase: A10
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-OPS-1
+    text: 'Chaos scenarios (Appendix D) executed in test or staging: each triggers the specified alerting, leaves production serving the last good state, and recovers cleanly.'
+    phase: A11
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-OPS-2
+    text: 'Backup and restore: perform a full restore drill into a clean environment from the latest backup; verify data integrity (hashes), site behavior, and time to restore; document in the runbook.'
+    phase: A11
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-OPS-3
+    text: 'Rollback: rehearse rollback of a bad data release and of a bad code deploy; verify state consistency across site, API, sitemap, downloads, and dashboard.'
+    phase: A11
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-OPS-4
+    text: 'Schedules: validate every cron expression and next-run times; simulate missed runs and delayed upstream data; heartbeat and alert thresholds fire correctly.'
+    phase: A11
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-OPS-5
+    text: 'Alerting: every alert path sends an email (test double) with actionable content, rate limits, and no sensitive data; test alert storms are throttled.'
+    phase: A11
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-OPS-6
+    text: 'Runbook walkthrough: follow RUNBOOK.md literally on a clean environment for every documented procedure (trigger a refresh, approve a held release, rollback, restore, rotate a secret, change a threshold, enable a flag); fix any step that does not work as written.'
+    phase: A11
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-OPS-7
+    text: 'Deployment pipeline: staging to production promotion, environment parity, configuration validation at deploy time, post-deploy smoke tests with automatic rollback on failure, and zero-downtime behavior.'
+    phase: A11
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-OPS-8
+    text: 'Observability: logs and counters allow diagnosing each failure scenario without personal data; dashboards show accurate heartbeat and job status; error-rate alert tested.'
+    phase: A11
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-OPS-9
+    text: 'Capacity and cost: verify cost estimates and guards; simulate quota exhaustion of storage, KV, or email and confirm graceful behavior.'
+    phase: A11
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-OPS-10
+    text: 'Owner readiness: OWNER_TODO.md is complete, ordered, unambiguous, and tested by performing each step in a dry run where possible; first-production-run procedure verified.'
+    phase: A11
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-LIV-1
+    text: 'If Cloudflare and other credentials exist: deploy to staging, then production; run the complete smoke suite plus the privacy and security probes against the deployed URLs; verify DNS, TLS, headers, caching, Access protection, email delivery, newsletter flow with a real inbox, redirects, sitemaps, robots, analytics counters, and ad or consent behavior if enabled.'
+    phase: A12
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-LIV-2
+    text: 'Live data: run the real data pipeline end to end (download, validate, publish) and re-verify a stratified sample of published cells against the raw data.'
+    phase: A12
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-LIV-3
+    text: 'Third-party integrations: verify each integration with a real or sandbox account where available (email provider webhooks, bot protection, ad network scripts, affiliate redirects).'
+    phase: A12
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-LIV-4
+    text: 'If credentials do not exist: mark each live item BLOCKED_OWNER, prove the code path with test doubles, ensure pnpm verify:live is ready and documented, and list exact owner steps.'
+    phase: A12
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-LIV-5
+    text: 'Search-readiness: verify that Search Console and Bing verification files or tags are ready, sitemaps are submitted per instructions, and no staging URL is indexable.'
+    phase: A12
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-REG-1
+    text: 'From a fresh clean checkout of the final commit, run the complete pnpm verify:full and every audit script (coverage, mutation on core logic, crawl, accessibility, performance, load, security, links, SEO, secrets, SBOM, flaky, chaos). All must pass.'
+    phase: A13
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-REG-2
+    text: 'Repeat the entire suite three consecutive times; results must be identical and green; any difference is a defect.'
+    phase: A13
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-REG-3
+    text: 'Compare final metrics against the A0 baseline (coverage, bundle sizes, Lighthouse scores, finding counts) and explain regressions.'
+    phase: A13
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-REG-4
+    text: 'Verify zero open findings of severity S0 to S3, and S4 findings are either fixed or documented in AUDIT_REPORT.md.'
+    phase: A13
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-REG-5
+    text: 'Re-verify the cross-surface consistency matrix and the independent re-derivation on a new random sample of at least 100 cells (different seed).'
+    phase: A13
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-REG-6
+    text: 'Re-run the DONE_CODE conditions from BRIEF.md and confirm each still holds.'
+    phase: A13
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-REG-7
+    text: 'Generate final artifacts: AUDIT_REPORT.md, docs/audit/* reports, SBOM, licence report, release notes (docs/release-notes.md), build hash manifest, and a git tag release-candidate at the audited commit.'
+    phase: A13
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-REG-8
+    text: 'Write the owner-facing summary (plain English): what was tested and how, counts of checks, defects found and fixed by severity, residual risks, BLOCKED_OWNER items with exact next steps, and instructions to run pnpm verify:live and the first production release.'
+    phase: A13
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-REG-9
+    text: 'Only then create AUDIT_PASSED.flag.'
+    phase: A13
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-EXT-1
+    text: 'audit-requirements.yml: every AUD ID is PASS, or BLOCKED_OWNER with its code path proven by tests.'
+    phase: A13
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-EXT-2
+    text: 'AUDIT_FINDINGS.yml: zero OPEN or FIXED (unverified) findings of severity S0 to S3; every finding has a regression test and a verified fix.'
+    phase: A13
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-EXT-3
+    text: 'Three consecutive clean-checkout full runs are green and identical; no flaky tests.'
+    phase: A13
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-EXT-4
+    text: 'Coverage, mutation, accessibility, performance, security, SEO, and compliance thresholds in this file and BRIEF.md are met on the final commit.'
+    phase: A13
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-EXT-5
+    text: 'No secrets in the repository, history, or build output; dependency scans clean of high and critical issues; licence audit clean.'
+    phase: A13
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-EXT-6
+    text: 'All BRIEF IDs remain PASS or BLOCKED_OWNER after the audit; no BRIEF requirement was weakened.'
+    phase: A13
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-EXT-7
+    text: 'AUDIT_REPORT.md and all docs/audit reports exist, are current, and match the final commit hash.'
+    phase: A13
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-DLV-1
+    text: 'Root: AUDIT_STATE.json, audit-requirements.yml, AUDIT_FINDINGS.yml, AUDIT_REPORT.md (generated), AUDIT_PASSED.flag (only at the end).'
+    phase: A13
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-DLV-2
+    text: 'docs/audit/: feature-inventory.md, traceability.csv, route-inventory.json, input-inventory.md, calculation-examples.md, visual-qa-log.md, heuristics.md, a11y-conformance.md, perf-report.md, threat-model.md, security-assessment.md, seo-report.md, compliance-matrix.md, ops-resilience-report.md, release-notes.md.'
+    phase: A13
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-DLV-3
+    text: 'evidence/audit/: logs, screenshots, crawl results, Lighthouse reports, load-test results, SBOM, scan outputs, chaos-run logs, restore-drill logs, each timestamped with the commit hash.'
+    phase: A13
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-DLV-4
+    text: 'package.json scripts for every audit tool (TLS-2) and CI workflow audit-full.yml (manual trigger) that runs the clean-checkout audit.'
+    phase: A13
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-DNA-1
+    text: 'Do not create AUDIT_PASSED.flag until every exit criterion is met and verified in this session.'
+    phase: A13
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-DNA-2
+    text: 'Do not edit BRIEF.md, weaken or delete tests, lower thresholds, or special-case code to satisfy a test.'
+    phase: A13
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-DNA-3
+    text: 'Do not mark a requirement PASS from memory or from earlier sessions; re-run the verifier.'
+    phase: A13
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-DNA-4
+    text: 'Do not fix symptoms without root cause and a regression test.'
+    phase: A13
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-DNA-5
+    text: 'Do not copy results between runs; every number in reports comes from the final commits evidence.'
+    phase: A13
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-DNA-6
+    text: 'Do not paste large logs into the chat; summarize and point to evidence files.'
+    phase: A13
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-DNA-7
+    text: 'Do not hide failures by retrying; retries are allowed only for documented network-dependent live tests and must be logged.'
+    phase: A13
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-DNA-8
+    text: 'Do not introduce new features during the audit; only fix, test, document, and harden.'
+    phase: A13
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-DNA-9
+    text: 'Do not commit secrets, large binary evidence, or personal data; keep heavy artifacts out of git (store hashes and summaries).'
+    phase: A13
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''
+  - id: AUD-DNA-10
+    text: 'Do not claim accessibility, security, or performance results that the tools did not produce.'
+    phase: A13
+    verifier: 'tools/audit-check.ts'
+    status: TODO
+    evidence: ''
+    last_run: ''

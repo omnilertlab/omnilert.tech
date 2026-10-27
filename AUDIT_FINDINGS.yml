@@ -1,0 +1,5 @@
+# Audit findings register - managed per AUD-STT-3 and validated by tools/audit-check.ts.
+# severity: S0 (critical/blocking) | S1 (high) | S2 (medium) | S3 (low) | S4 (informational)
+# status: OPEN | FIXED | VERIFIED | WONTFIX-WITH-JUSTIFICATION
+version: 1
+findings: []
