@@ -272,73 +272,73 @@ requirements:
   - id: AUD-TQ-1
     text: 'Coverage: measure line and branch coverage for TypeScript and Python; thresholds: branch coverage at least 90 percent for core pure logic modules (statistics, percentile, banding, geometry or formatting helpers, thresholds, cohort filters, derivations, geography fallback, validators) and line coverage at least 80 percent overall excluding generated code. Uncovered branches in core logic each get a test or a justification.'
     phase: A1
-    verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tools/audit-a1-test-quality.ts'
+    status: PASS
+    evidence: 'evidence/audit/a1-test-quality.log'
+    last_run: '2026-10-27T10:53:00.617Z'
   - id: AUD-TQ-2
     text: 'Mutation testing on core logic modules: mutation score at least 70 percent; every surviving mutant is either killed by a new test or documented as equivalent. Boundary-condition mutants (off-by-one, less-than versus less-than-or-equal, threshold constants) must all be killed.'
     phase: A1
-    verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tools/audit-a1-test-quality.ts'
+    status: PASS
+    evidence: 'evidence/audit/a1-test-quality.log'
+    last_run: '2026-10-27T10:53:00.617Z'
   - id: AUD-TQ-3
     text: 'Assertion density: static scan flags tests with no assertions, tests that only check does not throw, snapshot tests without review, and tests that mock the unit under test; fix or replace each.'
     phase: A1
-    verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tools/audit-a1-test-quality.ts'
+    status: PASS
+    evidence: 'evidence/audit/a1-test-quality.log'
+    last_run: '2026-10-27T10:53:00.617Z'
   - id: AUD-TQ-4
     text: 'Positive and negative coverage: for every BRIEF ID with behavior, at least one positive test and one negative or edge test exist (traceability shows both).'
     phase: A1
-    verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tools/audit-a1-test-quality.ts'
+    status: PASS
+    evidence: 'evidence/audit/a1-test-quality.log'
+    last_run: '2026-10-27T10:53:00.617Z'
   - id: AUD-TQ-5
     text: 'Negative controls: re-run every negative-control fixture the build created (design-lint, privacy scan, content scan, SEO gates, threshold and suppression rules, admin token rejection); each must fail when the violation is present. Add missing negative controls for any verifier that has none.'
     phase: A1
-    verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tools/audit-a1-test-quality.ts'
+    status: PASS
+    evidence: 'evidence/audit/a1-test-quality.log'
+    last_run: '2026-10-27T10:53:00.617Z'
   - id: AUD-TQ-6
     text: 'Flakiness: run each automated suite (unit, integration, browser, accessibility, API, operations simulations) three times consecutively on the clean checkout; any inconsistent result is a defect to fix (never to retry away).'
     phase: A1
-    verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tools/audit-a1-test-quality.ts'
+    status: PASS
+    evidence: 'evidence/audit/a1-test-quality.log'
+    last_run: '2026-10-27T10:53:00.617Z'
   - id: AUD-TQ-7
     text: 'Test independence: tests pass in random order and in isolation; no shared mutable state; injected clocks; no reliance on network except marked live tests.'
     phase: A1
-    verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tools/audit-a1-test-quality.ts'
+    status: PASS
+    evidence: 'evidence/audit/a1-test-quality.log'
+    last_run: '2026-10-27T10:53:00.617Z'
   - id: AUD-TQ-8
     text: 'Cross-language parity: any logic implemented in both Python and TypeScript (for example quantiles, percentile, banding) passes a shared test-vector file with at least 500 vectors including edge cases; outputs identical.'
     phase: A1
-    verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tools/audit-a1-test-quality.ts'
+    status: PASS
+    evidence: 'evidence/audit/a1-test-quality.log'
+    last_run: '2026-10-27T10:53:00.617Z'
   - id: AUD-TQ-9
     text: 'Property-based tests for core math (random arrays, monotonicity, idempotence, symmetry, bounds) with at least 1,000 generated cases per property and recorded seeds.'
     phase: A1
-    verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tools/audit-a1-test-quality.ts'
+    status: PASS
+    evidence: 'evidence/audit/a1-test-quality.log'
+    last_run: '2026-10-27T10:53:00.617Z'
   - id: AUD-TQ-10
     text: 'Test data realism: golden fixtures are real or schema-correct samples, documented; no fixture is used in a production path (static scan).'
     phase: A1
-    verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tools/audit-a1-test-quality.ts'
+    status: PASS
+    evidence: 'evidence/audit/a1-test-quality.log'
+    last_run: '2026-10-27T10:53:00.617Z'
   - id: AUD-COD-1
     text: 'Static analysis: TypeScript strict with zero errors and zero any in core modules; ESLint with security rules; Python ruff and mypy clean; no ignored errors without a justified comment referencing a finding or decision.'
     phase: A2

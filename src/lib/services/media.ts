@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { and, eq } from 'drizzle-orm';
+import { eq } from 'drizzle-orm';
 import { mediaAssets, projects } from '@/lib/db/schema';
 import { createId } from '@/lib/ids';
 import { withTransaction, type DbExecutor } from '@/lib/db';

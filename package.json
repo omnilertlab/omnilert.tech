@@ -62,7 +62,8 @@
     "audit:consistency": "tsx --conditions=react-server tools/audit-consistency.ts",
     "audit:chaos": "tsx tools/audit-chaos.ts",
     "audit:flaky": "tsx tools/audit-flaky.ts",
-    "audit:a0-preflight": "tsx tools/audit-a0-preflight.ts"
+    "audit:a0-preflight": "tsx tools/audit-a0-preflight.ts",
+    "audit:a1-test-quality": "tsx tools/audit-a1-test-quality.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.39.0",

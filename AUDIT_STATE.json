@@ -1,10 +1,10 @@
 {
-  "phase": "A1",
-  "currentTask": "Phase A0 Complete; transitioning to Phase A1 (Test Quality & Fuzzing)",
+  "phase": "A2",
+  "currentTask": "Phase A1 Complete; transitioning to Phase A2 (Code & Architecture)",
   "nextActions": [
-    "Execute A1 test quality verification (pnpm audit:mutation, pnpm audit:flaky)",
-    "Run audit:check and verify AUD-TQ-* requirements",
-    "Advance to Phase A2"
+    "Execute A2 code and architecture verification (audit:security, knip, madge, strict TS)",
+    "Run audit:check and verify AUD-COD-* requirements",
+    "Advance to Phase A3"
   ],
   "openFindingsBySeverity": {
     "S0": 0,
