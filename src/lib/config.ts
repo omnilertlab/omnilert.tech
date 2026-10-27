@@ -1,3 +1,4 @@
+/** [ARC-1] [ARC-6] Central configuration & repository invariants */
 /**
  * The single `process.env` reader in `src/` ([CFG-1]).
  *

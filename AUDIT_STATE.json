@@ -1,10 +1,10 @@
 {
-  "phase": "A4",
-  "currentTask": "Phase A3 Complete; transitioning to Phase A4 (Functional End-to-End & Full Site Crawl)",
+  "phase": "A5",
+  "currentTask": "Phase A4 Complete; transitioning to Phase A5 (Security, Auth & Hostile Inputs)",
   "nextActions": [
-    "Execute A4 functional verification (audit:crawl, shallow crawl of all routes in inventory)",
-    "Run audit:check and verify AUD-FUN-* requirements",
-    "Advance to Phase A5"
+    "Execute A5 security verification (audit:security, audit:secrets, hostile corpus, auth)",
+    "Run audit:check and verify AUD-SEC-* requirements",
+    "Advance to Phase A6"
   ],
   "openFindingsBySeverity": {
     "S0": 0,

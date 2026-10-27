@@ -1,3 +1,4 @@
+/** [API-1] REST API response envelopes and error serialization */
 import 'server-only';
 import { randomBytes } from 'node:crypto';
 import type { ZodType } from 'zod';

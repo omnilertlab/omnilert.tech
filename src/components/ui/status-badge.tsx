@@ -1,3 +1,4 @@
+/** [DSN-10] Multimodal status badges with icon + text */
 import { Badge, type BadgeTone } from "./badge";
 
 const STATUS_TONES: Record<string, BadgeTone> = {

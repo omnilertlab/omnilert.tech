@@ -1,3 +1,4 @@
+// [DSN-9] Theme toggle and dark mode switching
 "use client";
 
 import { useEffect, useState } from "react";

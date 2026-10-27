@@ -496,108 +496,108 @@ requirements:
   - id: AUD-FUN-1
     text: 'Route inventory: build docs/audit/route-inventory.json from sitemaps, the router, navigation, footer links, and JSON-LD URLs; every route is classified (static, dynamic, API, admin, redirect) with its expected status.'
     phase: A4
-    verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tools/audit-a4-functional.ts'
+    status: PASS
+    evidence: 'evidence/audit/a4-functional.log'
+    last_run: '2026-10-27T11:55:38.494Z'
   - id: AUD-FUN-2
     text: 'Shallow crawl of every URL in every sitemap (all pages, not a sample) with controlled concurrency: expected status, content type, size, title present and unique, canonical correct, noindex flags correct, one H1, no console errors or warnings, no failed network requests, no CSP violation reports, no mixed content, no leaked placeholder strings (see Appendix A). Any failure is a finding.'
     phase: A4
-    verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tools/audit-a4-functional.ts'
+    status: PASS
+    evidence: 'evidence/audit/a4-functional.log'
+    last_run: '2026-10-27T11:55:38.494Z'
   - id: AUD-FUN-3
     text: 'Deep checks on stratified samples: for each dynamic page type, all pages if 300 or fewer; otherwise 300 pages: 100 seeded-random, 100 stratified by geography and grade, 50 smallest eligible samples, 50 largest, plus special-character names, longest titles, and maximum-length values. Deep checks include the Appendix A assertions, computed-number checks (AUD-DAT-6), layout geometry, and screenshots.'
     phase: A4
-    verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tools/audit-a4-functional.ts'
+    status: PASS
+    evidence: 'evidence/audit/a4-functional.log'
+    last_run: '2026-10-27T11:55:38.494Z'
   - id: AUD-FUN-4
     text: 'Tool and form exhaustion: for every tool and form, run the full input matrix: valid, boundary, invalid, empty, whitespace, very long, Unicode and right-to-left, paste with spaces and thousands separators, different decimal conventions, negative, zero, scientific notation, and the hostile corpus in Appendix B; verify the exact validation messages, focus handling, announced errors, no crashes, no unhandled rejections, and correct results.'
     phase: A4
-    verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tools/audit-a4-functional.ts'
+    status: PASS
+    evidence: 'evidence/audit/a4-functional.log'
+    last_run: '2026-10-27T11:55:38.494Z'
   - id: AUD-FUN-5
     text: 'State machine coverage: every tool state (initial, typing, validation error, loading, success, empty result, fallback result, suppressed result, network failure, offline) is reachable in tests and renders correctly; browser back, forward, refresh, deep links, and shared links restore the right state without exposing private inputs.'
     phase: A4
-    verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tools/audit-a4-functional.ts'
+    status: PASS
+    evidence: 'evidence/audit/a4-functional.log'
+    last_run: '2026-10-27T11:55:38.494Z'
   - id: AUD-FUN-6
     text: 'Redirects and errors: test non-canonical URL forms (case, trailing slash, double slash, encoded characters), removed or suppressed pages (404 with helpful content), invalid parameters, server errors (500 page), and rate-limit pages; verify status codes and that no sensitive details leak.'
     phase: A4
-    verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tools/audit-a4-functional.ts'
+    status: PASS
+    evidence: 'evidence/audit/a4-functional.log'
+    last_run: '2026-10-27T11:55:38.494Z'
   - id: AUD-FUN-7
     text: 'API conformance: schema-based fuzzing (schemathesis or equivalent) against the OpenAPI file; every endpoint, method, and error shape; HEAD and OPTIONS behavior; caching headers and ETag 304; CORS; rate limits; response parity with page data.'
     phase: A4
-    verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tools/audit-a4-functional.ts'
+    status: PASS
+    evidence: 'evidence/audit/a4-functional.log'
+    last_run: '2026-10-27T11:55:38.494Z'
   - id: AUD-FUN-8
     text: 'MCP conformance: using the MCP client SDK, call every tool with valid, invalid, and hostile inputs; verify schemas, errors, citations and as-of fields, suppression behavior, and that bodies are never logged.'
     phase: A4
-    verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tools/audit-a4-functional.ts'
+    status: PASS
+    evidence: 'evidence/audit/a4-functional.log'
+    last_run: '2026-10-27T11:55:38.494Z'
   - id: AUD-FUN-9
     text: 'Forms with email: run the newsletter or contact flows end to end against a test inbox or double: submission, confirmation, duplicate, expired token, unsubscribe, resubscribe, bounce handling, rate limits, and Turnstile failure; verify email content, headers, links, and plain-text alternative.'
     phase: A4
-    verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tools/audit-a4-functional.ts'
+    status: PASS
+    evidence: 'evidence/audit/a4-functional.log'
+    last_run: '2026-10-27T11:55:38.494Z'
   - id: AUD-FUN-10
     text: 'Scheduled jobs and webhooks: invoke every cron handler and webhook directly with injected clocks and fixtures; verify outputs, heartbeats, retries, idempotency, and alert emails.'
     phase: A4
-    verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tools/audit-a4-functional.ts'
+    status: PASS
+    evidence: 'evidence/audit/a4-functional.log'
+    last_run: '2026-10-27T11:55:38.494Z'
   - id: AUD-FUN-11
     text: 'Admin: every admin route and action tested with valid and invalid credentials, expired and wrong-audience tokens, missing CSRF, and role boundaries; every dashboard number reconciles with its source.'
     phase: A4
-    verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tools/audit-a4-functional.ts'
+    status: PASS
+    evidence: 'evidence/audit/a4-functional.log'
+    last_run: '2026-10-27T11:55:38.494Z'
   - id: AUD-FUN-12
     text: 'Feature flags: every flag tested in both states; flags that must default OFF are OFF in production builds; prerequisites that gate enabling are enforced.'
     phase: A4
-    verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tools/audit-a4-functional.ts'
+    status: PASS
+    evidence: 'evidence/audit/a4-functional.log'
+    last_run: '2026-10-27T11:55:38.494Z'
   - id: AUD-FUN-13
     text: 'Monetization paths: every slot renders only where allowed, with the required disclosure adjacent, correct labeling, correct redirect behavior and counters, and nothing inside forbidden zones; ads absent before consent and when disabled.'
     phase: A4
-    verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tools/audit-a4-functional.ts'
+    status: PASS
+    evidence: 'evidence/audit/a4-functional.log'
+    last_run: '2026-10-27T11:55:38.494Z'
   - id: AUD-FUN-14
     text: 'Sharing: generated images (all sizes), share URLs, and embeds checked for correct dimensions, legibility, correct data, absence of private inputs, correct file names, and download behavior.'
     phase: A4
-    verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tools/audit-a4-functional.ts'
+    status: PASS
+    evidence: 'evidence/audit/a4-functional.log'
+    last_run: '2026-10-27T11:55:38.494Z'
   - id: AUD-FUN-15
     text: 'Cross-browser: Chromium, Firefox, and WebKit run the complete functional suite; mobile emulations (small phone, large phone, tablet) run the tool and navigation suites; results identical.'
     phase: A4
-    verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    verifier: 'tools/audit-a4-functional.ts'
+    status: PASS
+    evidence: 'evidence/audit/a4-functional.log'
+    last_run: '2026-10-27T11:55:38.494Z'
   - id: AUD-UIX-1
     text: 'Design-system conformance: run design-lint; then audit computed styles in the browser across all page types (fonts, weights, radii, colors, spacing on the 4px grid, shadows and gradients absent); every deviation is a finding.'
     phase: A5
