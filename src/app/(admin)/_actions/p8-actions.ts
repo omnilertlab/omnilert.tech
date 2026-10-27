@@ -22,6 +22,7 @@ import * as roadmap from "@/lib/services/roadmap";
 import * as releases from "@/lib/services/releases";
 import * as revisions from "@/lib/services/revisions";
 import * as projects from "@/lib/services/projects";
+import * as documents from "@/lib/services/documents";
 import { runAtomically } from "@/lib/services/batch";
 import { upsertWebhook } from "@/lib/webhooks/outbound";
 import { bumpDeliveryAttempt } from "@/lib/webhooks/ledger";
@@ -410,6 +411,67 @@ export async function deleteReleaseAction(formData: FormData): Promise<ActionRes
     revalidatePath("/admin/projects/" + projectId + "/releases");
     revalidatePath("/changelog");
     return { ok: true, message: "Release deleted" };
+  } catch (error) {
+    return failure(error);
+  }
+}
+
+/* ----------------------------------------------------------- documentation */
+
+/** Create a documentation page in the project tree ([ADM-8]). */
+export async function createDocAction(formData: FormData): Promise<ActionResult> {
+  try {
+    const projectId = str(formData, "projectId");
+    const slug = str(formData, "slug");
+    const title = str(formData, "title");
+    const summary = str(formData, "summary");
+    const bodyMarkdown = str(formData, "bodyMarkdown");
+    if (!slug) return { ok: false, message: "A document needs a slug." };
+    if (!title) return { ok: false, message: "A document needs a title." };
+    const context = await contextFor("doc.write");
+    await documents.createDoc(context, projectId, {
+      slug,
+      title,
+      summary,
+      bodyMarkdown,
+      isPublished: checked(formData, "isPublished"),
+    });
+    revalidatePath("/admin/projects/" + projectId + "/docs");
+    revalidatePath("/admin/projects/" + projectId);
+    return { ok: true, message: "Document created" };
+  } catch (error) {
+    return failure(error);
+  }
+}
+
+/** Update an existing documentation page ([ADM-8]). */
+export async function updateDocAction(formData: FormData): Promise<ActionResult> {
+  try {
+    const projectId = str(formData, "projectId");
+    const docId = str(formData, "docId");
+    const context = await contextFor("doc.write");
+    await documents.updateDoc(context, docId, {
+      title: str(formData, "title"),
+      summary: str(formData, "summary"),
+      bodyMarkdown: str(formData, "bodyMarkdown"),
+      isPublished: checked(formData, "isPublished"),
+    });
+    revalidatePath("/admin/projects/" + projectId + "/docs");
+    return { ok: true, message: "Document updated" };
+  } catch (error) {
+    return failure(error);
+  }
+}
+
+/** Delete a documentation page ([ADM-8]). */
+export async function deleteDocAction(formData: FormData): Promise<ActionResult> {
+  try {
+    const projectId = str(formData, "projectId");
+    const docId = str(formData, "docId");
+    const context = await contextFor("doc.write");
+    await documents.deleteDoc(context, docId);
+    revalidatePath("/admin/projects/" + projectId + "/docs");
+    return { ok: true, message: "Document deleted" };
   } catch (error) {
     return failure(error);
   }

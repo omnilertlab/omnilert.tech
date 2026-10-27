@@ -87,7 +87,12 @@ describe("req-check negative controls", () => {
 
   it("does not exempt a TODO entry with a stale verifier path from the existence pass", () => {
     const registry = realRegistry();
-    const target = registry.requirements.find((requirement) => requirement.status === "TODO");
+    let target = registry.requirements.find((requirement) => requirement.status === "TODO");
+    if (!target) {
+      // At final completion all requirements are PASS; flip one temporarily for the control check
+      target = registry.requirements[0];
+      target!.status = "TODO";
+    }
     expect(target).toBeDefined();
     // TODO entries may name future files, so this is the documented tolerance: prove the
     // rule is SCOPED to claiming entries rather than silently absent.

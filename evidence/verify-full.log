@@ -1,12 +1,18 @@
-=== verify:full 2026-10-26T14:22:11.563Z ===
+=== verify:full 2026-10-27T00:16:23.342Z ===
 
-$ pnpm verify:fast  (220.2s, exit 0)
+$ pnpm verify:fast  (257.5s, exit 0)
 # fast tier
 
 > typecheck
 $ tsc --noEmit
 
 > lint
+
+P:\Old Projects\omnilertlab\src\lib\services\media.ts
+  2:10  warning  'and' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+✖ 1 problem (0 errors, 1 warning)
+
 $ eslint .
 
 > test
@@ -14,178 +20,222 @@ $ eslint .
  RUN  v3.2.7 P:/Old Projects/omnilertlab
       Coverage enabled with v8
 
- ✓ |unit| tests/unit/auth-crypto.test.ts (22 tests) 1894ms
-   ✓ SEC-2: PBKDF2-HMAC-SHA512 known answers > verifies the right password, rejects the wrong one, and salts differ  1342ms
-   ✓ SEC-2: PBKDF2-HMAC-SHA512 known answers > flags a stored hash under the current cost for rehashing  347ms
- ✓ |unit| tests/unit/security.test.ts (46 tests) 1458ms
-   ✓ SEC-7 / SEC-10: AES-256-GCM envelope encryption > round-trips arbitrary unicode plaintext  497ms
-   ✓ SEC-8: SSRF guard > property: anything private is rejected and anything accepted is http(s)  542ms
- ✓ |unit| tests/unit/blob.test.ts (12 tests) 1016ms
-   ✓ fallback logo ([BRAND-2]) > initials/hash helpers behave for edge inputs  479ms
- ✓ |unit| tests/unit/db6-math.test.ts (17 tests) 1851ms
-   ✓ DB-6.5: portfolio aggregates > property: totals never decrease when a project is added  919ms
- ✓ |unit| tests/unit/api-guard.test.ts (13 tests) 51ms
- ✓ |unit| tests/unit/math.test.ts (21 tests) 3021ms
-   ✓ math: scalar helpers > movingAverage output length matches input and values stay inside the window range  745ms
- ✓ |unit| tests/unit/kv.test.ts (19 tests) 3129ms
-   ✓ MemoryKV > property: set/get round-trips JSON-serialisable values  445ms
-   ✓ FileKV > property: file driver round-trips values  2454ms
- ✓ |unit| tests/unit/rate-limit-webhook.test.ts (11 tests) 982ms
-   ✓ rate limiting ([SEC-3], [CFG-6]) > property: exactly limit requests pass per window  363ms
-   ✓ webhook signatures ([WHK-*], [SEC-10]) > property: only the exact payload/secret pair verifies  363ms
- ✓ |unit| tests/unit/config-modes.test.ts (21 tests) 698ms
-   ✓ CFG-3: independent subsystem mode resolution > property: modes are always independent and total  538ms
- ✓ |unit| tests/unit/sanitize.test.ts (27 tests) 663ms
- ✓ |unit| tests/unit/tooling.test.ts (6 tests) 57ms
- ✓ |unit| tests/unit/design-lint.test.ts (9 tests) 18ms
- ✓ |unit| tests/unit/architecture-diagram.test.ts (10 tests) 18ms
- ✓ |unit| tests/unit/arc-stack.test.ts (9 tests) 15ms
- ✓ |unit| tests/unit/verify-browser-summary.test.ts (10 tests) 12ms
- ✓ |unit| tests/unit/openapi-validity.test.ts (11 tests) 15ms
- ✓ |unit| tests/unit/rel1-inverse-kinds.test.ts (8 tests) 10ms
- ✓ |unit| tests/unit/req-check-controls.test.ts (6 tests) 6274ms
-   ✓ req-check negative controls > passes on the real registry (control baseline)  1048ms
-   ✓ req-check negative controls > FAILS when a PASS entry has an empty evidence path  1088ms
-   ✓ req-check negative controls > FAILS when a PASS entry cites an evidence file that does not exist  1122ms
-   ✓ req-check negative controls > FAILS when an entry claims a result from a verifier that does not exist  1237ms
-   ✓ req-check negative controls > does not exempt a TODO entry with a stale verifier path from the existence pass  1093ms
-   ✓ req-check negative controls > FAILS when a PASS entry appears with an empty evidence path under --strict too  684ms
- ✓ |integration| tests/integration/agent-surfaces.test.ts (34 tests) 37513ms
-   ✓ [AGT-7] the MCP endpoint speaks JSON-RPC 2.0 > answers discovery on GET without a token  513ms
-   ✓ [AGT-5] Accept: text/markdown is negotiated over real HTTP > serves markdown to an agent and HTML to a browser on the same URL  14179ms
-   ✓ [AGT-5] Accept: text/markdown is negotiated over real HTTP > honours the X-Agent-Client header as well as the Accept media type  685ms
-   ✓ [AGT-5] Accept: text/markdown is negotiated over real HTTP > serves the studio root as markdown for an agent  685ms
-   ✓ [AGT-5] Accept: text/markdown is negotiated over real HTTP > negotiates markdown on a single project page  752ms
- ✓ |integration| tests/integration/middleware-in-path.test.ts (8 tests) 24705ms
-   ✓ SEC-3/SEC-4: guards and CSRF are enforced over HTTP > redirects an anonymous GET /admin to the login page with the return path  360ms
-   ✓ SEC-3/SEC-4: guards and CSRF are enforced over HTTP > separates server-action POSTs from plain cross-site posts  8900ms
-   ✓ SEC-3/SEC-4: guards and CSRF are enforced over HTTP > lets a plain public GET through the middleware without a CSRF rejection  6876ms
-   ✓ SEC-3/SEC-4: guards and CSRF are enforced over HTTP > rewrites a public page to its markdown twin only because the middleware runs  1292ms
- ✓ |integration| tests/integration/rbac-and-scopes.test.ts (41 tests) 11339ms
-   ✓ SEC-2: session lifecycle > issues an opaque token and stores only its HMAC  391ms
-   ✓ SEC-2: session lifecycle > resolves a valid token to an identity and rejects garbage  453ms
-   ✓ SEC-2: session lifecycle > refuses an expired session and one belonging to a disabled user  543ms
-   ✓ SEC-2: session lifecycle > rotates on demand and invalidates the presented token  591ms
-   ✓ SEC-2: session lifecycle > revokes one session, then all sessions for a user  377ms
-   ✓ SEC-2: session lifecycle > purges dead session rows without touching live ones  386ms
-   ✓ SEC-2: password login > accepts the right password and refuses the wrong one  681ms
-   ✓ SEC-2: password login > reports totp_required when the second factor is enrolled  535ms
-   ✓ SEC-2: password login > refuses a disabled account and stamps lastLoginAt on success  491ms
-   ✓ SEC-2: password login > never stores the plaintext password  361ms
-   ✓ SEC-7/SEC-2: TOTP secrets are encrypted at rest > issues eight recovery codes, each usable exactly once  330ms
-   ✓ SEC-10/ADM-18: API tokens and scopes > stores only a hash and a readable prefix  387ms
-   ✓ SEC-10/ADM-18: API tokens and scopes > [ADM-16] records the project allow-list and per-token rate limit it was created with  371ms
-   ✓ SEC-10/ADM-18: API tokens and scopes > requires review unless the token carries auto_apply  348ms
-   ✓ SEC-10/ADM-18: API tokens and scopes > refuses a revoked or expired token  339ms
- ✓ |integration| tests/integration/db-schema.test.ts (24 tests) 11427ms
-   ✓ DB-1: schema and migrations > applies migrations once and records them in __migrations  1007ms
-   ✓ DB-1: schema and migrations > enables foreign keys and WAL via the documented pragmas  648ms
-   ✓ DB-2: idempotent seed > seeds the documented portfolio then reports a no-op re-run  812ms
-   ✓ DB-2: idempotent seed > bootstraps migrations and seed on first read, then stays a no-op  653ms
-   ✓ DB-2: idempotent seed > stores exactly one site settings row with the seeded domain  571ms
-   ✓ DB-2: idempotent seed > keeps private and unlisted seeds out of the public set  794ms
-   ✓ DB-2: idempotent seed > spreads seed content across the projects so pages can render  667ms
-   ✓ DB-3/DB-4: rows and JSON payloads survive a round trip > round-trips every *_json column through JSON.parse  659ms
-   ✓ DB-3/DB-4: rows and JSON payloads survive a round trip > tolerates corrupt JSON without throwing  885ms
-   ✓ DB-3/DB-4: rows and JSON payloads survive a round trip > scripts the relationships consistently  650ms
-   ✓ DB-5: cascade deletes and transactions > deletes child rows when a project is removed  867ms
-   ✓ DB-5: cascade deletes and transactions > nulls the division reference instead of deleting the project  665ms
-   ✓ DB-5: cascade deletes and transactions > rolls a transaction back when the callback throws  599ms
-   ✓ DB-5: cascade deletes and transactions > keeps media assets when their project is deleted  779ms
-   ✓ DB-3: strict JSON column validation > parses whole rows without mutating non-JSON fields  597ms
-   ✓ DB-3: strict JSON column validation > degrades a corrupted row to defaults instead of throwing  545ms
- ✓ |integration| tests/integration/csrf-protection.test.ts (25 tests) 8737ms
-   ✓ SEC-4: CSRF reject matrix on the real login handler > rejects a request with no Origin and no Referer  337ms
-   ✓ SEC-2: login handler issues HttpOnly SameSite=Lax cookies > sets foundry_session (HttpOnly) and foundry_csrf (script readable) on success  570ms
-   ✓ SEC-2: login handler issues HttpOnly SameSite=Lax cookies > does not issue a session cookie when TOTP is still required  673ms
-   ✓ SEC-2: login handler issues HttpOnly SameSite=Lax cookies > answers 401 identically for an unknown account and a wrong password  557ms
-   ✓ SEC-2: session handler > returns the identity and CSRF token, and 401s without a cookie  375ms
-   ✓ SEC-2/CFG-7: dev quick-login is impossible in production > signs the owner in on a fresh clone and refuses when the config forbids it  754ms
-   ✓ SEC-2/SEC-3: magic-link single use > always answers 202, with no account enumeration  314ms
-   ✓ SEC-2/SEC-3: magic-link single use > consumes the token once and 401s the replay  333ms
-   ✓ SEC-3/ADM-18: proposal review over HTTP enforces role AND token scope > approves over the cookie path and the entity really changes  378ms
-   ✓ SEC-3/ADM-18: proposal review over HTTP enforces role AND token scope > refuses a cookie reviewer whose role cannot review (403) and a CSRF-less call (403)  401ms
-   ✓ SEC-3/ADM-18: proposal review over HTTP enforces role AND token scope > accepts a bearer token that carries proposals:review, with no CSRF header  356ms
-   ✓ SEC-3/ADM-18: proposal review over HTTP enforces role AND token scope > returns 401 for an anonymous caller and 409 for a second review  333ms
-   ✓ SEC-3/ADM-18: proposal review over HTTP enforces role AND token scope > rejects a proposal over the token path without touching the entity  316ms
- ✓ |integration| tests/integration/fresh-boot.test.ts (9 tests) 7931ms
-   ✓ DB-2: a fresh data directory bootstraps > creates the schema, seeds the studio and records every migration once  702ms
-   ✓ DB-2: a fresh data directory bootstraps > survives concurrent first requests: one row per migration, no throw  914ms
-   ✓ DB-2: a fresh data directory bootstraps > answers the dev quick-login as the very first request, before any page load  1079ms
-   ✓ DB-2: a fresh data directory bootstraps > answers /api/auth/session as the very first request  627ms
-   ✓ DB-2: a fresh data directory bootstraps > answers the admin review route as the very first request without a 500  1005ms
-   ✓ DB-2: a fresh data directory bootstraps > seeds the owner at the configured ADMIN_EMAIL with no option passed  626ms
-   ✓ DB-2: an existing database upgrades > applies a pre-P4 database and repairs the missing column from 0001  579ms
-   ✓ DB-2: an existing database upgrades > ends at the schema shape even when 0000 runs alone first  803ms
-   ✓ DB-2: an existing database upgrades > is idempotent on a database that is already current  570ms
- ✓ |integration| tests/integration/services-projects.test.ts (30 tests) 6729ms
-   ✓ PRJ-2: read, update, clone, delete and restore > reorders projects in one transaction  300ms
-   ✓ PRJ-6: scheduled publishing worker > publishes only projects whose schedule is due and public  364ms
- ✓ |integration| tests/integration/projects-crud.test.ts (26 tests) 7197ms
-   ✓ read and list: visibility filtering ([PRJ-2]) > hides soft-deleted rows from reads, slug resolution and listings until asked  322ms
-   ✓ read and list: visibility filtering ([PRJ-2]) > lists only public, live rows by default and widens for the admin filter  398ms
-   ✓ read and list: visibility filtering ([PRJ-2]) > requires public, published and not-deleted for the public content layer  367ms
-   ✓ delete semantics: trash, restore, permanent purge ([PRJ-1], [PRJ-2]) > moves a project to Trash, restores it, then purges it with its children  407ms
-   ✓ PRJ-12: pricing models and encrypted waitlists > accepts exactly the six documented pricing models  309ms
-   ✓ PRJ-12: pricing models and encrypted waitlists > stores waitlist addresses encrypted under a blind index with a double opt-in  329ms
-   ✓ PRJ-17: CSV export of the public portfolio > exports only public rows and neutralises spreadsheet formulas  433ms
- ✓ |integration| tests/integration/mcp-and-openapi.test.ts (12 tests) 6281ms
-   ✓ AGT-7: MCP discovery and protocol > publishes a discovery document listing the four tools  594ms
-   ✓ AGT-7: MCP discovery and protocol > initializes, lists tools and calls list_projects  630ms
-   ✓ AGT-7: MCP discovery and protocol > answers -32601 for an unknown method and -32602 for malformed params  696ms
-   ✓ AGT-7: MCP discovery and protocol > returns a JSON-RPC error, not a 500, when a tool fails  550ms
-   ✓ AGT-7: MCP discovery and protocol > answers a parse error for a body that is not JSON and unauthorized without a token  621ms
-   ✓ AGT-7: MCP discovery and protocol > rejects a token without the read:projects scope  479ms
-   ✓ AGT-7: MCP discovery and protocol > narrows every tool result with the token project allow-list  572ms
-   ✓ AGT-7: MCP discovery and protocol > answers a notification with 202 and no body  563ms
-   ✓ AGT-11: the OpenAPI document cannot drift > renders a valid OpenAPI 3.1 document  346ms
-   ✓ AGT-11: the OpenAPI document cannot drift > documents only paths that exist on disk  367ms
-   ✓ AGT-11: the OpenAPI document cannot drift > documents every route file under src/app/api  405ms
-   ✓ AGT-11: the OpenAPI document cannot drift > serves the document from /api/openapi.json with a strong ETag  456ms
- ✓ |integration| tests/integration/services-releases-roadmap.test.ts (24 tests) 6202ms
-   ✓ PRJ-9: roadmap milestones > creates a milestone with a quarter label and priority  363ms
-   ✓ PRJ-9: roadmap milestones > stamps shippedAt exactly once when a milestone ships  388ms
-   ✓ PRJ-9: roadmap milestones > rejects a malformed quarter label  319ms
-   ✓ PRJ-9: roadmap milestones > toggles the public flag and filters the public timeline  387ms
-   ✓ PRJ-9: roadmap milestones > groups milestones by quarter  413ms
-   ✓ PRJ-9: roadmap milestones > deletes a milestone and audits it  380ms
- ✓ |integration| tests/integration/gdpr-data-rights.test.ts (18 tests) 3832ms
-   ✓ PRIV-3: waitlist keeps no readable address at rest > stores ciphertext plus a blind index and never echoes the address  311ms
-   ✓ PRIV-3 route: signup, rate limit and no echo > answers 202 with no address in the body and rate-limits after ten tries  426ms
-   ✓ OPS-1 and PRIV-2: health and anonymous counters > serves pulse and search-index without leaking private fields  318ms
- ✓ |integration| tests/integration/webhooks-security.test.ts (15 tests) 4099ms
-   ✓ WHK-1: GitHub hook refuses what it cannot verify > answers 503 when no secret is configured  351ms
-   ✓ WHK-1: GitHub hook refuses what it cannot verify > answers 401 for a missing signature and mutates nothing  313ms
-   ✓ WHK-1: GitHub hook refuses what it cannot verify > answers 401 for a forged signature  401ms
-   ✓ WHK-1: GitHub hook refuses what it cannot verify > accepts a signed ping, then answers a replay with 200 and no second effect  349ms
-   ✓ WHK-1: GitHub hook refuses what it cannot verify > answers 400 when the delivery id header is absent  320ms
-   ✓ WHK-2: signed deploy hook > answers 503 without a secret, 401 with a stale timestamp and 401 with a bad signature  371ms
-   ✓ WHK-2: signed deploy hook > accepts a fresh signed deploy and rejects the replay  382ms
- ✓ |integration| tests/integration/services-documents.test.ts (15 tests) 3541ms
-   ✓ PRJ-7: publishing and ordering > toggles publish state and counts published docs for health  303ms
-   ✓ PRJ-7: publishing and ordering > lists only published docs when asked  318ms
- ✓ |integration| tests/integration/ai-copilot-and-cache.test.ts (14 tests) 2727ms
-   ✓ ai_runs ledger > writes exactly one audit row per AI decision  366ms
- ✓ |integration| tests/integration/public-surfaces.test.ts (36 tests) 3662ms
-   ✓ PUB-13: the status page only claims what it can measure > reports the AI component from the run ledger, not from configuration  368ms
-   ✓ PUB-13: the status page only claims what it can measure > counts the webhook delivery ledger and its success rate  340ms
-   ✓ PUB-4: the project landing page matches the brief > parses the stored architecture shape the seed writes  340ms
- ✓ |integration| tests/integration/seed-consistency.test.ts (7 tests) 2006ms
-   ✓ PUB-1/PUB-6: the seed cannot silently change what /projects lists > counts the public rows the way seedManifest() reports them  380ms
-   ✓ PUB-1/PUB-6: the seed cannot silently change what /projects lists > pins the rows the seed actually created against the seed declaration  302ms
- ✓ |integration| tests/integration/agent-write-contract.test.ts (13 tests) 1870ms
- ✓ |integration| tests/integration/services-cache.test.ts (13 tests) 8ms
+ ✓ |unit| tests/unit/tooling.test.ts (27 tests) 2435ms
+   ✓ CMP-4: legal-gating on commercial flags > refuses to enable commercial flags without a signed legal review  2369ms
+ ✓ |unit| tests/unit/security.test.ts (46 tests) 2192ms
+   ✓ SEC-7 / SEC-10: AES-256-GCM envelope encryption > round-trips arbitrary unicode plaintext  951ms
+   ✓ SEC-8: SSRF guard > property: anything private is rejected and anything accepted is http(s)  591ms
+ ✓ |unit| tests/unit/auth-crypto.test.ts (22 tests) 3110ms
+   ✓ SEC-2: PBKDF2-HMAC-SHA512 known answers > uses 210,000 iterations and a 16-byte salt in the stored format  416ms
+   ✓ SEC-2: PBKDF2-HMAC-SHA512 known answers > verifies the right password, rejects the wrong one, and salts differ  2241ms
+   ✓ SEC-2: PBKDF2-HMAC-SHA512 known answers > flags a stored hash under the current cost for rehashing  383ms
+ ✓ |unit| tests/unit/db6-math.test.ts (17 tests) 2882ms
+   ✓ DB-6.1: project health score > property: the score is always an integer in [0, 100] and deterministic  537ms
+   ✓ DB-6.3: percentile rank > property: bounded, monotone and rounded to one decimal  508ms
+   ✓ DB-6.5: portfolio aggregates > property: totals never decrease when a project is added  1106ms
+ ✓ |unit| tests/unit/math.test.ts (21 tests) 4445ms
+   ✓ math: scalar helpers > percentChange is antisymmetric in sign  405ms
+   ✓ math: scalar helpers > movingAverage output length matches input and values stay inside the window range  815ms
+   ✓ math: aggregates and derived metrics > healthScore is bounded and healthGrade is deterministic  448ms
+ ✓ |unit| tests/unit/config-modes.test.ts (21 tests) 1112ms
+   ✓ CFG-3: independent subsystem mode resolution > property: modes are always independent and total  900ms
+ ✓ |unit| tests/unit/arc-stack.test.ts (9 tests) 19ms
+ ✓ |unit| tests/unit/sanitize.test.ts (27 tests) 836ms
+   ✓ SEC-5: SVG sanitizer > property: script-ish payloads are never accepted  312ms
+ ✓ |unit| tests/unit/rate-limit-webhook.test.ts (11 tests) 1682ms
+   ✓ rate limiting ([SEC-3], [CFG-6]) > property: exactly limit requests pass per window  555ms
+   ✓ webhook signatures ([WHK-*], [SEC-10]) > property: only the exact payload/secret pair verifies  616ms
+   ✓ webhook signatures ([WHK-*], [SEC-10]) > compares signatures in constant time  475ms
+ ✓ |unit| tests/unit/blob.test.ts (12 tests) 1598ms
+   ✓ MemoryBlobStore ([ARC-3]) > property: payloads round-trip byte-for-byte  542ms
+   ✓ fallback logo ([BRAND-2]) > initials/hash helpers behave for edge inputs  744ms
+ ✓ |unit| tests/unit/api-guard.test.ts (13 tests) 57ms
+ ✓ |unit| tests/unit/architecture-diagram.test.ts (10 tests) 23ms
+ ✓ |unit| tests/unit/design-lint.test.ts (9 tests) 21ms
+ ✓ |unit| tests/unit/kv.test.ts (19 tests) 7640ms
+   ✓ MemoryKV > property: set/get round-trips JSON-serialisable values  1022ms
+   ✓ FileKV > property: file driver round-trips values  6240ms
+ ✓ |unit| tests/unit/verify-browser-summary.test.ts (10 tests) 21ms
+ ✓ |unit| tests/unit/openapi-validity.test.ts (11 tests) 31ms
+ ✓ |unit| tests/unit/req-check-controls.test.ts (6 tests) 10568ms
+   ✓ req-check negative controls > passes on the real registry (control baseline)  2575ms
+   ✓ req-check negative controls > FAILS when a PASS entry has an empty evidence path  1596ms
+   ✓ req-check negative controls > FAILS when a PASS entry cites an evidence file that does not exist  2276ms
+   ✓ req-check negative controls > FAILS when an entry claims a result from a verifier that does not exist  1538ms
+   ✓ req-check negative controls > does not exempt a TODO entry with a stale verifier path from the existence pass  1627ms
+   ✓ req-check negative controls > FAILS when a PASS entry appears with an empty evidence path under --strict too  953ms
+ ✓ |unit| tests/unit/rel1-inverse-kinds.test.ts (8 tests) 14ms
+ ✓ |integration| tests/integration/middleware-in-path.test.ts (8 tests) 36591ms
+   ✓ SEC-3/SEC-4: guards and CSRF are enforced over HTTP > redirects an anonymous GET /admin to the login page with the return path  1446ms
+   ✓ SEC-3/SEC-4: guards and CSRF are enforced over HTTP > separates server-action POSTs from plain cross-site posts  11197ms
+   ✓ SEC-3/SEC-4: guards and CSRF are enforced over HTTP > lets a plain public GET through the middleware without a CSRF rejection  6609ms
+   ✓ SEC-3/SEC-4: guards and CSRF are enforced over HTTP > rewrites a public page to its markdown twin only because the middleware runs  1829ms
+ ✓ |integration| tests/integration/agent-surfaces.test.ts (34 tests) 37893ms
+   ✓ [AGT-3] llms.txt is a directory and llms-full.txt is the whole bundle > serves byte-identical aliases under /.well-known  307ms
+   ✓ [AGT-7] the MCP endpoint speaks JSON-RPC 2.0 > answers discovery on GET without a token  631ms
+   ✓ [AGT-7] the MCP endpoint speaks JSON-RPC 2.0 > supports initialize, tools/list and tools/call  337ms
+   ✓ [AGT-7] the MCP endpoint speaks JSON-RPC 2.0 > reports protocol failures as JSON-RPC codes, never as HTTP 500  332ms
+   ✓ [AGT-9] scoped bearer tokens gate the admin API > answers 401 in the problem envelope without a token  378ms
+   ✓ [AGT-5] Accept: text/markdown is negotiated over real HTTP > serves markdown to an agent and HTML to a browser on the same URL  15991ms
+   ✓ [AGT-5] Accept: text/markdown is negotiated over real HTTP > honours the X-Agent-Client header as well as the Accept media type  2169ms
+   ✓ [AGT-5] Accept: text/markdown is negotiated over real HTTP > serves the studio root as markdown for an agent  777ms
+   ✓ [AGT-5] Accept: text/markdown is negotiated over real HTTP > negotiates markdown on a single project page  765ms
+ ✓ |integration| tests/integration/db-schema.test.ts (27 tests) 16965ms
+   ✓ DB-1: schema and migrations > applies migrations once and records them in __migrations  1538ms
+   ✓ DB-1: schema and migrations > enables foreign keys and WAL via the documented pragmas  1082ms
+   ✓ DB-2: idempotent seed > seeds the documented portfolio then reports a no-op re-run  646ms
+   ✓ DB-2: idempotent seed > bootstraps migrations and seed on first read, then stays a no-op  554ms
+   ✓ DB-2: idempotent seed > stores exactly one site settings row with the seeded domain  1099ms
+   ✓ DB-2: idempotent seed > keeps private and unlisted seeds out of the public set  695ms
+   ✓ DB-2: idempotent seed > spreads seed content across the projects so pages can render  1200ms
+   ✓ DB-3/DB-4: rows and JSON payloads survive a round trip > round-trips every *_json column through JSON.parse  886ms
+   ✓ DB-3/DB-4: rows and JSON payloads survive a round trip > tolerates corrupt JSON without throwing  954ms
+   ✓ DB-3/DB-4: rows and JSON payloads survive a round trip > scripts the relationships consistently  750ms
+   ✓ DB-5: cascade deletes and transactions > deletes child rows when a project is removed  807ms
+   ✓ DB-5: cascade deletes and transactions > nulls the division reference instead of deleting the project  844ms
+   ✓ DB-5: cascade deletes and transactions > rolls a transaction back when the callback throws  769ms
+   ✓ DB-5: cascade deletes and transactions > keeps media assets when their project is deleted  914ms
+   ✓ DB-3: strict JSON column validation > parses whole rows without mutating non-JSON fields  694ms
+   ✓ DB-3: strict JSON column validation > degrades a corrupted row to defaults instead of throwing  934ms
+   ✓ BRAND requirements ([BRAND-1]–[BRAND-4]) > [BRAND-1]/[BRAND-2] seeds the default white-label studio profile  649ms
+   ✓ BRAND requirements ([BRAND-1]–[BRAND-4]) > [BRAND-3] allows white-label updates without touching code  714ms
+   ✓ BRAND requirements ([BRAND-1]–[BRAND-4]) > [BRAND-4] configures Tier A flags as active and Tier B as opt-in  1192ms
+ ✓ |integration| tests/integration/csrf-protection.test.ts (25 tests) 11404ms
+   ✓ SEC-4: CSRF reject matrix on the real login handler > rejects a request with no Origin and no Referer  309ms
+   ✓ SEC-4: CSRF reject matrix on the real login handler > guards the TOTP, magic-link and dev-login handlers with the same policy  300ms
+   ✓ SEC-2: login handler issues HttpOnly SameSite=Lax cookies > sets foundry_session (HttpOnly) and foundry_csrf (script readable) on success  586ms
+   ✓ SEC-2: login handler issues HttpOnly SameSite=Lax cookies > does not issue a session cookie when TOTP is still required  698ms
+   ✓ SEC-2: login handler issues HttpOnly SameSite=Lax cookies > answers 401 identically for an unknown account and a wrong password  769ms
+   ✓ SEC-2: login handler issues HttpOnly SameSite=Lax cookies > rate limits after five failed attempts for one identifier  650ms
+   ✓ SEC-2: logout revokes the session and clears cookies > revokes the row, clears both cookies, and refuses a CSRF-less call  433ms
+   ✓ SEC-2: logout revokes the session and clears cookies > rejects a logout that omits the double-submit token  538ms
+   ✓ SEC-2: session handler > returns the identity and CSRF token, and 401s without a cookie  493ms
+   ✓ SEC-2/CFG-7: dev quick-login is impossible in production > signs the owner in on a fresh clone and refuses when the config forbids it  935ms
+   ✓ SEC-2/SEC-3: magic-link single use > always answers 202, with no account enumeration  432ms
+   ✓ SEC-3/ADM-18: proposal review over HTTP enforces role AND token scope > approves over the cookie path and the entity really changes  453ms
+   ✓ SEC-3/ADM-18: proposal review over HTTP enforces role AND token scope > refuses a cookie reviewer whose role cannot review (403) and a CSRF-less call (403)  615ms
+   ✓ SEC-3/ADM-18: proposal review over HTTP enforces role AND token scope > enforces the token scope: a bearer without proposals:review gets 403  550ms
+   ✓ SEC-3/ADM-18: proposal review over HTTP enforces role AND token scope > accepts a bearer token that carries proposals:review, with no CSRF header  544ms
+   ✓ SEC-3/ADM-18: proposal review over HTTP enforces role AND token scope > returns 401 for an anonymous caller and 409 for a second review  685ms
+   ✓ SEC-3/ADM-18: proposal review over HTTP enforces role AND token scope > rejects a proposal over the token path without touching the entity  486ms
+ ✓ |integration| tests/integration/rbac-and-scopes.test.ts (42 tests) 13405ms
+   ✓ SEC-2: session lifecycle > issues an opaque token and stores only its HMAC  608ms
+   ✓ SEC-2: session lifecycle > resolves a valid token to an identity and rejects garbage  366ms
+   ✓ SEC-2: session lifecycle > refuses an expired session and one belonging to a disabled user  385ms
+   ✓ SEC-2: session lifecycle > rotates on demand and invalidates the presented token  348ms
+   ✓ SEC-2: session lifecycle > revokes one session, then all sessions for a user  417ms
+   ✓ SEC-2: session lifecycle > purges dead session rows without touching live ones  397ms
+   ✓ SEC-2: password login > accepts the right password and refuses the wrong one  856ms
+   ✓ SEC-2: password login > reports totp_required when the second factor is enrolled  764ms
+   ✓ SEC-2: password login > refuses a disabled account and stamps lastLoginAt on success  849ms
+   ✓ SEC-2: password login > never stores the plaintext password  446ms
+   ✓ SEC-7/SEC-2: TOTP secrets are encrypted at rest > issues eight recovery codes, each usable exactly once  434ms
+   ✓ SEC-10/ADM-18: API tokens and scopes > stores only a hash and a readable prefix  350ms
+   ✓ SEC-10/ADM-18: API tokens and scopes > [ADM-16] records the project allow-list and per-token rate limit it was created with  332ms
+   ✓ SEC-10/ADM-18: API tokens and scopes > requires review unless the token carries auto_apply  337ms
+   ✓ SEC-10/ADM-18: API tokens and scopes > refuses a revoked or expired token  400ms
+   ✓ ADM-18: the proposals queue > forces even an owner token through review without auto_apply  333ms
+   ✓ SEC-3: requireAuth() is the single guard > exposes the brief-named guard delegating to the capability helpers  416ms
+ ✓ |integration| tests/integration/fresh-boot.test.ts (9 tests) 8185ms
+   ✓ DB-2: a fresh data directory bootstraps > creates the schema, seeds the studio and records every migration once  733ms
+   ✓ DB-2: a fresh data directory bootstraps > survives concurrent first requests: one row per migration, no throw  936ms
+   ✓ DB-2: a fresh data directory bootstraps > answers the dev quick-login as the very first request, before any page load  748ms
+   ✓ DB-2: a fresh data directory bootstraps > answers /api/auth/session as the very first request  816ms
+   ✓ DB-2: a fresh data directory bootstraps > answers the admin review route as the very first request without a 500  723ms
+   ✓ DB-2: a fresh data directory bootstraps > seeds the owner at the configured ADMIN_EMAIL with no option passed  575ms
+   ✓ DB-2: an existing database upgrades > applies a pre-P4 database and repairs the missing column from 0001  835ms
+   ✓ DB-2: an existing database upgrades > ends at the schema shape even when 0000 runs alone first  901ms
+   ✓ DB-2: an existing database upgrades > is idempotent on a database that is already current  830ms
+ ✓ |integration| tests/integration/services-projects.test.ts (30 tests) 7870ms
+   ✓ PRJ-2: read, update, clone, delete and restore > purges a soft-deleted project and cascades to children  392ms
+   ✓ PRJ-3/PRJ-4: status, visibility and featured transitions > requires a password hash before switching to password_protected  353ms
+   ✓ PRJ-3/PRJ-4: status, visibility and featured transitions > keeps private and unlisted projects out of the public listing  899ms
+   ✓ PRJ-3/PRJ-4: status, visibility and featured transitions > archives and unarchives inside the legal transition table  402ms
+   ✓ DB-5: every mutation is audited in the same transaction > writes one audit row per mutation of a project  351ms
+ ✓ |integration| tests/integration/projects-crud.test.ts (26 tests) 8233ms
+   ✓ PRJ-10: created rows, derived metrics and custom KPI tiles > rejects a slug that is already taken and leaves the first project untouched  328ms
+   ✓ read and list: visibility filtering ([PRJ-2]) > lists only public, live rows by default and widens for the admin filter  313ms
+   ✓ read and list: visibility filtering ([PRJ-2]) > requires public, published and not-deleted for the public content layer  413ms
+   ✓ update: partial patches, revisions and audit ([PRJ-2]) > rejects an empty patch, an unknown id and an illegal status jump  313ms
+   ✓ archive and unarchive ([PRJ-1], [PRJ-2]) > archives a project out of the working list and unarchives it back to live  450ms
+   ✓ delete semantics: trash, restore, permanent purge ([PRJ-1], [PRJ-2]) > moves a project to Trash, restores it, then purges it with its children  629ms
+   ✓ PRJ-15: atomic bulk actions > applies every write or none of them when one row in the batch is invalid  451ms
+   ✓ PRJ-11: data-driven demo specs > round-trips terminal, api and config specs through the public content layer  400ms
+   ✓ PRJ-17: CSV export of the public portfolio > exports only public rows and neutralises spreadsheet formulas  430ms
+   ✓ REL-5: edges to non-public projects on public views > suppresses a relationship whose target is private, archived or deleted  402ms
+   ✓ PRJ-18: portfolio stack and metric explorer > aggregates and filters exactly the rows the public directory lists  364ms
+ ✓ |integration| tests/integration/mcp-and-openapi.test.ts (12 tests) 8133ms
+   ✓ AGT-7: MCP discovery and protocol > publishes a discovery document listing the four tools  539ms
+   ✓ AGT-7: MCP discovery and protocol > initializes, lists tools and calls list_projects  882ms
+   ✓ AGT-7: MCP discovery and protocol > answers -32601 for an unknown method and -32602 for malformed params  1084ms
+   ✓ AGT-7: MCP discovery and protocol > returns a JSON-RPC error, not a 500, when a tool fails  701ms
+   ✓ AGT-7: MCP discovery and protocol > answers a parse error for a body that is not JSON and unauthorized without a token  979ms
+   ✓ AGT-7: MCP discovery and protocol > rejects a token without the read:projects scope  584ms
+   ✓ AGT-7: MCP discovery and protocol > narrows every tool result with the token project allow-list  632ms
+   ✓ AGT-7: MCP discovery and protocol > answers a notification with 202 and no body  602ms
+   ✓ AGT-11: the OpenAPI document cannot drift > renders a valid OpenAPI 3.1 document  517ms
+   ✓ AGT-11: the OpenAPI document cannot drift > documents only paths that exist on disk  513ms
+   ✓ AGT-11: the OpenAPI document cannot drift > documents every route file under src/app/api  600ms
+   ✓ AGT-11: the OpenAPI document cannot drift > serves the document from /api/openapi.json with a strong ETag  497ms
+ ✓ |integration| tests/integration/services-releases-roadmap.test.ts (24 tests) 9131ms
+   ✓ PRJ-8: release CRUD > rejects an invalid semantic version  330ms
+   ✓ PRJ-8: release CRUD > updates categories without dropping untouched ones  360ms
+   ✓ PRJ-8: release CRUD > publishes and lists releases newest first  480ms
+   ✓ PRJ-8: release CRUD > refuses to delete a published release  1081ms
+   ✓ PRJ-8: release CRUD > keeps the stored release date when an update omits it  663ms
+   ✓ PRJ-9: roadmap milestones > creates a milestone with a quarter label and priority  306ms
+   ✓ PRJ-9: roadmap milestones > rejects a malformed quarter label  396ms
+   ✓ PRJ-9: roadmap milestones > groups milestones by quarter  322ms
+   ✓ PRJ-9: roadmap milestones > deletes a milestone and audits it  301ms
+   ✓ PRJ-9: roadmap milestones > converts a roadmap item into a release draft in one transaction  712ms
+   ✓ PRJ-9: roadmap milestones > rejects a conversion that would duplicate a version  352ms
+   ✓ PRJ-15: site settings and feature-flag tiers > reads the seeded settings row  616ms
+   ✓ PRJ-15: site settings and feature-flag tiers > updates settings with validation and audits the change  332ms
+ ✓ |integration| tests/integration/gdpr-data-rights.test.ts (21 tests) 7012ms
+   ✓ PRIV-3: waitlist keeps no readable address at rest > confirms exactly once from the emailed token, then unsubscribes  384ms
+   ✓ PRIV-3 route: signup, rate limit and no echo > answers 202 with no address in the body and rate-limits after ten tries  1237ms
+   ✓ PRIV-3 route: signup, rate limit and no echo > rejects a body without consent or with an invalid address  383ms
+   ✓ MED: media serving > answers 304 when the ETag matches  366ms
+   ✓ OPS-1 and PRIV-2: health and anonymous counters > reports ok with build information and the migration ledger  579ms
+   ✓ OPS-1 and PRIV-2: health and anonymous counters > reports down rather than pretending when the database cannot answer  311ms
+   ✓ OPS-1 and PRIV-2: health and anonymous counters > serves pulse and search-index without leaking private fields  552ms
+   ✓ OPS-1 and PRIV-2: health and anonymous counters > accepts a telemetry pageview and refuses a hostile path  524ms
+ ✓ |integration| tests/integration/webhooks-security.test.ts (15 tests) 4444ms
+   ✓ WHK-1: GitHub hook refuses what it cannot verify > answers 503 when no secret is configured  480ms
+   ✓ WHK-1: GitHub hook refuses what it cannot verify > answers 401 for a missing signature and mutates nothing  366ms
+   ✓ WHK-1: GitHub hook refuses what it cannot verify > answers 401 for a forged signature  337ms
+   ✓ WHK-1: GitHub hook refuses what it cannot verify > accepts a signed ping, then answers a replay with 200 and no second effect  397ms
+   ✓ WHK-2: signed deploy hook > answers 503 without a secret, 401 with a stale timestamp and 401 with a bad signature  347ms
+   ✓ WHK-2: signed deploy hook > accepts a fresh signed deploy and rejects the replay  318ms
+   ✓ WHK-3/WHK-5: outbound fan-out, signing and retry ladder > parks a delivery after the last ladder rung instead of retrying forever  312ms
+ ✓ |integration| tests/integration/public-surfaces.test.ts (36 tests) 3872ms
+   ✓ PUB-13: the status page only claims what it can measure > probes the real database, KV and blob drivers  302ms
+   ✓ PUB-13: the status page only claims what it can measure > reports the AI component from the run ledger, not from configuration  333ms
+   ✓ PUB-13: the status page only claims what it can measure > counts the webhook delivery ledger and its success rate  302ms
+   ✓ PUB-4: the project landing page matches the brief > parses the stored architecture shape the seed writes  359ms
+   ✓ PUB-6: the directory and comparison matrix match the brief > round-trips every export route over real data  313ms
+ ✓ |integration| tests/integration/services-documents.test.ts (15 tests) 3927ms
+   ✓ PRJ-7: document CRUD > creates a doc and derives its token estimate from the body  359ms
+   ✓ PRJ-7: document CRUD > rejects a doc for an unknown project  300ms
+   ✓ PRJ-7: document CRUD > updates a doc and recomputes the token estimate  401ms
+ ✓ |integration| tests/integration/ai-copilot-and-cache.test.ts (14 tests) 3348ms
+ ✓ |integration| tests/integration/agent-write-contract.test.ts (13 tests) 3995ms
+   ✓ [AGT-10] dry run writes nothing > previews a PATCH without touching the project  700ms
+   ✓ [AGT-10] Idempotency-Key makes a retry free > scopes the key to the actor: another token may use the same string  787ms
+   ✓ [AGT-10] ?propose=true stages into pending_proposals > stages a token write when the token has no auto_apply scope  477ms
+ ✓ |integration| tests/integration/seed-consistency.test.ts (7 tests) 1587ms
+ ✓ |integration| tests/integration/services-cache.test.ts (13 tests) 6ms
 
  Test Files  36 passed (36)
-      Tests  642 passed (642)
-   Start at  17:52:51
-   Duration  166.01s (transform 3.08s, setup 0ms, collect 15.44s, tests 170.99s, environment 9ms, prepare 6.38s)
+      Tests  670 passed (670)
+   Start at  03:47:04
+   Duration  208.33s (transform 6.14s, setup 0ms, collect 21.58s, tests 224.69s, environment 11ms, prepare 8.82s)
 
  % Coverage report from v8
 -------------------|---------|----------|---------|---------|-------------------
 File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
 -------------------|---------|----------|---------|---------|-------------------
-All files          |   71.25 |    81.98 |   85.58 |   71.25 |                   
+All files          |    66.2 |    81.57 |   84.09 |    66.2 |                   
  src/lib           |   93.43 |    87.51 |   93.57 |   93.43 |                   
   api.ts           |   95.83 |    96.29 |   91.66 |   95.83 | 180-184           
   cache.ts         |     100 |    91.66 |     100 |     100 | 75,77             
@@ -249,7 +299,7 @@ All files          |   71.25 |    81.98 |   85.58 |   71.25 |
   schemas.ts       |     100 |       75 |     100 |     100 | 50                
   status.ts        |    94.8 |     79.1 |     100 |    94.8 | ...41,144-149,310 
   studio.ts        |     100 |       75 |     100 |     100 | 44                
- src/lib/db        |   96.79 |    86.92 |   53.57 |   96.79 |                   
+ src/lib/db        |    96.8 |    86.92 |   53.57 |    96.8 |                   
   bootstrap.ts     |      90 |      100 |     100 |      90 | 30-31             
   index.ts         |   94.82 |    77.77 |   88.88 |   94.82 | 96-98             
   json.ts          |   87.62 |    91.66 |    62.5 |   87.62 | ...36-137,141-142 
@@ -279,19 +329,20 @@ All files          |   71.25 |    81.98 |   85.58 |   71.25 |
   sanitize-svg.ts  |     100 |     97.5 |     100 |     100 | 93                
   ssrf.ts          |     100 |    90.76 |     100 |     100 | ...,78,92,117,129 
   webhook-sig.ts   |     100 |      100 |     100 |     100 |                   
- src/lib/services  |   96.85 |    77.46 |    97.5 |   96.85 |                   
-  audit.ts         |   93.75 |    71.42 |     100 |   93.75 | 77-78             
+ src/lib/services  |   96.62 |     77.3 |   96.03 |   96.62 |                   
+  audit.ts         |   93.75 |    71.42 |     100 |   93.75 | 79-80             
   batch.ts         |     100 |      100 |     100 |     100 |                   
   context.ts       |     100 |     87.5 |     100 |     100 | 41                
   documents.ts     |     100 |    85.45 |     100 |     100 | ...51,163,183-187 
   errors.ts        |     100 |      100 |     100 |     100 |                   
+  media.ts         |     100 |       92 |     100 |     100 | 85,107            
   projects.ts      |   97.03 |    74.34 |     100 |   97.03 | ...26-527,550-551 
   proposals.ts     |   85.47 |    81.15 |   93.33 |   85.47 | ...24-325,328-329 
   releases.ts      |   98.49 |    68.42 |     100 |   98.49 | 162-165           
   revisions.ts     |   96.29 |       75 |     100 |   96.29 | 162-166           
   roadmap.ts       |     100 |    78.12 |     100 |     100 | ...,74,94,107,135 
   schemas.ts       |     100 |      100 |     100 |     100 |                   
-  settings.ts      |   96.63 |    74.19 |     100 |   96.63 | 99-102            
+  settings.ts      |    91.6 |    63.15 |   81.81 |    91.6 | ...51-152,158-159 
   tags.ts          |   86.66 |      100 |   71.42 |   86.66 | 25-26             
   transitions.ts   |     100 |       60 |     100 |     100 | 34,40             
  src/lib/tools     |     100 |    87.75 |     100 |     100 |                   
@@ -299,12 +350,24 @@ All files          |   71.25 |    81.98 |   85.58 |   71.25 |
  src/lib/webhooks  |   82.51 |    61.84 |   85.71 |   82.51 |                   
   ledger.ts        |   82.46 |       60 |   85.71 |   82.46 | 118-128,205-220   
   outbound.ts      |   82.54 |    63.04 |   85.71 |   82.54 | ...29,256-262,266 
- tools             |    1.41 |     41.3 |    12.9 |    1.41 |                   
+ tools             |    1.05 |    32.75 |     9.3 |    1.05 |                   
+  audit-a11y.ts    |       0 |        0 |       0 |       0 | 1-90              
+  audit-chaos.ts   |       0 |        0 |       0 |       0 | 1-68              
   audit-check.ts   |       0 |        0 |       0 |       0 | 1-309             
+  ...onsistency.ts |       0 |        0 |       0 |       0 | 1-76              
+  ...t-coverage.ts |       0 |        0 |       0 |       0 | 1-71              
+  audit-crawl.ts   |       0 |        0 |       0 |       0 | 1-98              
+  audit-flaky.ts   |       0 |        0 |       0 |       0 | 1-51              
+  audit-links.ts   |       0 |        0 |       0 |       0 | 1-83              
+  audit-load.ts    |       0 |        0 |       0 |       0 | 1-121             
+  ...t-mutation.ts |       0 |        0 |       0 |       0 | 1-99              
   audit-perf.ts    |       0 |        0 |       0 |       0 | 1-215             
   audit-privacy.ts |       0 |        0 |       0 |       0 | 1-134             
   audit-report.ts  |       0 |        0 |       0 |       0 | 1-260             
   audit-sbom.ts    |       0 |        0 |       0 |       0 | 1-98              
+  audit-secrets.ts |       0 |        0 |       0 |       0 | 1-42              
+  ...t-security.ts |       0 |        0 |       0 |       0 | 1-82              
+  audit-seo.ts     |       0 |        0 |       0 |       0 | 1-88              
   ...aceability.ts |       0 |        0 |       0 |       0 | 1-505             
   bundle-check.ts  |       0 |        0 |       0 |       0 | 1-54              
   ...nroom-sync.ts |       0 |        0 |       0 |       0 | 1-40              
@@ -324,7 +387,7 @@ All files          |   71.25 |    81.98 |   85.58 |   71.25 |
   ...fy-browser.ts |       0 |        0 |       0 |       0 | 1-165             
   verify-fast.ts   |       0 |        0 |       0 |       0 | 1-37              
   verify-full.ts   |       0 |        0 |       0 |       0 | 1-87              
-  verify-live.ts   |       0 |        0 |       0 |       0 | 1-4               
+  verify-live.ts   |       0 |        0 |       0 |       0 | 1-81              
   ...k-simulate.ts |       0 |        0 |       0 |       0 | 1-116             
  tools/lib         |   83.58 |    78.26 |      75 |   83.58 |                   
   ...ght-report.ts |   83.58 |    78.26 |      75 |   83.58 | 78-88             
@@ -348,12 +411,12 @@ coverage:check OK - 8 modules at or above 90% branch and line coverage
 $ tsx tools/coverage-check.ts
 
 > design:lint
-design:lint - scanned 239 source file(s)
+design:lint - scanned 244 source file(s)
 design:lint OK
 $ tsx tools/design-lint.ts
 
 > content:scan
-content:scan - scanned 239 file(s)
+content:scan - scanned 244 file(s)
 content:scan OK
 $ tsx tools/content-scan.ts
 
@@ -364,7 +427,7 @@ license:audit OK
 $ tsx tools/license-audit.ts
 
 > req:check
-req:check - 178 requirements (brief tokens: 178), TODO=91 PASS=87 FAIL=0 BLOCKED_OWNER=0
+req:check - 178 requirements (brief tokens: 178), TODO=0 PASS=178 FAIL=0 BLOCKED_OWNER=0
 req:check OK
 $ tsx tools/req-check.ts
 
@@ -374,10 +437,10 @@ $ tsx tools/kill-orphans.ts
 
 verify:fast OK (log: evidence/verify-fast.log)
 $ tsx tools/verify-fast.ts
-(node:11828) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(node:16160) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
 (Use `node --trace-deprecation ...` to show where the warning was created)
 
-$ pnpm build  (116.8s, exit 0)
+$ pnpm build  (183.9s, exit 0)
 # production build
 Attention: Next.js now collects completely anonymous telemetry regarding usage.
 This information is used to shape Next.js' roadmap and prioritize features.
@@ -387,8 +450,13 @@ https://nextjs.org/telemetry
    ▲ Next.js 15.5.28
 
    Creating an optimized production build ...
- ✓ Compiled successfully in 64s
+ ✓ Compiled successfully in 2.2min
    Linting and checking validity of types ...
+
+./src/lib/services/media.ts
+2:10  Warning: 'and' is defined but never used. Allowed unused vars must match /^_/u.  @typescript-eslint/no-unused-vars
+
+info  - Need to disable some ESLint rules? Learn more here: https://nextjs.org/docs/app/api-reference/config/eslint#disabling-rules
    Collecting page data ...
    Generating static pages (0/6) ...
    Generating static pages (1/6) 
@@ -399,7 +467,7 @@ https://nextjs.org/telemetry
    Collecting build traces ...
 
 Route (app)                                     Size  First Load JS
-┌ ƒ /                                          936 B         114 kB
+┌ ƒ /                                        1.11 kB         114 kB
 ├ ○ /_not-found                                281 B         103 kB
 ├ ƒ /.well-known/agent.json                    281 B         103 kB
 ├ ƒ /.well-known/AGENTS.md                     281 B         103 kB
@@ -411,23 +479,25 @@ Route (app)                                     Size  First Load JS
 ├ ƒ /about                                     196 B         106 kB
 ├ ƒ /accessibility                             281 B         103 kB
 ├ ƒ /admin                                     196 B         106 kB
-├ ƒ /admin/account                           1.13 kB         111 kB
-├ ƒ /admin/activity                          2.36 kB         112 kB
+├ ƒ /admin/account                            1.3 kB         111 kB
+├ ƒ /admin/activity                          2.55 kB         112 kB
 ├ ƒ /admin/analytics                           281 B         103 kB
 ├ ƒ /admin/dev-mailbox                         281 B         103 kB
 ├ ƒ /admin/divisions                           196 B         106 kB
-├ ○ /admin/login                             2.07 kB         112 kB
+├ ○ /admin/login                             2.25 kB         112 kB
 ├ ƒ /admin/media                               281 B         103 kB
-├ ƒ /admin/projects                          2.69 kB         116 kB
-├ ƒ /admin/projects/[id]                     1.14 kB         114 kB
-├ ƒ /admin/projects/[id]/revisions           1.14 kB         114 kB
-├ ƒ /admin/projects/[id]/roadmap             1.14 kB         114 kB
-├ ƒ /admin/projects/new                      1.14 kB         114 kB
-├ ƒ /admin/proposals                         1.13 kB         111 kB
-├ ƒ /admin/settings                          1.13 kB         111 kB
+├ ƒ /admin/projects                          4.33 kB         117 kB
+├ ƒ /admin/projects/[id]                     2.19 kB         115 kB
+├ ƒ /admin/projects/[id]/docs                1.32 kB         114 kB
+├ ƒ /admin/projects/[id]/releases            1.32 kB         114 kB
+├ ƒ /admin/projects/[id]/revisions           1.32 kB         114 kB
+├ ƒ /admin/projects/[id]/roadmap             1.32 kB         114 kB
+├ ƒ /admin/projects/new                      1.32 kB         114 kB
+├ ƒ /admin/proposals                         2.18 kB         112 kB
+├ ƒ /admin/settings                           1.3 kB         111 kB
 ├ ƒ /admin/team                                281 B         103 kB
-├ ƒ /admin/tokens                            1.13 kB         111 kB
-├ ƒ /admin/webhooks                          1.13 kB         111 kB
+├ ƒ /admin/tokens                             1.3 kB         111 kB
+├ ƒ /admin/webhooks                           1.3 kB         111 kB
 ├ ƒ /AGENTS.md                                 281 B         103 kB
 ├ ƒ /api/auth/dev-login                        281 B         103 kB
 ├ ƒ /api/auth/login                            281 B         103 kB
@@ -459,12 +529,12 @@ Route (app)                                     Size  First Load JS
 ├ ƒ /changelog.md                              281 B         103 kB
 ├ ƒ /changelog.xml                             281 B         103 kB
 ├ ƒ /disclosures                               281 B         103 kB
-├ ƒ /division/[divisionSlug]                   936 B         114 kB
+├ ƒ /division/[divisionSlug]                 1.11 kB         114 kB
 ├ ƒ /docs                                      196 B         106 kB
-├ ƒ /docs/[slug]                               940 B         114 kB
+├ ƒ /docs/[slug]                             1.12 kB         114 kB
 ├ ○ /docs/api                                  196 B         106 kB
 ├ ƒ /docs/twin/[...path]                       281 B         103 kB
-├ ƒ /ecosystem                               1.48 kB         114 kB
+├ ƒ /ecosystem                               1.67 kB         115 kB
 ├ ƒ /llms-full.txt                             281 B         103 kB
 ├ ƒ /llms.txt                                  281 B         103 kB
 ├ ƒ /md/project                                281 B         103 kB
@@ -472,14 +542,14 @@ Route (app)                                     Size  First Load JS
 ├ ○ /opengraph-image                           281 B         103 kB
 ├ ƒ /privacy                                   281 B         103 kB
 ├ ƒ /privacy/my-data                           281 B         103 kB
-├ ƒ /projects                                 3.2 kB         116 kB
+├ ƒ /projects                                3.41 kB         116 kB
 ├ ƒ /projects.csv                              281 B         103 kB
 ├ ƒ /projects.json                             281 B         103 kB
 ├ ƒ /projects.md                               281 B         103 kB
-├ ƒ /projects/[slug]                         2.34 kB         115 kB
+├ ƒ /projects/[slug]                         2.51 kB         115 kB
 ├ ƒ /projects/[slug].md                        281 B         103 kB
 ├ ƒ /projects/[slug]/changelog                 196 B         106 kB
-├ ƒ /projects/[slug]/docs/[docSlug]            940 B         114 kB
+├ ƒ /projects/[slug]/docs/[docSlug]          1.12 kB         114 kB
 ├ ƒ /projects/[slug]/opengraph-image-1le12y    281 B         103 kB
 ├ ƒ /roadmap                                   196 B         106 kB
 ├ ƒ /roadmap.md                                281 B         103 kB
@@ -503,749 +573,827 @@ Route (app)                                     Size  First Load JS
 
 $ next build
 
-$ pnpm security:scan  (2.7s, exit 0)
+$ pnpm security:scan  (1.3s, exit 0)
 # security scan
-security:scan - scanned 393 tracked file(s)
+security:scan - scanned 398 tracked file(s)
 security:scan OK
 $ tsx tools/security-scan.ts
 
 $ pnpm bundle:check  (0.5s, exit 0)
 # bundle budget
-bundle:check - 114 client chunk(s), total 338.6 KiB gzipped
+bundle:check - 116 client chunk(s), total 348.2 KiB gzipped
   largest: .next\static\chunks\framework-f9e1014d1d1c6d0e.js=55.9KiB, .next\static\chunks\b0fe05dd-44e9cbed30d28cd7.js=53.0KiB, .next\static\chunks\807-5a17f28937e26581.js=45.4KiB, .next\static\chunks\polyfills-42372ed130431b0a.js=38.6KiB, .next\static\chunks\main-0e25914d9031bdcd.js=34.6KiB
 bundle:check OK
 $ tsx tools/bundle-check.ts
 
-$ pnpm verify:browser  (673.7s, exit 0)
+$ pnpm verify:browser  (796.3s, exit 0)
 # browser tier
 
 > build (pnpm build)
-  build OK (70.6s)
+  build OK (97.0s)
 
 > public (test:e2e, DATA_DIR=.data-e2e)
 [WebServer]    ▲ Next.js 15.5.28
 [WebServer]    - Local:        http://localhost:3210
-[WebServer]    - Network:      http://10.146.84.17:3210
+[WebServer]    - Network:      http://10.137.12.11:3210
 [WebServer] 
 [WebServer]  ✓ Starting...
-[WebServer]  ✓ Ready in 1187ms
+[WebServer]  ✓ Ready in 1263ms
 
 Running 202 tests using 1 worker
 
-  ok   1 [mobile-360] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › / has no horizontal overflow and no serious axe violation (2.1s)
-  ok   2 [mobile-360] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /projects has no horizontal overflow and no serious axe violation (2.5s)
-  ok   3 [mobile-360] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /projects/chronicle-db has no horizontal overflow and no serious axe violation (2.2s)
-  ok   4 [mobile-360] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /changelog has no horizontal overflow and no serious axe violation (1.7s)
-  ok   5 [mobile-360] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /roadmap has no horizontal overflow and no serious axe violation (1.7s)
-  ok   6 [mobile-360] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /docs has no horizontal overflow and no serious axe violation (1.6s)
-  ok   7 [mobile-360] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /about has no horizontal overflow and no serious axe violation (1.4s)
-  ok   8 [mobile-360] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /status has no horizontal overflow and no serious axe violation (1.5s)
-  ok   9 [mobile-360] › tests\e2e\a11y-and-responsive.spec.ts:42:3 › responsive and accessible public surfaces › keyboard-only navigation reaches the main content and the primary nav (671ms)
-  ok  10 [mobile-360] › tests\e2e\a11y-and-responsive.spec.ts:60:3 › responsive and accessible public surfaces › the project compare drawer is reachable and operable by keyboard (729ms)
-  ok  11 [mobile-360] › tests\e2e\accessibility.spec.ts:7:3 › axe clean: / (1.8s)
-  ok  12 [mobile-360] › tests\e2e\accessibility.spec.ts:7:3 › axe clean: /projects (1.8s)
-  ok  13 [mobile-360] › tests\e2e\accessibility.spec.ts:7:3 › axe clean: /docs (1.5s)
-  ok  14 [mobile-360] › tests\e2e\accessibility.spec.ts:7:3 › axe clean: /roadmap (1.8s)
-  ok  15 [mobile-360] › tests\e2e\accessibility.spec.ts:7:3 › axe clean: /changelog (1.6s)
-  ok  16 [mobile-360] › tests\e2e\accessibility.spec.ts:7:3 › axe clean: /privacy (1.3s)
+  ok   1 [mobile-360] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › / has no horizontal overflow and no serious axe violation (4.9s)
+  ok   2 [mobile-360] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /projects has no horizontal overflow and no serious axe violation (2.3s)
+  ok   3 [mobile-360] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /projects/chronicle-db has no horizontal overflow and no serious axe violation (2.1s)
+  ok   4 [mobile-360] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /changelog has no horizontal overflow and no serious axe violation (2.0s)
+  ok   5 [mobile-360] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /roadmap has no horizontal overflow and no serious axe violation (1.8s)
+  ok   6 [mobile-360] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /docs has no horizontal overflow and no serious axe violation (1.7s)
+  ok   7 [mobile-360] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /about has no horizontal overflow and no serious axe violation (1.9s)
+  ok   8 [mobile-360] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /status has no horizontal overflow and no serious axe violation (1.9s)
+  ok   9 [mobile-360] › tests\e2e\a11y-and-responsive.spec.ts:42:3 › responsive and accessible public surfaces › keyboard-only navigation reaches the main content and the primary nav (1.1s)
+  ok  10 [mobile-360] › tests\e2e\a11y-and-responsive.spec.ts:60:3 › responsive and accessible public surfaces › the project compare drawer is reachable and operable by keyboard (827ms)
+  ok  11 [mobile-360] › tests\e2e\accessibility.spec.ts:7:3 › axe clean: / (2.2s)
+  ok  12 [mobile-360] › tests\e2e\accessibility.spec.ts:7:3 › axe clean: /projects (2.1s)
+  ok  13 [mobile-360] › tests\e2e\accessibility.spec.ts:7:3 › axe clean: /docs (1.8s)
+  ok  14 [mobile-360] › tests\e2e\accessibility.spec.ts:7:3 › axe clean: /roadmap (1.7s)
+  ok  15 [mobile-360] › tests\e2e\accessibility.spec.ts:7:3 › axe clean: /changelog (1.9s)
+  ok  16 [mobile-360] › tests\e2e\accessibility.spec.ts:7:3 › axe clean: /privacy (1.5s)
   ok  17 [mobile-360] › tests\e2e\accessibility.spec.ts:7:3 › axe clean: /accessibility (1.4s)
-  ok  18 [mobile-360] › tests\e2e\accessibility.spec.ts:17:1 › keyboard focus is visible on the primary call to action (668ms)
-  ok  19 [mobile-360] › tests\e2e\p7-surfaces.spec.ts:14:3 › PUB-12: stack explorer is a working calculator › recomputes the aggregates when a division filter is toggled (728ms)
-  ok  20 [mobile-360] › tests\e2e\p7-surfaces.spec.ts:33:3 › PUB-12: stack explorer is a working calculator › ranks projects and shows a health breakdown per row (678ms)
-  ok  21 [mobile-360] › tests\e2e\p7-surfaces.spec.ts:45:3 › PUB-12: stack explorer is a working calculator › a filtered view is reproducible from its shareable link (1.0s)
-  ok  22 [mobile-360] › tests\e2e\p7-surfaces.spec.ts:70:3 › PUB-12: stack explorer is a working calculator › the no-JS fallback computes the same answer from the query string (75ms)
-  ok  23 [mobile-360] › tests\e2e\p7-surfaces.spec.ts:79:3 › PUB-12: stack explorer is a working calculator › every filter is reachable and operable by keyboard (735ms)
-  ok  24 [mobile-360] › tests\e2e\p7-surfaces.spec.ts:92:3 › PUB-6: directory presentation and comparison drawer › switches between grid and table presentations (751ms)
-  ok  25 [mobile-360] › tests\e2e\p7-surfaces.spec.ts:107:3 › PUB-6: directory presentation and comparison drawer › caps the comparison at three projects (912ms)
-  ok  26 [mobile-360] › tests\e2e\p7-surfaces.spec.ts:122:3 › PUB-6: directory presentation and comparison drawer › opens the drawer, takes focus, and closes on Escape (1.0s)
-  ok  27 [mobile-360] › tests\e2e\p7-surfaces.spec.ts:144:3 › PUB-4: project landing page sections › the sub-nav offers seven sections that all exist (977ms)
-  ok  28 [mobile-360] › tests\e2e\p7-surfaces.spec.ts:168:3 › PUB-4: project landing page sections › the sub-nav moves with the arrow keys (980ms)
-  ok  29 [mobile-360] › tests\e2e\p7-surfaces.spec.ts:183:3 › PUB-4: project landing page sections › the architecture diagram is paired with a companion table (919ms)
-  ok  30 [mobile-360] › tests\e2e\p7-surfaces.spec.ts:198:3 › PUB-4: project landing page sections › renders the project demo and shows its interactive mode (1.1s)
-  ok  31 [mobile-360] › tests\e2e\p7-surfaces.spec.ts:215:3 › PUB-13: the status page shows measured blocks › renders components and says which claims are unmeasured (639ms)
-  ok  32 [mobile-360] › tests\e2e\p7-surfaces.spec.ts:232:3 › PUB-13: the status page shows measured blocks › explains an empty ledger instead of drawing a perfect record (616ms)
-  ok  33 [mobile-360] › tests\e2e\palette.spec.ts:32:3 › command palette › opens with the keyboard on a public page and navigates to a project (1.1s)
-  ok  34 [mobile-360] › tests\e2e\palette.spec.ts:40:3 › command palette › closes on Escape without navigating (889ms)
-  ok  35 [mobile-360] › tests\e2e\palette.spec.ts:48:3 › command palette › filters to a page entry (877ms)
-  ok  36 [mobile-360] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders / (679ms)
-  ok  37 [mobile-360] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /projects (682ms)
-  ok  38 [mobile-360] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /docs (608ms)
-  ok  39 [mobile-360] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /roadmap (615ms)
-  ok  40 [mobile-360] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /changelog (701ms)
-  ok  41 [mobile-360] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /ecosystem (693ms)
-  ok  42 [mobile-360] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /status (667ms)
-  ok  43 [mobile-360] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /about (558ms)
-  ok  44 [mobile-360] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /privacy (543ms)
-  ok  45 [mobile-360] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /terms (577ms)
-  ok  46 [mobile-360] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /accessibility (555ms)
-  ok  47 [mobile-360] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /disclosures (567ms)
-  ok  48 [mobile-360] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /search (543ms)
-  ok  49 [mobile-360] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /tools/stack-explorer (680ms)
-  ok  50 [mobile-360] › tests\e2e\public-smoke.spec.ts:38:1 › private project is not reachable (550ms)
-  ok  51 [mobile-360] › tests\e2e\public-smoke.spec.ts:43:1 › unknown project returns 404 (534ms)
-  ok  52 [mobile-360] › tests\e2e\public-smoke.spec.ts:48:1 › agent markdown surfaces negotiate content type (137ms)
-  ok  53 [mobile-360] › tests\e2e\public-smoke.spec.ts:58:1 › sitemap and robots are generated (37ms)
-  ok  54 [mobile-360] › tests\e2e\public-smoke.spec.ts:67:1 › skip link is the first focusable element (571ms)
-  ok  55 [tablet-768] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › / has no horizontal overflow and no serious axe violation (2.2s)
+  ok  18 [mobile-360] › tests\e2e\accessibility.spec.ts:17:1 › keyboard focus is visible on the primary call to action (1.1s)
+  ok  19 [mobile-360] › tests\e2e\p7-surfaces.spec.ts:14:3 › PUB-12: stack explorer is a working calculator › recomputes the aggregates when a division filter is toggled (860ms)
+  ok  20 [mobile-360] › tests\e2e\p7-surfaces.spec.ts:33:3 › PUB-12: stack explorer is a working calculator › ranks projects and shows a health breakdown per row (895ms)
+  ok  21 [mobile-360] › tests\e2e\p7-surfaces.spec.ts:45:3 › PUB-12: stack explorer is a working calculator › a filtered view is reproducible from its shareable link (1.2s)
+  ok  22 [mobile-360] › tests\e2e\p7-surfaces.spec.ts:70:3 › PUB-12: stack explorer is a working calculator › the no-JS fallback computes the same answer from the query string (76ms)
+  ok  23 [mobile-360] › tests\e2e\p7-surfaces.spec.ts:79:3 › PUB-12: stack explorer is a working calculator › every filter is reachable and operable by keyboard (965ms)
+  ok  24 [mobile-360] › tests\e2e\p7-surfaces.spec.ts:92:3 › PUB-6: directory presentation and comparison drawer › switches between grid and table presentations (1.2s)
+  ok  25 [mobile-360] › tests\e2e\p7-surfaces.spec.ts:107:3 › PUB-6: directory presentation and comparison drawer › caps the comparison at three projects (952ms)
+  ok  26 [mobile-360] › tests\e2e\p7-surfaces.spec.ts:122:3 › PUB-6: directory presentation and comparison drawer › opens the drawer, takes focus, and closes on Escape (1.1s)
+  ok  27 [mobile-360] › tests\e2e\p7-surfaces.spec.ts:144:3 › PUB-4: project landing page sections › the sub-nav offers seven sections that all exist (985ms)
+  ok  28 [mobile-360] › tests\e2e\p7-surfaces.spec.ts:168:3 › PUB-4: project landing page sections › the sub-nav moves with the arrow keys (1.1s)
+  ok  29 [mobile-360] › tests\e2e\p7-surfaces.spec.ts:183:3 › PUB-4: project landing page sections › the architecture diagram is paired with a companion table (1.3s)
+  ok  30 [mobile-360] › tests\e2e\p7-surfaces.spec.ts:198:3 › PUB-4: project landing page sections › renders the project demo and shows its interactive mode (983ms)
+  ok  31 [mobile-360] › tests\e2e\p7-surfaces.spec.ts:215:3 › PUB-13: the status page shows measured blocks › renders components and says which claims are unmeasured (797ms)
+  ok  32 [mobile-360] › tests\e2e\p7-surfaces.spec.ts:232:3 › PUB-13: the status page shows measured blocks › explains an empty ledger instead of drawing a perfect record (773ms)
+  ok  33 [mobile-360] › tests\e2e\palette.spec.ts:32:3 › command palette › opens with the keyboard on a public page and navigates to a project (1.0s)
+  ok  34 [mobile-360] › tests\e2e\palette.spec.ts:40:3 › command palette › closes on Escape without navigating (791ms)
+  ok  35 [mobile-360] › tests\e2e\palette.spec.ts:48:3 › command palette › filters to a page entry (757ms)
+  ok  36 [mobile-360] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders / (692ms)
+  ok  37 [mobile-360] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /projects (686ms)
+  ok  38 [mobile-360] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /docs (545ms)
+  ok  39 [mobile-360] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /roadmap (624ms)
+  ok  40 [mobile-360] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /changelog (737ms)
+  ok  41 [mobile-360] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /ecosystem (844ms)
+  ok  42 [mobile-360] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /status (600ms)
+  ok  43 [mobile-360] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /about (807ms)
+  ok  44 [mobile-360] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /privacy (707ms)
+  ok  45 [mobile-360] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /terms (677ms)
+  ok  46 [mobile-360] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /accessibility (601ms)
+  ok  47 [mobile-360] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /disclosures (687ms)
+  ok  48 [mobile-360] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /search (588ms)
+  ok  49 [mobile-360] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /tools/stack-explorer (684ms)
+  ok  50 [mobile-360] › tests\e2e\public-smoke.spec.ts:38:1 › private project is not reachable (523ms)
+  ok  51 [mobile-360] › tests\e2e\public-smoke.spec.ts:43:1 › unknown project returns 404 (592ms)
+  ok  52 [mobile-360] › tests\e2e\public-smoke.spec.ts:48:1 › agent markdown surfaces negotiate content type (162ms)
+  ok  53 [mobile-360] › tests\e2e\public-smoke.spec.ts:58:1 › sitemap and robots are generated (50ms)
+  ok  54 [mobile-360] › tests\e2e\public-smoke.spec.ts:67:1 › skip link is the first focusable element (776ms)
+  ok  55 [tablet-768] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › / has no horizontal overflow and no serious axe violation (2.0s)
   ok  56 [tablet-768] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /projects has no horizontal overflow and no serious axe violation (1.9s)
-  ok  57 [tablet-768] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /projects/chronicle-db has no horizontal overflow and no serious axe violation (1.9s)
+  ok  57 [tablet-768] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /projects/chronicle-db has no horizontal overflow and no serious axe violation (2.1s)
   ok  58 [tablet-768] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /changelog has no horizontal overflow and no serious axe violation (1.8s)
-  ok  59 [tablet-768] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /roadmap has no horizontal overflow and no serious axe violation (1.7s)
-  ok  60 [tablet-768] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /docs has no horizontal overflow and no serious axe violation (1.7s)
+  ok  59 [tablet-768] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /roadmap has no horizontal overflow and no serious axe violation (1.9s)
+  ok  60 [tablet-768] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /docs has no horizontal overflow and no serious axe violation (1.6s)
   ok  61 [tablet-768] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /about has no horizontal overflow and no serious axe violation (1.5s)
-  ok  62 [tablet-768] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /status has no horizontal overflow and no serious axe violation (1.6s)
-  ok  63 [tablet-768] › tests\e2e\a11y-and-responsive.spec.ts:42:3 › responsive and accessible public surfaces › keyboard-only navigation reaches the main content and the primary nav (717ms)
-  ok  64 [tablet-768] › tests\e2e\a11y-and-responsive.spec.ts:60:3 › responsive and accessible public surfaces › the project compare drawer is reachable and operable by keyboard (775ms)
-  ok  65 [tablet-768] › tests\e2e\accessibility.spec.ts:7:3 › axe clean: / (2.0s)
-  ok  66 [tablet-768] › tests\e2e\accessibility.spec.ts:7:3 › axe clean: /projects (2.1s)
-  ok  67 [tablet-768] › tests\e2e\accessibility.spec.ts:7:3 › axe clean: /docs (1.6s)
-  ok  68 [tablet-768] › tests\e2e\accessibility.spec.ts:7:3 › axe clean: /roadmap (1.7s)
-  ok  69 [tablet-768] › tests\e2e\accessibility.spec.ts:7:3 › axe clean: /changelog (1.8s)
-  ok  70 [tablet-768] › tests\e2e\accessibility.spec.ts:7:3 › axe clean: /privacy (1.5s)
-  ok  71 [tablet-768] › tests\e2e\accessibility.spec.ts:7:3 › axe clean: /accessibility (1.3s)
-  ok  72 [tablet-768] › tests\e2e\accessibility.spec.ts:17:1 › keyboard focus is visible on the primary call to action (661ms)
-  ok  73 [tablet-768] › tests\e2e\p7-surfaces.spec.ts:14:3 › PUB-12: stack explorer is a working calculator › recomputes the aggregates when a division filter is toggled (763ms)
-  ok  74 [tablet-768] › tests\e2e\p7-surfaces.spec.ts:33:3 › PUB-12: stack explorer is a working calculator › ranks projects and shows a health breakdown per row (824ms)
-  ok  75 [tablet-768] › tests\e2e\p7-surfaces.spec.ts:45:3 › PUB-12: stack explorer is a working calculator › a filtered view is reproducible from its shareable link (866ms)
-  ok  76 [tablet-768] › tests\e2e\p7-surfaces.spec.ts:70:3 › PUB-12: stack explorer is a working calculator › the no-JS fallback computes the same answer from the query string (65ms)
-  ok  77 [tablet-768] › tests\e2e\p7-surfaces.spec.ts:79:3 › PUB-12: stack explorer is a working calculator › every filter is reachable and operable by keyboard (1.2s)
-  ok  78 [tablet-768] › tests\e2e\p7-surfaces.spec.ts:92:3 › PUB-6: directory presentation and comparison drawer › switches between grid and table presentations (671ms)
-  ok  79 [tablet-768] › tests\e2e\p7-surfaces.spec.ts:107:3 › PUB-6: directory presentation and comparison drawer › caps the comparison at three projects (780ms)
-  ok  80 [tablet-768] › tests\e2e\p7-surfaces.spec.ts:122:3 › PUB-6: directory presentation and comparison drawer › opens the drawer, takes focus, and closes on Escape (941ms)
-  ok  81 [tablet-768] › tests\e2e\p7-surfaces.spec.ts:144:3 › PUB-4: project landing page sections › the sub-nav offers seven sections that all exist (910ms)
-  ok  82 [tablet-768] › tests\e2e\p7-surfaces.spec.ts:168:3 › PUB-4: project landing page sections › the sub-nav moves with the arrow keys (862ms)
-  ok  83 [tablet-768] › tests\e2e\p7-surfaces.spec.ts:183:3 › PUB-4: project landing page sections › the architecture diagram is paired with a companion table (822ms)
-  ok  84 [tablet-768] › tests\e2e\p7-surfaces.spec.ts:198:3 › PUB-4: project landing page sections › renders the project demo and shows its interactive mode (782ms)
-  ok  85 [tablet-768] › tests\e2e\p7-surfaces.spec.ts:215:3 › PUB-13: the status page shows measured blocks › renders components and says which claims are unmeasured (624ms)
-  ok  86 [tablet-768] › tests\e2e\p7-surfaces.spec.ts:232:3 › PUB-13: the status page shows measured blocks › explains an empty ledger instead of drawing a perfect record (557ms)
-  ok  87 [tablet-768] › tests\e2e\palette.spec.ts:32:3 › command palette › opens with the keyboard on a public page and navigates to a project (890ms)
-  ok  88 [tablet-768] › tests\e2e\palette.spec.ts:40:3 › command palette › closes on Escape without navigating (826ms)
-  ok  89 [tablet-768] › tests\e2e\palette.spec.ts:48:3 › command palette › filters to a page entry (699ms)
-  ok  90 [tablet-768] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders / (667ms)
-  ok  91 [tablet-768] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /projects (582ms)
-  ok  92 [tablet-768] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /docs (555ms)
-  ok  93 [tablet-768] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /roadmap (578ms)
-  ok  94 [tablet-768] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /changelog (565ms)
-  ok  95 [tablet-768] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /ecosystem (554ms)
-  ok  96 [tablet-768] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /status (612ms)
-  ok  97 [tablet-768] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /about (539ms)
-  ok  98 [tablet-768] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /privacy (551ms)
-  ok  99 [tablet-768] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /terms (525ms)
-  ok 100 [tablet-768] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /accessibility (524ms)
-  ok 101 [tablet-768] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /disclosures (531ms)
-  ok 102 [tablet-768] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /search (563ms)
-  ok 103 [tablet-768] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /tools/stack-explorer (811ms)
-  ok 104 [tablet-768] › tests\e2e\public-smoke.spec.ts:38:1 › private project is not reachable (612ms)
-  ok 105 [tablet-768] › tests\e2e\public-smoke.spec.ts:43:1 › unknown project returns 404 (554ms)
-  ok 106 [tablet-768] › tests\e2e\public-smoke.spec.ts:48:1 › agent markdown surfaces negotiate content type (125ms)
-  ok 107 [tablet-768] › tests\e2e\public-smoke.spec.ts:58:1 › sitemap and robots are generated (40ms)
-  ok 108 [tablet-768] › tests\e2e\public-smoke.spec.ts:67:1 › skip link is the first focusable element (824ms)
-  ok 109 [desktop-1440] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › / has no horizontal overflow and no serious axe violation (2.4s)
-  ok 110 [desktop-1440] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /projects has no horizontal overflow and no serious axe violation (2.1s)
-  ok 111 [desktop-1440] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /projects/chronicle-db has no horizontal overflow and no serious axe violation (2.2s)
-  ok 112 [desktop-1440] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /changelog has no horizontal overflow and no serious axe violation (1.7s)
-  ok 113 [desktop-1440] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /roadmap has no horizontal overflow and no serious axe violation (2.3s)
-  ok 114 [desktop-1440] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /docs has no horizontal overflow and no serious axe violation (1.9s)
-  ok 115 [desktop-1440] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /about has no horizontal overflow and no serious axe violation (2.1s)
+  ok  62 [tablet-768] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /status has no horizontal overflow and no serious axe violation (1.7s)
+  ok  63 [tablet-768] › tests\e2e\a11y-and-responsive.spec.ts:42:3 › responsive and accessible public surfaces › keyboard-only navigation reaches the main content and the primary nav (986ms)
+  ok  64 [tablet-768] › tests\e2e\a11y-and-responsive.spec.ts:60:3 › responsive and accessible public surfaces › the project compare drawer is reachable and operable by keyboard (944ms)
+  ok  65 [tablet-768] › tests\e2e\accessibility.spec.ts:7:3 › axe clean: / (1.9s)
+  ok  66 [tablet-768] › tests\e2e\accessibility.spec.ts:7:3 › axe clean: /projects (1.9s)
+  ok  67 [tablet-768] › tests\e2e\accessibility.spec.ts:7:3 › axe clean: /docs (1.7s)
+  ok  68 [tablet-768] › tests\e2e\accessibility.spec.ts:7:3 › axe clean: /roadmap (1.5s)
+  ok  69 [tablet-768] › tests\e2e\accessibility.spec.ts:7:3 › axe clean: /changelog (1.6s)
+  ok  70 [tablet-768] › tests\e2e\accessibility.spec.ts:7:3 › axe clean: /privacy (1.4s)
+  ok  71 [tablet-768] › tests\e2e\accessibility.spec.ts:7:3 › axe clean: /accessibility (1.4s)
+  ok  72 [tablet-768] › tests\e2e\accessibility.spec.ts:17:1 › keyboard focus is visible on the primary call to action (642ms)
+  ok  73 [tablet-768] › tests\e2e\p7-surfaces.spec.ts:14:3 › PUB-12: stack explorer is a working calculator › recomputes the aggregates when a division filter is toggled (790ms)
+  ok  74 [tablet-768] › tests\e2e\p7-surfaces.spec.ts:33:3 › PUB-12: stack explorer is a working calculator › ranks projects and shows a health breakdown per row (717ms)
+  ok  75 [tablet-768] › tests\e2e\p7-surfaces.spec.ts:45:3 › PUB-12: stack explorer is a working calculator › a filtered view is reproducible from its shareable link (909ms)
+  ok  76 [tablet-768] › tests\e2e\p7-surfaces.spec.ts:70:3 › PUB-12: stack explorer is a working calculator › the no-JS fallback computes the same answer from the query string (58ms)
+  ok  77 [tablet-768] › tests\e2e\p7-surfaces.spec.ts:79:3 › PUB-12: stack explorer is a working calculator › every filter is reachable and operable by keyboard (680ms)
+  ok  78 [tablet-768] › tests\e2e\p7-surfaces.spec.ts:92:3 › PUB-6: directory presentation and comparison drawer › switches between grid and table presentations (685ms)
+  ok  79 [tablet-768] › tests\e2e\p7-surfaces.spec.ts:107:3 › PUB-6: directory presentation and comparison drawer › caps the comparison at three projects (788ms)
+  ok  80 [tablet-768] › tests\e2e\p7-surfaces.spec.ts:122:3 › PUB-6: directory presentation and comparison drawer › opens the drawer, takes focus, and closes on Escape (829ms)
+  ok  81 [tablet-768] › tests\e2e\p7-surfaces.spec.ts:144:3 › PUB-4: project landing page sections › the sub-nav offers seven sections that all exist (1.2s)
+  ok  82 [tablet-768] › tests\e2e\p7-surfaces.spec.ts:168:3 › PUB-4: project landing page sections › the sub-nav moves with the arrow keys (1.1s)
+  ok  83 [tablet-768] › tests\e2e\p7-surfaces.spec.ts:183:3 › PUB-4: project landing page sections › the architecture diagram is paired with a companion table (1.2s)
+  ok  84 [tablet-768] › tests\e2e\p7-surfaces.spec.ts:198:3 › PUB-4: project landing page sections › renders the project demo and shows its interactive mode (999ms)
+  ok  85 [tablet-768] › tests\e2e\p7-surfaces.spec.ts:215:3 › PUB-13: the status page shows measured blocks › renders components and says which claims are unmeasured (644ms)
+  ok  86 [tablet-768] › tests\e2e\p7-surfaces.spec.ts:232:3 › PUB-13: the status page shows measured blocks › explains an empty ledger instead of drawing a perfect record (627ms)
+  ok  87 [tablet-768] › tests\e2e\palette.spec.ts:32:3 › command palette › opens with the keyboard on a public page and navigates to a project (1.1s)
+  ok  88 [tablet-768] › tests\e2e\palette.spec.ts:40:3 › command palette › closes on Escape without navigating (756ms)
+  ok  89 [tablet-768] › tests\e2e\palette.spec.ts:48:3 › command palette › filters to a page entry (715ms)
+  ok  90 [tablet-768] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders / (610ms)
+  ok  91 [tablet-768] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /projects (924ms)
+  ok  92 [tablet-768] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /docs (626ms)
+  ok  93 [tablet-768] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /roadmap (589ms)
+  ok  94 [tablet-768] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /changelog (597ms)
+  ok  95 [tablet-768] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /ecosystem (581ms)
+  ok  96 [tablet-768] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /status (565ms)
+  ok  97 [tablet-768] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /about (558ms)
+  ok  98 [tablet-768] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /privacy (584ms)
+  ok  99 [tablet-768] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /terms (632ms)
+  ok 100 [tablet-768] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /accessibility (579ms)
+  ok 101 [tablet-768] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /disclosures (545ms)
+  ok 102 [tablet-768] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /search (522ms)
+  ok 103 [tablet-768] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /tools/stack-explorer (650ms)
+  ok 104 [tablet-768] › tests\e2e\public-smoke.spec.ts:38:1 › private project is not reachable (477ms)
+  ok 105 [tablet-768] › tests\e2e\public-smoke.spec.ts:43:1 › unknown project returns 404 (528ms)
+  ok 106 [tablet-768] › tests\e2e\public-smoke.spec.ts:48:1 › agent markdown surfaces negotiate content type (71ms)
+  ok 107 [tablet-768] › tests\e2e\public-smoke.spec.ts:58:1 › sitemap and robots are generated (27ms)
+  ok 108 [tablet-768] › tests\e2e\public-smoke.spec.ts:67:1 › skip link is the first focusable element (615ms)
+  ok 109 [desktop-1440] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › / has no horizontal overflow and no serious axe violation (1.9s)
+  ok 110 [desktop-1440] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /projects has no horizontal overflow and no serious axe violation (1.9s)
+  ok 111 [desktop-1440] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /projects/chronicle-db has no horizontal overflow and no serious axe violation (1.9s)
+  ok 112 [desktop-1440] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /changelog has no horizontal overflow and no serious axe violation (1.9s)
+  ok 113 [desktop-1440] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /roadmap has no horizontal overflow and no serious axe violation (1.6s)
+  ok 114 [desktop-1440] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /docs has no horizontal overflow and no serious axe violation (1.7s)
+  ok 115 [desktop-1440] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /about has no horizontal overflow and no serious axe violation (1.4s)
   ok 116 [desktop-1440] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /status has no horizontal overflow and no serious axe violation (1.5s)
-  ok 117 [desktop-1440] › tests\e2e\a11y-and-responsive.spec.ts:42:3 › responsive and accessible public surfaces › keyboard-only navigation reaches the main content and the primary nav (714ms)
-  ok 118 [desktop-1440] › tests\e2e\a11y-and-responsive.spec.ts:60:3 › responsive and accessible public surfaces › the project compare drawer is reachable and operable by keyboard (723ms)
-  ok 119 [desktop-1440] › tests\e2e\accessibility.spec.ts:7:3 › axe clean: / (1.7s)
+  ok 117 [desktop-1440] › tests\e2e\a11y-and-responsive.spec.ts:42:3 › responsive and accessible public surfaces › keyboard-only navigation reaches the main content and the primary nav (843ms)
+  ok 118 [desktop-1440] › tests\e2e\a11y-and-responsive.spec.ts:60:3 › responsive and accessible public surfaces › the project compare drawer is reachable and operable by keyboard (825ms)
+  ok 119 [desktop-1440] › tests\e2e\accessibility.spec.ts:7:3 › axe clean: / (1.9s)
   ok 120 [desktop-1440] › tests\e2e\accessibility.spec.ts:7:3 › axe clean: /projects (1.8s)
-  ok 121 [desktop-1440] › tests\e2e\accessibility.spec.ts:7:3 › axe clean: /docs (1.5s)
-  ok 122 [desktop-1440] › tests\e2e\accessibility.spec.ts:7:3 › axe clean: /roadmap (1.6s)
-  ok 123 [desktop-1440] › tests\e2e\accessibility.spec.ts:7:3 › axe clean: /changelog (1.6s)
-  ok 124 [desktop-1440] › tests\e2e\accessibility.spec.ts:7:3 › axe clean: /privacy (1.3s)
-  ok 125 [desktop-1440] › tests\e2e\accessibility.spec.ts:7:3 › axe clean: /accessibility (1.3s)
-  ok 126 [desktop-1440] › tests\e2e\accessibility.spec.ts:17:1 › keyboard focus is visible on the primary call to action (640ms)
-  ok 127 [desktop-1440] › tests\e2e\p7-surfaces.spec.ts:14:3 › PUB-12: stack explorer is a working calculator › recomputes the aggregates when a division filter is toggled (766ms)
-  ok 128 [desktop-1440] › tests\e2e\p7-surfaces.spec.ts:33:3 › PUB-12: stack explorer is a working calculator › ranks projects and shows a health breakdown per row (803ms)
-  ok 129 [desktop-1440] › tests\e2e\p7-surfaces.spec.ts:45:3 › PUB-12: stack explorer is a working calculator › a filtered view is reproducible from its shareable link (1.1s)
-  ok 130 [desktop-1440] › tests\e2e\p7-surfaces.spec.ts:70:3 › PUB-12: stack explorer is a working calculator › the no-JS fallback computes the same answer from the query string (192ms)
-  ok 131 [desktop-1440] › tests\e2e\p7-surfaces.spec.ts:79:3 › PUB-12: stack explorer is a working calculator › every filter is reachable and operable by keyboard (750ms)
-  ok 132 [desktop-1440] › tests\e2e\p7-surfaces.spec.ts:92:3 › PUB-6: directory presentation and comparison drawer › switches between grid and table presentations (666ms)
-  ok 133 [desktop-1440] › tests\e2e\p7-surfaces.spec.ts:107:3 › PUB-6: directory presentation and comparison drawer › caps the comparison at three projects (925ms)
-  ok 134 [desktop-1440] › tests\e2e\p7-surfaces.spec.ts:122:3 › PUB-6: directory presentation and comparison drawer › opens the drawer, takes focus, and closes on Escape (962ms)
-  ok 135 [desktop-1440] › tests\e2e\p7-surfaces.spec.ts:144:3 › PUB-4: project landing page sections › the sub-nav offers seven sections that all exist (1.1s)
-  ok 136 [desktop-1440] › tests\e2e\p7-surfaces.spec.ts:168:3 › PUB-4: project landing page sections › the sub-nav moves with the arrow keys (1.2s)
-  ok 137 [desktop-1440] › tests\e2e\p7-surfaces.spec.ts:183:3 › PUB-4: project landing page sections › the architecture diagram is paired with a companion table (1.0s)
-  ok 138 [desktop-1440] › tests\e2e\p7-surfaces.spec.ts:198:3 › PUB-4: project landing page sections › renders the project demo and shows its interactive mode (852ms)
-  ok 139 [desktop-1440] › tests\e2e\p7-surfaces.spec.ts:215:3 › PUB-13: the status page shows measured blocks › renders components and says which claims are unmeasured (578ms)
-  ok 140 [desktop-1440] › tests\e2e\p7-surfaces.spec.ts:232:3 › PUB-13: the status page shows measured blocks › explains an empty ledger instead of drawing a perfect record (559ms)
-  ok 141 [desktop-1440] › tests\e2e\palette.spec.ts:32:3 › command palette › opens with the keyboard on a public page and navigates to a project (914ms)
-  ok 142 [desktop-1440] › tests\e2e\palette.spec.ts:40:3 › command palette › closes on Escape without navigating (844ms)
-  ok 143 [desktop-1440] › tests\e2e\palette.spec.ts:48:3 › command palette › filters to a page entry (922ms)
-  ok 144 [desktop-1440] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders / (886ms)
-  ok 145 [desktop-1440] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /projects (676ms)
-  ok 146 [desktop-1440] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /docs (659ms)
-  ok 147 [desktop-1440] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /roadmap (593ms)
-  ok 148 [desktop-1440] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /changelog (582ms)
-  ok 149 [desktop-1440] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /ecosystem (588ms)
-  ok 150 [desktop-1440] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /status (721ms)
-  ok 151 [desktop-1440] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /about (571ms)
-  ok 152 [desktop-1440] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /privacy (535ms)
-  ok 153 [desktop-1440] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /terms (547ms)
-  ok 154 [desktop-1440] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /accessibility (570ms)
-  ok 155 [desktop-1440] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /disclosures (678ms)
-  ok 156 [desktop-1440] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /search (511ms)
-  ok 157 [desktop-1440] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /tools/stack-explorer (625ms)
-  ok 158 [desktop-1440] › tests\e2e\public-smoke.spec.ts:38:1 › private project is not reachable (457ms)
-  ok 159 [desktop-1440] › tests\e2e\public-smoke.spec.ts:43:1 › unknown project returns 404 (461ms)
-  ok 160 [desktop-1440] › tests\e2e\public-smoke.spec.ts:48:1 › agent markdown surfaces negotiate content type (72ms)
-  ok 161 [desktop-1440] › tests\e2e\public-smoke.spec.ts:58:1 › sitemap and robots are generated (27ms)
-  ok 162 [desktop-1440] › tests\e2e\public-smoke.spec.ts:67:1 › skip link is the first focusable element (614ms)
+  ok 121 [desktop-1440] › tests\e2e\accessibility.spec.ts:7:3 › axe clean: /docs (1.8s)
+  ok 122 [desktop-1440] › tests\e2e\accessibility.spec.ts:7:3 › axe clean: /roadmap (1.7s)
+  ok 123 [desktop-1440] › tests\e2e\accessibility.spec.ts:7:3 › axe clean: /changelog (1.8s)
+  ok 124 [desktop-1440] › tests\e2e\accessibility.spec.ts:7:3 › axe clean: /privacy (1.5s)
+  ok 125 [desktop-1440] › tests\e2e\accessibility.spec.ts:7:3 › axe clean: /accessibility (1.6s)
+  ok 126 [desktop-1440] › tests\e2e\accessibility.spec.ts:17:1 › keyboard focus is visible on the primary call to action (726ms)
+  ok 127 [desktop-1440] › tests\e2e\p7-surfaces.spec.ts:14:3 › PUB-12: stack explorer is a working calculator › recomputes the aggregates when a division filter is toggled (947ms)
+  ok 128 [desktop-1440] › tests\e2e\p7-surfaces.spec.ts:33:3 › PUB-12: stack explorer is a working calculator › ranks projects and shows a health breakdown per row (704ms)
+  ok 129 [desktop-1440] › tests\e2e\p7-surfaces.spec.ts:45:3 › PUB-12: stack explorer is a working calculator › a filtered view is reproducible from its shareable link (958ms)
+  ok 130 [desktop-1440] › tests\e2e\p7-surfaces.spec.ts:70:3 › PUB-12: stack explorer is a working calculator › the no-JS fallback computes the same answer from the query string (84ms)
+  ok 131 [desktop-1440] › tests\e2e\p7-surfaces.spec.ts:79:3 › PUB-12: stack explorer is a working calculator › every filter is reachable and operable by keyboard (796ms)
+  ok 132 [desktop-1440] › tests\e2e\p7-surfaces.spec.ts:92:3 › PUB-6: directory presentation and comparison drawer › switches between grid and table presentations (748ms)
+  ok 133 [desktop-1440] › tests\e2e\p7-surfaces.spec.ts:107:3 › PUB-6: directory presentation and comparison drawer › caps the comparison at three projects (1.0s)
+  ok 134 [desktop-1440] › tests\e2e\p7-surfaces.spec.ts:122:3 › PUB-6: directory presentation and comparison drawer › opens the drawer, takes focus, and closes on Escape (1.0s)
+  ok 135 [desktop-1440] › tests\e2e\p7-surfaces.spec.ts:144:3 › PUB-4: project landing page sections › the sub-nav offers seven sections that all exist (1.0s)
+  ok 136 [desktop-1440] › tests\e2e\p7-surfaces.spec.ts:168:3 › PUB-4: project landing page sections › the sub-nav moves with the arrow keys (1.0s)
+  ok 137 [desktop-1440] › tests\e2e\p7-surfaces.spec.ts:183:3 › PUB-4: project landing page sections › the architecture diagram is paired with a companion table (1.1s)
+  ok 138 [desktop-1440] › tests\e2e\p7-surfaces.spec.ts:198:3 › PUB-4: project landing page sections › renders the project demo and shows its interactive mode (1.0s)
+  ok 139 [desktop-1440] › tests\e2e\p7-surfaces.spec.ts:215:3 › PUB-13: the status page shows measured blocks › renders components and says which claims are unmeasured (669ms)
+  ok 140 [desktop-1440] › tests\e2e\p7-surfaces.spec.ts:232:3 › PUB-13: the status page shows measured blocks › explains an empty ledger instead of drawing a perfect record (582ms)
+  ok 141 [desktop-1440] › tests\e2e\palette.spec.ts:32:3 › command palette › opens with the keyboard on a public page and navigates to a project (1.1s)
+  ok 142 [desktop-1440] › tests\e2e\palette.spec.ts:40:3 › command palette › closes on Escape without navigating (832ms)
+  ok 143 [desktop-1440] › tests\e2e\palette.spec.ts:48:3 › command palette › filters to a page entry (813ms)
+  ok 144 [desktop-1440] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders / (640ms)
+  ok 145 [desktop-1440] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /projects (667ms)
+  ok 146 [desktop-1440] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /docs (597ms)
+  ok 147 [desktop-1440] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /roadmap (619ms)
+  ok 148 [desktop-1440] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /changelog (616ms)
+  ok 149 [desktop-1440] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /ecosystem (626ms)
+  ok 150 [desktop-1440] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /status (640ms)
+  ok 151 [desktop-1440] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /about (573ms)
+  ok 152 [desktop-1440] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /privacy (584ms)
+  ok 153 [desktop-1440] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /terms (573ms)
+  ok 154 [desktop-1440] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /accessibility (642ms)
+  ok 155 [desktop-1440] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /disclosures (644ms)
+  ok 156 [desktop-1440] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /search (592ms)
+  ok 157 [desktop-1440] › tests\e2e\public-smoke.spec.ts:22:5 › public pages render › renders /tools/stack-explorer (656ms)
+  ok 158 [desktop-1440] › tests\e2e\public-smoke.spec.ts:38:1 › private project is not reachable (495ms)
+  ok 159 [desktop-1440] › tests\e2e\public-smoke.spec.ts:43:1 › unknown project returns 404 (515ms)
+  ok 160 [desktop-1440] › tests\e2e\public-smoke.spec.ts:48:1 › agent markdown surfaces negotiate content type (68ms)
+  ok 161 [desktop-1440] › tests\e2e\public-smoke.spec.ts:58:1 › sitemap and robots are generated (31ms)
+  ok 162 [desktop-1440] › tests\e2e\public-smoke.spec.ts:67:1 › skip link is the first focusable element (619ms)
   ok 163 [phone-390] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › / has no horizontal overflow and no serious axe violation (2.1s)
-  ok 164 [phone-390] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /projects has no horizontal overflow and no serious axe violation (1.8s)
-  ok 165 [phone-390] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /projects/chronicle-db has no horizontal overflow and no serious axe violation (1.8s)
-  ok 166 [phone-390] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /changelog has no horizontal overflow and no serious axe violation (1.7s)
-  ok 167 [phone-390] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /roadmap has no horizontal overflow and no serious axe violation (1.6s)
+  ok 164 [phone-390] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /projects has no horizontal overflow and no serious axe violation (2.2s)
+  ok 165 [phone-390] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /projects/chronicle-db has no horizontal overflow and no serious axe violation (2.1s)
+  ok 166 [phone-390] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /changelog has no horizontal overflow and no serious axe violation (2.0s)
+  ok 167 [phone-390] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /roadmap has no horizontal overflow and no serious axe violation (1.7s)
   ok 168 [phone-390] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /docs has no horizontal overflow and no serious axe violation (1.7s)
   ok 169 [phone-390] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /about has no horizontal overflow and no serious axe violation (1.5s)
-  ok 170 [phone-390] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /status has no horizontal overflow and no serious axe violation (1.5s)
-  ok 171 [phone-390] › tests\e2e\a11y-and-responsive.spec.ts:42:3 › responsive and accessible public surfaces › keyboard-only navigation reaches the main content and the primary nav (714ms)
-  ok 172 [phone-390] › tests\e2e\a11y-and-responsive.spec.ts:60:3 › responsive and accessible public surfaces › the project compare drawer is reachable and operable by keyboard (812ms)
-  ok 173 [laptop-1280] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › / has no horizontal overflow and no serious axe violation (1.7s)
+  ok 170 [phone-390] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /status has no horizontal overflow and no serious axe violation (1.6s)
+  ok 171 [phone-390] › tests\e2e\a11y-and-responsive.spec.ts:42:3 › responsive and accessible public surfaces › keyboard-only navigation reaches the main content and the primary nav (762ms)
+  ok 172 [phone-390] › tests\e2e\a11y-and-responsive.spec.ts:60:3 › responsive and accessible public surfaces › the project compare drawer is reachable and operable by keyboard (828ms)
+  ok 173 [laptop-1280] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › / has no horizontal overflow and no serious axe violation (2.3s)
   ok 174 [laptop-1280] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /projects has no horizontal overflow and no serious axe violation (1.8s)
-  ok 175 [laptop-1280] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /projects/chronicle-db has no horizontal overflow and no serious axe violation (2.0s)
+  ok 175 [laptop-1280] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /projects/chronicle-db has no horizontal overflow and no serious axe violation (1.8s)
   ok 176 [laptop-1280] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /changelog has no horizontal overflow and no serious axe violation (1.5s)
-  ok 177 [laptop-1280] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /roadmap has no horizontal overflow and no serious axe violation (1.4s)
-  ok 178 [laptop-1280] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /docs has no horizontal overflow and no serious axe violation (1.4s)
-  ok 179 [laptop-1280] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /about has no horizontal overflow and no serious axe violation (1.3s)
-  ok 180 [laptop-1280] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /status has no horizontal overflow and no serious axe violation (1.3s)
-  ok 181 [laptop-1280] › tests\e2e\a11y-and-responsive.spec.ts:42:3 › responsive and accessible public surfaces › keyboard-only navigation reaches the main content and the primary nav (600ms)
-  ok 182 [laptop-1280] › tests\e2e\a11y-and-responsive.spec.ts:60:3 › responsive and accessible public surfaces › the project compare drawer is reachable and operable by keyboard (667ms)
-  ok 183 [wide-1920] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › / has no horizontal overflow and no serious axe violation (1.8s)
-  ok 184 [wide-1920] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /projects has no horizontal overflow and no serious axe violation (1.6s)
-  ok 185 [wide-1920] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /projects/chronicle-db has no horizontal overflow and no serious axe violation (1.6s)
-  ok 186 [wide-1920] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /changelog has no horizontal overflow and no serious axe violation (1.4s)
-  ok 187 [wide-1920] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /roadmap has no horizontal overflow and no serious axe violation (1.4s)
-  ok 188 [wide-1920] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /docs has no horizontal overflow and no serious axe violation (1.3s)
-  ok 189 [wide-1920] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /about has no horizontal overflow and no serious axe violation (1.3s)
-  ok 190 [wide-1920] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /status has no horizontal overflow and no serious axe violation (1.4s)
-  ok 191 [wide-1920] › tests\e2e\a11y-and-responsive.spec.ts:42:3 › responsive and accessible public surfaces › keyboard-only navigation reaches the main content and the primary nav (707ms)
-  ok 192 [wide-1920] › tests\e2e\a11y-and-responsive.spec.ts:60:3 › responsive and accessible public surfaces › the project compare drawer is reachable and operable by keyboard (690ms)
-  ok 193 [reduced-motion] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › / has no horizontal overflow and no serious axe violation (1.7s)
-  ok 194 [reduced-motion] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /projects has no horizontal overflow and no serious axe violation (1.6s)
-  ok 195 [reduced-motion] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /projects/chronicle-db has no horizontal overflow and no serious axe violation (1.6s)
-  ok 196 [reduced-motion] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /changelog has no horizontal overflow and no serious axe violation (1.4s)
-  ok 197 [reduced-motion] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /roadmap has no horizontal overflow and no serious axe violation (1.4s)
-  ok 198 [reduced-motion] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /docs has no horizontal overflow and no serious axe violation (1.6s)
+  ok 177 [laptop-1280] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /roadmap has no horizontal overflow and no serious axe violation (1.5s)
+  ok 178 [laptop-1280] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /docs has no horizontal overflow and no serious axe violation (1.5s)
+  ok 179 [laptop-1280] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /about has no horizontal overflow and no serious axe violation (1.5s)
+  ok 180 [laptop-1280] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /status has no horizontal overflow and no serious axe violation (1.5s)
+  ok 181 [laptop-1280] › tests\e2e\a11y-and-responsive.spec.ts:42:3 › responsive and accessible public surfaces › keyboard-only navigation reaches the main content and the primary nav (657ms)
+  ok 182 [laptop-1280] › tests\e2e\a11y-and-responsive.spec.ts:60:3 › responsive and accessible public surfaces › the project compare drawer is reachable and operable by keyboard (737ms)
+  ok 183 [wide-1920] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › / has no horizontal overflow and no serious axe violation (1.9s)
+  ok 184 [wide-1920] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /projects has no horizontal overflow and no serious axe violation (1.9s)
+  ok 185 [wide-1920] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /projects/chronicle-db has no horizontal overflow and no serious axe violation (1.8s)
+  ok 186 [wide-1920] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /changelog has no horizontal overflow and no serious axe violation (1.7s)
+  ok 187 [wide-1920] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /roadmap has no horizontal overflow and no serious axe violation (1.6s)
+  ok 188 [wide-1920] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /docs has no horizontal overflow and no serious axe violation (1.5s)
+  ok 189 [wide-1920] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /about has no horizontal overflow and no serious axe violation (1.4s)
+  ok 190 [wide-1920] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /status has no horizontal overflow and no serious axe violation (1.5s)
+  ok 191 [wide-1920] › tests\e2e\a11y-and-responsive.spec.ts:42:3 › responsive and accessible public surfaces › keyboard-only navigation reaches the main content and the primary nav (697ms)
+  ok 192 [wide-1920] › tests\e2e\a11y-and-responsive.spec.ts:60:3 › responsive and accessible public surfaces › the project compare drawer is reachable and operable by keyboard (723ms)
+  ok 193 [reduced-motion] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › / has no horizontal overflow and no serious axe violation (2.0s)
+  ok 194 [reduced-motion] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /projects has no horizontal overflow and no serious axe violation (1.8s)
+  ok 195 [reduced-motion] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /projects/chronicle-db has no horizontal overflow and no serious axe violation (1.7s)
+  ok 196 [reduced-motion] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /changelog has no horizontal overflow and no serious axe violation (1.6s)
+  ok 197 [reduced-motion] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /roadmap has no horizontal overflow and no serious axe violation (1.5s)
+  ok 198 [reduced-motion] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /docs has no horizontal overflow and no serious axe violation (1.5s)
   ok 199 [reduced-motion] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /about has no horizontal overflow and no serious axe violation (1.4s)
-  ok 200 [reduced-motion] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /status has no horizontal overflow and no serious axe violation (1.4s)
-  ok 201 [reduced-motion] › tests\e2e\a11y-and-responsive.spec.ts:42:3 › responsive and accessible public surfaces › keyboard-only navigation reaches the main content and the primary nav (598ms)
-  ok 202 [reduced-motion] › tests\e2e\a11y-and-responsive.spec.ts:60:3 › responsive and accessible public surfaces › the project compare drawer is reachable and operable by keyboard (642ms)
+  ok 200 [reduced-motion] › tests\e2e\a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /status has no horizontal overflow and no serious axe violation (1.6s)
+  ok 201 [reduced-motion] › tests\e2e\a11y-and-responsive.spec.ts:42:3 › responsive and accessible public surfaces › keyboard-only navigation reaches the main content and the primary nav (680ms)
+  ok 202 [reduced-motion] › tests\e2e\a11y-and-responsive.spec.ts:60:3 › responsive and accessible public surfaces › the project compare drawer is reachable and operable by keyboard (681ms)
 
-  202 passed (3.8m)
+  202 passed (4.1m)
 $ playwright test
-[WebServer] (node:5176) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:2964) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-(node:7764) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:1872) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-(node:10584) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:2856) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-(node:9240) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:2460) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-(node:12708) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:11788) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-(node:12344) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:14136) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-(node:12708) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:700) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-(node:14040) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:13924) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
 
 > admin (test:e2e:admin, DATA_DIR=.data-e2e-admin)
 [WebServer]    ▲ Next.js 15.5.28
 [WebServer]    - Local:        http://localhost:3211
-[WebServer]    - Network:      http://10.146.84.17:3211
+[WebServer]    - Network:      http://10.137.12.11:3211
 [WebServer] 
 [WebServer]  ✓ Starting...
-[WebServer]  ✓ Ready in 3.1s
-[WebServer]  ✓ Compiled /middleware in 262ms (115 modules)
+[WebServer]  ✓ Ready in 13s
+[WebServer]  ✓ Compiled /middleware in 301ms (115 modules)
 [WebServer]  ○ Compiling / ...
-[WebServer]  ✓ Compiled / in 5s (1650 modules)
-[WebServer]  GET / 200 in 5970ms
+[WebServer]  ✓ Compiled / in 8.5s (1664 modules)
+[WebServer]  GET / 200 in 10034ms
 
-Running 44 tests using 1 worker
+Running 48 tests using 1 worker
 
-[WebServer]  GET / 200 in 282ms
-  ok  1 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:51:3 › public portfolio › PUB-2 home page advertises the seeded studio with real aggregate telemetry (1.7s)
+[WebServer]  GET / 200 in 322ms
+  ok  1 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:51:3 › public portfolio › PUB-2 home page advertises the seeded studio with real aggregate telemetry (2.0s)
 [WebServer]  ○ Compiling /projects ...
-[WebServer]  ✓ Compiled /projects in 840ms (1667 modules)
-[WebServer]  GET /projects 200 in 1467ms
-[WebServer]  GET /projects?division=infrastructure 200 in 220ms
-[WebServer]  GET /projects 200 in 98ms
-  ok  2 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:64:3 › public portfolio › PUB-3 project cards in the directory carry status, stack and division, filtered by division (3.7s)
+[WebServer]  ✓ Compiled /projects in 1215ms (1681 modules)
+[WebServer]  GET /projects 200 in 1851ms
+[WebServer]  GET /projects?division=infrastructure 200 in 115ms
+[WebServer]  GET /projects 200 in 112ms
+  ok  2 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:64:3 › public portfolio › PUB-3 project cards in the directory carry status, stack and division, filtered by division (4.1s)
 [WebServer]  ○ Compiling /projects/[slug] ...
-[WebServer]  ✓ Compiled /projects/[slug] in 2.6s (1979 modules)
-[WebServer]  GET /projects/chronicle-db 200 in 4185ms
-  ok  3 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:83:3 › public portfolio › PUB-4 project detail renders architecture, docs, releases, roadmap and a runnable demo (5.6s)
+[WebServer]  ✓ Compiled /projects/[slug] in 3.2s (1979 modules)
+[WebServer]  GET /projects/chronicle-db 200 in 5088ms
+  ok  3 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:83:3 › public portfolio › PUB-4 project detail renders architecture, docs, releases, roadmap and a runnable demo (6.7s)
 [WebServer]  ○ Compiling /projects/[slug]/docs/[docSlug] ...
-[WebServer]  ✓ Compiled /projects/[slug]/docs/[docSlug] in 607ms (1983 modules)
-[WebServer]  GET /projects/chronicle-db/docs/getting-started 200 in 2020ms
+[WebServer]  ✓ Compiled /projects/[slug]/docs/[docSlug] in 710ms (1983 modules)
+[WebServer]  GET /projects/chronicle-db/docs/getting-started 200 in 2360ms
 [WebServer]  ○ Compiling /md/project-doc/[slug]/[doc] ...
-[WebServer]  ✓ Compiled /md/project-doc/[slug]/[doc] in 621ms (1992 modules)
-[WebServer]  GET /projects/chronicle-db/docs/getting-started 200 in 1634ms
-  ok  4 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:111:3 › public portfolio › PUB-5 project documentation reader renders as HTML and its markdown twin answers negotiation (5.0s)
-[WebServer]  GET /projects 200 in 413ms
-  ok  5 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:125:3 › public portfolio › PUB-6 the directory switches presentation for comparison (2.0s)
+[WebServer]  ✓ Compiled /md/project-doc/[slug]/[doc] in 807ms (1992 modules)
+[WebServer]  GET /projects/chronicle-db/docs/getting-started 200 in 2027ms
+  ok  4 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:111:3 › public portfolio › PUB-5 project documentation reader renders as HTML and its markdown twin answers negotiation (5.9s)
+[WebServer]  GET /projects 200 in 595ms
+  ok  5 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:125:3 › public portfolio › PUB-6 the directory switches presentation for comparison (2.4s)
 [WebServer]  ○ Compiling /changelog ...
-[WebServer]  ✓ Compiled /changelog in 574ms (1994 modules)
-[WebServer]  GET /changelog 200 in 1054ms
+[WebServer]  ✓ Compiled /changelog in 728ms (1994 modules)
+[WebServer]  GET /changelog 200 in 1292ms
 [WebServer]  ○ Compiling /roadmap ...
-[WebServer]  ✓ Compiled /roadmap in 741ms (1996 modules)
-[WebServer]  GET /roadmap 200 in 1207ms
-  ok  6 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:142:3 › public portfolio › PUB-9 PUB-10 roadmap board and changelog feed aggregate published milestones and releases (4.5s)
+[WebServer]  ✓ Compiled /roadmap in 769ms (1996 modules)
+[WebServer]  GET /roadmap 200 in 1294ms
+  ok  6 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:142:3 › public portfolio › PUB-9 PUB-10 roadmap board and changelog feed aggregate published milestones and releases (5.2s)
 [WebServer]  ○ Compiling /division/[divisionSlug] ...
-[WebServer]  ✓ Compiled /division/[divisionSlug] in 654ms (1998 modules)
-[WebServer]  GET /division/infrastructure 200 in 1801ms
-  ok  7 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:153:3 › public portfolio › PUB-7 division hub hosts the division manifesto and its filtered showcase (3.1s)
+[WebServer]  ✓ Compiled /division/[divisionSlug] in 795ms (1998 modules)
+[WebServer]  GET /division/infrastructure 200 in 2319ms
+  ok  7 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:153:3 › public portfolio › PUB-7 division hub hosts the division manifesto and its filtered showcase (3.8s)
 [WebServer]  ○ Compiling /privacy ...
-[WebServer]  ✓ Compiled /privacy in 676ms (2000 modules)
-[WebServer]  GET /privacy 200 in 959ms
+[WebServer]  ✓ Compiled /privacy in 798ms (2000 modules)
+[WebServer]  GET /privacy 200 in 1152ms
 [WebServer]  ○ Compiling /privacy/my-data ...
-[WebServer]  ✓ Compiled /privacy/my-data in 776ms (2002 modules)
-[WebServer]  GET /privacy/my-data 200 in 1145ms
+[WebServer]  ✓ Compiled /privacy/my-data in 968ms (2002 modules)
+[WebServer]  GET /privacy/my-data 200 in 1394ms
 [WebServer]  ○ Compiling /terms ...
-[WebServer]  ✓ Compiled /terms in 1013ms (2004 modules)
-[WebServer]  GET /terms 200 in 1510ms
+[WebServer]  ✓ Compiled /terms in 908ms (2004 modules)
+[WebServer]  GET /terms 200 in 1292ms
 [WebServer]  ○ Compiling /accessibility ...
-[WebServer]  ✓ Compiled /accessibility in 949ms (2006 modules)
-[WebServer]  GET /accessibility 200 in 1289ms
+[WebServer]  ✓ Compiled /accessibility in 1105ms (2006 modules)
+[WebServer]  GET /accessibility 200 in 1534ms
 [WebServer]  ○ Compiling /disclosures ...
-[WebServer]  ✓ Compiled /disclosures in 985ms (2008 modules)
-[WebServer]  GET /disclosures 200 in 1354ms
+[WebServer]  ✓ Compiled /disclosures in 1094ms (2008 modules)
+[WebServer]  GET /disclosures 200 in 1484ms
 [WebServer]  ○ Compiling /search ...
-[WebServer]  ✓ Compiled /search in 1077ms (2010 modules)
-[WebServer]  GET /search?q=chronicle 200 in 1467ms
-  ok  8 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:162:3 › public portfolio › PUB-14 policy pages and the no-JS search fallback answer without console errors (14.8s)
+[WebServer]  ✓ Compiled /search in 1303ms (2010 modules)
+[WebServer]  GET /search?q=chronicle 200 in 1809ms
+  ok  8 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:162:3 › public portfolio › PUB-14 policy pages and the no-JS search fallback answer without console errors (16.0s)
 [WebServer]  ○ Compiling /docs ...
-[WebServer]  ✓ Compiled /docs in 1710ms (2013 modules)
-[WebServer]  GET /docs 200 in 2072ms
+[WebServer]  ✓ Compiled /docs in 2.4s (2027 modules)
+[WebServer]  GET /docs 200 in 2803ms
 [WebServer]  ○ Compiling /docs/api ...
-[WebServer]  ✓ Compiled /docs/api in 1381ms (2015 modules)
-[WebServer]  GET /docs/api 200 in 1625ms
-  ok  9 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:180:3 › public portfolio › PUB-11 docs index lists the seeded guides and each opens (5.4s)
+[WebServer]  ✓ Compiled /docs/api in 1440ms (2015 modules)
+[WebServer]  GET /docs/api 200 in 1666ms
+  ok  9 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:180:3 › public portfolio › PUB-11 docs index lists the seeded guides and each opens (6.3s)
 [WebServer]  ○ Compiling /status ...
-[WebServer]  ✓ Compiled /status in 1028ms (2030 modules)
-[WebServer]  GET /status 200 in 1418ms
-  ok 10 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:190:3 › public portfolio › PUB-12 status page reports every component, including the honest uninstrumented ones (2.7s)
-[WebServer]  GET / 200 in 293ms
-[WebServer]  GET /changelog 200 in 127ms
-[WebServer]  GET / 200 in 386ms
-  ok 11 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:200:3 › public portfolio › PUB-13 public command palette navigates with the keyboard (3.4s)
-[WebServer]  GET / 200 in 463ms
-[WebServer]  GET /projects 200 in 240ms
-[WebServer]  GET /projects/chronicle-db 200 in 391ms
-[WebServer]  GET /changelog 200 in 270ms
-[WebServer]  GET /roadmap 200 in 300ms
-[WebServer]  GET /docs 200 in 265ms
-[WebServer]  GET /status 200 in 309ms
+[WebServer]  ✓ Compiled /status in 1515ms (2030 modules)
+[WebServer]  GET /status 200 in 1924ms
+  ok 10 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:190:3 › public portfolio › PUB-12 status page reports every component, including the honest uninstrumented ones (3.7s)
+[WebServer]  GET / 200 in 318ms
+[WebServer]  GET /changelog 200 in 132ms
+[WebServer]  GET / 200 in 480ms
+  ok 11 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:200:3 › public portfolio › PUB-13 public command palette navigates with the keyboard (3.7s)
+[WebServer]  GET / 200 in 284ms
+[WebServer]  GET /projects 200 in 514ms
+[WebServer]  GET /projects/chronicle-db 200 in 470ms
+[WebServer]  GET /changelog 200 in 543ms
+[WebServer]  GET /roadmap 200 in 410ms
+[WebServer]  GET /docs 200 in 315ms
+[WebServer]  GET /status 200 in 302ms
 [WebServer]  ○ Compiling /ecosystem ...
-[WebServer]  ✓ Compiled /ecosystem in 1525ms (2038 modules)
-[WebServer]  GET /ecosystem 200 in 2035ms
-  ok 12 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:216:3 › public portfolio › PUB-15 public routes render with a skip link and no console errors (14.3s)
+[WebServer]  ✓ Compiled /ecosystem in 1746ms (2038 modules)
+[WebServer]  GET /ecosystem 200 in 2290ms
+  ok 12 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:216:3 › public portfolio › PUB-15 public routes render with a skip link and no console errors (15.7s)
 [WebServer]  ○ Compiling /llms.txt ...
-[WebServer]  ✓ Compiled /llms.txt in 1711ms (2040 modules)
-[WebServer]  GET / 200 in 1833ms
+[WebServer]  ✓ Compiled /llms.txt in 1009ms (2040 modules)
+[WebServer]  GET / 200 in 1129ms
 [WebServer]  ○ Compiling /projects.md ...
-[WebServer]  ✓ Compiled /projects.md in 956ms (2042 modules)
-[WebServer]  GET /projects 200 in 1066ms
+[WebServer]  ✓ Compiled /projects.md in 1009ms (2042 modules)
+[WebServer]  GET /projects 200 in 1162ms
 [WebServer]  ○ Compiling /changelog.md ...
-[WebServer]  ✓ Compiled /changelog.md in 924ms (2044 modules)
-[WebServer]  GET /changelog 200 in 1015ms
+[WebServer]  ✓ Compiled /changelog.md in 1261ms (2038 modules)
+[WebServer]  GET /changelog 200 in 1376ms
 [WebServer]  ○ Compiling /roadmap.md ...
-[WebServer]  ✓ Compiled /roadmap.md in 1313ms (2046 modules)
-[WebServer]  GET /roadmap 200 in 1446ms
+[WebServer]  ✓ Compiled /roadmap.md in 990ms (2040 modules)
+[WebServer]  GET /roadmap 200 in 1115ms
 [WebServer]  ○ Compiling /md/project ...
-[WebServer]  ✓ Compiled /md/project in 1844ms (2050 modules)
-[WebServer]  GET /projects/chronicle-db 200 in 1946ms
-  ok 13 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:233:3 › public portfolio › PUB-15 markdown twins answer content negotiation for every public surface (7.6s)
-[WebServer]  GET /ecosystem 200 in 283ms
-  ok 14 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:251:3 › public portfolio › PUB-8 ecosystem graph keeps a real accessible edge table (1.5s)
+[WebServer]  ✓ Compiled /md/project in 999ms (2044 modules)
+[WebServer]  GET /projects/chronicle-db 200 in 1117ms
+  ok 13 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:233:3 › public portfolio › PUB-15 markdown twins answer content negotiation for every public surface (6.2s)
+[WebServer]  GET /ecosystem 200 in 314ms
+  ok 14 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:251:3 › public portfolio › PUB-8 ecosystem graph keeps a real accessible edge table (2.3s)
 [WebServer]  ○ Compiling /api/auth/dev-login ...
-[WebServer]  ✓ Compiled /api/auth/dev-login in 1472ms (2076 modules)
-[WebServer]  POST /api/auth/dev-login 200 in 1723ms
-[WebServer]  ○ Compiling /admin ...
-[WebServer]  ✓ Compiled /admin in 1921ms (2104 modules)
-[WebServer]  GET /admin 200 in 2591ms
-  ok 15 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:266:3 › admin console › ADM-1 sidebar collapses from the keyboard and links the whole console (5.8s)
-[WebServer]  POST /api/auth/dev-login 200 in 144ms
-[WebServer]  GET /admin 200 in 234ms
-[WebServer]  ○ Compiling /admin/settings ...
-[WebServer]  ✓ Compiled /admin/settings in 1738ms (2119 modules)
-[WebServer]  GET /admin/settings 200 in 2259ms
-  ok 16 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:280:3 › admin console › ADM-2 Ctrl+K palette navigates the console (4.2s)
-[WebServer]  POST /api/auth/dev-login 200 in 785ms
-[WebServer]  GET /admin 200 in 1207ms
-[WebServer]  ○ Compiling /admin/projects ...
-[WebServer]  ✓ Compiled /admin/projects in 4.7s (2387 modules)
-[WebServer]  GET /admin/projects 200 in 5224ms
-  ok 17 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:291:3 › admin console › ADM-3 keyboard-only navigation: skip link, focus order and shortcuts dialog (9.7s)
-[WebServer]  POST /api/auth/dev-login 200 in 461ms
-[WebServer]  GET /admin 200 in 360ms
-  ok 18 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:315:3 › admin console › ADM-12 overview shows live KPIs and the pending review queue (2.1s)
-[WebServer]  POST /api/auth/dev-login 200 in 91ms
-[WebServer]  ○ Compiling /admin/projects/new ...
-[WebServer]  ✓ Compiled /admin/projects/new in 1831ms (2386 modules)
-[WebServer]  GET /admin/projects/new 200 in 2521ms
-[WebServer]  POST /admin/projects/new 200 in 351ms
-[WebServer]  ○ Compiling /admin/projects/[id] ...
-[WebServer]  ✓ Compiled /admin/projects/[id] in 1261ms (2384 modules)
-[WebServer]  GET /admin/projects/01m5wa5cyv1pkk7j631mtekksa 200 in 2541ms
-[WebServer]  GET /admin/projects/01m5wa5cyv1pkk7j631mtekksa 200 in 529ms
-[WebServer]  POST /admin/projects/01m5wa5cyv1pkk7j631mtekksa 200 in 695ms
-[WebServer]  GET /admin/projects/01m5wa5cyv1pkk7j631mtekksa 200 in 398ms
-[WebServer]  GET /admin/projects 200 in 831ms
-  ok 19 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:324:3 › admin console › ADM-7 project creation and editing persist through reloads (14.5s)
-[WebServer]  POST /api/auth/dev-login 200 in 582ms
-[WebServer]  GET /admin/projects/new 200 in 670ms
-[WebServer]  POST /admin/projects/new 200 in 295ms
-[WebServer]  GET /admin/projects/01m5wa5spp4gpr5nprggxcww0w 200 in 196ms
-[WebServer]  GET /admin/projects 200 in 718ms
-[WebServer]  POST /admin/projects 200 in 784ms
-[WebServer]  GET /admin/projects 200 in 1370ms
-  ok 20 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:344:3 › admin console › ADM-6 bulk visibility change persists for the selected project (9.2s)
-[WebServer]  POST /api/auth/dev-login 200 in 418ms
-[WebServer]  GET /admin/projects/new 200 in 218ms
-[WebServer]  POST /admin/projects/new 200 in 1005ms
-[WebServer]  GET /admin/projects/01m5wa629a8b7nhxdpwq0t8hf1 200 in 177ms
-[WebServer]  GET /projects/e2e-pub-mvpcz4mz-bzwv5 404 in 409ms
-[WebServer]  POST /admin/projects/01m5wa629a8b7nhxdpwq0t8hf1 200 in 638ms
-[WebServer]  POST /admin/projects/01m5wa629a8b7nhxdpwq0t8hf1 200 in 325ms
-[WebServer]  GET /admin/projects/01m5wa629a8b7nhxdpwq0t8hf1 200 in 1086ms
-[WebServer]  GET /projects/e2e-pub-mvpcz4mz-bzwv5 200 in 321ms
-[WebServer]  POST /admin/projects/01m5wa629a8b7nhxdpwq0t8hf1 200 in 941ms
-[WebServer]  GET /admin/projects/01m5wa629a8b7nhxdpwq0t8hf1 200 in 523ms
-[WebServer]  GET /projects/e2e-pub-mvpcz4mz-bzwv5 404 in 298ms
-[WebServer]  GET /admin/projects/01m5wa629a8b7nhxdpwq0t8hf1 200 in 636ms
-  ok 21 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:366:3 › admin console › ADM-7 publish and unpublish flip the public project page (12.6s)
-[WebServer]  POST /api/auth/dev-login 200 in 160ms
-[WebServer]  GET /admin/projects/new 200 in 276ms
-[WebServer]  POST /admin/projects/new 200 in 570ms
-[WebServer]  GET /admin/projects/01m5wa6e83nfqc0wnykdq0txpx 200 in 1482ms
-[WebServer]  POST /admin/projects/01m5wa6e83nfqc0wnykdq0txpx 200 in 539ms
-[WebServer]  POST /admin/projects/01m5wa6e83nfqc0wnykdq0txpx 200 in 291ms
-[WebServer]  GET /projects/e2e-archive-mvpcze70-caap1 200 in 361ms
-[WebServer]  GET /projects.md 200 in 65ms
-[WebServer]  POST /admin/projects/01m5wa6e83nfqc0wnykdq0txpx 200 in 803ms
-[WebServer]  GET /admin/projects/01m5wa6e83nfqc0wnykdq0txpx 200 in 540ms
-[WebServer]  GET /projects 200 in 280ms
-[WebServer]  GET /projects.md 200 in 40ms
-[WebServer]  GET /admin/projects 200 in 656ms
-  ok 22 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:394:3 › admin console › ADM-7 archiving hides the project from the public site but keeps it in the console (11.9s)
-[WebServer]  POST /api/auth/dev-login 200 in 71ms
-[WebServer]  GET /admin/projects/new 200 in 329ms
-[WebServer]  POST /admin/projects/new 200 in 301ms
-[WebServer]  GET /admin/projects/01m5wa6t102c739ftrwnzr054w 200 in 156ms
-[WebServer]  POST /admin/projects/01m5wa6t102c739ftrwnzr054w 200 in 251ms
-[WebServer]  GET /admin/projects/01m5wa6t102c739ftrwnzr054w 200 in 418ms
-[WebServer]  ○ Compiling /admin/projects/[id]/revisions ...
-[WebServer]  ✓ Compiled /admin/projects/[id]/revisions in 1068ms (2345 modules)
-[WebServer]  GET /admin/projects/01m5wa6t102c739ftrwnzr054w/revisions 200 in 2651ms
-[WebServer]  POST /admin/projects/01m5wa6t102c739ftrwnzr054w/revisions 200 in 388ms
-[WebServer]  GET /admin/projects/01m5wa6t102c739ftrwnzr054w 200 in 615ms
-  ok 23 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:427:3 › admin console › REV-2 revision history diffs an edit and restores the previous revision (11.4s)
+[WebServer]  ✓ Compiled /api/auth/dev-login in 1424ms (2070 modules)
+[WebServer]  POST /api/auth/dev-login 200 in 1676ms
+[WebServer]  GET / 200 in 492ms
+[WebServer]  GET /projects 200 in 300ms
+  ok 15 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:266:5 › admin console › DSN-1 through DSN-14 Swiss design system tokens, typography, motion, badges and linter (5.4s)
 [WebServer]  POST /api/auth/dev-login 200 in 105ms
-[WebServer]  GET /admin/projects/new 200 in 283ms
-[WebServer]  POST /admin/projects/new 200 in 280ms
-[WebServer]  GET /admin/projects/01m5wa752v4ndz24t7b890apxq 200 in 315ms
-[WebServer]  POST /admin/projects/01m5wa752v4ndz24t7b890apxq 200 in 290ms
-[WebServer]  POST /admin/projects/01m5wa752v4ndz24t7b890apxq 200 in 474ms
-[WebServer]  ○ Compiling /admin/projects/[id]/roadmap ...
-[WebServer]  ✓ Compiled /admin/projects/[id]/roadmap in 994ms (2347 modules)
-[WebServer]  GET /admin/projects/01m5wa752v4ndz24t7b890apxq/roadmap 200 in 2672ms
-[WebServer]  POST /admin/projects/01m5wa752v4ndz24t7b890apxq/roadmap 200 in 314ms
-[WebServer]  GET /admin/projects/01m5wa752v4ndz24t7b890apxq/roadmap 200 in 538ms
-[WebServer]  ○ Compiling /roadmap ...
-[WebServer]  ✓ Compiled /roadmap in 2.1s (1677 modules)
-[WebServer]  GET /roadmap 200 in 2546ms
-[WebServer]  GET /admin/projects/01m5wa752v4ndz24t7b890apxq/roadmap 200 in 569ms
-[WebServer]  POST /admin/projects/01m5wa752v4ndz24t7b890apxq/roadmap 200 in 1892ms
-[WebServer]  GET /admin/projects/01m5wa752v4ndz24t7b890apxq 200 in 498ms
-  ok 24 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:456:3 › admin console › ADM-10 milestone created in the console appears on the public roadmap and converts to a release draft (19.7s)
-[WebServer]  POST /api/auth/dev-login 200 in 184ms
-[WebServer]  GET /admin/projects/new 200 in 246ms
-[WebServer]  POST /admin/projects/new 200 in 268ms
-[WebServer]  GET /admin/projects/01m5wa7rcd3kyc6q2e5a1g233m 200 in 202ms
-[WebServer]  ○ Compiling /api/v1/admin/projects/[id] ...
-[WebServer]  ✓ Compiled /api/v1/admin/projects/[id] in 1262ms (2395 modules)
-[WebServer]  PATCH /api/v1/admin/projects/01m5wa7rcd3kyc6q2e5a1g233m?propose=true 202 in 2444ms
-[WebServer]  PATCH /api/v1/admin/projects/01m5wa7rcd3kyc6q2e5a1g233m?propose=true 202 in 192ms
-[WebServer]  ○ Compiling /admin/proposals ...
-[WebServer]  ✓ Compiled /admin/proposals in 4.5s (2399 modules)
-[WebServer]  GET /admin/proposals 200 in 5265ms
-[WebServer]  POST /admin/proposals 200 in 591ms
-[WebServer]  GET /admin/proposals 200 in 574ms
-[WebServer]  POST /admin/proposals 200 in 989ms
-[WebServer]  GET /admin/projects/01m5wa7rcd3kyc6q2e5a1g233m 200 in 1007ms
-[WebServer]  GET /admin/proposals 200 in 740ms
-  ok 25 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:500:3 › admin console › ADM-11 proposals raised by an agent are approved and rejected from the console (19.7s)
-[WebServer]  POST /api/auth/dev-login 200 in 199ms
-[WebServer]  GET /admin/projects/new 200 in 276ms
-[WebServer]  POST /admin/projects/new 200 in 690ms
-[WebServer]  GET /admin/projects/01m5wa8bq26d3z5a1g93sm6ay6 200 in 197ms
-[WebServer]  ○ Compiling /admin/activity ...
-[WebServer]  ✓ Compiled /admin/activity in 1965ms (2409 modules)
-[WebServer]  GET /admin/activity 200 in 3730ms
-  ok 26 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:546:3 › admin console › ADM-14 every console write appends an audit entry with its before/after snapshot (8.5s)
-[WebServer]  POST /api/auth/dev-login 200 in 104ms
+[WebServer]  ○ Compiling /admin ...
+[WebServer]  ✓ Compiled /admin in 1531ms (2098 modules)
+[WebServer]  GET /admin 200 in 2276ms
+  ok 16 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:313:3 › admin console › ADM-1 sidebar collapses from the keyboard and links the whole console (4.0s)
+[WebServer]  POST /api/auth/dev-login 200 in 119ms
+[WebServer]  GET /admin 200 in 321ms
 [WebServer]  ○ Compiling /admin/settings ...
-[WebServer]  ✓ Compiled /admin/settings in 839ms (1736 modules)
-[WebServer]  GET /admin/settings 200 in 1342ms
-[WebServer]  POST /admin/settings 200 in 276ms
-[WebServer]  GET /admin/settings 200 in 417ms
-[WebServer]  ○ Compiling / ...
-[WebServer]  ✓ Compiled / in 2.3s (1742 modules)
-[WebServer]  GET / 200 in 3018ms
-  ok 27 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:559:3 › admin console › ADM-15 settings saved in the console rebrand the public site (9.3s)
-[WebServer]  POST /api/auth/dev-login 200 in 152ms
-[WebServer]  ○ Compiling /admin/tokens ...
-[WebServer]  ✓ Compiled /admin/tokens in 1444ms (2419 modules)
-[WebServer]  GET /admin/tokens 200 in 2546ms
-[WebServer]  POST /admin/tokens 200 in 1021ms
-[WebServer]  GET /admin/tokens 200 in 1171ms
-  ok 28 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:573:3 › admin console › ADM-16 a token issued in the console is listed with its prefix and can be revoked (7.0s)
-[WebServer]  POST /api/auth/dev-login 200 in 106ms
-[WebServer]  ○ Compiling /admin/webhooks ...
-[WebServer]  ✓ Compiled /admin/webhooks in 1175ms (1839 modules)
-[WebServer]  GET /admin/webhooks 200 in 2564ms
-[WebServer]  POST /admin/webhooks 200 in 1101ms
-[WebServer]  GET /admin/webhooks 200 in 504ms
-[WebServer]  POST /admin/webhooks 200 in 663ms
-[WebServer]  GET /admin/webhooks 200 in 721ms
-  ok 29 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:599:3 › admin console › ADM-17 a webhook endpoint is registered, listed and can be paused (9.6s)
-[WebServer]  POST /api/auth/dev-login 200 in 130ms
-[WebServer]  ○ Compiling /api/telemetry ...
-[WebServer]  ✓ Compiled /api/telemetry in 1762ms (1840 modules)
-[WebServer]  POST /api/telemetry 204 in 2091ms
-[WebServer]  ○ Compiling /admin/analytics ...
-[WebServer]  ✓ Compiled /admin/analytics in 1200ms (1842 modules)
-[WebServer]  GET /admin/analytics 200 in 1893ms
-  ok 30 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:619:3 › admin console › ADM-13 analytics reflects real traffic recorded through the telemetry endpoint (8.7s)
-[WebServer]  ○ Compiling /admin/login ...
-[WebServer]  ✓ Compiled /admin/login in 3.3s (1850 modules)
-[WebServer]  GET /admin/login?next=%2Fadmin 200 in 3770ms
-  ok 31 [admin-desktop] › tests\e2e-admin\admin.spec.ts:23:3 › admin console › redirects anonymous visitors to the sign-in page (5.2s)
-[WebServer]  POST /api/auth/dev-login 200 in 142ms
-[WebServer]  GET /admin 200 in 375ms
-  ok 32 [admin-desktop] › tests\e2e-admin\admin.spec.ts:30:3 › admin console › signs in and renders the overview with navigation (1.9s)
-[WebServer]  POST /api/auth/dev-login 200 in 71ms
+[WebServer]  ✓ Compiled /admin/settings in 2.8s (2119 modules)
+[WebServer]  GET /admin/settings 200 in 3932ms
+  ok 17 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:327:3 › admin console › ADM-2 Ctrl+K palette navigates the console (6.7s)
+[WebServer]  POST /api/auth/dev-login 200 in 208ms
+[WebServer]  GET /admin 200 in 405ms
 [WebServer]  ○ Compiling /admin/projects ...
-[WebServer]  ✓ Compiled /admin/projects in 4.4s (1441 modules)
-[WebServer]  GET /admin/projects 200 in 5886ms
-[WebServer]  GET /admin/projects/new 200 in 342ms
-[WebServer]  GET /admin/proposals 200 in 385ms
-[WebServer]  ○ Compiling /admin/team ...
-[WebServer]  ✓ Compiled /admin/team in 1321ms (2115 modules)
-[WebServer]  GET /admin/team 200 in 2234ms
-[WebServer]  GET /admin/settings 200 in 376ms
-[WebServer]  GET /admin/activity 200 in 1512ms
-[WebServer]  GET /admin/analytics 200 in 545ms
-[WebServer]  GET /admin/tokens 200 in 473ms
-[WebServer]  GET /admin/webhooks 200 in 574ms
-[WebServer]  ○ Compiling /admin/dev-mailbox ...
-[WebServer]  ✓ Compiled /admin/dev-mailbox in 3.1s (2118 modules)
-[WebServer]  GET /admin/dev-mailbox 200 in 8230ms
-[WebServer]  ○ Compiling /admin/divisions ...
-[WebServer]  ✓ Compiled /admin/divisions in 3.7s (2103 modules)
-[WebServer]  GET /admin/divisions 200 in 4696ms
-[WebServer]  ○ Compiling /admin/media ...
-[WebServer]  ✓ Compiled /admin/media in 1434ms (2105 modules)
-[WebServer]  GET /admin/media 200 in 1978ms
-  ok 33 [admin-desktop] › tests\e2e-admin\admin.spec.ts:41:3 › admin console › every admin surface renders its heading (44.1s)
-[WebServer]  POST /api/auth/dev-login 200 in 145ms
-[WebServer]  GET /admin 200 in 392ms
-  ok 34 [admin-desktop] › tests\e2e-admin\admin.spec.ts:64:3 › admin console › keyboard shortcut dialog opens and closes (2.1s)
-[WebServer]  POST /api/auth/dev-login 200 in 109ms
-[WebServer]  GET /admin/projects 200 in 864ms
-[WebServer]  GET /admin/projects/prj__83e9ab6a0c 200 in 468ms
-[WebServer]  GET /admin/projects/does-not-exist 404 in 378ms
-  ok 35 [admin-desktop] › tests\e2e-admin\admin.spec.ts:74:3 › admin console › project detail lists revisions and refuses an unknown id (6.6s)
-[WebServer]  POST /api/auth/dev-login 200 in 1128ms
-[WebServer]  GET /admin 200 in 575ms
-[WebServer]  GET /admin/tokens 200 in 267ms
-  ok 36 [admin-desktop] › tests\e2e-admin\admin.spec.ts:88:3 › admin console › command palette opens with Ctrl+K and jumps to a console surface (4.1s)
-[WebServer]  POST /api/auth/dev-login 200 in 117ms
-[WebServer]  GET /admin/activity 200 in 1916ms
-  ok 37 [admin-desktop] › tests\e2e-admin\admin.spec.ts:101:3 › admin console › audit explorer filters, opens a diff and offers exports (5.5s)
-[WebServer]  POST /api/auth/dev-login 200 in 99ms
-[WebServer]  GET /admin/settings 200 in 797ms
-[WebServer]  POST /admin/settings 200 in 281ms
-  ok 38 [admin-desktop] › tests\e2e-admin\admin.spec.ts:126:3 › admin console › a console write form submits successfully (2.6s)
-[WebServer]  POST /api/auth/dev-login 200 in 74ms
-[WebServer]  GET /admin/login 200 in 154ms
-  ok 39 [admin-desktop] › tests\e2e-admin\admin.spec.ts:138:3 › admin console › admin pages are not indexable (1.6s)
-[WebServer]  POST /api/auth/dev-login 200 in 331ms
-[WebServer]  GET /admin/projects/new 200 in 262ms
-[WebServer]  POST /admin/projects/new 200 in 312ms
-[WebServer]  GET /admin/projects/01m5waby8a2zz85y6e0hfwt8fr 200 in 195ms
-[WebServer]  GET /admin/projects/01m5waby8a2zz85y6e0hfwt8fr/roadmap 200 in 594ms
-[WebServer]  POST /admin/projects/01m5waby8a2zz85y6e0hfwt8fr/roadmap 200 in 340ms
-[WebServer]  GET /admin/projects/01m5waby8a2zz85y6e0hfwt8fr/roadmap 200 in 361ms
-  ok 40 [admin-desktop] › tests\e2e-admin\p8-console.spec.ts:45:3 › P8 console surfaces › ADM-10 roadmap: board renders and creating a milestone really persists (7.4s)
-[WebServer]  POST /api/auth/dev-login 200 in 93ms
-[WebServer]  GET /admin/projects/new 200 in 276ms
-[WebServer]  POST /admin/projects/new 200 in 298ms
-[WebServer]  GET /admin/projects/01m5wac5bj8mxszcycf1qjggw1 200 in 344ms
-[WebServer]  GET /admin/projects/01m5wac5bj8mxszcycf1qjggw1/roadmap 200 in 589ms
-[WebServer]  POST /admin/projects/01m5wac5bj8mxszcycf1qjggw1/roadmap 200 in 360ms
-[WebServer]  POST /admin/projects/01m5wac5bj8mxszcycf1qjggw1/roadmap 200 in 839ms
-[WebServer]  GET /admin/projects/01m5wac5bj8mxszcycf1qjggw1/roadmap 200 in 914ms
-  ok 41 [admin-desktop] › tests\e2e-admin\p8-console.spec.ts:67:3 › P8 console surfaces › ADM-10 roadmap: a shipped milestone converts into a release draft (8.0s)
-[WebServer]  POST /api/auth/dev-login 200 in 87ms
-[WebServer]  GET /admin/projects/new 200 in 256ms
-[WebServer]  POST /admin/projects/new 200 in 316ms
-[WebServer]  GET /admin/projects/01m5wacd3bg7bz5frftbz8jenb 200 in 193ms
-[WebServer]  GET /admin/projects/01m5wacd3bg7bz5frftbz8jenb 200 in 333ms
-[WebServer]  POST /admin/projects/01m5wacd3bg7bz5frftbz8jenb 200 in 328ms
+[WebServer]  ✓ Compiled /admin/projects in 4s (2397 modules)
+[WebServer]  GET /admin/projects 200 in 4875ms
+[WebServer]  ✓ Compiled in 897ms (686 modules)
+[WebServer]  GET /admin/projects 200 in 636ms
+[WebServer]  GET /admin/projects 200 in 158ms
+  ok 18 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:338:3 › admin console › ADM-3 keyboard-only navigation: skip link, focus order and shortcuts dialog (8.3s)
+[WebServer]  POST /api/auth/dev-login 200 in 270ms
+[WebServer]  GET /admin 200 in 365ms
+  ok 19 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:362:3 › admin console › ADM-12 overview shows live KPIs and the pending review queue (2.5s)
+[WebServer]  POST /api/auth/dev-login 200 in 123ms
+[WebServer]  ○ Compiling /admin/projects/new ...
+[WebServer]  ✓ Compiled /admin/projects/new in 1280ms (2386 modules)
+[WebServer]  GET /admin/projects/new 200 in 1923ms
+[WebServer]  POST /admin/projects/new 200 in 1146ms
+[WebServer]  ○ Compiling /admin/projects/[id] ...
+[WebServer]  ✓ Compiled /admin/projects/[id] in 1489ms (2392 modules)
+[WebServer]  GET /admin/projects/01m5xcaxzf1j2pxf0kgj13yfz7 200 in 2968ms
+[WebServer]  GET /admin/projects/01m5xcaxzf1j2pxf0kgj13yfz7 200 in 519ms
+[WebServer]  POST /admin/projects/01m5xcaxzf1j2pxf0kgj13yfz7 200 in 404ms
+[WebServer]  GET /admin/projects/01m5xcaxzf1j2pxf0kgj13yfz7 200 in 607ms
+[WebServer]  GET /admin/projects 200 in 420ms
+  ok 20 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:371:3 › admin console › ADM-7 project creation and editing persist through reloads (14.6s)
+[WebServer]  POST /api/auth/dev-login 200 in 456ms
+[WebServer]  GET /admin/projects 200 in 406ms
+  ok 21 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:401:5 › admin console › ADM-4 ADM-5 multi-view workspace switches to Kanban and allows optimistic inline editing (3.2s)
+[WebServer]  POST /api/auth/dev-login 200 in 183ms
+[WebServer]  GET /admin/projects/new 200 in 1066ms
+[WebServer]  POST /admin/projects/new 200 in 363ms
+[WebServer]  GET /admin/projects/01m5xcbejm4tqr8f1a8m429gbw 200 in 212ms
+[WebServer]  GET /admin/projects 200 in 890ms
+[WebServer]  POST /admin/projects 200 in 519ms
+[WebServer]  GET /admin/projects 200 in 370ms
+  ok 22 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:427:3 › admin console › ADM-6 bulk visibility change persists for the selected project (9.4s)
+[WebServer]  POST /api/auth/dev-login 200 in 128ms
+[WebServer]  GET /admin/projects/new 200 in 721ms
+[WebServer]  POST /admin/projects/new 200 in 694ms
+[WebServer]  GET /admin/projects/01m5xcbqc18smvqzfafapzrvbx 200 in 207ms
+[WebServer]  GET /projects/e2e-pub-mvpyb83i-y0o34 404 in 413ms
+[WebServer]  POST /admin/projects/01m5xcbqc18smvqzfafapzrvbx 200 in 446ms
+[WebServer]  POST /admin/projects/01m5xcbqc18smvqzfafapzrvbx 200 in 606ms
+[WebServer]  GET /admin/projects/01m5xcbqc18smvqzfafapzrvbx 200 in 363ms
+[WebServer]  GET /projects/e2e-pub-mvpyb83i-y0o34 200 in 334ms
+[WebServer]  POST /admin/projects/01m5xcbqc18smvqzfafapzrvbx 200 in 365ms
+[WebServer]  GET /admin/projects/01m5xcbqc18smvqzfafapzrvbx 200 in 612ms
+[WebServer]  GET /projects/e2e-pub-mvpyb83i-y0o34 404 in 323ms
+[WebServer]  GET /admin/projects/01m5xcbqc18smvqzfafapzrvbx 200 in 607ms
+  ok 23 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:449:3 › admin console › ADM-7 publish and unpublish flip the public project page (13.2s)
+[WebServer]  POST /api/auth/dev-login 200 in 375ms
+[WebServer]  GET /admin/projects/new 200 in 289ms
+[WebServer]  POST /admin/projects/new 200 in 304ms
+[WebServer]  GET /admin/projects/01m5xcc3zrn77anwc6848199f4 200 in 194ms
+[WebServer]  POST /admin/projects/01m5xcc3zrn77anwc6848199f4 200 in 344ms
+[WebServer]  POST /admin/projects/01m5xcc3zrn77anwc6848199f4 200 in 319ms
+[WebServer]  GET /projects/e2e-archive-mvpybifu-du2y4 200 in 421ms
+[WebServer]  GET /projects.md 200 in 89ms
+[WebServer]  POST /admin/projects/01m5xcc3zrn77anwc6848199f4 200 in 485ms
+[WebServer]  GET /admin/projects/01m5xcc3zrn77anwc6848199f4 200 in 541ms
+[WebServer]  GET /projects 200 in 400ms
+[WebServer]  GET /projects.md 200 in 60ms
+[WebServer]  GET /admin/projects 200 in 362ms
+  ok 24 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:477:3 › admin console › ADM-7 archiving hides the project from the public site but keeps it in the console (11.5s)
+[WebServer]  POST /api/auth/dev-login 200 in 103ms
+[WebServer]  GET /admin/projects/new 200 in 301ms
+[WebServer]  POST /admin/projects/new 200 in 584ms
+[WebServer]  GET /admin/projects/01m5xccewa2g9brdpk41h9qdbr 200 in 223ms
+[WebServer]  POST /admin/projects/01m5xccewa2g9brdpk41h9qdbr 200 in 620ms
+[WebServer]  GET /admin/projects/01m5xccewa2g9brdpk41h9qdbr 200 in 499ms
 [WebServer]  ○ Compiling /admin/projects/[id]/revisions ...
-[WebServer]  ✓ Compiled /admin/projects/[id]/revisions in 1699ms (1380 modules)
-[WebServer]  GET /admin/projects/01m5wacd3bg7bz5frftbz8jenb/revisions 200 in 2333ms
-[WebServer]  GET /admin/projects/01m5wacd3bg7bz5frftbz8jenb/revisions?compare=1 200 in 210ms
-[WebServer]  POST /admin/projects/01m5wacd3bg7bz5frftbz8jenb/revisions?compare=1 200 in 622ms
-[WebServer]  GET /admin/projects/01m5wacd3bg7bz5frftbz8jenb 200 in 632ms
-  ok 42 [admin-desktop] › tests\e2e-admin\p8-console.spec.ts:92:3 › P8 console surfaces › ADM-9 revisions: an edit creates a revision, the diff names the change, and restore reverts it (12.4s)
-[WebServer]  POST /api/auth/dev-login 200 in 144ms
-[WebServer]  GET /admin/webhooks 200 in 344ms
-[WebServer]  POST /admin/webhooks 200 in 332ms
-[WebServer]  GET /admin/webhooks 200 in 478ms
-  ok 43 [admin-desktop] › tests\e2e-admin\p8-console.spec.ts:130:3 › P8 console surfaces › ADM-17 webhooks: registering an endpoint really persists and both delivery logs render (3.9s)
-[WebServer]  POST /api/auth/dev-login 200 in 94ms
-[WebServer]  GET /admin/projects 200 in 816ms
-[WebServer]  POST /admin/projects 200 in 2727ms
-[WebServer]  GET /admin/projects 200 in 1072ms
-  ok 44 [admin-desktop] › tests\e2e-admin\p8-console.spec.ts:150:3 › P8 console surfaces › ADM-6 bulk bar: shift-range selection drives the toolbar and a batch write persists (8.1s)
+[WebServer]  ✓ Compiled /admin/projects/[id]/revisions in 1712ms (2370 modules)
+[WebServer]  GET /admin/projects/01m5xccewa2g9brdpk41h9qdbr 200 in 452ms
+[WebServer]  GET /admin/projects/01m5xccewa2g9brdpk41h9qdbr/revisions 200 in 4321ms
+[WebServer]  POST /admin/projects/01m5xccewa2g9brdpk41h9qdbr/revisions 200 in 919ms
+[WebServer]  GET /admin/projects/01m5xccewa2g9brdpk41h9qdbr 200 in 742ms
+[WebServer]  GET /admin/projects/01m5xccewa2g9brdpk41h9qdbr/revisions 200 in 514ms
+  ok 25 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:510:3 › admin console › REV-2 REV-3 revision history diffs an edit and restores the previous revision as rollback (17.6s)
+[WebServer]  POST /api/auth/dev-login 200 in 103ms
+[WebServer]  GET /admin/projects/new 200 in 272ms
+[WebServer]  POST /admin/projects/new 200 in 632ms
+[WebServer]  GET /admin/projects/01m5xcd0p24ver3k8kwa2mn72q 200 in 168ms
+[WebServer]  ○ Compiling /admin/projects/[id]/docs ...
+[WebServer]  ✓ Compiled /admin/projects/[id]/docs in 1444ms (2372 modules)
+[WebServer]  GET /admin/projects/01m5xcd0p24ver3k8kwa2mn72q 200 in 423ms
+[WebServer]  GET /admin/projects/01m5xcd0p24ver3k8kwa2mn72q/docs 200 in 3538ms
+[WebServer]  POST /admin/projects/01m5xcd0p24ver3k8kwa2mn72q/docs 200 in 398ms
+[WebServer]  POST /admin/projects/01m5xcd0p24ver3k8kwa2mn72q/docs 200 in 289ms
+  ok 26 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:543:5 › admin console › ADM-8 docs editor creates, edits and publishes a documentation page in the tree (10.3s)
+[WebServer]  POST /api/auth/dev-login 200 in 108ms
+[WebServer]  GET /admin/projects/new 200 in 481ms
+[WebServer]  POST /admin/projects/new 200 in 340ms
+[WebServer]  GET /admin/projects/01m5xcda8z4sjma2kzsfwdvps3 200 in 175ms
+[WebServer]  POST /admin/projects/01m5xcda8z4sjma2kzsfwdvps3 200 in 477ms
+[WebServer]  POST /admin/projects/01m5xcda8z4sjma2kzsfwdvps3 200 in 495ms
+[WebServer]  ○ Compiling /admin/projects/[id]/releases ...
+[WebServer]  ✓ Compiled /admin/projects/[id]/releases in 1529ms (2374 modules)
+[WebServer]  GET /admin/projects/01m5xcda8z4sjma2kzsfwdvps3 200 in 401ms
+[WebServer]  GET /admin/projects/01m5xcda8z4sjma2kzsfwdvps3/releases 200 in 3546ms
+[WebServer]  POST /admin/projects/01m5xcda8z4sjma2kzsfwdvps3/releases 200 in 414ms
+[WebServer]  ○ Compiling /changelog ...
+[WebServer]  ✓ Compiled /changelog in 791ms (1687 modules)
+[WebServer]  GET /changelog 200 in 1403ms
+[WebServer]  GET /admin/projects/01m5xcda8z4sjma2kzsfwdvps3/releases 200 in 673ms
+[WebServer]  POST /admin/projects/01m5xcda8z4sjma2kzsfwdvps3/releases 200 in 353ms
+  ok 27 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:571:3 › admin console › ADM-9 releases manager creates, edits and publishes a release that reaches the changelog (16.1s)
+[WebServer]  POST /api/auth/dev-login 200 in 104ms
+[WebServer]  GET /admin/projects/new 200 in 335ms
+[WebServer]  POST /admin/projects/new 200 in 360ms
+[WebServer]  GET /admin/projects/01m5xcdsz02b2xcf2zg19bhmp9 200 in 277ms
+[WebServer]  POST /admin/projects/01m5xcdsz02b2xcf2zg19bhmp9 200 in 736ms
+[WebServer]  POST /admin/projects/01m5xcdsz02b2xcf2zg19bhmp9 200 in 1070ms
+[WebServer]  ○ Compiling /admin/projects/[id]/roadmap ...
+[WebServer]  ✓ Compiled /admin/projects/[id]/roadmap in 1698ms (2378 modules)
+[WebServer]  GET /admin/projects/01m5xcdsz02b2xcf2zg19bhmp9 200 in 415ms
+[WebServer]  GET /admin/projects/01m5xcdsz02b2xcf2zg19bhmp9/roadmap 200 in 3895ms
+[WebServer]  POST /admin/projects/01m5xcdsz02b2xcf2zg19bhmp9/roadmap 200 in 432ms
+[WebServer]  GET /admin/projects/01m5xcdsz02b2xcf2zg19bhmp9/roadmap 200 in 611ms
+[WebServer]  ○ Compiling /roadmap ...
+[WebServer]  ✓ Compiled /roadmap in 749ms (1388 modules)
+[WebServer]  GET /roadmap 200 in 1294ms
+[WebServer]  GET /admin/projects/01m5xcdsz02b2xcf2zg19bhmp9/roadmap 200 in 859ms
+[WebServer]  POST /admin/projects/01m5xcdsz02b2xcf2zg19bhmp9/roadmap 200 in 842ms
+[WebServer]  GET /admin/projects/01m5xcdsz02b2xcf2zg19bhmp9 200 in 722ms
+  ok 28 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:613:3 › admin console › ADM-10 milestone created in the console appears on the public roadmap and converts to a release draft (21.2s)
+[WebServer]  POST /api/auth/dev-login 200 in 126ms
+[WebServer]  GET /admin/projects/new 200 in 382ms
+[WebServer]  POST /admin/projects/new 200 in 375ms
+[WebServer]  GET /admin/projects/01m5xceen53nxxayp410dn0s5d 200 in 299ms
+[WebServer]  ○ Compiling /api/v1/admin/projects/[id] ...
+[WebServer]  ✓ Compiled /api/v1/admin/projects/[id] in 1685ms (1838 modules)
+[WebServer]  GET /admin/projects/01m5xceen53nxxayp410dn0s5d 200 in 839ms
+[WebServer]  PATCH /api/v1/admin/projects/01m5xceen53nxxayp410dn0s5d?propose=true 202 in 4647ms
+[WebServer]  PATCH /api/v1/admin/projects/01m5xceen53nxxayp410dn0s5d?propose=true 202 in 127ms
+[WebServer]  ○ Compiling /admin/proposals ...
+[WebServer]  ✓ Compiled /admin/proposals in 1508ms (1829 modules)
+[WebServer]  GET /admin/proposals 200 in 2664ms
+[WebServer]  POST /admin/proposals 200 in 311ms
+[WebServer]  GET /admin/proposals 200 in 368ms
+[WebServer]  POST /admin/proposals 200 in 530ms
+[WebServer]  GET /admin/projects/01m5xceen53nxxayp410dn0s5d 200 in 486ms
+[WebServer]  GET /admin/proposals 200 in 262ms
+  ok 29 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:657:3 › admin console › ADM-11 proposals raised by an agent are approved and rejected from the console (18.8s)
+[WebServer]  POST /api/auth/dev-login 200 in 208ms
+[WebServer]  GET /admin/projects/new 200 in 307ms
+[WebServer]  POST /admin/projects/new 200 in 272ms
+[WebServer]  GET /admin/projects/01m5xcf10j6p60wkzgsvvfcjap 200 in 172ms
+[WebServer]  ○ Compiling /admin/activity ...
+[WebServer]  ✓ Compiled /admin/activity in 1778ms (1852 modules)
+[WebServer]  GET /admin/activity 200 in 2743ms
+  ok 30 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:713:3 › admin console › ADM-14 every console write appends an audit entry with its before/after snapshot (7.6s)
+[WebServer]  POST /api/auth/dev-login 200 in 107ms
+[WebServer]  ○ Compiling /admin/settings ...
+[WebServer]  ✓ Compiled /admin/settings in 767ms (1161 modules)
+[WebServer]  GET /admin/settings 200 in 1461ms
+[WebServer]  POST /admin/settings 200 in 493ms
+[WebServer]  GET /admin/settings 200 in 355ms
+[WebServer]  ○ Compiling / ...
+[WebServer]  ✓ Compiled / in 1884ms (1171 modules)
+[WebServer]  GET / 200 in 2697ms
+  ok 31 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:726:3 › admin console › ADM-15 settings saved in the console rebrand the public site (9.7s)
+[WebServer]  POST /api/auth/dev-login 200 in 107ms
+[WebServer]  ○ Compiling /admin/tokens ...
+[WebServer]  ✓ Compiled /admin/tokens in 1320ms (1866 modules)
+[WebServer]  ✓ Compiled in 1180ms (693 modules)
+[WebServer]  GET /admin/tokens 200 in 2566ms
+[WebServer]  POST /admin/tokens 200 in 647ms
+[WebServer]  GET /admin/tokens 200 in 687ms
+  ok 32 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:740:3 › admin console › ADM-16 a token issued in the console is listed with its prefix and can be revoked (6.8s)
+[WebServer]  POST /api/auth/dev-login 200 in 105ms
+[WebServer]  ○ Compiling /admin/webhooks ...
+[WebServer]  ✓ Compiled /admin/webhooks in 1345ms (1864 modules)
+[WebServer]  GET /admin/webhooks 200 in 2250ms
+[WebServer]  POST /admin/webhooks 200 in 318ms
+[WebServer]  GET /admin/webhooks 200 in 565ms
+[WebServer]  POST /admin/webhooks 200 in 357ms
+[WebServer]  GET /admin/webhooks 200 in 446ms
+  ok 33 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:766:3 › admin console › ADM-17 a webhook endpoint is registered, listed and can be paused (8.5s)
+[WebServer]  POST /api/auth/dev-login 200 in 190ms
+[WebServer]  ○ Compiling /api/telemetry ...
+[WebServer]  ✓ Compiled /api/telemetry in 1210ms (1867 modules)
+[WebServer]  POST /api/telemetry 204 in 1660ms
+[WebServer]  ○ Compiling /admin/analytics ...
+[WebServer]  ✓ Compiled /admin/analytics in 1254ms (1869 modules)
+[WebServer]  GET /admin/analytics 200 in 1990ms
+  ok 34 [admin-desktop] › tests\e2e\public-and-admin.spec.ts:786:3 › admin console › ADM-13 analytics reflects real traffic recorded through the telemetry endpoint (5.7s)
+[WebServer]  ○ Compiling /admin/login ...
+[WebServer]  ✓ Compiled /admin/login in 1515ms (1875 modules)
+[WebServer]  GET /admin/login?next=%2Fadmin 200 in 1851ms
+  ok 35 [admin-desktop] › tests\e2e-admin\admin.spec.ts:23:3 › admin console › redirects anonymous visitors to the sign-in page (4.5s)
+[WebServer]  POST /api/auth/dev-login 200 in 368ms
+[WebServer]  GET /admin 200 in 1331ms
+  ok 36 [admin-desktop] › tests\e2e-admin\admin.spec.ts:30:3 › admin console › signs in and renders the overview with navigation (3.5s)
+[WebServer]  POST /api/auth/dev-login 200 in 97ms
+[WebServer]  ○ Compiling /admin/projects ...
+[WebServer]  ✓ Compiled /admin/projects in 1187ms (1450 modules)
+[WebServer]  GET /admin/projects 200 in 2394ms
+[WebServer]  GET /admin/projects/new 200 in 438ms
+[WebServer]  GET /admin/proposals 200 in 489ms
+[WebServer]  ○ Compiling /admin/team ...
+[WebServer]  ✓ Compiled /admin/team in 1490ms (2147 modules)
+[WebServer]  GET /admin/team 200 in 3043ms
+[WebServer]  GET /admin/settings 200 in 469ms
+[WebServer]  GET /admin/activity 200 in 663ms
+[WebServer]  GET /admin/analytics 200 in 378ms
+[WebServer]  GET /admin/tokens 200 in 451ms
+[WebServer]  GET /admin/webhooks 200 in 359ms
+[WebServer]  ○ Compiling /admin/dev-mailbox ...
+[WebServer]  ✓ Compiled /admin/dev-mailbox in 1648ms (2145 modules)
+[WebServer]  GET /admin/dev-mailbox 200 in 3040ms
+[WebServer]  ○ Compiling /admin/divisions ...
+[WebServer]  ✓ Compiled /admin/divisions in 2.3s (2147 modules)
+[WebServer]  GET /admin/divisions 200 in 3758ms
+[WebServer]  ○ Compiling /admin/media ...
+[WebServer]  ✓ Compiled /admin/media in 2.1s (2149 modules)
+[WebServer]  GET /admin/media 200 in 3248ms
+  ok 37 [admin-desktop] › tests\e2e-admin\admin.spec.ts:41:3 › admin console › every admin surface renders its heading (35.1s)
+[WebServer]  POST /api/auth/dev-login 200 in 452ms
+[WebServer]  GET /admin 200 in 314ms
+  ok 38 [admin-desktop] › tests\e2e-admin\admin.spec.ts:64:3 › admin console › keyboard shortcut dialog opens and closes (2.4s)
+[WebServer]  POST /api/auth/dev-login 200 in 97ms
+[WebServer]  GET /admin/projects 200 in 871ms
+[WebServer]  GET /admin/projects/prj__83e9ab6a0c 200 in 1275ms
+[WebServer]  GET /admin/projects/does-not-exist 404 in 1729ms
+  ok 39 [admin-desktop] › tests\e2e-admin\admin.spec.ts:74:3 › admin console › project detail lists revisions and refuses an unknown id (10.2s)
+[WebServer]  POST /api/auth/dev-login 200 in 984ms
+[WebServer]  GET /admin 200 in 510ms
+[WebServer]  GET /admin/tokens 200 in 451ms
+  ok 40 [admin-desktop] › tests\e2e-admin\admin.spec.ts:88:3 › admin console › command palette opens with Ctrl+K and jumps to a console surface (4.4s)
+[WebServer]  POST /api/auth/dev-login 200 in 301ms
+[WebServer]  GET /admin/activity 200 in 684ms
+  ok 41 [admin-desktop] › tests\e2e-admin\admin.spec.ts:101:3 › admin console › audit explorer filters, opens a diff and offers exports (3.9s)
+[WebServer]  POST /api/auth/dev-login 200 in 294ms
+[WebServer]  GET /admin/settings 200 in 685ms
+[WebServer]  POST /admin/settings 200 in 622ms
+  ok 42 [admin-desktop] › tests\e2e-admin\admin.spec.ts:126:3 › admin console › a console write form submits successfully (3.6s)
+[WebServer]  POST /api/auth/dev-login 200 in 402ms
+[WebServer]  GET /admin/login 200 in 295ms
+  ok 43 [admin-desktop] › tests\e2e-admin\admin.spec.ts:138:3 › admin console › admin pages are not indexable (2.3s)
+[WebServer]  POST /api/auth/dev-login 200 in 374ms
+[WebServer]  GET /admin/projects/new 200 in 941ms
+[WebServer]  POST /admin/projects/new 200 in 571ms
+[WebServer]  GET /admin/projects/01m5xcjc7827hrbfy0n31xh9z6 200 in 210ms
+[WebServer]  ○ Compiling /admin/projects/[id]/roadmap ...
+[WebServer]  ✓ Compiled /admin/projects/[id]/roadmap in 1487ms (1395 modules)
+[WebServer]  GET /admin/projects/01m5xcjc7827hrbfy0n31xh9z6/roadmap 200 in 2729ms
+[WebServer]  POST /admin/projects/01m5xcjc7827hrbfy0n31xh9z6/roadmap 200 in 619ms
+[WebServer]  GET /admin/projects/01m5xcjc7827hrbfy0n31xh9z6/roadmap 200 in 752ms
+  ok 44 [admin-desktop] › tests\e2e-admin\p8-console.spec.ts:45:3 › P8 console surfaces › ADM-10 roadmap: board renders and creating a milestone really persists (12.9s)
+[WebServer]  POST /api/auth/dev-login 200 in 173ms
+[WebServer]  GET /admin/projects/new 200 in 389ms
+[WebServer]  POST /admin/projects/new 200 in 617ms
+[WebServer]  GET /admin/projects/01m5xcjrbc3qsbwhvmwnvh2bwn 200 in 304ms
+[WebServer]  GET /admin/projects/01m5xcjrbc3qsbwhvmwnvh2bwn/roadmap 200 in 730ms
+[WebServer]  POST /admin/projects/01m5xcjrbc3qsbwhvmwnvh2bwn/roadmap 200 in 613ms
+[WebServer]  POST /admin/projects/01m5xcjrbc3qsbwhvmwnvh2bwn/roadmap 200 in 1259ms
+[WebServer]  GET /admin/projects/01m5xcjrbc3qsbwhvmwnvh2bwn/roadmap 200 in 1398ms
+  ok 45 [admin-desktop] › tests\e2e-admin\p8-console.spec.ts:67:3 › P8 console surfaces › ADM-10 roadmap: a shipped milestone converts into a release draft (10.9s)
+[WebServer]  POST /api/auth/dev-login 200 in 102ms
+[WebServer]  GET /admin/projects/new 200 in 301ms
+[WebServer]  POST /admin/projects/new 200 in 409ms
+[WebServer]  GET /admin/projects/01m5xck3f1bbz49dq2qrqewsve 200 in 235ms
+[WebServer]  GET /admin/projects/01m5xck3f1bbz49dq2qrqewsve 200 in 772ms
+[WebServer]  POST /admin/projects/01m5xck3f1bbz49dq2qrqewsve 200 in 2675ms
+[WebServer]  ○ Compiling /admin/projects/[id]/revisions ...
+[WebServer]  ✓ Compiled /admin/projects/[id]/revisions in 1576ms (1388 modules)
+[WebServer]  GET /admin/projects/01m5xck3f1bbz49dq2qrqewsve/revisions 200 in 3083ms
+[WebServer]  GET /admin/projects/01m5xck3f1bbz49dq2qrqewsve/revisions?compare=1 200 in 269ms
+[WebServer]  POST /admin/projects/01m5xck3f1bbz49dq2qrqewsve/revisions?compare=1 200 in 920ms
+[WebServer]  GET /admin/projects/01m5xck3f1bbz49dq2qrqewsve 200 in 647ms
+  ok 46 [admin-desktop] › tests\e2e-admin\p8-console.spec.ts:92:3 › P8 console surfaces › ADM-9 revisions: an edit creates a revision, the diff names the change, and restore reverts it (17.9s)
+[WebServer]  POST /api/auth/dev-login 200 in 182ms
+[WebServer]  GET /admin/webhooks 200 in 402ms
+[WebServer]  POST /admin/webhooks 200 in 521ms
+[WebServer]  GET /admin/webhooks 200 in 375ms
+  ok 47 [admin-desktop] › tests\e2e-admin\p8-console.spec.ts:130:3 › P8 console surfaces › ADM-17 webhooks: registering an endpoint really persists and both delivery logs render (4.9s)
+[WebServer]  POST /api/auth/dev-login 200 in 386ms
+[WebServer]  GET /admin/projects 200 in 949ms
+[WebServer]  POST /admin/projects 200 in 1096ms
+[WebServer]  GET /admin/projects 200 in 753ms
+  ok 48 [admin-desktop] › tests\e2e-admin\p8-console.spec.ts:150:3 › P8 console surfaces › ADM-6 bulk bar: shift-range selection drives the toolbar and a batch write persists (7.5s)
 
-  44 passed (6.1m)
+  48 passed (7.3m)
 $ playwright test --config playwright.admin.config.ts
-[WebServer] (node:13328) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:8644) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-[WebServer] (node:10040) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:13436) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-(node:11368) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:16088) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
 [WebServer]  ⚠ Cross origin request detected from 127.0.0.1 to /_next/* resource. In a future major version of Next.js, you will need to explicitly configure "allowedDevOrigins" in next.config to allow this.
 [WebServer] Read more: https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins
-[WebServer] (node:14988) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:8276) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-[WebServer] (node:3248) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:10988) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-[WebServer] (node:8828) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:6012) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-[WebServer] (node:5968) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:12316) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-[WebServer] (node:12436) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:13536) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-[WebServer] (node:14948) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:13848) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-[WebServer] (node:3992) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:10916) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-[WebServer] (node:1592) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:5244) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-[WebServer] (node:14560) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:3292) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-[WebServer] (node:8172) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:15220) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-[WebServer] (node:14380) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:13380) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-[WebServer] (node:1856) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:14976) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-[WebServer] (node:11992) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:14120) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-[WebServer] (node:14988) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:10864) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-[WebServer] (node:1864) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:5544) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-[WebServer] (node:8064) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:2392) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-[WebServer] (node:5532) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:15928) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-[WebServer] (node:6864) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:8548) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-[WebServer] (node:13920) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:11380) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-[WebServer] (node:6360) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:15508) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-[WebServer] (node:7000) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:9148) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-[WebServer] (node:14000) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:13600) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-[WebServer] (node:15180) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:2368) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-[WebServer] (node:944) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:5992) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-[WebServer] (node:12396) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:9300) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-[WebServer] (node:6904) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:15856) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-[WebServer] (node:3668) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:14124) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-[WebServer] (node:6184) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:12032) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-[WebServer] (node:8848) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:5972) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-[WebServer] (node:13064) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:9900) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-[WebServer] (node:14664) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:5544) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-[WebServer] (node:6960) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:2392) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-[WebServer] (node:13796) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:5780) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-[WebServer] (node:10324) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:12536) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-[WebServer] (node:7816) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:6600) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-[WebServer] (node:5280) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:13924) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-[WebServer] (node:15064) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:4820) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-[WebServer] (node:11088) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:12164) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-[WebServer] (node:2032) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:8548) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-[WebServer] (node:7048) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:14840) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-[WebServer] (node:14872) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:7100) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-[WebServer] (node:7220) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:4824) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-[WebServer] (node:7172) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:3436) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-[WebServer] (node:8312) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:14456) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-[WebServer] (node:5112) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:11788) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-[WebServer] (node:13068) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:16220) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-[WebServer] (node:14660) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:6928) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-[WebServer] (node:6320) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:13348) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-[WebServer] (node:4196) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:14668) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-[WebServer] (node:10644) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:1576) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-[WebServer] (node:12700) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:13524) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:13832) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:9764) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:15864) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:14824) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:1052) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:2060) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:3016) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:8884) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:15500) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:1232) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:15916) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:15740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:15156) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:16052) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
 
 === summary ===
-  PASS  public  passed=202 failed=0  (232.4s, DATA_DIR=.data-e2e)
-  PASS  admin   passed=44 failed=0  (370.2s, DATA_DIR=.data-e2e-admin)
+  PASS  public  passed=202 failed=0  (252.5s, DATA_DIR=.data-e2e)
+  PASS  admin   passed=48 failed=0  (446.3s, DATA_DIR=.data-e2e-admin)
 
 verify:browser OK (log: evidence/verify-browser.log)
 $ tsx tools/verify-browser.ts
-(node:3980) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(node:12416) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
 (Use `node --trace-deprecation ...` to show where the warning was created)
 
-$ pnpm build  (281.7s, exit 0)
+$ pnpm build  (182.0s, exit 0)
 # rebuild for audits
    ▲ Next.js 15.5.28
 
    Creating an optimized production build ...
- ✓ Compiled successfully in 3.1min
+ ✓ Compiled successfully in 97s
    Linting and checking validity of types ...
+
+./src/lib/services/media.ts
+2:10  Warning: 'and' is defined but never used. Allowed unused vars must match /^_/u.  @typescript-eslint/no-unused-vars
+
+info  - Need to disable some ESLint rules? Learn more here: https://nextjs.org/docs/app/api-reference/config/eslint#disabling-rules
    Collecting page data ...
    Generating static pages (0/6) ...
    Generating static pages (1/6) 
@@ -1256,7 +1404,7 @@ $ pnpm build  (281.7s, exit 0)
    Collecting build traces ...
 
 Route (app)                                     Size  First Load JS
-┌ ƒ /                                          936 B         114 kB
+┌ ƒ /                                        1.11 kB         114 kB
 ├ ○ /_not-found                                281 B         103 kB
 ├ ƒ /.well-known/agent.json                    281 B         103 kB
 ├ ƒ /.well-known/AGENTS.md                     281 B         103 kB
@@ -1268,23 +1416,25 @@ Route (app)                                     Size  First Load JS
 ├ ƒ /about                                     196 B         106 kB
 ├ ƒ /accessibility                             281 B         103 kB
 ├ ƒ /admin                                     196 B         106 kB
-├ ƒ /admin/account                           1.13 kB         111 kB
-├ ƒ /admin/activity                          2.36 kB         112 kB
+├ ƒ /admin/account                            1.3 kB         111 kB
+├ ƒ /admin/activity                          2.55 kB         112 kB
 ├ ƒ /admin/analytics                           281 B         103 kB
 ├ ƒ /admin/dev-mailbox                         281 B         103 kB
 ├ ƒ /admin/divisions                           196 B         106 kB
-├ ○ /admin/login                             2.07 kB         112 kB
+├ ○ /admin/login                             2.25 kB         112 kB
 ├ ƒ /admin/media                               281 B         103 kB
-├ ƒ /admin/projects                          2.69 kB         116 kB
-├ ƒ /admin/projects/[id]                     1.14 kB         114 kB
-├ ƒ /admin/projects/[id]/revisions           1.14 kB         114 kB
-├ ƒ /admin/projects/[id]/roadmap             1.14 kB         114 kB
-├ ƒ /admin/projects/new                      1.14 kB         114 kB
-├ ƒ /admin/proposals                         1.13 kB         111 kB
-├ ƒ /admin/settings                          1.13 kB         111 kB
+├ ƒ /admin/projects                          4.33 kB         117 kB
+├ ƒ /admin/projects/[id]                     2.19 kB         115 kB
+├ ƒ /admin/projects/[id]/docs                1.32 kB         114 kB
+├ ƒ /admin/projects/[id]/releases            1.32 kB         114 kB
+├ ƒ /admin/projects/[id]/revisions           1.32 kB         114 kB
+├ ƒ /admin/projects/[id]/roadmap             1.32 kB         114 kB
+├ ƒ /admin/projects/new                      1.32 kB         114 kB
+├ ƒ /admin/proposals                         2.18 kB         112 kB
+├ ƒ /admin/settings                           1.3 kB         111 kB
 ├ ƒ /admin/team                                281 B         103 kB
-├ ƒ /admin/tokens                            1.13 kB         111 kB
-├ ƒ /admin/webhooks                          1.13 kB         111 kB
+├ ƒ /admin/tokens                             1.3 kB         111 kB
+├ ƒ /admin/webhooks                           1.3 kB         111 kB
 ├ ƒ /AGENTS.md                                 281 B         103 kB
 ├ ƒ /api/auth/dev-login                        281 B         103 kB
 ├ ƒ /api/auth/login                            281 B         103 kB
@@ -1316,12 +1466,12 @@ Route (app)                                     Size  First Load JS
 ├ ƒ /changelog.md                              281 B         103 kB
 ├ ƒ /changelog.xml                             281 B         103 kB
 ├ ƒ /disclosures                               281 B         103 kB
-├ ƒ /division/[divisionSlug]                   936 B         114 kB
+├ ƒ /division/[divisionSlug]                 1.11 kB         114 kB
 ├ ƒ /docs                                      196 B         106 kB
-├ ƒ /docs/[slug]                               940 B         114 kB
+├ ƒ /docs/[slug]                             1.12 kB         114 kB
 ├ ○ /docs/api                                  196 B         106 kB
 ├ ƒ /docs/twin/[...path]                       281 B         103 kB
-├ ƒ /ecosystem                               1.48 kB         114 kB
+├ ƒ /ecosystem                               1.67 kB         115 kB
 ├ ƒ /llms-full.txt                             281 B         103 kB
 ├ ƒ /llms.txt                                  281 B         103 kB
 ├ ƒ /md/project                                281 B         103 kB
@@ -1329,14 +1479,14 @@ Route (app)                                     Size  First Load JS
 ├ ○ /opengraph-image                           281 B         103 kB
 ├ ƒ /privacy                                   281 B         103 kB
 ├ ƒ /privacy/my-data                           281 B         103 kB
-├ ƒ /projects                                 3.2 kB         116 kB
+├ ƒ /projects                                3.41 kB         116 kB
 ├ ƒ /projects.csv                              281 B         103 kB
 ├ ƒ /projects.json                             281 B         103 kB
 ├ ƒ /projects.md                               281 B         103 kB
-├ ƒ /projects/[slug]                         2.34 kB         115 kB
+├ ƒ /projects/[slug]                         2.51 kB         115 kB
 ├ ƒ /projects/[slug].md                        281 B         103 kB
 ├ ƒ /projects/[slug]/changelog                 196 B         106 kB
-├ ƒ /projects/[slug]/docs/[docSlug]            940 B         114 kB
+├ ƒ /projects/[slug]/docs/[docSlug]          1.12 kB         114 kB
 ├ ƒ /projects/[slug]/opengraph-image-1le12y    281 B         103 kB
 ├ ƒ /roadmap                                   196 B         106 kB
 ├ ƒ /roadmap.md                                281 B         103 kB
@@ -1360,30 +1510,30 @@ Route (app)                                     Size  First Load JS
 
 $ next build
 
-$ pnpm audit:perf  (66.7s, exit 0)
+$ pnpm audit:perf  (73.9s, exit 0)
 # performance and load
-=== audit:perf 2026-10-26T14:43:49.179Z ===
+=== audit:perf 2026-10-27T00:40:09.463Z ===
 ok   first-load JS 120.2 KB <= 165 KB (worst route /)
-ok   response p95 44ms <= 400ms
-ok   / LCP 252ms CLS 0.000
-ok   /projects LCP 160ms CLS 0.000
-ok   /projects/chronicle-db LCP 144ms CLS 0.000
-ok   /changelog LCP 88ms CLS 0.000
-ok   /roadmap LCP 88ms CLS 0.000
-ok   /docs LCP 100ms CLS 0.000
-ok   /status LCP 84ms CLS 0.000
-ok   /tools/stack-explorer LCP 80ms CLS 0.000
+ok   response p95 61ms <= 400ms
+ok   / LCP 316ms CLS 0.000
+ok   /projects LCP 148ms CLS 0.000
+ok   /projects/chronicle-db LCP 152ms CLS 0.000
+ok   /changelog LCP 112ms CLS 0.000
+ok   /roadmap LCP 96ms CLS 0.000
+ok   /docs LCP 108ms CLS 0.000
+ok   /status LCP 104ms CLS 0.000
+ok   /tools/stack-explorer LCP 128ms CLS 0.000
 ok   interaction latency 13ms <= 200ms
 ok   DOM soak 500 loads: 316 -> peak 319 nodes
 
-=== audit:perf OK 2026-10-26T14:44:53.874Z ===
+=== audit:perf OK 2026-10-27T00:41:18.724Z ===
 
 audit:perf OK (log: evidence/audit/perf.log)
 $ tsx tools/audit-perf.ts
 
-$ pnpm audit:privacy  (13.5s, exit 0)
+$ pnpm audit:privacy  (15.9s, exit 0)
 # privacy and consent proofs
-=== audit:privacy 2026-10-26T14:44:55.178Z ===
+=== audit:privacy 2026-10-27T00:41:20.011Z ===
 ok   / - no non-essential cookies, no third-party requests
 ok   / with Sec-GPC: 1 - no Set-Cookie inline data
 ok   /projects - no non-essential cookies, no third-party requests
@@ -1411,78 +1561,20 @@ ok   /disclosures with Sec-GPC: 1 - no Set-Cookie inline data
 ok   /tools/stack-explorer - no non-essential cookies, no third-party requests
 ok   /tools/stack-explorer with Sec-GPC: 1 - no Set-Cookie inline data
 
-=== audit:privacy OK 2026-10-26T14:45:07.335Z ===
+=== audit:privacy OK 2026-10-27T00:41:34.607Z ===
 
 audit:privacy OK (log: evidence/audit/privacy.log)
 $ tsx tools/audit-privacy.ts
 
-$ pnpm req:check --strict  (2.0s, exit 1)
+$ pnpm req:check --strict  (1.4s, exit 0)
 # strict requirements
-req:check - 178 requirements (brief tokens: 178), TODO=91 PASS=87 FAIL=0 BLOCKED_OWNER=0
+req:check - 178 requirements (brief tokens: 178), TODO=0 PASS=178 FAIL=0 BLOCKED_OWNER=0
+req:check OK
 $ tsx tools/req-check.ts --strict
 
-req:check FAIL - 91 problem(s):
-  - ADM-1: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - ADM-10: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - ADM-12: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - ADM-13: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - ADM-14: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - ADM-15: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - ADM-16: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - ADM-17: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - ADM-18: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - ADM-2: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - ADM-3: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - ADM-4: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - ADM-5: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - ADM-8: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - ADM-9: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - AI-7: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - ARC-1: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - ARC-6: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - BRAND-1: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - BRAND-2: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - BRAND-3: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - BRAND-4: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - CMP-1: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - CMP-2: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - CMP-3: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - CMP-4: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - CMP-5: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - CON-1: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - CON-2: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - CON-3: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - CON-4: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - CON-5: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - CON-6: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - CON-7: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - CON-8: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - CON-9: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - DSN-1: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - DSN-10: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - DSN-11: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - DSN-12: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - DSN-13: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - DSN-14: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - DSN-2: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - DSN-3: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - DSN-4: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - DSN-5: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - DSN-6: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - DSN-7: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - DSN-8: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - DSN-9: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - MED-1: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - MED-2: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - MED-3: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - MED-4: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - MED-5: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - MED-6: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - OPS-1: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - OPS-2: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - OPS-3: status TODO (strict requires PASS or BLOCKED_OWNER)
-  - OPS-4: status TODO (strict requires PASS or BLOCKED_OWNER)
-  ... and 31 more
-[ELIFECYCLE] Command failed with exit code 1.
+$ pnpm hygiene:ps --force  (4.0s, exit 0)
+# process hygiene
+hygiene:ps OK - no project-owned orphan processes
+$ tsx tools/kill-orphans.ts --force
 
-=== verify:full FAIL at req:check 2026-10-26T14:45:09.402Z ===
+=== verify:full OK 2026-10-27T00:41:40.107Z ===

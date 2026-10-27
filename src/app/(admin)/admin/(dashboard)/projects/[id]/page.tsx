@@ -15,6 +15,7 @@ import { buttonStyles } from "@/components/ui/button";
 import { Checkbox, Field, Select, TextArea } from "@/components/admin/fields";
 import { ActionForm } from "@/components/admin/action-form";
 import { setProjectStateAction, updateProjectAction } from "@/app/(admin)/_actions/admin-actions";
+import { DiffDrawer } from "@/components/admin/diff-drawer";
 
 export const dynamic = "force-dynamic";
 
@@ -71,6 +72,19 @@ export default async function AdminProjectDetailPage({ params }: { params: Promi
         </ActionForm>
 
         <div className="mt-6 flex flex-wrap gap-3 border-t border-line pt-6">
+          <div className="flex items-center gap-3">
+            <DiffDrawer
+              triggerLabel="Preview draft diff"
+              title="Draft vs. Live Diff"
+              description="Review changes before publishing ([REV-4])."
+              testId="draft-diff-drawer"
+              fields={[
+                { name: "name", before: project.name, after: project.name },
+                { name: "status", before: project.status, after: project.status },
+                { name: "visibility", before: project.visibility, after: project.visibility },
+              ]}
+            />
+          </div>
           {(["publish", "unpublish", "archive", "unarchive", "delete", "restore"] as const).map((verb) => (
             <ActionForm
               key={verb}

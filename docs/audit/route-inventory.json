@@ -1,7 +1,7 @@
 {
   "generatedBy": "tools/audit-traceability.ts",
-  "generatedAt": "2026-10-25T11:03:52.651Z",
-  "commit": "52feb4be834c98d78cefdd4091f773d2ddb823a2",
+  "generatedAt": "2026-10-26T23:44:30.343Z",
+  "commit": "1acc5592348fb8a938bd33c4eedb506436c77a9a",
   "appRouterRoot": "src/app",
   "statusRules": {
     "adminPage": 307,
@@ -284,6 +284,36 @@
       ],
       "expectedStatus": 307,
       "file": "src/app/(admin)/admin/(dashboard)/projects/[id]/page.tsx",
+      "inSitemap": false,
+      "notes": [
+        "middleware redirects anonymous callers to /admin/login with ?next= (AD-41)",
+        "dynamic segment: needs fixture params; unknown identifiers return 404"
+      ]
+    },
+    {
+      "route": "/admin/projects/[id]/docs",
+      "kind": "admin",
+      "access": "admin",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 307,
+      "file": "src/app/(admin)/admin/(dashboard)/projects/[id]/docs/page.tsx",
+      "inSitemap": false,
+      "notes": [
+        "middleware redirects anonymous callers to /admin/login with ?next= (AD-41)",
+        "dynamic segment: needs fixture params; unknown identifiers return 404"
+      ]
+    },
+    {
+      "route": "/admin/projects/[id]/releases",
+      "kind": "admin",
+      "access": "admin",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 307,
+      "file": "src/app/(admin)/admin/(dashboard)/projects/[id]/releases/page.tsx",
       "inSitemap": false,
       "notes": [
         "middleware redirects anonymous callers to /admin/login with ?next= (AD-41)",
@@ -847,6 +877,20 @@
       "notes": []
     },
     {
+      "route": "/docs/twin/[...path]",
+      "kind": "api",
+      "access": "public",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 200,
+      "file": "src/app/docs/twin/[...path]/route.ts",
+      "inSitemap": false,
+      "notes": [
+        "dynamic segment: needs fixture params; unknown identifiers return 404"
+      ]
+    },
+    {
       "route": "/ecosystem",
       "kind": "static",
       "access": "public",
@@ -894,6 +938,20 @@
       "inSitemap": false,
       "notes": [
         "middleware rewrite target for /projects/[slug].md (AD-59)"
+      ]
+    },
+    {
+      "route": "/md/project-doc/[slug]/[doc]",
+      "kind": "api",
+      "access": "public",
+      "methods": [
+        "GET"
+      ],
+      "expectedStatus": 200,
+      "file": "src/app/md/project-doc/[slug]/[doc]/route.ts",
+      "inSitemap": false,
+      "notes": [
+        "dynamic segment: needs fixture params; unknown identifiers return 404"
       ]
     },
     {
@@ -1026,20 +1084,6 @@
       ]
     },
     {
-      "route": "/projects/[slug]/docs/[docSlug].md",
-      "kind": "api",
-      "access": "public",
-      "methods": [
-        "GET"
-      ],
-      "expectedStatus": 200,
-      "file": "src/app/projects/[slug]/docs/[docSlug].md/route.ts",
-      "inSitemap": false,
-      "notes": [
-        "dynamic segment: needs fixture params; unknown identifiers return 404"
-      ]
-    },
-    {
       "route": "/roadmap",
       "kind": "static",
       "access": "public",
@@ -1125,11 +1169,11 @@
     }
   ],
   "counts": {
-    "total": 85,
-    "pages": 39,
-    "routeHandlers": 42,
-    "admin": 26,
-    "public": 59,
+    "total": 88,
+    "pages": 41,
+    "routeHandlers": 43,
+    "admin": 28,
+    "public": 60,
     "inSitemap": 18
   }
 }

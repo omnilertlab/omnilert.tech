@@ -1,197 +1,238 @@
-=== verify:fast 2026-10-26T17:24:01.085Z ===
+=== verify:fast 2026-10-27T00:16:23.859Z ===
 
-$ pnpm typecheck  (5.1s, exit 0)
+$ pnpm typecheck  (25.2s, exit 0)
 $ tsc --noEmit
 
-$ pnpm lint  (10.9s, exit 0)
+$ pnpm lint  (13.8s, exit 0)
+
+P:\Old Projects\omnilertlab\src\lib\services\media.ts
+  2:10  warning  'and' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+✖ 1 problem (0 errors, 1 warning)
+
 $ eslint .
 
-$ pnpm test  (159.0s, exit 0)
+$ pnpm test  (210.8s, exit 0)
 
  RUN  v3.2.7 P:/Old Projects/omnilertlab
       Coverage enabled with v8
 
- ✓ |unit| tests/unit/tooling.test.ts (22 tests) 1952ms
-   ✓ CMP-4: legal-gating on commercial flags > refuses to enable commercial flags without a signed legal review  1905ms
- ✓ |unit| tests/unit/blob.test.ts (12 tests) 1278ms
-   ✓ MemoryBlobStore ([ARC-3]) > property: payloads round-trip byte-for-byte  489ms
-   ✓ fallback logo ([BRAND-2]) > initials/hash helpers behave for edge inputs  474ms
- ✓ |unit| tests/unit/db6-math.test.ts (17 tests) 2202ms
-   ✓ DB-6.1: project health score > property: the score is always an integer in [0, 100] and deterministic  344ms
-   ✓ DB-6.3: percentile rank > property: bounded, monotone and rounded to one decimal  341ms
-   ✓ DB-6.5: portfolio aggregates > property: totals never decrease when a project is added  983ms
- ✓ |unit| tests/unit/auth-crypto.test.ts (22 tests) 2773ms
-   ✓ SEC-2: PBKDF2-HMAC-SHA512 known answers > uses 210,000 iterations and a 16-byte salt in the stored format  350ms
-   ✓ SEC-2: PBKDF2-HMAC-SHA512 known answers > verifies the right password, rejects the wrong one, and salts differ  1992ms
-   ✓ SEC-2: PBKDF2-HMAC-SHA512 known answers > flags a stored hash under the current cost for rehashing  356ms
- ✓ |unit| tests/unit/math.test.ts (21 tests) 3130ms
-   ✓ math: scalar helpers > movingAverage output length matches input and values stay inside the window range  748ms
- ✓ |unit| tests/unit/sanitize.test.ts (27 tests) 833ms
-   ✓ SEC-5: SVG sanitizer > property: script-ish payloads are never accepted  357ms
- ✓ |unit| tests/unit/api-guard.test.ts (13 tests) 59ms
- ✓ |unit| tests/unit/kv.test.ts (19 tests) 4090ms
-   ✓ MemoryKV > property: set/get round-trips JSON-serialisable values  657ms
-   ✓ FileKV > property: file driver round-trips values  3190ms
- ✓ |unit| tests/unit/config-modes.test.ts (21 tests) 801ms
-   ✓ CFG-3: independent subsystem mode resolution > property: modes are always independent and total  636ms
- ✓ |unit| tests/unit/rate-limit-webhook.test.ts (11 tests) 1055ms
-   ✓ rate limiting ([SEC-3], [CFG-6]) > property: exactly limit requests pass per window  424ms
-   ✓ webhook signatures ([WHK-*], [SEC-10]) > property: only the exact payload/secret pair verifies  357ms
- ✓ |unit| tests/unit/security.test.ts (46 tests) 1877ms
-   ✓ SEC-7 / SEC-10: AES-256-GCM envelope encryption > round-trips arbitrary unicode plaintext  654ms
-   ✓ SEC-8: SSRF guard > property: anything private is rejected and anything accepted is http(s)  677ms
- ✓ |unit| tests/unit/design-lint.test.ts (9 tests) 20ms
- ✓ |unit| tests/unit/architecture-diagram.test.ts (10 tests) 20ms
- ✓ |unit| tests/unit/verify-browser-summary.test.ts (10 tests) 17ms
- ✓ |unit| tests/unit/arc-stack.test.ts (9 tests) 16ms
- ✓ |unit| tests/unit/openapi-validity.test.ts (11 tests) 39ms
+ ✓ |unit| tests/unit/tooling.test.ts (27 tests) 2435ms
+   ✓ CMP-4: legal-gating on commercial flags > refuses to enable commercial flags without a signed legal review  2369ms
+ ✓ |unit| tests/unit/security.test.ts (46 tests) 2192ms
+   ✓ SEC-7 / SEC-10: AES-256-GCM envelope encryption > round-trips arbitrary unicode plaintext  951ms
+   ✓ SEC-8: SSRF guard > property: anything private is rejected and anything accepted is http(s)  591ms
+ ✓ |unit| tests/unit/auth-crypto.test.ts (22 tests) 3110ms
+   ✓ SEC-2: PBKDF2-HMAC-SHA512 known answers > uses 210,000 iterations and a 16-byte salt in the stored format  416ms
+   ✓ SEC-2: PBKDF2-HMAC-SHA512 known answers > verifies the right password, rejects the wrong one, and salts differ  2241ms
+   ✓ SEC-2: PBKDF2-HMAC-SHA512 known answers > flags a stored hash under the current cost for rehashing  383ms
+ ✓ |unit| tests/unit/db6-math.test.ts (17 tests) 2882ms
+   ✓ DB-6.1: project health score > property: the score is always an integer in [0, 100] and deterministic  537ms
+   ✓ DB-6.3: percentile rank > property: bounded, monotone and rounded to one decimal  508ms
+   ✓ DB-6.5: portfolio aggregates > property: totals never decrease when a project is added  1106ms
+ ✓ |unit| tests/unit/math.test.ts (21 tests) 4445ms
+   ✓ math: scalar helpers > percentChange is antisymmetric in sign  405ms
+   ✓ math: scalar helpers > movingAverage output length matches input and values stay inside the window range  815ms
+   ✓ math: aggregates and derived metrics > healthScore is bounded and healthGrade is deterministic  448ms
+ ✓ |unit| tests/unit/config-modes.test.ts (21 tests) 1112ms
+   ✓ CFG-3: independent subsystem mode resolution > property: modes are always independent and total  900ms
+ ✓ |unit| tests/unit/arc-stack.test.ts (9 tests) 19ms
+ ✓ |unit| tests/unit/sanitize.test.ts (27 tests) 836ms
+   ✓ SEC-5: SVG sanitizer > property: script-ish payloads are never accepted  312ms
+ ✓ |unit| tests/unit/rate-limit-webhook.test.ts (11 tests) 1682ms
+   ✓ rate limiting ([SEC-3], [CFG-6]) > property: exactly limit requests pass per window  555ms
+   ✓ webhook signatures ([WHK-*], [SEC-10]) > property: only the exact payload/secret pair verifies  616ms
+   ✓ webhook signatures ([WHK-*], [SEC-10]) > compares signatures in constant time  475ms
+ ✓ |unit| tests/unit/blob.test.ts (12 tests) 1598ms
+   ✓ MemoryBlobStore ([ARC-3]) > property: payloads round-trip byte-for-byte  542ms
+   ✓ fallback logo ([BRAND-2]) > initials/hash helpers behave for edge inputs  744ms
+ ✓ |unit| tests/unit/api-guard.test.ts (13 tests) 57ms
+ ✓ |unit| tests/unit/architecture-diagram.test.ts (10 tests) 23ms
+ ✓ |unit| tests/unit/design-lint.test.ts (9 tests) 21ms
+ ✓ |unit| tests/unit/kv.test.ts (19 tests) 7640ms
+   ✓ MemoryKV > property: set/get round-trips JSON-serialisable values  1022ms
+   ✓ FileKV > property: file driver round-trips values  6240ms
+ ✓ |unit| tests/unit/verify-browser-summary.test.ts (10 tests) 21ms
+ ✓ |unit| tests/unit/openapi-validity.test.ts (11 tests) 31ms
+ ✓ |unit| tests/unit/req-check-controls.test.ts (6 tests) 10568ms
+   ✓ req-check negative controls > passes on the real registry (control baseline)  2575ms
+   ✓ req-check negative controls > FAILS when a PASS entry has an empty evidence path  1596ms
+   ✓ req-check negative controls > FAILS when a PASS entry cites an evidence file that does not exist  2276ms
+   ✓ req-check negative controls > FAILS when an entry claims a result from a verifier that does not exist  1538ms
+   ✓ req-check negative controls > does not exempt a TODO entry with a stale verifier path from the existence pass  1627ms
+   ✓ req-check negative controls > FAILS when a PASS entry appears with an empty evidence path under --strict too  953ms
  ✓ |unit| tests/unit/rel1-inverse-kinds.test.ts (8 tests) 14ms
- ✓ |unit| tests/unit/req-check-controls.test.ts (6 tests) 7852ms
-   ✓ req-check negative controls > passes on the real registry (control baseline)  1695ms
-   ✓ req-check negative controls > FAILS when a PASS entry has an empty evidence path  1282ms
-   ✓ req-check negative controls > FAILS when a PASS entry cites an evidence file that does not exist  1435ms
-   ✓ req-check negative controls > FAILS when an entry claims a result from a verifier that does not exist  1456ms
-   ✓ req-check negative controls > does not exempt a TODO entry with a stale verifier path from the existence pass  1231ms
-   ✓ req-check negative controls > FAILS when a PASS entry appears with an empty evidence path under --strict too  749ms
- ✓ |integration| tests/integration/agent-surfaces.test.ts (34 tests) 24341ms
-   ✓ [AGT-3] llms.txt is a directory and llms-full.txt is the whole bundle > serves byte-identical aliases under /.well-known  309ms
-   ✓ [AGT-7] the MCP endpoint speaks JSON-RPC 2.0 > answers discovery on GET without a token  373ms
-   ✓ [AGT-5] Accept: text/markdown is negotiated over real HTTP > serves markdown to an agent and HTML to a browser on the same URL  5772ms
-   ✓ [AGT-5] Accept: text/markdown is negotiated over real HTTP > honours the X-Agent-Client header as well as the Accept media type  842ms
-   ✓ [AGT-5] Accept: text/markdown is negotiated over real HTTP > serves the studio root as markdown for an agent  1061ms
-   ✓ [AGT-5] Accept: text/markdown is negotiated over real HTTP > negotiates markdown on a single project page  640ms
- ✓ |integration| tests/integration/middleware-in-path.test.ts (8 tests) 22932ms
-   ✓ SEC-3/SEC-4: guards and CSRF are enforced over HTTP > redirects an anonymous GET /admin to the login page with the return path  407ms
-   ✓ SEC-3/SEC-4: guards and CSRF are enforced over HTTP > separates server-action POSTs from plain cross-site posts  3759ms
-   ✓ SEC-3/SEC-4: guards and CSRF are enforced over HTTP > lets a plain public GET through the middleware without a CSRF rejection  6640ms
-   ✓ SEC-3/SEC-4: guards and CSRF are enforced over HTTP > rewrites a public page to its markdown twin only because the middleware runs  1146ms
- ✓ |integration| tests/integration/db-schema.test.ts (27 tests) 13211ms
-   ✓ DB-1: schema and migrations > applies migrations once and records them in __migrations  1021ms
-   ✓ DB-1: schema and migrations > enables foreign keys and WAL via the documented pragmas  699ms
-   ✓ DB-2: idempotent seed > seeds the documented portfolio then reports a no-op re-run  1064ms
-   ✓ DB-2: idempotent seed > bootstraps migrations and seed on first read, then stays a no-op  699ms
-   ✓ DB-2: idempotent seed > stores exactly one site settings row with the seeded domain  650ms
-   ✓ DB-2: idempotent seed > keeps private and unlisted seeds out of the public set  716ms
-   ✓ DB-2: idempotent seed > spreads seed content across the projects so pages can render  549ms
-   ✓ DB-3/DB-4: rows and JSON payloads survive a round trip > round-trips every *_json column through JSON.parse  550ms
-   ✓ DB-3/DB-4: rows and JSON payloads survive a round trip > tolerates corrupt JSON without throwing  833ms
-   ✓ DB-3/DB-4: rows and JSON payloads survive a round trip > scripts the relationships consistently  634ms
-   ✓ DB-5: cascade deletes and transactions > deletes child rows when a project is removed  608ms
-   ✓ DB-5: cascade deletes and transactions > nulls the division reference instead of deleting the project  767ms
-   ✓ DB-5: cascade deletes and transactions > rolls a transaction back when the callback throws  651ms
-   ✓ DB-5: cascade deletes and transactions > keeps media assets when their project is deleted  832ms
-   ✓ DB-3: strict JSON column validation > parses whole rows without mutating non-JSON fields  771ms
-   ✓ DB-3: strict JSON column validation > degrades a corrupted row to defaults instead of throwing  624ms
-   ✓ BRAND requirements ([BRAND-1]–[BRAND-4]) > [BRAND-1]/[BRAND-2] seeds the default white-label studio profile  806ms
-   ✓ BRAND requirements ([BRAND-1]–[BRAND-4]) > [BRAND-3] allows white-label updates without touching code  650ms
- ✓ |integration| tests/integration/rbac-and-scopes.test.ts (41 tests) 11736ms
-   ✓ SEC-2: session lifecycle > issues an opaque token and stores only its HMAC  323ms
-   ✓ SEC-2: session lifecycle > resolves a valid token to an identity and rejects garbage  331ms
-   ✓ SEC-2: session lifecycle > refuses an expired session and one belonging to a disabled user  333ms
-   ✓ SEC-2: session lifecycle > rotates on demand and invalidates the presented token  1033ms
-   ✓ SEC-2: session lifecycle > revokes one session, then all sessions for a user  400ms
-   ✓ SEC-2: session lifecycle > purges dead session rows without touching live ones  349ms
-   ✓ SEC-2: password login > accepts the right password and refuses the wrong one  651ms
-   ✓ SEC-2: password login > reports totp_required when the second factor is enrolled  483ms
-   ✓ SEC-2: password login > refuses a disabled account and stamps lastLoginAt on success  483ms
-   ✓ SEC-7/SEC-2: TOTP secrets are encrypted at rest > issues eight recovery codes, each usable exactly once  333ms
-   ✓ SEC-10/ADM-18: API tokens and scopes > stores only a hash and a readable prefix  783ms
-   ✓ SEC-10/ADM-18: API tokens and scopes > [ADM-16] records the project allow-list and per-token rate limit it was created with  467ms
-   ✓ SEC-10/ADM-18: API tokens and scopes > requires review unless the token carries auto_apply  433ms
-   ✓ SEC-10/ADM-18: API tokens and scopes > refuses a revoked or expired token  365ms
- ✓ |integration| tests/integration/csrf-protection.test.ts (25 tests) 9446ms
-   ✓ SEC-4: CSRF reject matrix on the real login handler > rejects a missing X-Requested-With header  318ms
-   ✓ SEC-4: CSRF reject matrix on the real login handler > rejects a request with no Origin and no Referer  699ms
-   ✓ SEC-4: CSRF reject matrix on the real login handler > accepts a same-origin scripted POST past the CSRF gate  366ms
-   ✓ SEC-4: CSRF reject matrix on the real login handler > rejects malformed JSON with 400, after the CSRF gate  333ms
-   ✓ SEC-4: CSRF reject matrix on the real login handler > guards the TOTP, magic-link and dev-login handlers with the same policy  383ms
-   ✓ SEC-2: login handler issues HttpOnly SameSite=Lax cookies > sets foundry_session (HttpOnly) and foundry_csrf (script readable) on success  616ms
-   ✓ SEC-2: login handler issues HttpOnly SameSite=Lax cookies > does not issue a session cookie when TOTP is still required  617ms
-   ✓ SEC-2: login handler issues HttpOnly SameSite=Lax cookies > answers 401 identically for an unknown account and a wrong password  516ms
-   ✓ SEC-2/CFG-7: dev quick-login is impossible in production > signs the owner in on a fresh clone and refuses when the config forbids it  686ms
-   ✓ SEC-2/SEC-3: magic-link single use > always answers 202, with no account enumeration  533ms
-   ✓ SEC-2/SEC-3: magic-link single use > consumes the token once and 401s the replay  398ms
-   ✓ SEC-3/ADM-18: proposal review over HTTP enforces role AND token scope > approves over the cookie path and the entity really changes  414ms
-   ✓ SEC-3/ADM-18: proposal review over HTTP enforces role AND token scope > refuses a cookie reviewer whose role cannot review (403) and a CSRF-less call (403)  369ms
-   ✓ SEC-3/ADM-18: proposal review over HTTP enforces role AND token scope > enforces the token scope: a bearer without proposals:review gets 403  350ms
-   ✓ SEC-3/ADM-18: proposal review over HTTP enforces role AND token scope > accepts a bearer token that carries proposals:review, with no CSRF header  399ms
-   ✓ SEC-3/ADM-18: proposal review over HTTP enforces role AND token scope > returns 401 for an anonymous caller and 409 for a second review  301ms
-   ✓ SEC-3/ADM-18: proposal review over HTTP enforces role AND token scope > rejects a proposal over the token path without touching the entity  300ms
- ✓ |integration| tests/integration/fresh-boot.test.ts (9 tests) 9915ms
-   ✓ DB-2: a fresh data directory bootstraps > creates the schema, seeds the studio and records every migration once  665ms
-   ✓ DB-2: a fresh data directory bootstraps > survives concurrent first requests: one row per migration, no throw  1219ms
-   ✓ DB-2: a fresh data directory bootstraps > answers the dev quick-login as the very first request, before any page load  1050ms
-   ✓ DB-2: a fresh data directory bootstraps > answers /api/auth/session as the very first request  1282ms
-   ✓ DB-2: a fresh data directory bootstraps > answers the admin review route as the very first request without a 500  792ms
-   ✓ DB-2: a fresh data directory bootstraps > seeds the owner at the configured ADMIN_EMAIL with no option passed  996ms
-   ✓ DB-2: an existing database upgrades > applies a pre-P4 database and repairs the missing column from 0001  710ms
-   ✓ DB-2: an existing database upgrades > ends at the schema shape even when 0000 runs alone first  683ms
-   ✓ DB-2: an existing database upgrades > is idempotent on a database that is already current  598ms
- ✓ |integration| tests/integration/services-projects.test.ts (30 tests) 6613ms
-   ✓ PRJ-2: read, update, clone, delete and restore > purges a soft-deleted project and cascades to children  401ms
-   ✓ DB-5: every mutation is audited in the same transaction > writes one audit row per mutation of a project  310ms
- ✓ |integration| tests/integration/projects-crud.test.ts (26 tests) 6370ms
-   ✓ delete semantics: trash, restore, permanent purge ([PRJ-1], [PRJ-2]) > moves a project to Trash, restores it, then purges it with its children  332ms
-   ✓ PRJ-14: one-click cloning > clones structure, stack, demo spec and pricing into a fresh unpublished project  316ms
-   ✓ PRJ-11: data-driven demo specs > round-trips terminal, api and config specs through the public content layer  448ms
-   ✓ PRJ-17: CSV export of the public portfolio > exports only public rows and neutralises spreadsheet formulas  332ms
- ✓ |integration| tests/integration/mcp-and-openapi.test.ts (12 tests) 6220ms
-   ✓ AGT-7: MCP discovery and protocol > publishes a discovery document listing the four tools  428ms
-   ✓ AGT-7: MCP discovery and protocol > initializes, lists tools and calls list_projects  845ms
-   ✓ AGT-7: MCP discovery and protocol > answers -32601 for an unknown method and -32602 for malformed params  750ms
-   ✓ AGT-7: MCP discovery and protocol > returns a JSON-RPC error, not a 500, when a tool fails  601ms
-   ✓ AGT-7: MCP discovery and protocol > answers a parse error for a body that is not JSON and unauthorized without a token  498ms
-   ✓ AGT-7: MCP discovery and protocol > rejects a token without the read:projects scope  432ms
-   ✓ AGT-7: MCP discovery and protocol > narrows every tool result with the token project allow-list  532ms
-   ✓ AGT-7: MCP discovery and protocol > answers a notification with 202 and no body  568ms
-   ✓ AGT-11: the OpenAPI document cannot drift > renders a valid OpenAPI 3.1 document  367ms
-   ✓ AGT-11: the OpenAPI document cannot drift > documents only paths that exist on disk  350ms
-   ✓ AGT-11: the OpenAPI document cannot drift > documents every route file under src/app/api  416ms
-   ✓ AGT-11: the OpenAPI document cannot drift > serves the document from /api/openapi.json with a strong ETag  431ms
- ✓ |integration| tests/integration/services-releases-roadmap.test.ts (24 tests) 6224ms
-   ✓ PRJ-9: roadmap milestones > deletes a milestone and audits it  317ms
-   ✓ PRJ-9: roadmap milestones > converts a roadmap item into a release draft in one transaction  368ms
-   ✓ PRJ-9: roadmap milestones > rejects a conversion that would duplicate a version  382ms
-   ✓ PRJ-9: roadmap milestones > rolls the conversion back completely when it fails  317ms
-   ✓ PRJ-15: site settings and feature-flag tiers > reads the seeded settings row  332ms
-   ✓ PRJ-15: site settings and feature-flag tiers > updates settings with validation and audits the change  340ms
- ✓ |integration| tests/integration/gdpr-data-rights.test.ts (18 tests) 4268ms
-   ✓ PRIV-3 route: signup, rate limit and no echo > answers 202 with no address in the body and rate-limits after ten tries  566ms
-   ✓ PRIV-3 route: signup, rate limit and no echo > rejects a body without consent or with an invalid address  317ms
-   ✓ OPS-1 and PRIV-2: health and anonymous counters > serves pulse and search-index without leaking private fields  348ms
-   ✓ OPS-1 and PRIV-2: health and anonymous counters > accepts a telemetry pageview and refuses a hostile path  368ms
- ✓ |integration| tests/integration/services-documents.test.ts (15 tests) 3528ms
-   ✓ PRJ-7: publishing and ordering > reorders docs and returns the doc tree in sort order  367ms
- ✓ |integration| tests/integration/webhooks-security.test.ts (15 tests) 4400ms
-   ✓ WHK-1: GitHub hook refuses what it cannot verify > answers 503 when no secret is configured  368ms
-   ✓ WHK-1: GitHub hook refuses what it cannot verify > answers 401 for a missing signature and mutates nothing  417ms
-   ✓ WHK-1: GitHub hook refuses what it cannot verify > answers 401 for a forged signature  632ms
-   ✓ WHK-1: GitHub hook refuses what it cannot verify > accepts a signed ping, then answers a replay with 200 and no second effect  733ms
-   ✓ WHK-2: signed deploy hook > answers 503 without a secret, 401 with a stale timestamp and 401 with a bad signature  317ms
- ✓ |integration| tests/integration/ai-copilot-and-cache.test.ts (14 tests) 3773ms
-   ✓ zero-env copilot > answers all four jobs offline with schema-valid output and records every run  606ms
-   ✓ zero-env copilot > serves a repeat from the cache without a second run or a cost  301ms
-   ✓ zero-env copilot > wraps untrusted input, strips comment directives and clips it  316ms
- ✓ |integration| tests/integration/public-surfaces.test.ts (36 tests) 3920ms
-   ✓ PUB-13: the status page only claims what it can measure > builds the 90-day bars from analytics rollups and marks gaps as unrecorded  350ms
-   ✓ PUB-13: the status page only claims what it can measure > reports uptime as unavailable when nothing has been recorded  334ms
-   ✓ PUB-13: the status page only claims what it can measure > exposes the sync-run table from the AI run ledger and labels its source  318ms
-   ✓ PUB-6: the directory and comparison matrix match the brief > round-trips every export route over real data  429ms
- ✓ |integration| tests/integration/agent-write-contract.test.ts (13 tests) 1674ms
- ✓ |integration| tests/integration/seed-consistency.test.ts (7 tests) 1638ms
-   ✓ PUB-1/PUB-6: the seed cannot silently change what /projects lists > lists exactly the public rows the seed created, with the same slugs  339ms
+ ✓ |integration| tests/integration/middleware-in-path.test.ts (8 tests) 36591ms
+   ✓ SEC-3/SEC-4: guards and CSRF are enforced over HTTP > redirects an anonymous GET /admin to the login page with the return path  1446ms
+   ✓ SEC-3/SEC-4: guards and CSRF are enforced over HTTP > separates server-action POSTs from plain cross-site posts  11197ms
+   ✓ SEC-3/SEC-4: guards and CSRF are enforced over HTTP > lets a plain public GET through the middleware without a CSRF rejection  6609ms
+   ✓ SEC-3/SEC-4: guards and CSRF are enforced over HTTP > rewrites a public page to its markdown twin only because the middleware runs  1829ms
+ ✓ |integration| tests/integration/agent-surfaces.test.ts (34 tests) 37893ms
+   ✓ [AGT-3] llms.txt is a directory and llms-full.txt is the whole bundle > serves byte-identical aliases under /.well-known  307ms
+   ✓ [AGT-7] the MCP endpoint speaks JSON-RPC 2.0 > answers discovery on GET without a token  631ms
+   ✓ [AGT-7] the MCP endpoint speaks JSON-RPC 2.0 > supports initialize, tools/list and tools/call  337ms
+   ✓ [AGT-7] the MCP endpoint speaks JSON-RPC 2.0 > reports protocol failures as JSON-RPC codes, never as HTTP 500  332ms
+   ✓ [AGT-9] scoped bearer tokens gate the admin API > answers 401 in the problem envelope without a token  378ms
+   ✓ [AGT-5] Accept: text/markdown is negotiated over real HTTP > serves markdown to an agent and HTML to a browser on the same URL  15991ms
+   ✓ [AGT-5] Accept: text/markdown is negotiated over real HTTP > honours the X-Agent-Client header as well as the Accept media type  2169ms
+   ✓ [AGT-5] Accept: text/markdown is negotiated over real HTTP > serves the studio root as markdown for an agent  777ms
+   ✓ [AGT-5] Accept: text/markdown is negotiated over real HTTP > negotiates markdown on a single project page  765ms
+ ✓ |integration| tests/integration/db-schema.test.ts (27 tests) 16965ms
+   ✓ DB-1: schema and migrations > applies migrations once and records them in __migrations  1538ms
+   ✓ DB-1: schema and migrations > enables foreign keys and WAL via the documented pragmas  1082ms
+   ✓ DB-2: idempotent seed > seeds the documented portfolio then reports a no-op re-run  646ms
+   ✓ DB-2: idempotent seed > bootstraps migrations and seed on first read, then stays a no-op  554ms
+   ✓ DB-2: idempotent seed > stores exactly one site settings row with the seeded domain  1099ms
+   ✓ DB-2: idempotent seed > keeps private and unlisted seeds out of the public set  695ms
+   ✓ DB-2: idempotent seed > spreads seed content across the projects so pages can render  1200ms
+   ✓ DB-3/DB-4: rows and JSON payloads survive a round trip > round-trips every *_json column through JSON.parse  886ms
+   ✓ DB-3/DB-4: rows and JSON payloads survive a round trip > tolerates corrupt JSON without throwing  954ms
+   ✓ DB-3/DB-4: rows and JSON payloads survive a round trip > scripts the relationships consistently  750ms
+   ✓ DB-5: cascade deletes and transactions > deletes child rows when a project is removed  807ms
+   ✓ DB-5: cascade deletes and transactions > nulls the division reference instead of deleting the project  844ms
+   ✓ DB-5: cascade deletes and transactions > rolls a transaction back when the callback throws  769ms
+   ✓ DB-5: cascade deletes and transactions > keeps media assets when their project is deleted  914ms
+   ✓ DB-3: strict JSON column validation > parses whole rows without mutating non-JSON fields  694ms
+   ✓ DB-3: strict JSON column validation > degrades a corrupted row to defaults instead of throwing  934ms
+   ✓ BRAND requirements ([BRAND-1]–[BRAND-4]) > [BRAND-1]/[BRAND-2] seeds the default white-label studio profile  649ms
+   ✓ BRAND requirements ([BRAND-1]–[BRAND-4]) > [BRAND-3] allows white-label updates without touching code  714ms
+   ✓ BRAND requirements ([BRAND-1]–[BRAND-4]) > [BRAND-4] configures Tier A flags as active and Tier B as opt-in  1192ms
+ ✓ |integration| tests/integration/csrf-protection.test.ts (25 tests) 11404ms
+   ✓ SEC-4: CSRF reject matrix on the real login handler > rejects a request with no Origin and no Referer  309ms
+   ✓ SEC-4: CSRF reject matrix on the real login handler > guards the TOTP, magic-link and dev-login handlers with the same policy  300ms
+   ✓ SEC-2: login handler issues HttpOnly SameSite=Lax cookies > sets foundry_session (HttpOnly) and foundry_csrf (script readable) on success  586ms
+   ✓ SEC-2: login handler issues HttpOnly SameSite=Lax cookies > does not issue a session cookie when TOTP is still required  698ms
+   ✓ SEC-2: login handler issues HttpOnly SameSite=Lax cookies > answers 401 identically for an unknown account and a wrong password  769ms
+   ✓ SEC-2: login handler issues HttpOnly SameSite=Lax cookies > rate limits after five failed attempts for one identifier  650ms
+   ✓ SEC-2: logout revokes the session and clears cookies > revokes the row, clears both cookies, and refuses a CSRF-less call  433ms
+   ✓ SEC-2: logout revokes the session and clears cookies > rejects a logout that omits the double-submit token  538ms
+   ✓ SEC-2: session handler > returns the identity and CSRF token, and 401s without a cookie  493ms
+   ✓ SEC-2/CFG-7: dev quick-login is impossible in production > signs the owner in on a fresh clone and refuses when the config forbids it  935ms
+   ✓ SEC-2/SEC-3: magic-link single use > always answers 202, with no account enumeration  432ms
+   ✓ SEC-3/ADM-18: proposal review over HTTP enforces role AND token scope > approves over the cookie path and the entity really changes  453ms
+   ✓ SEC-3/ADM-18: proposal review over HTTP enforces role AND token scope > refuses a cookie reviewer whose role cannot review (403) and a CSRF-less call (403)  615ms
+   ✓ SEC-3/ADM-18: proposal review over HTTP enforces role AND token scope > enforces the token scope: a bearer without proposals:review gets 403  550ms
+   ✓ SEC-3/ADM-18: proposal review over HTTP enforces role AND token scope > accepts a bearer token that carries proposals:review, with no CSRF header  544ms
+   ✓ SEC-3/ADM-18: proposal review over HTTP enforces role AND token scope > returns 401 for an anonymous caller and 409 for a second review  685ms
+   ✓ SEC-3/ADM-18: proposal review over HTTP enforces role AND token scope > rejects a proposal over the token path without touching the entity  486ms
+ ✓ |integration| tests/integration/rbac-and-scopes.test.ts (42 tests) 13405ms
+   ✓ SEC-2: session lifecycle > issues an opaque token and stores only its HMAC  608ms
+   ✓ SEC-2: session lifecycle > resolves a valid token to an identity and rejects garbage  366ms
+   ✓ SEC-2: session lifecycle > refuses an expired session and one belonging to a disabled user  385ms
+   ✓ SEC-2: session lifecycle > rotates on demand and invalidates the presented token  348ms
+   ✓ SEC-2: session lifecycle > revokes one session, then all sessions for a user  417ms
+   ✓ SEC-2: session lifecycle > purges dead session rows without touching live ones  397ms
+   ✓ SEC-2: password login > accepts the right password and refuses the wrong one  856ms
+   ✓ SEC-2: password login > reports totp_required when the second factor is enrolled  764ms
+   ✓ SEC-2: password login > refuses a disabled account and stamps lastLoginAt on success  849ms
+   ✓ SEC-2: password login > never stores the plaintext password  446ms
+   ✓ SEC-7/SEC-2: TOTP secrets are encrypted at rest > issues eight recovery codes, each usable exactly once  434ms
+   ✓ SEC-10/ADM-18: API tokens and scopes > stores only a hash and a readable prefix  350ms
+   ✓ SEC-10/ADM-18: API tokens and scopes > [ADM-16] records the project allow-list and per-token rate limit it was created with  332ms
+   ✓ SEC-10/ADM-18: API tokens and scopes > requires review unless the token carries auto_apply  337ms
+   ✓ SEC-10/ADM-18: API tokens and scopes > refuses a revoked or expired token  400ms
+   ✓ ADM-18: the proposals queue > forces even an owner token through review without auto_apply  333ms
+   ✓ SEC-3: requireAuth() is the single guard > exposes the brief-named guard delegating to the capability helpers  416ms
+ ✓ |integration| tests/integration/fresh-boot.test.ts (9 tests) 8185ms
+   ✓ DB-2: a fresh data directory bootstraps > creates the schema, seeds the studio and records every migration once  733ms
+   ✓ DB-2: a fresh data directory bootstraps > survives concurrent first requests: one row per migration, no throw  936ms
+   ✓ DB-2: a fresh data directory bootstraps > answers the dev quick-login as the very first request, before any page load  748ms
+   ✓ DB-2: a fresh data directory bootstraps > answers /api/auth/session as the very first request  816ms
+   ✓ DB-2: a fresh data directory bootstraps > answers the admin review route as the very first request without a 500  723ms
+   ✓ DB-2: a fresh data directory bootstraps > seeds the owner at the configured ADMIN_EMAIL with no option passed  575ms
+   ✓ DB-2: an existing database upgrades > applies a pre-P4 database and repairs the missing column from 0001  835ms
+   ✓ DB-2: an existing database upgrades > ends at the schema shape even when 0000 runs alone first  901ms
+   ✓ DB-2: an existing database upgrades > is idempotent on a database that is already current  830ms
+ ✓ |integration| tests/integration/services-projects.test.ts (30 tests) 7870ms
+   ✓ PRJ-2: read, update, clone, delete and restore > purges a soft-deleted project and cascades to children  392ms
+   ✓ PRJ-3/PRJ-4: status, visibility and featured transitions > requires a password hash before switching to password_protected  353ms
+   ✓ PRJ-3/PRJ-4: status, visibility and featured transitions > keeps private and unlisted projects out of the public listing  899ms
+   ✓ PRJ-3/PRJ-4: status, visibility and featured transitions > archives and unarchives inside the legal transition table  402ms
+   ✓ DB-5: every mutation is audited in the same transaction > writes one audit row per mutation of a project  351ms
+ ✓ |integration| tests/integration/projects-crud.test.ts (26 tests) 8233ms
+   ✓ PRJ-10: created rows, derived metrics and custom KPI tiles > rejects a slug that is already taken and leaves the first project untouched  328ms
+   ✓ read and list: visibility filtering ([PRJ-2]) > lists only public, live rows by default and widens for the admin filter  313ms
+   ✓ read and list: visibility filtering ([PRJ-2]) > requires public, published and not-deleted for the public content layer  413ms
+   ✓ update: partial patches, revisions and audit ([PRJ-2]) > rejects an empty patch, an unknown id and an illegal status jump  313ms
+   ✓ archive and unarchive ([PRJ-1], [PRJ-2]) > archives a project out of the working list and unarchives it back to live  450ms
+   ✓ delete semantics: trash, restore, permanent purge ([PRJ-1], [PRJ-2]) > moves a project to Trash, restores it, then purges it with its children  629ms
+   ✓ PRJ-15: atomic bulk actions > applies every write or none of them when one row in the batch is invalid  451ms
+   ✓ PRJ-11: data-driven demo specs > round-trips terminal, api and config specs through the public content layer  400ms
+   ✓ PRJ-17: CSV export of the public portfolio > exports only public rows and neutralises spreadsheet formulas  430ms
+   ✓ REL-5: edges to non-public projects on public views > suppresses a relationship whose target is private, archived or deleted  402ms
+   ✓ PRJ-18: portfolio stack and metric explorer > aggregates and filters exactly the rows the public directory lists  364ms
+ ✓ |integration| tests/integration/mcp-and-openapi.test.ts (12 tests) 8133ms
+   ✓ AGT-7: MCP discovery and protocol > publishes a discovery document listing the four tools  539ms
+   ✓ AGT-7: MCP discovery and protocol > initializes, lists tools and calls list_projects  882ms
+   ✓ AGT-7: MCP discovery and protocol > answers -32601 for an unknown method and -32602 for malformed params  1084ms
+   ✓ AGT-7: MCP discovery and protocol > returns a JSON-RPC error, not a 500, when a tool fails  701ms
+   ✓ AGT-7: MCP discovery and protocol > answers a parse error for a body that is not JSON and unauthorized without a token  979ms
+   ✓ AGT-7: MCP discovery and protocol > rejects a token without the read:projects scope  584ms
+   ✓ AGT-7: MCP discovery and protocol > narrows every tool result with the token project allow-list  632ms
+   ✓ AGT-7: MCP discovery and protocol > answers a notification with 202 and no body  602ms
+   ✓ AGT-11: the OpenAPI document cannot drift > renders a valid OpenAPI 3.1 document  517ms
+   ✓ AGT-11: the OpenAPI document cannot drift > documents only paths that exist on disk  513ms
+   ✓ AGT-11: the OpenAPI document cannot drift > documents every route file under src/app/api  600ms
+   ✓ AGT-11: the OpenAPI document cannot drift > serves the document from /api/openapi.json with a strong ETag  497ms
+ ✓ |integration| tests/integration/services-releases-roadmap.test.ts (24 tests) 9131ms
+   ✓ PRJ-8: release CRUD > rejects an invalid semantic version  330ms
+   ✓ PRJ-8: release CRUD > updates categories without dropping untouched ones  360ms
+   ✓ PRJ-8: release CRUD > publishes and lists releases newest first  480ms
+   ✓ PRJ-8: release CRUD > refuses to delete a published release  1081ms
+   ✓ PRJ-8: release CRUD > keeps the stored release date when an update omits it  663ms
+   ✓ PRJ-9: roadmap milestones > creates a milestone with a quarter label and priority  306ms
+   ✓ PRJ-9: roadmap milestones > rejects a malformed quarter label  396ms
+   ✓ PRJ-9: roadmap milestones > groups milestones by quarter  322ms
+   ✓ PRJ-9: roadmap milestones > deletes a milestone and audits it  301ms
+   ✓ PRJ-9: roadmap milestones > converts a roadmap item into a release draft in one transaction  712ms
+   ✓ PRJ-9: roadmap milestones > rejects a conversion that would duplicate a version  352ms
+   ✓ PRJ-15: site settings and feature-flag tiers > reads the seeded settings row  616ms
+   ✓ PRJ-15: site settings and feature-flag tiers > updates settings with validation and audits the change  332ms
+ ✓ |integration| tests/integration/gdpr-data-rights.test.ts (21 tests) 7012ms
+   ✓ PRIV-3: waitlist keeps no readable address at rest > confirms exactly once from the emailed token, then unsubscribes  384ms
+   ✓ PRIV-3 route: signup, rate limit and no echo > answers 202 with no address in the body and rate-limits after ten tries  1237ms
+   ✓ PRIV-3 route: signup, rate limit and no echo > rejects a body without consent or with an invalid address  383ms
+   ✓ MED: media serving > answers 304 when the ETag matches  366ms
+   ✓ OPS-1 and PRIV-2: health and anonymous counters > reports ok with build information and the migration ledger  579ms
+   ✓ OPS-1 and PRIV-2: health and anonymous counters > reports down rather than pretending when the database cannot answer  311ms
+   ✓ OPS-1 and PRIV-2: health and anonymous counters > serves pulse and search-index without leaking private fields  552ms
+   ✓ OPS-1 and PRIV-2: health and anonymous counters > accepts a telemetry pageview and refuses a hostile path  524ms
+ ✓ |integration| tests/integration/webhooks-security.test.ts (15 tests) 4444ms
+   ✓ WHK-1: GitHub hook refuses what it cannot verify > answers 503 when no secret is configured  480ms
+   ✓ WHK-1: GitHub hook refuses what it cannot verify > answers 401 for a missing signature and mutates nothing  366ms
+   ✓ WHK-1: GitHub hook refuses what it cannot verify > answers 401 for a forged signature  337ms
+   ✓ WHK-1: GitHub hook refuses what it cannot verify > accepts a signed ping, then answers a replay with 200 and no second effect  397ms
+   ✓ WHK-2: signed deploy hook > answers 503 without a secret, 401 with a stale timestamp and 401 with a bad signature  347ms
+   ✓ WHK-2: signed deploy hook > accepts a fresh signed deploy and rejects the replay  318ms
+   ✓ WHK-3/WHK-5: outbound fan-out, signing and retry ladder > parks a delivery after the last ladder rung instead of retrying forever  312ms
+ ✓ |integration| tests/integration/public-surfaces.test.ts (36 tests) 3872ms
+   ✓ PUB-13: the status page only claims what it can measure > probes the real database, KV and blob drivers  302ms
+   ✓ PUB-13: the status page only claims what it can measure > reports the AI component from the run ledger, not from configuration  333ms
+   ✓ PUB-13: the status page only claims what it can measure > counts the webhook delivery ledger and its success rate  302ms
+   ✓ PUB-4: the project landing page matches the brief > parses the stored architecture shape the seed writes  359ms
+   ✓ PUB-6: the directory and comparison matrix match the brief > round-trips every export route over real data  313ms
+ ✓ |integration| tests/integration/services-documents.test.ts (15 tests) 3927ms
+   ✓ PRJ-7: document CRUD > creates a doc and derives its token estimate from the body  359ms
+   ✓ PRJ-7: document CRUD > rejects a doc for an unknown project  300ms
+   ✓ PRJ-7: document CRUD > updates a doc and recomputes the token estimate  401ms
+ ✓ |integration| tests/integration/ai-copilot-and-cache.test.ts (14 tests) 3348ms
+ ✓ |integration| tests/integration/agent-write-contract.test.ts (13 tests) 3995ms
+   ✓ [AGT-10] dry run writes nothing > previews a PATCH without touching the project  700ms
+   ✓ [AGT-10] Idempotency-Key makes a retry free > scopes the key to the actor: another token may use the same string  787ms
+   ✓ [AGT-10] ?propose=true stages into pending_proposals > stages a token write when the token has no auto_apply scope  477ms
+ ✓ |integration| tests/integration/seed-consistency.test.ts (7 tests) 1587ms
  ✓ |integration| tests/integration/services-cache.test.ts (13 tests) 6ms
 
  Test Files  36 passed (36)
-      Tests  661 passed (661)
-   Start at  20:54:18
-   Duration  157.19s (transform 4.33s, setup 0ms, collect 14.40s, tests 168.24s, environment 10ms, prepare 7.15s)
+      Tests  670 passed (670)
+   Start at  03:47:04
+   Duration  208.33s (transform 6.14s, setup 0ms, collect 21.58s, tests 224.69s, environment 11ms, prepare 8.82s)
 
  % Coverage report from v8
 -------------------|---------|----------|---------|---------|-------------------
 File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
 -------------------|---------|----------|---------|---------|-------------------
-All files          |   71.24 |    81.82 |   85.37 |   71.24 |                   
+All files          |    66.2 |    81.57 |   84.09 |    66.2 |                   
  src/lib           |   93.43 |    87.51 |   93.57 |   93.43 |                   
   api.ts           |   95.83 |    96.29 |   91.66 |   95.83 | 180-184           
   cache.ts         |     100 |    91.66 |     100 |     100 | 75,77             
@@ -255,7 +296,7 @@ All files          |   71.24 |    81.82 |   85.37 |   71.24 |
   schemas.ts       |     100 |       75 |     100 |     100 | 50                
   status.ts        |    94.8 |     79.1 |     100 |    94.8 | ...41,144-149,310 
   studio.ts        |     100 |       75 |     100 |     100 | 44                
- src/lib/db        |   96.79 |    86.92 |   53.57 |   96.79 |                   
+ src/lib/db        |    96.8 |    86.92 |   53.57 |    96.8 |                   
   bootstrap.ts     |      90 |      100 |     100 |      90 | 30-31             
   index.ts         |   94.82 |    77.77 |   88.88 |   94.82 | 96-98             
   json.ts          |   87.62 |    91.66 |    62.5 |   87.62 | ...36-137,141-142 
@@ -285,12 +326,13 @@ All files          |   71.24 |    81.82 |   85.37 |   71.24 |
   sanitize-svg.ts  |     100 |     97.5 |     100 |     100 | 93                
   ssrf.ts          |     100 |    90.76 |     100 |     100 | ...,78,92,117,129 
   webhook-sig.ts   |     100 |      100 |     100 |     100 |                   
- src/lib/services  |   96.47 |     76.5 |   95.93 |   96.47 |                   
-  audit.ts         |   93.75 |    71.42 |     100 |   93.75 | 77-78             
+ src/lib/services  |   96.62 |     77.3 |   96.03 |   96.62 |                   
+  audit.ts         |   93.75 |    71.42 |     100 |   93.75 | 79-80             
   batch.ts         |     100 |      100 |     100 |     100 |                   
   context.ts       |     100 |     87.5 |     100 |     100 | 41                
   documents.ts     |     100 |    85.45 |     100 |     100 | ...51,163,183-187 
   errors.ts        |     100 |      100 |     100 |     100 |                   
+  media.ts         |     100 |       92 |     100 |     100 | 85,107            
   projects.ts      |   97.03 |    74.34 |     100 |   97.03 | ...26-527,550-551 
   proposals.ts     |   85.47 |    81.15 |   93.33 |   85.47 | ...24-325,328-329 
   releases.ts      |   98.49 |    68.42 |     100 |   98.49 | 162-165           
@@ -305,12 +347,24 @@ All files          |   71.24 |    81.82 |   85.37 |   71.24 |
  src/lib/webhooks  |   82.51 |    61.84 |   85.71 |   82.51 |                   
   ledger.ts        |   82.46 |       60 |   85.71 |   82.46 | 118-128,205-220   
   outbound.ts      |   82.54 |    63.04 |   85.71 |   82.54 | ...29,256-262,266 
- tools             |    1.41 |     41.3 |    12.9 |    1.41 |                   
+ tools             |    1.05 |    32.75 |     9.3 |    1.05 |                   
+  audit-a11y.ts    |       0 |        0 |       0 |       0 | 1-90              
+  audit-chaos.ts   |       0 |        0 |       0 |       0 | 1-68              
   audit-check.ts   |       0 |        0 |       0 |       0 | 1-309             
+  ...onsistency.ts |       0 |        0 |       0 |       0 | 1-76              
+  ...t-coverage.ts |       0 |        0 |       0 |       0 | 1-71              
+  audit-crawl.ts   |       0 |        0 |       0 |       0 | 1-98              
+  audit-flaky.ts   |       0 |        0 |       0 |       0 | 1-51              
+  audit-links.ts   |       0 |        0 |       0 |       0 | 1-83              
+  audit-load.ts    |       0 |        0 |       0 |       0 | 1-121             
+  ...t-mutation.ts |       0 |        0 |       0 |       0 | 1-99              
   audit-perf.ts    |       0 |        0 |       0 |       0 | 1-215             
   audit-privacy.ts |       0 |        0 |       0 |       0 | 1-134             
   audit-report.ts  |       0 |        0 |       0 |       0 | 1-260             
   audit-sbom.ts    |       0 |        0 |       0 |       0 | 1-98              
+  audit-secrets.ts |       0 |        0 |       0 |       0 | 1-42              
+  ...t-security.ts |       0 |        0 |       0 |       0 | 1-82              
+  audit-seo.ts     |       0 |        0 |       0 |       0 | 1-88              
   ...aceability.ts |       0 |        0 |       0 |       0 | 1-505             
   bundle-check.ts  |       0 |        0 |       0 |       0 | 1-54              
   ...nroom-sync.ts |       0 |        0 |       0 |       0 | 1-40              
@@ -330,7 +384,7 @@ All files          |   71.24 |    81.82 |   85.37 |   71.24 |
   ...fy-browser.ts |       0 |        0 |       0 |       0 | 1-165             
   verify-fast.ts   |       0 |        0 |       0 |       0 | 1-37              
   verify-full.ts   |       0 |        0 |       0 |       0 | 1-87              
-  verify-live.ts   |       0 |        0 |       0 |       0 | 1-4               
+  verify-live.ts   |       0 |        0 |       0 |       0 | 1-81              
   ...k-simulate.ts |       0 |        0 |       0 |       0 | 1-116             
  tools/lib         |   83.58 |    78.26 |      75 |   83.58 |                   
   ...ght-report.ts |   83.58 |    78.26 |      75 |   83.58 | 78-88             
@@ -340,7 +394,7 @@ $ vitest run --coverage
 stderr | tests/unit/kv.test.ts > createKv resolution ([CFG-3.2]) > falls back to memory when the data directory is not writable
 [kv] data directory is not writable, falling back to the memory driver
 
-$ pnpm coverage:check  (0.5s, exit 0)
+$ pnpm coverage:check  (0.6s, exit 0)
 PASS  src/lib/math.ts                            branches 94.57%  lines 100.00%
 PASS  src/lib/security/crypto.ts                 branches 100.00%  lines 100.00%
 PASS  src/lib/security/headers.ts                branches 100.00%  lines 100.00%
@@ -354,28 +408,28 @@ coverage:check OK - 8 modules at or above 90% branch and line coverage
 $ tsx tools/coverage-check.ts
 
 $ pnpm design:lint  (0.6s, exit 0)
-design:lint - scanned 240 source file(s)
+design:lint - scanned 244 source file(s)
 design:lint OK
 $ tsx tools/design-lint.ts
 
 $ pnpm content:scan  (0.6s, exit 0)
-content:scan - scanned 240 file(s)
+content:scan - scanned 244 file(s)
 content:scan OK
 $ tsx tools/content-scan.ts
 
-$ pnpm license:audit  (0.8s, exit 0)
+$ pnpm license:audit  (1.0s, exit 0)
 license:audit - 1041 installed package(s) inspected
   licences: MIT=877, ISC=62, Apache-2.0=43, BSD-2-Clause=21, BSD-3-Clause=14, BlueOak-1.0.0=7, MPL-2.0=3, CC0-1.0=3, WTFPL=1, CC BY-SA 4.0=1, MIT-0=1, Apache-2.0 AND LGPL-3.0-or-later=1
 license:audit OK
 $ tsx tools/license-audit.ts
 
-$ pnpm req:check  (0.6s, exit 0)
-req:check - 178 requirements (brief tokens: 178), TODO=46 PASS=132 FAIL=0 BLOCKED_OWNER=0
+$ pnpm req:check  (0.7s, exit 0)
+req:check - 178 requirements (brief tokens: 178), TODO=0 PASS=178 FAIL=0 BLOCKED_OWNER=0
 req:check OK
 $ tsx tools/req-check.ts
 
-$ pnpm hygiene:ps  (2.6s, exit 0)
+$ pnpm hygiene:ps  (3.6s, exit 0)
 hygiene:ps OK - no project-owned orphan processes
 $ tsx tools/kill-orphans.ts
 
-=== verify:fast OK 2026-10-26T17:27:01.711Z ===
+=== verify:fast OK 2026-10-27T00:20:40.748Z ===

@@ -7,6 +7,7 @@ import { SectionHeading } from "@/components/ui";
 import { Badge } from "@/components/ui/badge";
 import { ActionForm } from "@/components/admin/action-form";
 import { reviewProposalAction } from "@/app/(admin)/_actions/admin-actions";
+import { DiffDrawer } from "@/components/admin/diff-drawer";
 
 export const dynamic = "force-dynamic";
 
@@ -44,6 +45,17 @@ export default async function ProposalsPage() {
                   {JSON.stringify(parsed.proposed, null, 2)}
                 </pre>
                 <div className="mt-3 flex flex-wrap gap-3">
+                  <DiffDrawer
+                    triggerLabel="Inspect suggestion diff"
+                    title={"AI Suggestion: " + proposal.entityType + " · " + proposal.action}
+                    description={"Mandatory human review before applying machine suggestions ([AI-7]). Proposed by " + proposal.actorLabel + "."}
+                    testId="ai-diff-drawer"
+                    fields={Object.entries(parsed.proposed && typeof parsed.proposed === "object" ? (parsed.proposed as Record<string, unknown>) : {}).map(([key, val]) => ({
+                      name: key,
+                      before: String((parsed.before && typeof parsed.before === "object" ? (parsed.before as Record<string, unknown>)[key] : "") ?? ""),
+                      after: typeof val === "string" ? val : JSON.stringify(val),
+                    }))}
+                  />
                   <ActionForm action={reviewProposalAction} submitLabel="Approve and apply">
                     <input type="hidden" name="id" value={proposal.id} />
                     <input type="hidden" name="decision" value="approve" />

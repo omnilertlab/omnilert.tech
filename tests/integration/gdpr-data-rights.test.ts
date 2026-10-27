@@ -274,6 +274,88 @@ describe('MED: media serving', () => {
   });
 });
 
+
+describe('MED-3, MED-4, MED-5: media registration, deduplication and reference tracking', () => {
+  it('[MED-3] requires alt_text and bounded focal coordinates', async () => {
+    const { registerMediaAsset } = await import('@/lib/services/media');
+    const bytes = new TextEncoder().encode('fake-image-bytes');
+
+    await expect(
+      registerMediaAsset(harness.context, {
+        filename: 'img.png',
+        contentType: 'image/png',
+        bytes,
+        altText: '',
+      }),
+    ).rejects.toThrow('alt_text');
+
+    await expect(
+      registerMediaAsset(harness.context, {
+        filename: 'img.png',
+        contentType: 'image/png',
+        bytes,
+        altText: 'A descriptive label',
+        focalX: 1.5,
+      }),
+    ).rejects.toThrow('focal_x and focal_y');
+  });
+
+  it('[MED-4] deduplicates identical byte payloads by SHA-256 content hash', async () => {
+    const { registerMediaAsset } = await import('@/lib/services/media');
+    const bytes = new TextEncoder().encode('identical-media-payload-for-dedup');
+
+    const first = await registerMediaAsset(harness.context, {
+      filename: 'first.png',
+      contentType: 'image/png',
+      bytes,
+      altText: 'First upload',
+    });
+    expect(first.deduplicated).toBe(false);
+
+    const second = await registerMediaAsset(harness.context, {
+      filename: 'second.png',
+      contentType: 'image/png',
+      bytes,
+      altText: 'Second upload with same bytes',
+    });
+    expect(second.deduplicated).toBe(true);
+    expect(second.asset.id).toBe(first.asset.id);
+  });
+
+  it('[MED-5] prevents deletion of media assets referenced by projects', async () => {
+    const { registerMediaAsset, deleteMediaAsset } = await import('@/lib/services/media');
+    const { projects } = await import('@/lib/db/schema');
+    const bytes = new TextEncoder().encode('logo-bytes-referenced');
+
+    const uploaded = await registerMediaAsset(harness.context, {
+      filename: 'logo.png',
+      contentType: 'image/png',
+      bytes,
+      altText: 'Project Logo',
+    });
+
+    // Create project referencing this logo
+    await harness.db.insert(projects).values({
+      id: 'proj-with-logo',
+      slug: 'proj-with-logo',
+      name: 'Project With Logo',
+      tagline: 'Has logo',
+      summary: 'Summary',
+      logoAssetId: uploaded.asset.id,
+      createdAt: harness.context.clock().getTime(),
+      updatedAt: harness.context.clock().getTime(),
+    });
+
+    // Attempt deletion must throw conflict error
+    await expect(deleteMediaAsset(harness.context, uploaded.asset.id)).rejects.toThrow('referenced by project');
+
+    // Remove reference then deletion succeeds
+    const { eq } = await import('drizzle-orm');
+    await harness.db.update(projects).set({ logoAssetId: null }).where(eq(projects.id, 'proj-with-logo'));
+    await expect(deleteMediaAsset(harness.context, uploaded.asset.id)).resolves.not.toThrow();
+  });
+});
+
 describe('OPS-1 and PRIV-2: health and anonymous counters', () => {
   it('reports ok with build information and the migration ledger', async () => {
     const report = await checkHealth({ handle: harness.handle });

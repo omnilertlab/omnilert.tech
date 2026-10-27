@@ -550,3 +550,15 @@ describe('SEC-3: requireAuth() is the single guard', () => {
     expect(new current.MissingScopeError('proposals:review')).toBeInstanceOf(current.ForbiddenError);
   });
 });
+
+describe('SEC-9: IDOR and capability boundary enforcement', () => {
+  it('blocks actors without write capability from mutating projects or approving proposals', async () => {
+    const { can } = await import('@/lib/auth/rbac');
+    expect(can('viewer', 'project.write')).toBe(false);
+    expect(can('viewer', 'proposal.review')).toBe(false);
+    expect(can('contributor', 'proposal.review')).toBe(false);
+    expect(can('editor', 'proposal.review')).toBe(false);
+    expect(can('admin', 'proposal.review')).toBe(true);
+    expect(can('owner', 'proposal.review')).toBe(true);
+  });
+});

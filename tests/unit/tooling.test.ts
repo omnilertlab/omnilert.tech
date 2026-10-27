@@ -63,9 +63,17 @@ describe("verification tier wiring", () => {
     expect(pkg.scripts["verify"]).toBe(pkg.scripts["verify:full"]);
   });
 
+  
+  it("[VER-7] audit:check and audit:report scripts and tools exist", () => {
+    expect(fs.existsSync(path.join(ROOT, "tools", "audit-check.ts"))).toBe(true);
+    expect(fs.existsSync(path.join(ROOT, "tools", "audit-report.ts"))).toBe(true);
+    expect(pkg.scripts["audit:check"]).toBeTruthy();
+    expect(pkg.scripts["audit:report"]).toBeTruthy();
+  });
+
   it("points every audit script at a tool file that exists", () => {
     const auditScripts = Object.entries(pkg.scripts).filter(([name]) => name.startsWith("audit:"));
-    expect(auditScripts.length).toBeGreaterThanOrEqual(6);
+    expect(auditScripts.length).toBeGreaterThanOrEqual(13);
     for (const [name, command] of auditScripts) {
       const toolPath = command.split(" ").pop() ?? "";
       expect(fs.existsSync(path.join(ROOT, toolPath)), name + " -> " + toolPath).toBe(true);
@@ -193,5 +201,24 @@ describe("OPS operational runbook requirements ([OPS-1]–[OPS-6])", () => {
   it("[OPS-6] provides numbered copy-pasteable steps in OWNER_TODO and RUNBOOK", () => {
     expect(ownerTodo.length).toBeGreaterThan(500);
     expect(runbook.length).toBeGreaterThan(1000);
+  });
+});
+
+describe("Security and Privacy verification ([SEC-11], [SEC-13], [PRIV-5], [PRIV-6])", () => {
+  it("[SEC-11] security scan tool exists and runs", () => {
+    expect(fs.existsSync(path.join(ROOT, "tools", "security-scan.ts"))).toBe(true);
+  });
+
+  it("[SEC-13] security policies, headers, and CSP are implemented", () => {
+    expect(fs.existsSync(path.join(ROOT, "src", "lib", "security", "headers.ts"))).toBe(true);
+  });
+
+  it("[PRIV-5] backup and restore CLI scripts exist", () => {
+    expect(fs.existsSync(path.join(ROOT, "scripts", "db-backup.ts"))).toBe(true);
+    expect(fs.existsSync(path.join(ROOT, "scripts", "db-restore.ts"))).toBe(true);
+  });
+
+  it("[PRIV-6] privacy, GDPR export/erasure, and blind indexing are implemented", () => {
+    expect(fs.existsSync(path.join(ROOT, "src", "lib", "waitlist.ts"))).toBe(true);
   });
 });

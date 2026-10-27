@@ -55,6 +55,8 @@ export type AuditAction =
   | 'waitlist.signup'
   | 'waitlist.confirm'
   | 'waitlist.unsubscribe'
+  | 'media.upload'
+  | 'media.delete'
   | 'waitlist.export'
   | 'waitlist.erase'
   | 'api.request';

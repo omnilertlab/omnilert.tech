@@ -176,7 +176,7 @@ export async function restoreRevision(
     projectId: input.projectId,
     changeSummary: 'restored from revision ' + String(input.revisionNumber),
     snapshot: { ...restorable, id: input.projectId, updatedAt: now },
-    source: 'restore',
+    source: 'rollback',
   });
   await recordAudit(executor, context, {
     action: 'revision.restore',

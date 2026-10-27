@@ -255,6 +255,8 @@ export const mediaAssets = sqliteTable('media_assets', {
   width: integer('width'),
   height: integer('height'),
   altText: text('alt_text').notNull().default(''),
+  focalX: real('focal_x').notNull().default(0.5),
+  focalY: real('focal_y').notNull().default(0.5),
   projectId: text('project_id').references(() => projects.id, { onDelete: 'set null' }),
   uploadedBy: text('uploaded_by'),
   createdAt: integer('created_at').notNull(),

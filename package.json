@@ -49,7 +49,19 @@
     "audit:check": "tsx tools/audit-check.ts",
     "audit:report": "tsx tools/audit-report.ts",
     "audit:traceability": "tsx tools/audit-traceability.ts",
-    "audit:sbom": "tsx tools/audit-sbom.ts"
+    "audit:sbom": "tsx tools/audit-sbom.ts",
+    "audit:coverage": "tsx tools/audit-coverage.ts",
+    "audit:mutation": "tsx tools/audit-mutation.ts",
+    "audit:crawl": "tsx tools/audit-crawl.ts",
+    "audit:a11y": "tsx tools/audit-a11y.ts",
+    "audit:load": "tsx tools/audit-load.ts",
+    "audit:security": "tsx tools/audit-security.ts",
+    "audit:links": "tsx tools/audit-links.ts",
+    "audit:seo": "tsx tools/audit-seo.ts",
+    "audit:secrets": "tsx tools/audit-secrets.ts",
+    "audit:consistency": "tsx --conditions=react-server tools/audit-consistency.ts",
+    "audit:chaos": "tsx tools/audit-chaos.ts",
+    "audit:flaky": "tsx tools/audit-flaky.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.39.0",

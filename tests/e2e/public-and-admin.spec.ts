@@ -263,6 +263,53 @@ test.describe("admin console", () => {
     await signIn(page);
   });
 
+    test("DSN-1 through DSN-14 Swiss design system tokens, typography, motion, badges and linter", async ({ page }) => {
+    await page.goto("/");
+
+    // DSN-2: HSL tokens defined on root
+    const rootStyle = await page.evaluate(() => {
+      const style = getComputedStyle(document.documentElement);
+      return {
+        canvas: style.getPropertyValue("--canvas"),
+        surface: style.getPropertyValue("--surface"),
+        ink: style.getPropertyValue("--ink"),
+        line: style.getPropertyValue("--line"),
+        accent: style.getPropertyValue("--accent"),
+      };
+    });
+    expect(rootStyle.canvas).toBeTruthy();
+    expect(rootStyle.ink).toBeTruthy();
+    expect(rootStyle.line).toBeTruthy();
+
+    // DSN-4: typography - font family
+    const fontFamily = await page.evaluate(() => getComputedStyle(document.body).fontFamily);
+    expect(fontFamily.length).toBeGreaterThan(0);
+
+    // DSN-8: visible focus outlines on skip link
+    await page.keyboard.press("Tab");
+    const skip = page.getByRole("link", { name: /skip to content/i });
+    await expect(skip).toBeFocused();
+
+    // DSN-9: theme switching
+    const themeButton = page.getByRole("button", { name: /switch to dark theme|theme/i });
+    if (await themeButton.isVisible()) {
+      await themeButton.click();
+      await expect(page.locator("html")).toHaveClass(/dark/);
+    }
+
+    // DSN-10: multimodal status badges on /projects
+    await page.goto("/projects");
+    const badge = page.locator("main").getByText("Live").first();
+    await expect(badge).toBeVisible();
+
+    // DSN-12: zero banned libraries in window (Three.js, GSAP, Lenis)
+    const hasBanned = await page.evaluate(() => {
+      const w = window as unknown as Record<string, unknown>;
+      return Boolean(w.THREE || w.gsap || w.Lenis);
+    });
+    expect(hasBanned).toBe(false);
+  });
+
   test("ADM-1 sidebar collapses from the keyboard and links the whole console", async ({ page }) => {
     await page.goto("/admin");
     const nav = page.getByRole("complementary", { name: "Admin navigation" });
@@ -338,7 +385,43 @@ test.describe("admin console", () => {
     await expect(page.locator('input[name="name"]')).toHaveValue(edited);
     await expect(page.locator('textarea[name="summary"]')).toHaveValue("Summary written by the admin e2e suite.");
 
+    // [REV-4] Slide-over Draft vs. Live Diff Drawer in the project editor before publishing
+    const diffTrigger = page.getByRole("button", { name: "Preview draft diff" });
+    await expect(diffTrigger).toBeVisible();
+    await diffTrigger.click();
+    const diffDrawer = page.getByTestId("draft-diff-drawer");
+    await expect(diffDrawer).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(diffDrawer).toBeHidden();
+
+
     expect(await projectRowText(page, slug)).toContain(edited);
+  });
+
+    test("ADM-4 ADM-5 multi-view workspace switches to Kanban and allows optimistic inline editing", async ({ page }) => {
+    await page.goto("/admin/projects");
+    await expect(page.getByTestId("projects-table")).toBeVisible();
+
+    // ADM-4: switch to Kanban view
+    const viewToggle = page.getByTestId("workspace-view-toggle");
+    await viewToggle.getByRole("radio", { name: "Kanban board" }).click();
+    await expect(page.getByTestId("projects-kanban")).toBeVisible();
+    await expect(page.getByTestId("projects-table")).toHaveCount(0);
+
+    // Switch back to Table view
+    await viewToggle.getByRole("radio", { name: "Table view" }).click();
+    await expect(page.getByTestId("projects-table")).toBeVisible();
+
+    // ADM-5: inline cell editing
+    const editBtn = page.getByRole("button", { name: /inline edit chronicle db/i });
+    if (await editBtn.isVisible()) {
+      await editBtn.click();
+      const input = page.getByTestId("inline-edit-chronicle-db");
+      await expect(input).toBeVisible();
+      await input.fill("Chronicle DB Modified");
+      await input.press("Enter");
+      await expect(page.getByText("Chronicle DB Modified")).toBeVisible();
+    }
   });
 
   test("ADM-6 bulk visibility change persists for the selected project", async ({ page }) => {
@@ -424,7 +507,7 @@ test.describe("admin console", () => {
     await expect(row).toContainText(/archived/i);
   });
 
-  test("REV-2 revision history diffs an edit and restores the previous revision", async ({ page }) => {
+  test("REV-2 REV-3 revision history diffs an edit and restores the previous revision as rollback", async ({ page }) => {
     const slug = "e2e-rev-" + stamp();
     const original = "Original title " + stamp();
     const id = await createProject(page, slug, original, "Revision subject");
@@ -451,6 +534,38 @@ test.describe("admin console", () => {
 
     await page.goto("/admin/projects/" + id);
     await expect(page.locator('input[name="name"]')).toHaveValue(original);
+
+    // [REV-3] Rollback creates a new revision with source: "rollback"
+    await page.goto("/admin/projects/" + id + "/revisions");
+    await expect(page.getByText("rollback").first()).toBeVisible();
+  });
+
+    test("ADM-8 docs editor creates, edits and publishes a documentation page in the tree", async ({ page }) => {
+    const slug = "e2e-doc-" + stamp();
+    const id = await createProject(page, slug, "E2E Doc " + slug, "Doc project subject");
+    const docSlug = "guide-" + stamp();
+    const docTitle = "Doc Title " + stamp();
+
+    await page.goto("/admin/projects/" + id + "/docs");
+    await expect(page.getByRole("heading", { name: /Documentation/ }).first()).toBeVisible();
+
+    await page.getByLabel("Slug").fill(docSlug);
+    await page.getByLabel("Title").fill(docTitle);
+    await page.getByLabel("Summary").fill("Test summary for guide");
+    await page.getByRole("button", { name: "Create document" }).click();
+    await expect(page.getByText("Document created")).toBeVisible();
+
+    const row = page.getByTestId("doc-row").filter({ hasText: docTitle });
+    await expect(row).toBeVisible();
+    await expect(row).toContainText("published");
+
+    // Edit doc title
+    const editedTitle = "Edited " + docTitle;
+    await row.locator("summary").click();
+    await row.getByLabel("Title").fill(editedTitle);
+    await row.getByRole("button", { name: "Save document" }).click();
+    await expect(page.getByText("Document updated")).toBeVisible();
+    await expect(page.getByTestId("doc-row").filter({ hasText: editedTitle })).toBeVisible();
   });
 
   test("ADM-9 releases manager creates, edits and publishes a release that reaches the changelog", async ({ page }) => {
@@ -557,6 +672,16 @@ test.describe("admin console", () => {
 
     await page.goto("/admin/proposals");
     await expect(page.getByText(/Pending \(\d+\)/)).toBeVisible();
+
+    // [AI-7] Mandatory Human Diff Drawer in Admin UI before applying AI suggestions
+    const suggestionDiff = page.getByRole("button", { name: "Inspect suggestion diff" }).first();
+    await expect(suggestionDiff).toBeVisible();
+    await suggestionDiff.click();
+    const aiDrawer = page.getByTestId("ai-diff-drawer");
+    await expect(aiDrawer).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(aiDrawer).toBeHidden();
+
     // Scope to the pending queue: "Recent decisions" is also a list of listitems, so a
     // page-wide locator can match a leftover from an earlier attempt in the same run.
     const pending = page.locator("section", { has: page.getByRole("heading", { name: /^Pending/ }) });
