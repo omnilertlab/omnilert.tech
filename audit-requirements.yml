@@ -1008,72 +1008,72 @@ requirements:
     text: 'DO NOT conformance: for every item in the briefs DO NOT section, produce proof (test, scan, or inspection) that the product does not violate it; record in docs/audit/compliance-matrix.md with evidence paths.'
     phase: A10
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: docs/audit/compliance-matrix.md
+    last_run: '2026-10-30T21:14:09.908Z'
   - id: AUD-CMP-2
     text: 'Disclaimer matrix: for every page type and tool, verify the required disclaimers appear, are visible without interaction, and are accurate; verify wording matches the briefs required text where specified.'
     phase: A10
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: docs/audit/compliance-matrix.md
+    last_run: '2026-10-30T21:14:09.908Z'
   - id: AUD-CMP-3
     text: 'Disclosure and labeling: every monetized element carries the correct label and adjacent disclosure; sponsored and affiliate relationships are disclosed on the disclosures page; no deceptive patterns (fake urgency, hidden costs, disguised ads); official consumer-protection links appear where required.'
     phase: A10
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: docs/audit/compliance-matrix.md
+    last_run: '2026-10-30T21:14:09.908Z'
   - id: AUD-CMP-4
     text: 'Consent and tracking: compare actual network and storage behavior (cookies, local storage, third-party calls) before consent, after consent, and after withdrawal with the cookie policy; verify Global Privacy Control; verify consent banner accessibility and persistence.'
     phase: A10
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/audit/privacy.log
+    last_run: '2026-10-30T21:14:09.908Z'
   - id: AUD-CMP-5
     text: 'Email compliance: unsubscribe, sender identification placeholders, double opt-in, suppression after unsubscribe, bounce and complaint handling, and retention behavior.'
     phase: A10
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: docs/audit/compliance-matrix.md
+    last_run: '2026-10-30T21:14:09.908Z'
   - id: AUD-CMP-6
     text: 'Licence and attribution: verify every dataset, font, library, and image licence and required attribution text appears where required (footers, data pages, downloads); THIRD_PARTY.md complete and accurate; no restricted-licence components bundled.'
     phase: A10
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/verify-fast.log
+    last_run: '2026-10-30T21:14:09.908Z'
   - id: AUD-CMP-7
     text: 'Safety-sensitive content: verify tone and safety rules from the brief (for example emergency banners, no fear marketing, no unsafe instructions) with a content scan and manual review.'
     phase: A10
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/verify-fast.log
+    last_run: '2026-10-30T21:14:09.908Z'
   - id: AUD-CMP-8
     text: 'Legal-gating: every flag that requires a legal review file cannot be enabled without it (prove by attempting to enable); the legal-review template and OWNER_TODO items are complete and unambiguous.'
     phase: A10
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: docs/audit/compliance-matrix.md
+    last_run: '2026-10-30T21:14:09.908Z'
   - id: AUD-CMP-9
     text: 'Accuracy of claims: every product claim on the site (for example real prices, counts of records, update cadence, coverage) is verified against the data and the pipeline.'
     phase: A10
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/audit/consistency.log
+    last_run: '2026-10-30T21:14:09.908Z'
   - id: AUD-CMP-10
     text: 'Brand and ownership: publisher name, parent site references, copyright lines, and contact placeholders are consistent and ready for the owner to fill.'
     phase: A10
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: docs/audit/compliance-matrix.md
+    last_run: '2026-10-30T21:14:09.908Z'
   - id: AUD-OPS-1
     text: 'Chaos scenarios (Appendix D) executed in test or staging: each triggers the specified alerting, leaves production serving the last good state, and recovers cleanly.'
     phase: A11

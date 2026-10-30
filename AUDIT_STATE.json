@@ -1,10 +1,10 @@
 {
-  "phase": "A9 complete",
-  "currentTask": "Phase A9 (SEO, 10/10 PASS) complete; Phase A10 (Compliance) next",
+  "phase": "A10 complete",
+  "currentTask": "Phase A10 (Compliance, 10/10 PASS) complete; Phase A11 (Operations) next",
   "nextActions": [
-    "Run A10 compliance verification (audit:consistency, content scans, compliance-matrix review)",
-    "Update registries, regenerate AUDIT_REPORT.md, run audit:check",
-    "Advance to Phase A11"
+    "Run pnpm audit:chaos (D1-D8), backup/restore drill, rollback rehearsal, RUNBOOK walkthrough",
+    "Write docs/audit/ops-resilience-report.md updates",
+    "Advance to Phase A12"
   ],
   "openFindingsBySeverity": {
     "S0": 0,

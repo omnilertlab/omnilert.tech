@@ -1,7 +1,7 @@
-=== audit:consistency 2026-10-27T11:27:40.765Z ===
+=== audit:consistency 2026-10-30T21:12:03.884Z ===
 Database public projects: 7
 Content layer public projects: 7
 ok   database and content layer project counts match (7)
 ok   100% slug alignment across database and content query
 
-=== audit:consistency OK 2026-10-27T11:27:40.814Z ===
+=== audit:consistency OK 2026-10-30T21:12:03.933Z ===
