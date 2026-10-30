@@ -32,29 +32,6 @@
       "github_advisory_id": "GHSA-67mh-4wv8-2f99",
       "url": "https://github.com/advisories/GHSA-67mh-4wv8-2f99"
     },
-    "1112714": {
-      "findings": [
-        {
-          "version": "3.14.1",
-          "paths": [
-            ".>@cyclonedx/cyclonedx-npm>xmlbuilder2>js-yaml",
-            ".>@cyclonedx/cyclonedx-npm>@cyclonedx/cyclonedx-library>xmlbuilder2>js-yaml"
-          ],
-          "dev": true,
-          "optional": false,
-          "bundled": false
-        }
-      ],
-      "id": 1112714,
-      "title": "js-yaml has prototype pollution in merge (<<)",
-      "module_name": "js-yaml",
-      "vulnerable_versions": "<3.14.2",
-      "patched_versions": ">=3.14.2",
-      "severity": "moderate",
-      "cwe": "CWE-1321",
-      "github_advisory_id": "GHSA-mh29-5h37-fv8m",
-      "url": "https://github.com/advisories/GHSA-mh29-5h37-fv8m"
-    },
     "1116251": {
       "findings": [
         {
@@ -77,82 +54,13 @@
       "github_advisory_id": "GHSA-gpj5-g38j-94v9",
       "url": "https://github.com/advisories/GHSA-gpj5-g38j-94v9"
     },
-    "1121859": {
-      "findings": [
-        {
-          "version": "3.14.1",
-          "paths": [
-            ".>@cyclonedx/cyclonedx-npm>xmlbuilder2>js-yaml",
-            ".>@cyclonedx/cyclonedx-npm>@cyclonedx/cyclonedx-library>xmlbuilder2>js-yaml"
-          ],
-          "dev": true,
-          "optional": false,
-          "bundled": false
-        }
-      ],
-      "id": 1121859,
-      "title": "JS-YAML: Quadratic-complexity DoS in merge key handling via repeated aliases",
-      "module_name": "js-yaml",
-      "vulnerable_versions": "<3.15.0",
-      "patched_versions": ">=3.15.0",
-      "severity": "moderate",
-      "cwe": "CWE-407",
-      "github_advisory_id": "GHSA-h67p-54hq-rp68",
-      "url": "https://github.com/advisories/GHSA-h67p-54hq-rp68"
-    },
-    "1123912": {
-      "findings": [
-        {
-          "version": "3.14.1",
-          "paths": [
-            ".>@cyclonedx/cyclonedx-npm>xmlbuilder2>js-yaml",
-            ".>@cyclonedx/cyclonedx-npm>@cyclonedx/cyclonedx-library>xmlbuilder2>js-yaml"
-          ],
-          "dev": true,
-          "optional": false,
-          "bundled": false
-        }
-      ],
-      "id": 1123912,
-      "title": "js-yaml: YAML merge-key chains can force quadratic CPU consumption",
-      "module_name": "js-yaml",
-      "vulnerable_versions": ">=3.0.0 <3.15.0",
-      "patched_versions": ">=3.15.0",
-      "severity": "high",
-      "cwe": "CWE-400, CWE-407",
-      "github_advisory_id": "GHSA-52cp-r559-cp3m",
-      "url": "https://github.com/advisories/GHSA-52cp-r559-cp3m"
-    },
-    "1138114": {
-      "findings": [
-        {
-          "version": "3.14.1",
-          "paths": [
-            ".>@cyclonedx/cyclonedx-npm>xmlbuilder2>js-yaml",
-            ".>@cyclonedx/cyclonedx-npm>@cyclonedx/cyclonedx-library>xmlbuilder2>js-yaml"
-          ],
-          "dev": true,
-          "optional": false,
-          "bundled": false
-        }
-      ],
-      "id": 1138114,
-      "title": "JS-YAML: Quadratic CPU consumption in !!omap resolution (3.x and 4.x) — CVE-2026-59870 fix not backported",
-      "module_name": "js-yaml",
-      "vulnerable_versions": ">=3.0.0 <3.15.1",
-      "patched_versions": ">=3.15.1",
-      "severity": "high",
-      "cwe": "CWE-407",
-      "github_advisory_id": "GHSA-5p4m-2wfm-xmqj",
-      "url": "https://github.com/advisories/GHSA-5p4m-2wfm-xmqj"
-    },
     "1193683": {
       "findings": [
         {
           "version": "3.2.7",
           "paths": [
-            ".>@vitest/coverage-v8>vitest",
-            ".>vitest"
+            ".>vitest",
+            ".>@vitest/coverage-v8>vitest"
           ],
           "dev": true,
           "optional": false,
@@ -174,8 +82,8 @@
         {
           "version": "3.2.7",
           "paths": [
-            ".>@vitest/coverage-v8>vitest>@vitest/mocker",
-            ".>vitest>@vitest/mocker"
+            ".>vitest>@vitest/mocker",
+            ".>@vitest/coverage-v8>vitest>@vitest/mocker"
           ],
           "dev": true,
           "optional": false,
@@ -192,36 +100,13 @@
       "github_advisory_id": "GHSA-82fw-gwwq-j7x9",
       "url": "https://github.com/advisories/GHSA-82fw-gwwq-j7x9"
     },
-    "1193726": {
-      "findings": [
-        {
-          "version": "3.14.1",
-          "paths": [
-            ".>@cyclonedx/cyclonedx-npm>xmlbuilder2>js-yaml",
-            ".>@cyclonedx/cyclonedx-npm>@cyclonedx/cyclonedx-library>xmlbuilder2>js-yaml"
-          ],
-          "dev": true,
-          "optional": false,
-          "bundled": false
-        }
-      ],
-      "id": 1193726,
-      "title": "js-yaml: maxTotalMergeKeys does not limit CPU use for empty merge sources",
-      "module_name": "js-yaml",
-      "vulnerable_versions": ">=3.0.0 <3.15.2",
-      "patched_versions": ">=3.15.2",
-      "severity": "high",
-      "cwe": "CWE-400, CWE-407",
-      "github_advisory_id": "GHSA-2883-xcg3-v3hh",
-      "url": "https://github.com/advisories/GHSA-2883-xcg3-v3hh"
-    },
     "1241260": {
       "findings": [
         {
           "version": "1.1.1",
           "paths": [
-            ".>@vitest/coverage-v8>vitest>tinypool",
-            ".>vitest>tinypool"
+            ".>vitest>tinypool",
+            ".>@vitest/coverage-v8>vitest>tinypool"
           ],
           "dev": true,
           "optional": false,
@@ -243,8 +128,8 @@
         {
           "version": "1.1.1",
           "paths": [
-            ".>@vitest/coverage-v8>vitest>tinypool",
-            ".>vitest>tinypool"
+            ".>vitest>tinypool",
+            ".>@vitest/coverage-v8>vitest>tinypool"
           ],
           "dev": true,
           "optional": false,
@@ -266,8 +151,8 @@
         {
           "version": "3.2.7",
           "paths": [
-            ".>@vitest/coverage-v8>vitest>@vitest/mocker",
-            ".>vitest>@vitest/mocker"
+            ".>vitest>@vitest/mocker",
+            ".>@vitest/coverage-v8>vitest>@vitest/mocker"
           ],
           "dev": true,
           "optional": false,
@@ -312,13 +197,13 @@
     "vulnerabilities": {
       "info": 0,
       "low": 0,
-      "moderate": 6,
-      "high": 5,
+      "moderate": 4,
+      "high": 2,
       "critical": 2
     },
     "dependencies": 363,
-    "devDependencies": 808,
+    "devDependencies": 805,
     "optionalDependencies": 285,
-    "totalDependencies": 1233
+    "totalDependencies": 1230
   }
 }
