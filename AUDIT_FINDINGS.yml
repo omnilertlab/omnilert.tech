@@ -34,7 +34,7 @@ findings:
     status: VERIFIED
     location: src/app/(public)/layout.tsx
     requirements: 'AUD-SEO-10, AUD-CMP-2, AUD-FUN-2'
-    fix_commit: ''
+    fix_commit: 472a33c
     regression_test: 'tools/audit-links.ts'
-    verified_at: ''
+    verified_at: '2026-10-30T23:54:51.946Z'
     progress: 'caught by audit:links in the A13 clean-checkout run: [FAIL 404] /security linked from /. The brief page tree (brief.md line ~256-262) defines no /security route; the footer link was an implementation defect. Fixed by pointing the Trust column at /disclosures - the real, brief-sanctioned trust surface, which also puts the required disclosures link in the footer ([AUD-CMP-3]).'
