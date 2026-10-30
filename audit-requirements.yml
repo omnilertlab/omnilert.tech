@@ -1148,37 +1148,37 @@ requirements:
     text: 'If Cloudflare and other credentials exist: deploy to staging, then production; run the complete smoke suite plus the privacy and security probes against the deployed URLs; verify DNS, TLS, headers, caching, Access protection, email delivery, newsletter flow with a real inbox, redirects, sitemaps, robots, analytics counters, and ad or consent behavior if enabled.'
     phase: A12
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: BLOCKED_OWNER
+    evidence: evidence/verify-live.log
+    last_run: '2026-10-30T22:28:05.943Z'
   - id: AUD-LIV-2
     text: 'Live data: run the real data pipeline end to end (download, validate, publish) and re-verify a stratified sample of published cells against the raw data.'
     phase: A12
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: BLOCKED_OWNER
+    evidence: evidence/verify-live.log
+    last_run: '2026-10-30T22:28:05.943Z'
   - id: AUD-LIV-3
     text: 'Third-party integrations: verify each integration with a real or sandbox account where available (email provider webhooks, bot protection, ad network scripts, affiliate redirects).'
     phase: A12
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: BLOCKED_OWNER
+    evidence: evidence/verify-live.log
+    last_run: '2026-10-30T22:28:05.943Z'
   - id: AUD-LIV-4
     text: 'If credentials do not exist: mark each live item BLOCKED_OWNER, prove the code path with test doubles, ensure pnpm verify:live is ready and documented, and list exact owner steps.'
     phase: A12
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/verify-live.log
+    last_run: '2026-10-30T22:28:05.943Z'
   - id: AUD-LIV-5
     text: 'Search-readiness: verify that Search Console and Bing verification files or tags are ready, sitemaps are submitted per instructions, and no staging URL is indexable.'
     phase: A12
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: BLOCKED_OWNER
+    evidence: evidence/verify-live.log
+    last_run: '2026-10-30T22:28:05.943Z'
   - id: AUD-REG-1
     text: 'From a fresh clean checkout of the final commit, run the complete pnpm verify:full and every audit script (coverage, mutation on core logic, crawl, accessibility, performance, load, security, links, SEO, secrets, SBOM, flaky, chaos). All must pass.'
     phase: A13

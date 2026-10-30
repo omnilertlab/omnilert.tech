@@ -1,10 +1,10 @@
 {
-  "phase": "A11 complete",
-  "currentTask": "Phase A11 (Operations, 10/10 PASS) complete; FND-002 found+fixed+verified; Phase A12 (Live) next",
+  "phase": "A12 complete",
+  "currentTask": "Phase A12 (Live, 1 PASS + 4 BLOCKED_OWNER) complete; Phase A13 (Final Regression) next",
   "nextActions": [
-    "Mark live-only items BLOCKED_OWNER with test-double proofs per AUD-LIV-4 (no cloud credentials in zero-env)",
-    "Verify pnpm verify:live readiness",
-    "Advance to Phase A13"
+    "Run A13: three consecutive clean-checkout full runs (pnpm verify:full + all audit scripts + audit:check)",
+    "Generate release notes, tag release-candidate, write owner summary",
+    "Create and commit AUDIT_PASSED.flag only when every exit criterion holds"
   ],
   "openFindingsBySeverity": {
     "S0": 0,
