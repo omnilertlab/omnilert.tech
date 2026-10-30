@@ -9,3 +9,9 @@ onlyBuiltDependencies:
   - '@libsql/client'
   - libsql
   - better-sqlite3
+
+overrides:
+  tar: ^7.5.22
+  postcss: ^8.5.32
+  libxmljs2: ^0.37.0
+  '@cyclonedx/cyclonedx-npm': ^6.0.1

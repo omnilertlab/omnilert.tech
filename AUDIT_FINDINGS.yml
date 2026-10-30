@@ -4,13 +4,14 @@
 version: 1
 findings:
   - id: FND-001
-    title: 21 high or critical dependency advisories remain in the resolved lockfile
+    title: high and critical dependency advisories in the resolved lockfile (13 left, was 32)
     severity: S1
     type: security
     status: OPEN
-    location: pnpm-lock.yaml
-    scope: two production deps (zod, drizzle-orm) need breaking majors; the rest are dev or transitive and are pnpm.overrides candidates
+    location: pnpm-lock.yaml, pnpm-workspace.yaml
     requirements: 'AUD-SEC-8, AUD-SUP-2'
     fix_commit: ''
     regression_test: 'tools/audit-a8-security.ts'
     verified_at: ''
+    progress: 'overrides in pnpm-workspace.yaml (pnpm v12 ignores pnpm.overrides in package.json) cut the advisories from 32 to 13 and high/critical from 21 to 7; verify:fast stays green'
+    remaining: 'critical tinypool x2 (vitest 3 pins 1.x; needs a vitest 5 major migration), high js-yaml x3 (needs an override to 4.x), high zod (production, needs the zod 4 major), high drizzle-orm (production, needs 0.45)'
