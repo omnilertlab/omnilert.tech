@@ -1,5 +1,5 @@
 {
-  "phase": "A6",
+  "phase": "A7",
   "currentTask": "Phase A5 complete; Phase A6 (Accessibility) next",
   "nextActions": [
     "Run A6 accessibility verification (axe, keyboard, focus order)",

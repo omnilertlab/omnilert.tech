@@ -67,7 +67,8 @@
     "audit:a2-code": "tsx tools/audit-a2-code.ts",
     "audit:a3-data": "tsx --conditions=react-server tools/audit-a3-data.ts",
     "audit:a4-functional": "tsx --conditions=react-server tools/audit-a4-functional.ts",
-    "audit:a5-uix": "tsx tools/audit-a5-uix.ts"
+    "audit:a5-uix": "tsx tools/audit-a5-uix.ts",
+    "audit:a6-a11y": "tsx tools/audit-a6-a11y.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.39.0",

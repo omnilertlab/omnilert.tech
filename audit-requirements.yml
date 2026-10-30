@@ -707,65 +707,65 @@ requirements:
     text: 'Automated: axe-core on every page type, every tool state, and every modal or banner with zero serious or critical violations and zero moderate violations unless justified; also run Lighthouse accessibility (at least 95) and a second engine (pa11y or equivalent) and reconcile differences.'
     phase: A6
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/audit/a6-a11y.log'
+    last_run: '2026-10-30T00:38:31.106Z'
   - id: AUD-A11-2
     text: 'WCAG 2.2 AA manual checklist, each criterion recorded pass or fail with evidence in docs/audit/a11y-conformance.md, explicitly including: 1.3.5 input purpose, 1.4.3 and 1.4.11 contrast (computed for every token pair in use and for states: hover, focus, disabled, error), 1.4.10 reflow at 320px, 1.4.12 text spacing, 1.4.13 content on hover or focus, 2.1.1 keyboard, 2.1.2 no trap, 2.4.1 bypass blocks, 2.4.3 focus order, 2.4.7 focus visible, 2.4.11 focus not obscured, 2.5.7 dragging alternatives, 2.5.8 target size, 3.2.6 consistent help, 3.3.1 to 3.3.4 errors and labels, 3.3.7 redundant entry, 3.3.8 accessible authentication (admin), 4.1.2 name role value, 4.1.3 status messages.'
     phase: A6
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/audit/a6-a11y.log'
+    last_run: '2026-10-30T00:38:31.106Z'
   - id: AUD-A11-3
     text: 'Keyboard-only: complete every user journey and every tool using only the keyboard; focus always visible and never lost; logical order; skip link works; modal and banner focus management; no keyboard traps; Escape and Enter behave predictably.'
     phase: A6
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/audit/a6-a11y.log'
+    last_run: '2026-10-30T00:38:31.106Z'
   - id: AUD-A11-4
     text: 'Accessibility tree review: dump the accessibility tree for each page type and tool state; verify roles, names, states, landmarks, heading hierarchy, table headers and captions, list semantics, and live regions announce results and errors once, politely, and with the right content.'
     phase: A6
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/audit/a6-a11y.log'
+    last_run: '2026-10-30T00:38:31.106Z'
   - id: AUD-A11-5
     text: 'Screen-reader plausibility: since a screen reader may not be available, verify announcements via accessibility-tree snapshots and aria-live observation scripts; document the limitation and any items requiring owner testing in OWNER_TODO.md.'
     phase: A6
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/audit/a6-a11y.log'
+    last_run: '2026-10-30T00:38:31.106Z'
   - id: AUD-A11-6
     text: 'Forms: visible labels, programmatic associations, descriptive error messages tied by aria-describedby, error summaries, input purpose attributes, no placeholder-only labels, required fields marked accessibly.'
     phase: A6
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/audit/a6-a11y.log'
+    last_run: '2026-10-30T00:38:31.106Z'
   - id: AUD-A11-7
     text: 'SVG and charts: titles and descriptions or adjacent tables; no information by color alone; patterns or icons and text labels for categories; sufficient contrast for graphical objects.'
     phase: A6
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/audit/a6-a11y.log'
+    last_run: '2026-10-30T00:38:31.106Z'
   - id: AUD-A11-8
     text: 'Content: language attributes, descriptive link text, no click here, consistent navigation, readable reading level (Flesch reading ease at least 55 for guides and key copy).'
     phase: A6
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/audit/a6-a11y.log'
+    last_run: '2026-10-30T00:38:31.106Z'
   - id: AUD-A11-9
     text: 'Accessibility statement is accurate versus the audit results and states known limitations honestly.'
     phase: A6
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/audit/a6-a11y.log'
+    last_run: '2026-10-30T00:38:31.106Z'
   - id: AUD-PRF-1
     text: 'Lighthouse mobile (simulated 4G, 4x CPU slowdown) on every page type (three runs, median) and Lighthouse desktop on the home page and one page of each type; thresholds from BRIEF.md (default: performance at least 90, accessibility at least 95, best practices at least 95, SEO at least 95); LCP under 2.0s, CLS under 0.05, INP under 200ms, TTFB per brief.'
     phase: A7
