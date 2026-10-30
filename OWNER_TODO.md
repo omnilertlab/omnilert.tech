@@ -33,3 +33,18 @@ Every step below is optional. The platform runs fully in zero-env mode without a
 3. Add the CI workflow secrets so `.github/workflows/ci.yml` and `audit-full.yml` can run.
 4. Enable branch protection on `main`: the fast tier must be green before merge.
 5. Run `pnpm keys:rotate` and store the new key only in the deployment environment.
+
+## Email domain security: SPF, DKIM and DMARC ([AUD-SEC-12])
+
+Required before pointing the studio domain at a live mailbox provider. In zero-env mode the
+LocalMailboxDriver writes to `.data/mailbox/`, so none of this is needed to run locally.
+
+1. **SPF** - publish one TXT record on the root domain listing only the senders you use:
+   `v=spf1 include:<provider-spf-host> -all`. Start with `~all` while you confirm delivery,
+   then tighten to `-all`. More than one SPF record breaks the check.
+2. **DKIM** - generate a key pair in the provider console, publish the public key as
+   `<selector>._domainkey.<domain>`, enable signing, then send a test messsage and confirm
+   `dkim=pass` in the received headers.
+3. **DMARC** - publish `_dmarc.<domain>` as `v=DMARC1; p=none; rua=mailto:<address>` to
+   collect reports first, then move to `p=quarantine` and finally `p=reject`.
+4. Keep `RESEND_API_KEY` (or your provider key) in the secret store, never in the repo.

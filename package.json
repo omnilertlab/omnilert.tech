@@ -69,7 +69,8 @@
     "audit:a4-functional": "tsx --conditions=react-server tools/audit-a4-functional.ts",
     "audit:a5-uix": "tsx tools/audit-a5-uix.ts",
     "audit:a6-a11y": "tsx tools/audit-a6-a11y.ts",
-    "audit:a7-perf": "tsx tools/audit-a7-perf.ts"
+    "audit:a7-perf": "tsx tools/audit-a7-perf.ts",
+    "audit:a8-security": "tsx --conditions=react-server tools/audit-a8-security.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.39.0",
@@ -125,7 +126,7 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitest/coverage-v8": "^3.2.7",
-    "autoprefixer": "^10.6.1",
+    "autoprefixer": "^10.6.2",
     "cspell": "^8.19.4",
     "drizzle-kit": "^0.30.6",
     "eslint": "^9.39.5",
@@ -134,7 +135,7 @@
     "jsdom": "^26.1.0",
     "knip": "^5.88.1",
     "madge": "^8.0.0",
-    "postcss": "^8.5.31",
+    "postcss": "^8.5.32",
     "tailwindcss": "^3.4.19",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3",

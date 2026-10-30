@@ -1,0 +1,758 @@
+{
+  "advisories": {
+    "1100657": {
+      "findings": [
+        {
+          "version": "0.35.0",
+          "paths": [
+            ".>@cyclonedx/cyclonedx-npm>@cyclonedx/cyclonedx-library>libxmljs2"
+          ],
+          "dev": true,
+          "optional": true,
+          "bundled": false
+        }
+      ],
+      "id": 1100657,
+      "title": "libxmljs2 vulnerable to type confusion when parsing specially crafted XML",
+      "module_name": "libxmljs2",
+      "vulnerable_versions": "<=0.35.0",
+      "patched_versions": ">=0.37.0",
+      "severity": "critical",
+      "cwe": "CWE-843",
+      "github_advisory_id": "GHSA-78h3-pg4x-j8cv",
+      "url": "https://github.com/advisories/GHSA-78h3-pg4x-j8cv"
+    },
+    "1102341": {
+      "findings": [
+        {
+          "version": "0.18.20",
+          "paths": [
+            ".>drizzle-kit>@esbuild-kit/esm-loader>@esbuild-kit/core-utils>esbuild"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        },
+        {
+          "version": "0.19.12",
+          "paths": [
+            ".>drizzle-kit>esbuild",
+            ".>drizzle-kit>esbuild-register>esbuild"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1102341,
+      "title": "esbuild enables any website to send any requests to the development server and read the response",
+      "module_name": "esbuild",
+      "vulnerable_versions": "<=0.24.2",
+      "patched_versions": ">=0.25.0",
+      "severity": "moderate",
+      "cwe": "CWE-346",
+      "github_advisory_id": "GHSA-67mh-4wv8-2f99",
+      "url": "https://github.com/advisories/GHSA-67mh-4wv8-2f99"
+    },
+    "1112659": {
+      "findings": [
+        {
+          "version": "6.2.1",
+          "paths": [
+            ".>@cyclonedx/cyclonedx-npm>@cyclonedx/cyclonedx-library>libxmljs2>node-gyp>make-fetch-happen>cacache>tar",
+            ".>@cyclonedx/cyclonedx-npm>@cyclonedx/cyclonedx-library>libxmljs2>node-gyp>tar"
+          ],
+          "dev": true,
+          "optional": true,
+          "bundled": false
+        }
+      ],
+      "id": 1112659,
+      "title": "node-tar Vulnerable to Arbitrary File Creation/Overwrite via Hardlink Path Traversal",
+      "module_name": "tar",
+      "vulnerable_versions": "<7.5.7",
+      "patched_versions": ">=7.5.8",
+      "severity": "high",
+      "cwe": "CWE-22, CWE-59",
+      "github_advisory_id": "GHSA-34x7-hfp2-rc4v",
+      "url": "https://github.com/advisories/GHSA-34x7-hfp2-rc4v"
+    },
+    "1112714": {
+      "findings": [
+        {
+          "version": "3.14.1",
+          "paths": [
+            ".>@cyclonedx/cyclonedx-npm>@cyclonedx/cyclonedx-library>xmlbuilder2>js-yaml",
+            ".>@cyclonedx/cyclonedx-npm>xmlbuilder2>js-yaml"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1112714,
+      "title": "js-yaml has prototype pollution in merge (<<)",
+      "module_name": "js-yaml",
+      "vulnerable_versions": "<3.14.2",
+      "patched_versions": ">=3.14.2",
+      "severity": "moderate",
+      "cwe": "CWE-1321",
+      "github_advisory_id": "GHSA-mh29-5h37-fv8m",
+      "url": "https://github.com/advisories/GHSA-mh29-5h37-fv8m"
+    },
+    "1113300": {
+      "findings": [
+        {
+          "version": "6.2.1",
+          "paths": [
+            ".>@cyclonedx/cyclonedx-npm>@cyclonedx/cyclonedx-library>libxmljs2>node-gyp>make-fetch-happen>cacache>tar",
+            ".>@cyclonedx/cyclonedx-npm>@cyclonedx/cyclonedx-library>libxmljs2>node-gyp>tar"
+          ],
+          "dev": true,
+          "optional": true,
+          "bundled": false
+        }
+      ],
+      "id": 1113300,
+      "title": "node-tar is Vulnerable to Arbitrary File Overwrite and Symlink Poisoning via Insufficient Path Sanitization",
+      "module_name": "tar",
+      "vulnerable_versions": "<=7.5.2",
+      "patched_versions": ">=7.5.8",
+      "severity": "high",
+      "cwe": "CWE-22",
+      "github_advisory_id": "GHSA-8qq5-rm4j-mr97",
+      "url": "https://github.com/advisories/GHSA-8qq5-rm4j-mr97"
+    },
+    "1113375": {
+      "findings": [
+        {
+          "version": "6.2.1",
+          "paths": [
+            ".>@cyclonedx/cyclonedx-npm>@cyclonedx/cyclonedx-library>libxmljs2>node-gyp>make-fetch-happen>cacache>tar",
+            ".>@cyclonedx/cyclonedx-npm>@cyclonedx/cyclonedx-library>libxmljs2>node-gyp>tar"
+          ],
+          "dev": true,
+          "optional": true,
+          "bundled": false
+        }
+      ],
+      "id": 1113375,
+      "title": "Arbitrary File Read/Write via Hardlink Target Escape Through Symlink Chain in node-tar Extraction",
+      "module_name": "tar",
+      "vulnerable_versions": "<7.5.8",
+      "patched_versions": ">=7.5.8",
+      "severity": "high",
+      "cwe": "CWE-22",
+      "github_advisory_id": "GHSA-83g3-92jg-28cx",
+      "url": "https://github.com/advisories/GHSA-83g3-92jg-28cx"
+    },
+    "1114200": {
+      "findings": [
+        {
+          "version": "6.2.1",
+          "paths": [
+            ".>@cyclonedx/cyclonedx-npm>@cyclonedx/cyclonedx-library>libxmljs2>node-gyp>make-fetch-happen>cacache>tar",
+            ".>@cyclonedx/cyclonedx-npm>@cyclonedx/cyclonedx-library>libxmljs2>node-gyp>tar"
+          ],
+          "dev": true,
+          "optional": true,
+          "bundled": false
+        }
+      ],
+      "id": 1114200,
+      "title": "tar has Hardlink Path Traversal via Drive-Relative Linkpath",
+      "module_name": "tar",
+      "vulnerable_versions": "<=7.5.9",
+      "patched_versions": ">=7.5.10",
+      "severity": "high",
+      "cwe": "CWE-22, CWE-59",
+      "github_advisory_id": "GHSA-qffp-2rhf-9h96",
+      "url": "https://github.com/advisories/GHSA-qffp-2rhf-9h96"
+    },
+    "1114302": {
+      "findings": [
+        {
+          "version": "6.2.1",
+          "paths": [
+            ".>@cyclonedx/cyclonedx-npm>@cyclonedx/cyclonedx-library>libxmljs2>node-gyp>make-fetch-happen>cacache>tar",
+            ".>@cyclonedx/cyclonedx-npm>@cyclonedx/cyclonedx-library>libxmljs2>node-gyp>tar"
+          ],
+          "dev": true,
+          "optional": true,
+          "bundled": false
+        }
+      ],
+      "id": 1114302,
+      "title": "node-tar Symlink Path Traversal via Drive-Relative Linkpath",
+      "module_name": "tar",
+      "vulnerable_versions": "<=7.5.10",
+      "patched_versions": ">=7.5.11",
+      "severity": "high",
+      "cwe": "CWE-22",
+      "github_advisory_id": "GHSA-9ppj-qmqm-q256",
+      "url": "https://github.com/advisories/GHSA-9ppj-qmqm-q256"
+    },
+    "1114680": {
+      "findings": [
+        {
+          "version": "6.2.1",
+          "paths": [
+            ".>@cyclonedx/cyclonedx-npm>@cyclonedx/cyclonedx-library>libxmljs2>node-gyp>make-fetch-happen>cacache>tar",
+            ".>@cyclonedx/cyclonedx-npm>@cyclonedx/cyclonedx-library>libxmljs2>node-gyp>tar"
+          ],
+          "dev": true,
+          "optional": true,
+          "bundled": false
+        }
+      ],
+      "id": 1114680,
+      "title": "Race Condition in node-tar Path Reservations via Unicode Ligature Collisions on macOS APFS",
+      "module_name": "tar",
+      "vulnerable_versions": "<=7.5.3",
+      "patched_versions": ">=7.5.8",
+      "severity": "high",
+      "cwe": "CWE-176, CWE-367",
+      "github_advisory_id": "GHSA-r6q2-hw4h-h46w",
+      "url": "https://github.com/advisories/GHSA-r6q2-hw4h-h46w"
+    },
+    "1116251": {
+      "findings": [
+        {
+          "version": "0.39.3",
+          "paths": [
+            ".>drizzle-orm"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1116251,
+      "title": "Drizzle ORM has SQL injection via improperly escaped SQL identifiers",
+      "module_name": "drizzle-orm",
+      "vulnerable_versions": "<0.45.2",
+      "patched_versions": ">=0.45.2",
+      "severity": "high",
+      "cwe": "CWE-89",
+      "github_advisory_id": "GHSA-gpj5-g38j-94v9",
+      "url": "https://github.com/advisories/GHSA-gpj5-g38j-94v9"
+    },
+    "1117015": {
+      "findings": [
+        {
+          "version": "8.4.31",
+          "paths": [
+            ".>next>postcss",
+            ".>geist>next>postcss"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1117015,
+      "title": "PostCSS has XSS via Unescaped </style> in its CSS Stringify Output",
+      "module_name": "postcss",
+      "vulnerable_versions": "<8.5.10",
+      "patched_versions": ">=8.5.10",
+      "severity": "moderate",
+      "cwe": "CWE-79",
+      "github_advisory_id": "GHSA-qx2v-qp2m-jg93",
+      "url": "https://github.com/advisories/GHSA-qx2v-qp2m-jg93"
+    },
+    "1120782": {
+      "findings": [
+        {
+          "version": "6.2.1",
+          "paths": [
+            ".>@cyclonedx/cyclonedx-npm>@cyclonedx/cyclonedx-library>libxmljs2>node-gyp>make-fetch-happen>cacache>tar",
+            ".>@cyclonedx/cyclonedx-npm>@cyclonedx/cyclonedx-library>libxmljs2>node-gyp>tar"
+          ],
+          "dev": true,
+          "optional": true,
+          "bundled": false
+        }
+      ],
+      "id": 1120782,
+      "title": "node-tar applies PAX size override to intermediary GNU long-name/long-link headers, causing tar parser interpretation differential (file smuggling)",
+      "module_name": "tar",
+      "vulnerable_versions": "<=7.5.15",
+      "patched_versions": ">=7.5.16",
+      "severity": "moderate",
+      "cwe": "CWE-436",
+      "github_advisory_id": "GHSA-vmf3-w455-68vh",
+      "url": "https://github.com/advisories/GHSA-vmf3-w455-68vh"
+    },
+    "1121296": {
+      "findings": [
+        {
+          "version": "2.1.0",
+          "paths": [
+            ".>@cyclonedx/cyclonedx-npm"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1121296,
+      "title": "@cyclonedx/cyclonedx-npm: Shell Injection via Unsanitized --workspace Argument",
+      "module_name": "@cyclonedx/cyclonedx-npm",
+      "vulnerable_versions": ">=2.1.0 <5.0.0",
+      "patched_versions": ">=5.0.0",
+      "severity": "high",
+      "cwe": "CWE-78",
+      "github_advisory_id": "GHSA-v75r-vx73-82pj",
+      "url": "https://github.com/advisories/GHSA-v75r-vx73-82pj"
+    },
+    "1121859": {
+      "findings": [
+        {
+          "version": "3.14.1",
+          "paths": [
+            ".>@cyclonedx/cyclonedx-npm>@cyclonedx/cyclonedx-library>xmlbuilder2>js-yaml",
+            ".>@cyclonedx/cyclonedx-npm>xmlbuilder2>js-yaml"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1121859,
+      "title": "JS-YAML: Quadratic-complexity DoS in merge key handling via repeated aliases",
+      "module_name": "js-yaml",
+      "vulnerable_versions": "<3.15.0",
+      "patched_versions": ">=3.15.0",
+      "severity": "moderate",
+      "cwe": "CWE-407",
+      "github_advisory_id": "GHSA-h67p-54hq-rp68",
+      "url": "https://github.com/advisories/GHSA-h67p-54hq-rp68"
+    },
+    "1123912": {
+      "findings": [
+        {
+          "version": "3.14.1",
+          "paths": [
+            ".>@cyclonedx/cyclonedx-npm>@cyclonedx/cyclonedx-library>xmlbuilder2>js-yaml",
+            ".>@cyclonedx/cyclonedx-npm>xmlbuilder2>js-yaml"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1123912,
+      "title": "js-yaml: YAML merge-key chains can force quadratic CPU consumption",
+      "module_name": "js-yaml",
+      "vulnerable_versions": ">=3.0.0 <3.15.0",
+      "patched_versions": ">=3.15.0",
+      "severity": "high",
+      "cwe": "CWE-400, CWE-407",
+      "github_advisory_id": "GHSA-52cp-r559-cp3m",
+      "url": "https://github.com/advisories/GHSA-52cp-r559-cp3m"
+    },
+    "1123939": {
+      "findings": [
+        {
+          "version": "6.2.1",
+          "paths": [
+            ".>@cyclonedx/cyclonedx-npm>@cyclonedx/cyclonedx-library>libxmljs2>node-gyp>make-fetch-happen>cacache>tar",
+            ".>@cyclonedx/cyclonedx-npm>@cyclonedx/cyclonedx-library>libxmljs2>node-gyp>tar"
+          ],
+          "dev": true,
+          "optional": true,
+          "bundled": false
+        }
+      ],
+      "id": 1123939,
+      "title": "node-tar: Process crash via PAX numeric path type confusion",
+      "module_name": "tar",
+      "vulnerable_versions": "<=7.5.17",
+      "patched_versions": ">=7.5.18",
+      "severity": "moderate",
+      "cwe": "CWE-704",
+      "github_advisory_id": "GHSA-w8wr-v893-vjvp",
+      "url": "https://github.com/advisories/GHSA-w8wr-v893-vjvp"
+    },
+    "1123940": {
+      "findings": [
+        {
+          "version": "6.2.1",
+          "paths": [
+            ".>@cyclonedx/cyclonedx-npm>@cyclonedx/cyclonedx-library>libxmljs2>node-gyp>make-fetch-happen>cacache>tar",
+            ".>@cyclonedx/cyclonedx-npm>@cyclonedx/cyclonedx-library>libxmljs2>node-gyp>tar"
+          ],
+          "dev": true,
+          "optional": true,
+          "bundled": false
+        }
+      ],
+      "id": 1123940,
+      "title": "node-tar: Decompression/parse DoS via unlimited input",
+      "module_name": "tar",
+      "vulnerable_versions": "<=7.5.18",
+      "patched_versions": ">=7.5.19",
+      "severity": "critical",
+      "cwe": "CWE-770",
+      "github_advisory_id": "GHSA-23hp-3jrh-7fpw",
+      "url": "https://github.com/advisories/GHSA-23hp-3jrh-7fpw"
+    },
+    "1123941": {
+      "findings": [
+        {
+          "version": "6.2.1",
+          "paths": [
+            ".>@cyclonedx/cyclonedx-npm>@cyclonedx/cyclonedx-library>libxmljs2>node-gyp>make-fetch-happen>cacache>tar",
+            ".>@cyclonedx/cyclonedx-npm>@cyclonedx/cyclonedx-library>libxmljs2>node-gyp>tar"
+          ],
+          "dev": true,
+          "optional": true,
+          "bundled": false
+        }
+      ],
+      "id": 1123941,
+      "title": "node-tar: Negative tar entry size causes infinite loop in archive replace",
+      "module_name": "tar",
+      "vulnerable_versions": "<=7.5.17",
+      "patched_versions": ">=7.5.18",
+      "severity": "high",
+      "cwe": "CWE-835",
+      "github_advisory_id": "GHSA-8x88-c5mf-7j5w",
+      "url": "https://github.com/advisories/GHSA-8x88-c5mf-7j5w"
+    },
+    "1123942": {
+      "findings": [
+        {
+          "version": "6.2.1",
+          "paths": [
+            ".>@cyclonedx/cyclonedx-npm>@cyclonedx/cyclonedx-library>libxmljs2>node-gyp>make-fetch-happen>cacache>tar",
+            ".>@cyclonedx/cyclonedx-npm>@cyclonedx/cyclonedx-library>libxmljs2>node-gyp>tar"
+          ],
+          "dev": true,
+          "optional": true,
+          "bundled": false
+        }
+      ],
+      "id": 1123942,
+      "title": "node-tar: Uncaught Exception DoS via NUL byte in PAX path/linkpath records",
+      "module_name": "tar",
+      "vulnerable_versions": "<=7.5.16",
+      "patched_versions": ">=7.5.17",
+      "severity": "moderate",
+      "cwe": "CWE-248",
+      "github_advisory_id": "GHSA-gvwx-54wh-qm9j",
+      "url": "https://github.com/advisories/GHSA-gvwx-54wh-qm9j"
+    },
+    "1124252": {
+      "findings": [
+        {
+          "version": "8.4.31",
+          "paths": [
+            ".>next>postcss",
+            ".>geist>next>postcss"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1124252,
+      "title": "PostCSS: Arbitrary file read and information disclosure via attacker-controlled sourceMappingURL in CSS comments",
+      "module_name": "postcss",
+      "vulnerable_versions": "<=8.5.11",
+      "patched_versions": ">=8.5.12",
+      "severity": "high",
+      "cwe": "CWE-22, CWE-200",
+      "github_advisory_id": "GHSA-6g55-p6wh-862q",
+      "url": "https://github.com/advisories/GHSA-6g55-p6wh-862q"
+    },
+    "1130709": {
+      "findings": [
+        {
+          "version": "8.4.31",
+          "paths": [
+            ".>next>postcss",
+            ".>geist>next>postcss"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1130709,
+      "title": "PostCSS: incomplete fix of GHSA-6g55-p6wh-862q — attacker-controlled sourceMappingURL reads arbitrary .map files when `from` is unset",
+      "module_name": "postcss",
+      "vulnerable_versions": "<=8.5.22",
+      "patched_versions": ">=8.5.23",
+      "severity": "moderate",
+      "cwe": "CWE-22, CWE-200",
+      "github_advisory_id": "GHSA-fxqj-rqcc-2cmp",
+      "url": "https://github.com/advisories/GHSA-fxqj-rqcc-2cmp"
+    },
+    "1138114": {
+      "findings": [
+        {
+          "version": "3.14.1",
+          "paths": [
+            ".>@cyclonedx/cyclonedx-npm>@cyclonedx/cyclonedx-library>xmlbuilder2>js-yaml",
+            ".>@cyclonedx/cyclonedx-npm>xmlbuilder2>js-yaml"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1138114,
+      "title": "JS-YAML: Quadratic CPU consumption in !!omap resolution (3.x and 4.x) — CVE-2026-59870 fix not backported",
+      "module_name": "js-yaml",
+      "vulnerable_versions": ">=3.0.0 <3.15.1",
+      "patched_versions": ">=3.15.1",
+      "severity": "high",
+      "cwe": "CWE-407",
+      "github_advisory_id": "GHSA-5p4m-2wfm-xmqj",
+      "url": "https://github.com/advisories/GHSA-5p4m-2wfm-xmqj"
+    },
+    "1139510": {
+      "findings": [
+        {
+          "version": "8.4.31",
+          "paths": [
+            ".>next>postcss",
+            ".>geist>next>postcss"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1139510,
+      "title": "PostCSS: Path Traversal in Previous Source Map Auto-Loading (sourceMappingURL) leads to Arbitrary .map File Disclosure",
+      "module_name": "postcss",
+      "vulnerable_versions": "<=8.5.17",
+      "patched_versions": ">=8.5.18",
+      "severity": "high",
+      "cwe": "CWE-22",
+      "github_advisory_id": "GHSA-r28c-9q8g-f849",
+      "url": "https://github.com/advisories/GHSA-r28c-9q8g-f849"
+    },
+    "1145647": {
+      "findings": [
+        {
+          "version": "6.2.1",
+          "paths": [
+            ".>@cyclonedx/cyclonedx-npm>@cyclonedx/cyclonedx-library>libxmljs2>node-gyp>make-fetch-happen>cacache>tar",
+            ".>@cyclonedx/cyclonedx-npm>@cyclonedx/cyclonedx-library>libxmljs2>node-gyp>tar"
+          ],
+          "dev": true,
+          "optional": true,
+          "bundled": false
+        }
+      ],
+      "id": 1145647,
+      "title": "node-tar: Uncontrolled recursion in mapHas/filesFilter allows uncatchable stack-overflow DoS via crafted long-path tar with member selection",
+      "module_name": "tar",
+      "vulnerable_versions": "<=7.5.20",
+      "patched_versions": ">=7.5.21",
+      "severity": "high",
+      "cwe": "CWE-400, CWE-674",
+      "github_advisory_id": "GHSA-r292-9mhp-454m",
+      "url": "https://github.com/advisories/GHSA-r292-9mhp-454m"
+    },
+    "1193683": {
+      "findings": [
+        {
+          "version": "3.2.7",
+          "paths": [
+            ".>vitest",
+            ".>@vitest/coverage-v8>vitest"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1193683,
+      "title": "Vitest: Path Traversal / Arbitrary File Read via @vitest/mocker Redirect Mock",
+      "module_name": "vitest",
+      "vulnerable_versions": ">=2.1.0 <4.1.11",
+      "patched_versions": ">=4.1.11",
+      "severity": "moderate",
+      "cwe": "CWE-22",
+      "github_advisory_id": "GHSA-82fw-gwwq-j7x9",
+      "url": "https://github.com/advisories/GHSA-82fw-gwwq-j7x9"
+    },
+    "1193684": {
+      "findings": [
+        {
+          "version": "3.2.7",
+          "paths": [
+            ".>vitest>@vitest/mocker",
+            ".>@vitest/coverage-v8>vitest>@vitest/mocker"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1193684,
+      "title": "Vitest: Path Traversal / Arbitrary File Read via @vitest/mocker Redirect Mock",
+      "module_name": "@vitest/mocker",
+      "vulnerable_versions": ">=2.1.0 <4.1.11",
+      "patched_versions": ">=4.1.11",
+      "severity": "moderate",
+      "cwe": "CWE-22",
+      "github_advisory_id": "GHSA-82fw-gwwq-j7x9",
+      "url": "https://github.com/advisories/GHSA-82fw-gwwq-j7x9"
+    },
+    "1193726": {
+      "findings": [
+        {
+          "version": "3.14.1",
+          "paths": [
+            ".>@cyclonedx/cyclonedx-npm>@cyclonedx/cyclonedx-library>xmlbuilder2>js-yaml",
+            ".>@cyclonedx/cyclonedx-npm>xmlbuilder2>js-yaml"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1193726,
+      "title": "js-yaml: maxTotalMergeKeys does not limit CPU use for empty merge sources",
+      "module_name": "js-yaml",
+      "vulnerable_versions": ">=3.0.0 <3.15.2",
+      "patched_versions": ">=3.15.2",
+      "severity": "high",
+      "cwe": "CWE-400, CWE-407",
+      "github_advisory_id": "GHSA-2883-xcg3-v3hh",
+      "url": "https://github.com/advisories/GHSA-2883-xcg3-v3hh"
+    },
+    "1224698": {
+      "findings": [
+        {
+          "version": "2.1.0",
+          "paths": [
+            ".>@cyclonedx/cyclonedx-npm"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1224698,
+      "title": "@cyclonedx/cyclonedx-npm: Shell Injection via Unsanitized --workspace Argument on Windows",
+      "module_name": "@cyclonedx/cyclonedx-npm",
+      "vulnerable_versions": "<6.0.0",
+      "patched_versions": ">=6.0.0",
+      "severity": "high",
+      "cwe": "CWE-78",
+      "github_advisory_id": "GHSA-q69g-4hcv-6jg4",
+      "url": "https://github.com/advisories/GHSA-q69g-4hcv-6jg4"
+    },
+    "1241260": {
+      "findings": [
+        {
+          "version": "1.1.1",
+          "paths": [
+            ".>vitest>tinypool",
+            ".>@vitest/coverage-v8>vitest>tinypool"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1241260,
+      "title": "Tinypool: Prototype Pollution gadget in worker options leads to Remote Code Execution",
+      "module_name": "tinypool",
+      "vulnerable_versions": "<=2.1.0",
+      "patched_versions": ">=2.1.1",
+      "severity": "critical",
+      "cwe": "CWE-1321",
+      "github_advisory_id": "GHSA-5gmw-xhrv-c9v3",
+      "url": "https://github.com/advisories/GHSA-5gmw-xhrv-c9v3"
+    },
+    "1241261": {
+      "findings": [
+        {
+          "version": "1.1.1",
+          "paths": [
+            ".>vitest>tinypool",
+            ".>@vitest/coverage-v8>vitest>tinypool"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1241261,
+      "title": "Tinypool: Prototype Pollution Gadget to RCE in run() options",
+      "module_name": "tinypool",
+      "vulnerable_versions": "<2.1.2",
+      "patched_versions": ">=2.1.2",
+      "severity": "critical",
+      "cwe": "CWE-94, CWE-1321",
+      "github_advisory_id": "GHSA-85c8-ppgw-ccpr",
+      "url": "https://github.com/advisories/GHSA-85c8-ppgw-ccpr"
+    },
+    "1242767": {
+      "findings": [
+        {
+          "version": "3.2.7",
+          "paths": [
+            ".>vitest>@vitest/mocker",
+            ".>@vitest/coverage-v8>vitest>@vitest/mocker"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1242767,
+      "title": "Vitest: Code injection via unauthenticated manual mock registration",
+      "module_name": "@vitest/mocker",
+      "vulnerable_versions": ">=2.1.0-beta.7 <4.1.12",
+      "patched_versions": ">=4.1.12",
+      "severity": "moderate",
+      "cwe": "CWE-94, CWE-116, CWE-306",
+      "github_advisory_id": "GHSA-qxg6-89mg-rqv8",
+      "url": "https://github.com/advisories/GHSA-qxg6-89mg-rqv8"
+    },
+    "1243066": {
+      "findings": [
+        {
+          "version": "3.25.76",
+          "paths": [
+            ".>openai>zod",
+            ".>zod"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1243066,
+      "title": "Zod can exhaust memory while validating oversized constrained collections",
+      "module_name": "zod",
+      "vulnerable_versions": "<4.6.6",
+      "patched_versions": ">=4.6.6",
+      "severity": "high",
+      "cwe": "CWE-770",
+      "github_advisory_id": "GHSA-mrhx-c7xc-m3w5",
+      "url": "https://github.com/advisories/GHSA-mrhx-c7xc-m3w5"
+    }
+  },
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 11,
+      "high": 17,
+      "critical": 4
+    },
+    "dependencies": 364,
+    "devDependencies": 810,
+    "optionalDependencies": 288,
+    "totalDependencies": 1236
+  }
+}
