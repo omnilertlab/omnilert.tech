@@ -4,15 +4,15 @@
 version: 1
 findings:
   - id: FND-001
-    title: high and critical dependency advisories in the resolved lockfile (8 left, was 32)
+    title: high and critical dependency advisories in the resolved lockfile (0 left, was 32)
     severity: S1
     type: security
-    status: OPEN
+    status: VERIFIED
     location: pnpm-lock.yaml, pnpm-workspace.yaml
-    requirements: 'AUD-SEC-8, AUD-SUP-2'
-    fix_commit: ''
+    requirements: 'AUD-SEC-8'
+    fix_commit: 6a72861
     regression_test: 'tools/audit-a8-security.ts'
-    verified_at: ''
-    progress: 'overrides in pnpm-workspace.yaml cut advisories 32 -> 13 -> 8 and high/critical 21 -> 7 -> 4; verify:fast and the production build stay green'
-    remaining: 'critical tinypool x2 (vitest 3 pins tinypool 1.x; needs the vitest 5 migration to test.projects), high zod (production, needs the zod 4 major), high drizzle-orm (production, needs 0.45)'
-    drizzle_upgrade_note: 'attempted orm 0.39.3 -> 0.45.4 with kit 0.31.11; verify:fast then failed in tests/integration/webhooks-security.test.ts (WHK-3/WHK-5 exactly-once per idempotency key) with SQLITE_CONSTRAINT_UNIQUE on webhook_deliveries(webhook_id, idempotency_key), so the upgrade needs a code fix in the idempotent insert path, not just a version bump; reverted to keep the gate green'
+    verified_at: '2026-10-30T21:02:12.991Z'
+    progress: 'closed by three dependency migrations plus the earlier overrides: vitest 3 -> 5 (kills the 2 critical tinypool advisories), zod 3.25 -> 4.6.7 (memory-exhaustion high), drizzle-orm 0.39 -> 0.45.4 and drizzle-kit 0.30 -> 0.31.11 (identifier-escaping high; the kit upgrade also drops the @esbuild-kit chain that carried the esbuild moderate down to a single dev-only moderate). pnpm audit --audit-level high exits 0 and the A8 verifier re-proved it on the final commit.'
+    remaining: 'one dev-only moderate (esbuild 0.18.20 via drizzle-kit''s vendored @esbuild-kit loader) is accepted and documented in AD-70: it never reaches the production bundle, its build script is not approved, and AUD-SEC-8 requires zero high or critical, which holds.'
+    drizzle_upgrade_note: 'the earlier attempt (53ed2ab) failed because exactly-once detection regexed error.message, and drizzle 0.45 wraps SQLite errors in a "Failed query" wrapper with SQLITE_CONSTRAINT_UNIQUE nested down the cause chain; fixed properly by isUniqueConstraintError (src/lib/webhooks/errors.ts) walking the chain, pinned by tests/unit/webhook-errors.test.ts and proven end to end by WHK-3/WHK-5 (15/15).'

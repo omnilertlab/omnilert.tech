@@ -83,13 +83,24 @@ export default async function StatusPage() {
               {summary.uptime.days.map((day) => {
                 const max = Math.max(1, ...summary.uptime.days.map((entry) => entry.pageviews));
                 const height = day.recorded ? Math.max(4, Math.round((day.pageviews / max) * 100)) : 0;
+                // The bar is an SVG path, not an inline style: the strict document CSP
+                // ([AUD-SEC-2]) forbids style attributes, and SVG geometry attributes
+                // are not CSS, so the same rounded-top bar renders CSP-clean. The
+                // path is drawn in a 0-100 viewBox with a 6-unit top radius and
+                // stretched by preserveAspectRatio, matching the old rounded-t.
+                const r = Math.min(6, height / 2);
                 return (
                   <li
                     key={day.day}
                     title={day.recorded ? day.day + ": " + numberFormat.format(day.pageviews) + " pageviews" : day.day + ": not recorded"}
-                    className={day.recorded ? "min-w-0.5 flex-1 rounded-t bg-ink" : "min-w-0.5 flex-1 rounded-t bg-line"}
-                    style={{ height: height + "%" }}
-                  />
+                    className="min-w-0.5 flex-1 self-stretch"
+                  >
+                    <svg aria-hidden="true" className="block h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                      {day.recorded
+                        ? <path d={"M0,100 V" + r + " Q0,0 " + r + ",0 H" + (100 - r) + " Q100,0 100," + r + " V100 Z"} className="fill-ink" />
+                        : null}
+                    </svg>
+                  </li>
                 );
               })}
             </ol>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { Badge, Metric, MetricGrid, Section, buttonStyles } from "@/components/ui";
 import { HealthBadge } from "@/components/ui/health-badge";
@@ -9,6 +10,7 @@ import { CopyButton } from "@/components/ui/copy-button";
 import { Markdown } from "@/components/markdown";
 import { ProjectSubnav } from "@/components/project-subnav";
 import { DemoRunner } from "@/components/demo-runner";
+import { CSP_NONCE_HEADER } from "@/lib/security/headers";
 import { layoutArchitecture, renderArchitectureSvg } from "@/lib/content/architecture";
 import {
   getPublicDocs,
@@ -60,6 +62,7 @@ export default async function ProjectPage({ params }: PageProps) {
   const { slug } = await params;
   const project = await getPublicProject(slug);
   if (!project) notFound();
+  const nonce = (await headers()).get(CSP_NONCE_HEADER) ?? undefined;
 
   const [docs, releases, roadmap, relationships, divisions, studio] = await Promise.all([
     getPublicDocs(project.id),
@@ -90,7 +93,8 @@ export default async function ProjectPage({ params }: PageProps) {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      {/* Nonced for the strict document CSP ([AUD-SEC-2]) - see the home page. */}
+      <script type="application/ld+json" nonce={nonce} dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Section className="pt-12">
         <nav aria-label="Breadcrumb" className="text-xs text-muted">
           <ol className="flex gap-2">

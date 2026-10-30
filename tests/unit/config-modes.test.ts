@@ -185,7 +185,14 @@ describe('CFG-1: process.env isolation', () => {
 
   it('src/lib/config.ts is the only src file reading process.env', () => {
     // CFG-1: config.ts is the only config reader; env.ts is the raw snapshot helper.
-    const offendersFound = offenders(path.join(ROOT, 'src')).filter((file) => file !== 'src/lib/config.ts' && file !== 'src/lib/env.ts');
+    // src/middleware.ts is the third, documented exception ([AUD-SEC-2]): the Edge
+    // middleware reads NODE_ENV - the build-time-inlined runtime mode, not
+    // configuration - because config.ts is 'server-only' and structurally cannot
+    // load in the Edge runtime, and the dev-server CSP relaxation depends on the
+    // mode. See DECISIONS.md AD-71.
+    const offendersFound = offenders(path.join(ROOT, 'src')).filter(
+      (file) => file !== 'src/lib/config.ts' && file !== 'src/lib/env.ts' && file !== 'src/middleware.ts',
+    );
     expect(offendersFound).toEqual([]);
   });
 

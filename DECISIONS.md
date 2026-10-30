@@ -773,3 +773,45 @@ upstream fix ships with drizzle-kit's next loader rewrite. AUD-SEC-8 and AUD-EXT
 zero high or critical, which holds. Accepted and re-checked at every audit run.
 
 Result: `pnpm audit --audit-level high` exits 0; advisories 32 -> 1 (high+critical 21 -> 0).
+
+## AD-71: The document CSP is nonce-based and strict, with a documented dev relaxation
+
+The A8 header probe failed twice on the real product: no HSTS and an absent CSP, because
+`next.config.ts` shipped only five static headers while the full builder in
+`lib/security/headers.ts` was wired to nothing. The fix is product-level, not a verifier
+change:
+
+1. **HSTS** joined the static `next.config.ts` header set for every path (max-age 2 years,
+   includeSubDomains, preload).
+2. **The CSP is per-request and nonce-based**, generated in the middleware
+   (`documentCsp(nonce)`): the nonce goes on the CSP *request* header so Next.js nonces its
+   own bootstrap scripts automatically, on the response for the browser, and through
+   `x-csp-nonce` to the two server components that render JSON-LD script tags. No
+   `unsafe-inline`, no `unsafe-eval` anywhere in production. `frame-ancestors 'none'` comes
+   from the CSP; a static CSP in next.config.ts was deliberately avoided because browsers
+   intersect duplicate CSP headers and the static policy would veto the nonce.
+3. **Two inline style usages died of CSP**: React `style` attributes are governed by
+   `style-src`, so the four dynamic bars (status uptime, stack facets, health scores,
+   language distribution) became SVG geometry (rects/paths with percentage attributes -
+   not CSS, so CSP does not govern them), and one SVG text's `fontSize` moved to a
+   presentation attribute. The opengraph-image styles are Satori's image renderer, not a
+   browser DOM, and stay as they were.
+4. **The dev server gets the documented relaxation** ([AUD-SEC-2] "unless documented"):
+   `documentCsp(nonce, { dev: true })` emits the official Next.js development shape -
+   `script-src 'self' 'unsafe-eval' 'unsafe-inline'` without the nonce (CSP3 ignores
+   `'unsafe-inline'` when a nonce is present in the same list) and
+   `style-src 'self' 'unsafe-inline'` for dev's injected style tags. Without it
+   react-refresh's eval and the dev bootstrap never run and no admin page hydrates. The
+   nonce is also withheld entirely in dev: a per-request nonce drifts between the document
+   and the separately fetched RSC payloads and poisons hydration with attribute mismatches.
+   Production keeps the strict form; that is the header the A8 gate probes.
+5. **CFG-1 gained a documented third allowlist entry**: the Edge middleware reads
+   `NODE_ENV` - the build-time-inlined runtime mode, not configuration - because config.ts
+   is 'server-only' and cannot load in the Edge runtime.
+
+Proof: `audit:a8-security` OK on the final commit (HSTS sent, CSP strict, no unsafe-inline),
+`verify:browser` OK with public 202/202 and admin 48/48 (the CSP breaks no page), and the
+vitest fork-worker 0xC0000005 startup race that surfaced during this phase was fixed by a
+root-level `maxWorkers: 1` (two forks loading the native libsql module simultaneously was
+the trigger; the crash string never appears in committed evidence before the vitest 5
+migration).

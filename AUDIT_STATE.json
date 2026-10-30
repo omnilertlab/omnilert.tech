@@ -1,10 +1,10 @@
 {
-  "phase": "A8",
-  "currentTask": "Phase A5 complete; Phase A6 (Accessibility) next",
+  "phase": "A8 complete",
+  "currentTask": "Phase A8 (Security, 15/15 PASS) complete; Phase A9 (SEO) next",
   "nextActions": [
-    "Run A6 accessibility verification (axe, keyboard, focus order)",
-    "Run audit:check and pnpm  audit:report",
-    "Advance to Phase A7"
+    "Run A9 SEO verification (pnpm audit:seo and the crawl-derived metrics)",
+    "Update audit-requirements.yml, regenerate AUDIT_REPORT.md, run audit:check",
+    "Advance to Phase A10"
   ],
   "openFindingsBySeverity": {
     "S0": 0,
@@ -14,6 +14,6 @@
     "S4": 0
   },
   "lastFullRunResult": "PASS",
-  "lastFullRunCommit": "d31f9dd",
+  "lastFullRunCommit": "53ed2ab",
   "blockers": []
 }

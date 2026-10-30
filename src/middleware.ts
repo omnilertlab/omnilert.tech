@@ -1,7 +1,9 @@
 import { NextResponse, type NextRequest } from 'next/server';
 
+import { CSP_NONCE_HEADER, documentCsp } from '@/lib/security/headers';
+
 /**
- * Route protection ([SEC-3], [SEC-4], [ADM-18]).
+ * Route protection ([SEC-3], [SEC-4], [ADM-18]) and the document CSP ([AUD-SEC-2]).
  *
  * Runs on the Edge runtime, so it cannot open the database: it checks only that a
  * session cookie is present and that a state-changing request passes the cheap
@@ -12,21 +14,40 @@ import { NextResponse, type NextRequest } from 'next/server';
  * /admin/** redirects anonymous callers to /admin/login; a missing cookie on an
  * /api/v1/admin/** call gets a 401 JSON body instead, because API clients cannot
  * follow a login redirect.
+ *
+ * Every rendered document also gets a strict nonce-based CSP: the nonce is
+ * generated per request, sent to Next.js in the CSP *request* header so the
+ * framework's own bootstrap scripts are nonced automatically, and set on the
+ * response for the browser. Server components read `x-csp-nonce` to nonce their
+ * hand-written script tags (the JSON-LD blocks). There is deliberately no
+ * `unsafe-inline` anywhere - see lib/security/headers.ts.
  */
 
 export const config = {
-  // Admin and agent-admin protection plus the public pages that have a markdown
-  // twin ([AGT-5]); everything else has no negotiation surface to serve.
+  // Admin and agent-admin protection, the public pages that have a markdown
+  // twin ([AGT-5]), and every remaining rendered document route (they all need
+  // the nonce CSP). Static assets, image routes and the markdown twins carry no
+  // scripts, so they stay outside the matcher.
   matcher: [
     '/',
+    '/about',
+    '/accessibility',
     '/admin/:path*',
     '/api/v1/admin/:path*',
-    '/projects',
-    '/projects/:path*',
     '/changelog',
-    '/roadmap',
+    '/disclosures',
+    '/division/:path*',
     '/docs',
     '/docs/:path*',
+    '/ecosystem',
+    '/privacy/:path*',
+    '/projects',
+    '/projects/:path*',
+    '/roadmap',
+    '/search',
+    '/status',
+    '/terms',
+    '/tools/:path*',
     // Path-to-regexp's :path* does not match through a dot, so the guide twins
     // need their own entry ([PUB-15]).
     '/docs/:slug.md',
@@ -62,6 +83,25 @@ export function middleware(request: NextRequest): NextResponse {
   const { pathname, search } = request.nextUrl;
   const isApi = pathname.startsWith('/api/');
 
+  // Per-request nonce for the document CSP ([AUD-SEC-2]). The CSP goes on both
+  // the request headers (Next.js reads it there to nonce its own bootstrap
+  // scripts) and the response the browser receives. The nonce reaches server
+  // components through `x-csp-nonce` so their script tags carry it too. The
+  // dev server needs the documented script-src relaxation - see
+  // lib/security/headers.ts - and with it the nonce must go entirely: the dev
+  // CSP allows 'unsafe-inline' (so the nonce protects nothing) and a per-request
+  // nonce would drift between the document and the RSC payloads dev fetches
+  // separately, poisoning hydration with attribute mismatches. Production stays
+  // strict and single-nonce-per-document (the payload is inlined).
+  const isDev = process.env.NODE_ENV !== 'production';
+  const nonce = crypto.randomUUID();
+  const csp = documentCsp(nonce, { dev: isDev });
+  const documentRequest = { headers: withCspRequestHeaders(request, csp, isDev ? null : nonce) };
+  const respond = (response: NextResponse): NextResponse => {
+    response.headers.set('Content-Security-Policy', csp);
+    return response;
+  };
+
   // Twins are reachable two ways ([AGT-5]):
   //  - a client that asks for markdown (Accept or x-agent-client) gets markdown from
   //    the page URL it already links to, so agent links stay canonical;
@@ -81,9 +121,9 @@ export function middleware(request: NextRequest): NextResponse {
     const url = request.nextUrl.clone();
     url.pathname = '/md/project';
     url.search = '?slug=' + encodeURIComponent(slug);
-    const requestHeaders = new Headers(request.headers);
+    const requestHeaders = withCspRequestHeaders(request, csp, nonce);
     requestHeaders.set('x-project-slug', slug);
-    return NextResponse.rewrite(url, { request: { headers: requestHeaders } });
+    return respond(NextResponse.rewrite(url, { request: { headers: requestHeaders } }));
   }
 
 
@@ -106,7 +146,7 @@ export function middleware(request: NextRequest): NextResponse {
       const twinUrl = request.nextUrl.clone();
       twinUrl.pathname = '/md/project-doc/' + projectDocPath[1] + '/' + projectDocPath[2];
       twinUrl.search = '';
-      return NextResponse.rewrite(twinUrl);
+      return respond(NextResponse.rewrite(twinUrl, { request: documentRequest }));
     }
   }
 
@@ -125,9 +165,9 @@ export function middleware(request: NextRequest): NextResponse {
       const url = request.nextUrl.clone();
       url.pathname = '/md/project';
       url.search = '?slug=' + encodeURIComponent(slug);
-      const requestHeaders = new Headers(request.headers);
+      const requestHeaders = withCspRequestHeaders(request, csp, nonce);
       requestHeaders.set('x-project-slug', slug);
-      return NextResponse.rewrite(url, { request: { headers: requestHeaders } });
+      return respond(NextResponse.rewrite(url, { request: { headers: requestHeaders } }));
     }
     // A guide twin is a catch-all route, because Next strips the trailing ".md"
     // from a dynamic segment's value, so a `[slug].md` route matches nothing ([PUB-15]).
@@ -136,16 +176,16 @@ export function middleware(request: NextRequest): NextResponse {
       rewriteUrl.pathname = '/docs/twin' + pathname;
       // The catch-all route needs the literal segment name, and path-to-regexp has
       // already stripped the ".md" from the parameter by the time the handler runs.
-      const requestHeaders = new Headers(request.headers);
+      const requestHeaders = withCspRequestHeaders(request, csp, nonce);
       requestHeaders.set('x-twin-segment', pathname.slice('/docs/'.length));
-      return NextResponse.rewrite(rewriteUrl, { request: { headers: requestHeaders } });
+      return respond(NextResponse.rewrite(rewriteUrl, { request: { headers: requestHeaders } }));
     }
     const twin = markdownTwin(explicitMarkdown ? pathname.replace(/\.md$/, '') : pathname);
     if (twin) {
       const rewriteUrl = request.nextUrl.clone();
       rewriteUrl.pathname = twin;
       rewriteUrl.search = '';
-      return NextResponse.rewrite(rewriteUrl);
+      return respond(NextResponse.rewrite(rewriteUrl, { request: documentRequest }));
     }
   }
 
@@ -165,29 +205,37 @@ export function middleware(request: NextRequest): NextResponse {
     const hostOk = Boolean(originHost) && originHost === expectedHost;
     const headerOk = isServerAction || requestedWith === 'xmlhttprequest';
     if (!hostOk || !headerOk) {
-      return isApi
+      return respond(isApi
         ? NextResponse.json({ ok: false, error: 'csrf_failed' }, { status: 403 })
-        : new NextResponse('Forbidden', { status: 403 });
+        : new NextResponse('Forbidden', { status: 403 }));
     }
   }
 
   const hasSession = Boolean(request.cookies.get('foundry_session')?.value);
-  if (hasSession) return NextResponse.next();
+  if (hasSession) return respond(NextResponse.next({ request: documentRequest }));
 
   // The login page and the auth API are reachable without a session.
   if (pathname === '/admin/login' || pathname.startsWith('/admin/login/') || pathname.startsWith('/api/auth/')) {
-    return NextResponse.next();
+    return respond(NextResponse.next({ request: documentRequest }));
   }
 
   if (isApi) {
-    return NextResponse.json({ ok: false, error: 'unauthenticated' }, { status: 401 });
+    return respond(NextResponse.json({ ok: false, error: 'unauthenticated' }, { status: 401 }));
   }
 
   // Public pages run through this middleware only for markdown negotiation, so
   // an anonymous visitor must never be redirected to the console from them.
-  if (!pathname.startsWith('/admin')) return NextResponse.next();
+  if (!pathname.startsWith('/admin')) return respond(NextResponse.next({ request: documentRequest }));
 
   const loginUrl = new URL('/admin/login', request.url);
   loginUrl.searchParams.set('next', pathname + search);
-  return NextResponse.redirect(loginUrl);
+  return respond(NextResponse.redirect(loginUrl));
+}
+
+/** Clones the request headers and adds the CSP plus nonce for server components. */
+function withCspRequestHeaders(request: NextRequest, csp: string, nonce: string | null): Headers {
+  const headers = new Headers(request.headers);
+  headers.set('Content-Security-Policy', csp);
+  if (nonce !== null) headers.set(CSP_NONCE_HEADER, nonce);
+  return headers;
 }

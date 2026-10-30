@@ -64,6 +64,62 @@ export function securityHeaders(options: CspOptions = {}): Record<string, string
   };
 }
 
+/**
+ * The strict nonce-based CSP for rendered HTML documents ([AUD-SEC-2]).
+ *
+ * Unlike {@link buildCsp} there is no `unsafe-inline` fallback: the middleware
+ * generates a per-request nonce and hands it to Next.js through the CSP request
+ * header, so the framework's own bootstrap scripts are nonced automatically and
+ * hand-written script tags (the JSON-LD blocks) receive the same nonce from
+ * `x-csp-nonce`. Inline style attributes are not permitted either - dynamic
+ * bars are drawn as SVG presentation attributes instead, which CSP does not
+ * govern ([AUD-SEC-2] "CSP must not break any page", proven by the browser
+ * crawl). Request-scoped, so no caching layer may serve it cross-request.
+ *
+ * `dev` switches to the official Next.js development CSP shape: react-refresh
+ * evaluates strings (`unsafe-eval`), the dev bootstrap runs inline scripts the
+ * framework does not nonce, and dev CSS is injected as <style> elements - so
+ * dev needs `'unsafe-eval'` plus `'unsafe-inline'` in script-src and
+ * `'unsafe-inline'` in style-src, WITHOUT the nonce: CSP3 ignores
+ * `'unsafe-inline'` whenever a nonce or hash is present in the same list, so
+ * the nonce must go for the relaxation to take effect. Without this the dev
+ * server never hydrates and every interactive admin test dies. The production
+ * build needs none of it and stays strict - that is the header the A8 gate
+ * probes ([AUD-SEC-2] "no unsafe-inline or unsafe-eval unless documented";
+ * documented here and in DECISIONS.md).
+ */
+export function documentCsp(nonce: string, options: { dev?: boolean } = {}): string {
+  if (options.dev) {
+    return [
+      "default-src 'self'",
+      "script-src 'self' 'unsafe-eval' 'unsafe-inline'",
+      "style-src 'self' 'unsafe-inline'",
+      "img-src 'self' data: blob:",
+      "font-src 'self'",
+      "connect-src 'self'",
+      "object-src 'none'",
+      "frame-ancestors 'none'",
+      "base-uri 'self'",
+      "form-action 'self'",
+    ].join('; ');
+  }
+  return [
+    "default-src 'self'",
+    "script-src 'self' 'nonce-" + nonce + "' 'strict-dynamic'",
+    "style-src 'self'",
+    "img-src 'self' data: blob:",
+    "font-src 'self'",
+    "connect-src 'self'",
+    "object-src 'none'",
+    "frame-ancestors 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+  ].join('; ');
+}
+
+/** Request header the middleware uses to hand the nonce to server components. */
+export const CSP_NONCE_HEADER = 'x-csp-nonce';
+
 /** True when `pathname` is a private surface that must never be cached ([SEC-1]). */
 export function isPrivatePath(pathname: string): boolean {
   return pathname === '/admin' || pathname.startsWith('/admin/') || pathname === '/api/v1/admin' || pathname.startsWith('/api/v1/admin/');

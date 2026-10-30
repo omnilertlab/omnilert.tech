@@ -93,14 +93,27 @@ export function ProjectCard({
       {languages.length > 0 ? (
         <div className="mt-4">
           <div className="flex h-1.5 overflow-hidden rounded bg-line" role="img" aria-label="Language distribution">
-            {languages.map((language, index) => (
-              <span
-                key={language.name}
-                title={language.name + " " + language.percentage + "%"}
-                className={cn("h-full", index % 3 === 0 ? "bg-ink" : index % 3 === 1 ? "bg-accent" : "bg-muted")}
-                style={{ width: language.percentage + "%" }}
-              />
-            ))}
+            {/* One SVG with cumulative rects instead of per-segment inline styles:
+                the document CSP ([AUD-SEC-2]) forbids style attributes, and the
+                track's rounded clipping keeps the visual identical. Each rect
+                carries an SVG <title> so the per-language tooltip survives. */}
+            <svg aria-hidden="true" className="block h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+              {languages.map((language, index) => {
+                const fills = ["fill-ink", "fill-accent", "fill-muted"] as const;
+                const previous = languages.slice(0, index).reduce((sum, entry) => sum + entry.percentage, 0);
+                return (
+                  <g key={language.name}>
+                    <title>{language.name + " " + language.percentage + "%"}</title>
+                    <rect
+                      x={previous + "%"}
+                      width={language.percentage + "%"}
+                      height="100%"
+                      className={fills[index % 3]}
+                    />
+                  </g>
+                );
+              })}
+            </svg>
           </div>
         </div>
       ) : null}

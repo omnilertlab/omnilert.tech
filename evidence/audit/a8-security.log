@@ -1,11 +1,16 @@
-=== audit:a8-security 2026-10-30T08:36:21.347Z ===
+=== audit:a8-security 2026-10-30T21:01:02.793Z ===
 ok   [AUD-SEC-1/15] threat model, security assessment and compliance matrix present
 ok   [AUD-SEC-3/4/5/6/14] secret scan, hostile input, CSRF and auth suites pass
 ok   [AUD-SEC-7] secret scan is clean
-FAIL [AUD-SEC-8] dependency audit reported high or critical advisories
-FAIL [AUD-SEC-12] email domain security guidance missing
+ok   [AUD-SEC-8] dependency audit reports no high or critical advisories
+ok   [AUD-SEC-12] SPF, DKIM and DMARC guidance documented for the owner
 ok   [AUD-SEC-6] rate limiting is covered by tests/unit/rate-limit-webhook.test.ts
 ok   [AUD-SEC-9/10] least-privilege bindings and the privacy data-flow inventory are documented
 ok   [AUD-SEC-13] the hostile corpus plus header probes are the dynamic scan substitute (AUD-TLS-3)
-FAIL production server did not start for header probes
-=== audit:a8-security FAIL 2026-10-30T08:42:55.601Z ===
+ok   [AUD-SEC-2] HSTS is sent
+ok   [AUD-SEC-2] CSP present without unsafe-inline or unsafe-eval
+ok   [AUD-SEC-2] x-content-type-options is nosniff
+ok   [AUD-SEC-14] framing is restricted
+ok   [AUD-SEC-11] no x-powered-by banner
+ok   [AUD-SEC-11] 404 body leaks no stack or paths
+=== audit:a8-security OK 2026-10-30T21:01:24.962Z ===

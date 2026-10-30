@@ -82,7 +82,7 @@ export function EcosystemGraph({ nodes, edges }: { nodes: GraphNode[]; edges: Gr
                   y={-12}
                   textAnchor="middle"
                   className="fill-current text-ink"
-                  style={{ fontSize: 10 }}
+                  fontSize={10}
                 >
                   {node.name}
                 </text>

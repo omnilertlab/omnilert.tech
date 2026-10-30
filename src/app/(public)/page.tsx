@@ -1,9 +1,11 @@
 import Link from "next/link";
+import { headers } from "next/headers";
 import { Badge, buttonStyles, Metric, MetricGrid, Section, SectionHeading } from "@/components/ui";
 import { ProjectCard } from "@/components/project-card";
 import { listPublicProjects, type PublicProject } from "@/lib/content/projects";
 import { getPublicDivisions, getStudioProfile } from "@/lib/content/studio";
 import { computePortfolioAggregates } from "@/lib/math";
+import { CSP_NONCE_HEADER } from "@/lib/security/headers";
 
 export const dynamic = "force-dynamic";
 
@@ -40,7 +42,14 @@ export default async function HomePage() {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationLd) }} />
+      {/* Nonced for the strict document CSP ([AUD-SEC-2]): an inline script
+          without the middleware's nonce would be blocked, taking the JSON-LD
+          with it. */}
+      <script
+        type="application/ld+json"
+        nonce={(await headers()).get(CSP_NONCE_HEADER) ?? undefined}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationLd) }}
+      />
       <section className="border-b border-line">
         <div className="mx-auto grid w-full max-w-6xl gap-12 px-6 py-24 md:grid-cols-12">
           <div className="md:col-span-8">

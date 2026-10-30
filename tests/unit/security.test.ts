@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import fc from 'fast-check';
 import {
-  BASE_CSP, buildCsp, headersForPath, isPrivatePath, securityHeaders,
+  BASE_CSP, buildCsp, documentCsp, headersForPath, isPrivatePath, securityHeaders,
 } from '@/lib/security/headers';
 import { encrypt, decrypt, isEnvelope, rotateEnvelope, constantTimeEqual, randomToken, sha256, hmacSha256, blindIndex, dailySalt, ENVELOPE_PREFIX } from '@/lib/security/crypto';
 import { ConfigValidationError, DEV_ENCRYPTION_KEY_HEX, formatZodIssues } from '@/lib/config';
@@ -42,6 +42,31 @@ describe('SEC-1: security headers and CSP', () => {
     expect(csp).not.toContain("script-src 'self' 'unsafe-inline'");
     expect(csp).toContain('https://api.example.com');
     expect(csp).toContain('upgrade-insecure-requests');
+  });
+
+  it('emits a strict document CSP with no unsafe-inline anywhere ([AUD-SEC-2])', () => {
+    const csp = documentCsp('nonce-1');
+    expect(csp).toContain("script-src 'self' 'nonce-nonce-1' 'strict-dynamic'");
+    expect(csp).toContain("style-src 'self'");
+    // The A8 header probe rejects the whole header if any directive carries
+    // unsafe-inline, so the document CSP must be clean in every directive.
+    expect(csp).not.toContain('unsafe-inline');
+    expect(csp).not.toContain('unsafe-eval');
+    for (const directive of ['default-src', 'script-src', 'style-src', 'img-src', 'font-src', 'connect-src', 'object-src', 'frame-ancestors', 'base-uri', 'form-action']) {
+      expect(csp).toContain(directive);
+    }
+  });
+
+  it('relaxes script-src only in the documented dev mode, nothing else ([AUD-SEC-2])', () => {
+    const dev = documentCsp('nonce-1', { dev: true });
+    // CSP3 ignores 'unsafe-inline' when a nonce is in the same list, so the dev
+    // form must drop the nonce for the relaxation to take effect at all.
+    expect(dev).toContain("script-src 'self' 'unsafe-eval' 'unsafe-inline'");
+    expect(dev).not.toContain('nonce-1');
+    expect(dev).toContain("style-src 'self' 'unsafe-inline'");
+    expect(dev).toContain("object-src 'none'");
+    // Production keeps the strict form even when the flag is passed.
+    expect(documentCsp('nonce-1', { dev: false })).not.toContain('unsafe-inline');
   });
 
   it('sets every hardened header', () => {

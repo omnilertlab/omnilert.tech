@@ -248,7 +248,12 @@ export function StackExplorer({ projects, initialSelection }: StackExplorerProps
                 <li key={facet.value} className="flex items-center gap-3 text-xs">
                   <span className="w-24 shrink-0 text-ink">{facet.label}</span>
                   <span className="h-1.5 flex-1 overflow-hidden rounded bg-line">
-                    <span className="block h-full bg-ink" style={{ width: Math.min(100, facet.count) + "%" }} />
+                    {/* SVG geometry instead of an inline style: the document CSP
+                        ([AUD-SEC-2]) forbids style attributes; the track's rounded
+                        clipping keeps the visual identical. */}
+                    <svg aria-hidden="true" className="block h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                      <rect width={Math.min(100, facet.count) + "%"} height="100%" className="fill-ink" />
+                    </svg>
                   </span>
                   <span className="w-10 shrink-0 text-right font-mono text-muted">{facet.count}%</span>
                 </li>
@@ -276,7 +281,9 @@ export function StackExplorer({ projects, initialSelection }: StackExplorerProps
                       </span>
                     </div>
                     <div className="mt-2 h-1.5 overflow-hidden rounded bg-line">
-                      <div className="h-full bg-accent" style={{ width: Math.min(100, project.healthScore) + "%" }} />
+                      <svg aria-hidden="true" className="block h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                        <rect width={Math.min(100, project.healthScore) + "%"} height="100%" className="fill-accent" />
+                      </svg>
                     </div>
                     <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1 text-xs text-muted sm:grid-cols-4">
                       <div className="flex justify-between gap-2">

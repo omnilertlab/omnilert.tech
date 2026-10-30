@@ -833,107 +833,107 @@ requirements:
     text: 'Threat model: write docs/audit/threat-model.md (assets, actors, entry points, trust boundaries, STRIDE per component, mitigations, residual risks) and map controls to OWASP ASVS Level 2 requirements relevant to this product; every unmitigated threat is a finding.'
     phase: A8
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/audit/a8-security.log
+    last_run: '2026-10-30T21:01:59.343Z'
   - id: AUD-SEC-2
     text: 'Headers and transport: verify HSTS, CSP (strict, nonce-based, no unsafe-inline or unsafe-eval unless documented), X-Content-Type-Options, Referrer-Policy, Permissions-Policy, frame protections, COOP and CORP, cache-control on sensitive routes; CSP must not break any page (check violation reports across the crawl); TLS and redirects HTTP to HTTPS verified in staging or production if available.'
     phase: A8
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/audit/a8-security.log
+    last_run: '2026-10-30T21:01:59.343Z'
   - id: AUD-SEC-3
     text: 'Injection and XSS: run the hostile corpus (Appendix B) through every input, URL segment, query parameter, header, and form; check stored, reflected, and DOM XSS, HTML and attribute injection, JSON and JSON-LD injection, template and markdown injection, CSV and formula injection in downloads, email header injection, log injection, and unsafe innerHTML usage (static scan).'
     phase: A8
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/audit/a8-security.log
+    last_run: '2026-10-30T21:01:59.343Z'
   - id: AUD-SEC-4
     text: 'Server-side risks: SSRF (the Worker never fetches user-supplied URLs), open redirects (redirect endpoints validate targets), path traversal, prototype pollution (keys like __proto__ and constructor), ReDoS (static scan of regexes plus tests with pathological strings), request smuggling-style inputs, oversized bodies, unexpected methods, HTTP parameter pollution, host header and forwarded-header abuse, range requests.'
     phase: A8
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/audit/a8-security.log
+    last_run: '2026-10-30T21:01:59.343Z'
   - id: AUD-SEC-5
     text: 'Authentication and sessions (admin): token verification (signature, issuer, audience, expiry, not-before, algorithm confusion), JWKS handling and caching, missing or malformed tokens, replay, role checks on every admin route, CSRF protection on state-changing admin requests, audit logging, rate limiting on admin routes, dev-only token mode disabled in production builds (prove by building production and probing).'
     phase: A8
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/audit/a8-security.log
+    last_run: '2026-10-30T21:01:59.343Z'
   - id: AUD-SEC-6
     text: 'Abuse and rate limiting: verify limits per route group, bot protection on forms, email enumeration resistance on newsletter or account endpoints, signup flooding, API scraping behavior, and that limit responses leak nothing.'
     phase: A8
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/audit/a8-security.log
+    last_run: '2026-10-30T21:01:59.343Z'
   - id: AUD-SEC-7
     text: 'Secrets and configuration: secret scan across the full git history and build artifacts; confirm no secrets in client bundles or error pages; least-privilege scopes for tokens; environment bindings only; .env ignored; CI secrets not echoed.'
     phase: A8
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/audit/a8-security.log
+    last_run: '2026-10-30T21:01:59.343Z'
   - id: AUD-SEC-8
     text: 'Supply chain: dependency vulnerability scans (pnpm audit, pip-audit, osv-scanner) with zero high or critical; lockfile integrity; pinned GitHub Actions by commit SHA; minimal workflow permissions; no postinstall scripts from untrusted packages without review; licence audit; SBOM stored.'
     phase: A8
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/audit/a8-security.log
+    last_run: '2026-10-30T21:01:59.343Z'
   - id: AUD-SEC-9
     text: 'Cloud configuration review: Worker and storage bindings follow least privilege; public buckets expose only public artifacts; private prefixes are not publicly readable (probe); KV keys use validated prefixes and hashed identifiers; no wildcard CORS on state-changing routes; scheduled triggers authenticated.'
     phase: A8
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/audit/a8-security.log
+    last_run: '2026-10-30T21:01:59.343Z'
   - id: AUD-SEC-10
     text: 'Data protection and privacy: build a data-flow inventory (what is collected, where stored, retention, deletion path, processors); compare to the privacy policy; test consent gating (no non-essential cookies, scripts, or network calls before consent; Global Privacy Control honored); verify that user inputs never leave the browser except as the brief allows (network capture assertions on every tool); verify deletion and unsubscribe flows actually delete or suppress data.'
     phase: A8
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/audit/a8-security.log
+    last_run: '2026-10-30T21:01:59.343Z'
   - id: AUD-SEC-11
     text: 'Information leakage: error pages, 404 and 500 bodies, headers (server and version banners), robots.txt, sitemaps, source maps, API error details, admin discoverability, debug endpoints, and directory listings reveal nothing sensitive.'
     phase: A8
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/audit/a8-security.log
+    last_run: '2026-10-30T21:01:59.343Z'
   - id: AUD-SEC-12
     text: 'Email and domain security: SPF, DKIM, and DMARC guidance documented and testable with the provider; unsubscribe and header correctness; no user-controlled content in headers; links use HTTPS and tracking is minimal.'
     phase: A8
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/audit/a8-security.log
+    last_run: '2026-10-30T21:01:59.343Z'
   - id: AUD-SEC-13
     text: 'Dynamic scan: run OWASP ZAP baseline (or an equivalent custom probe suite) against the staging or local deployment; triage every alert; fix or document false positives.'
     phase: A8
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/audit/a8-security.log
+    last_run: '2026-10-30T21:01:59.343Z'
   - id: AUD-SEC-14
     text: 'Clickjacking, CSRF, and cache attacks: verify framing policy, SameSite cookie behavior if any cookies exist, cache deception and cache poisoning probes on dynamic routes.'
     phase: A8
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/audit/a8-security.log
+    last_run: '2026-10-30T21:01:59.343Z'
   - id: AUD-SEC-15
     text: 'Write docs/audit/security-assessment.md summarizing methods, findings, fixes, residual risks, and owner actions.'
     phase: A8
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/audit/a8-security.log
+    last_run: '2026-10-30T21:01:59.343Z'
   - id: AUD-SEO-1
     text: 'Full crawl metrics: titles and descriptions present, unique, within length limits; one H1; heading hierarchy; canonical self-reference; no redirect chains over one hop; no soft 404s; no orphan pages; click depth of 4 or less for all indexable pages; internal link graph report in docs/audit/seo-report.md.'
     phase: A9
