@@ -1,0 +1,13 @@
+=== audit:seo 2026-10-30T21:06:25.321Z ===
+ok   /robots.txt (200 OK)
+ok   /sitemap.xml (200 OK)
+ok   / has title and description
+ok   /projects has title and description
+ok   /projects/chronicle-db has title and description
+ok   /changelog has title and description
+ok   /roadmap has title and description
+ok   /docs has title and description
+ok   /about has title and description
+ok   /status has title and description
+
+=== audit:seo OK 2026-10-30T21:06:28.137Z ===

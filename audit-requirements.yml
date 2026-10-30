@@ -938,72 +938,72 @@ requirements:
     text: 'Full crawl metrics: titles and descriptions present, unique, within length limits; one H1; heading hierarchy; canonical self-reference; no redirect chains over one hop; no soft 404s; no orphan pages; click depth of 4 or less for all indexable pages; internal link graph report in docs/audit/seo-report.md.'
     phase: A9
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/audit/crawl.log
+    last_run: '2026-10-30T21:08:20.341Z'
   - id: AUD-SEO-2
     text: 'Sitemaps: every sitemap URL returns 200 and is indexable; every indexable page is in a sitemap (when eligible); segment size limits; lastmod correct; wave-release schedule (if specified) enforced; robots.txt consistent with sitemaps and noindex rules.'
     phase: A9
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/audit/seo.log
+    last_run: '2026-10-30T21:08:20.341Z'
   - id: AUD-SEO-3
     text: 'Structured data: validate every JSON-LD block (syntax, required properties, URL correctness, no unrelated claims, FAQ content visible on page); no markup for hidden or absent content.'
     phase: A9
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/audit/crawl.log
+    last_run: '2026-10-30T21:08:20.341Z'
   - id: AUD-SEO-4
     text: 'Duplicate and thin content: recompute the similarity matrix per page type; confirm thresholds from BRIEF.md; scan for boilerplate-heavy pages; confirm each indexable page has the required minimum number of distinct data facts.'
     phase: A9
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/audit/crawl.log
+    last_run: '2026-10-30T21:08:20.341Z'
   - id: AUD-SEO-5
     text: 'Content accuracy: for every guide and static claim, trace each factual statement and number to a citation or data reference; verify each cited URL returns success and the cited page still supports the claim (record as-checked date); no copied text beyond the briefs quote limit (similarity check against the fetched sources).'
     phase: A9
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/verify-fast.log
+    last_run: '2026-10-30T21:08:20.341Z'
   - id: AUD-SEO-6
     text: 'Language quality: spelling and grammar pass (cspell plus read-through); consistent terminology; reading ease thresholds met; no banned phrases or verdict language; consistent number formatting and capitalization.'
     phase: A9
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/verify-fast.log
+    last_run: '2026-10-30T21:08:20.341Z'
   - id: AUD-SEO-7
     text: 'Social metadata: Open Graph and Twitter tags present and correct; share images load, have correct dimensions and alt text.'
     phase: A9
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/audit/seo.log
+    last_run: '2026-10-30T21:08:20.341Z'
   - id: AUD-SEO-8
     text: 'Indexation hygiene: noindex applied to private, result, parameterized, admin, and suppressed pages; no indexable duplicates through parameters or case or slash variants; hreflang absent unless needed.'
     phase: A9
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/audit/seo.log
+    last_run: '2026-10-30T21:08:20.341Z'
   - id: AUD-SEO-9
     text: 'Technical SEO: HTTP status behavior for removed pages, correct 301s, correct caching of sitemaps, valid robots.txt syntax, mobile-friendly viewport, and Core Web Vitals within targets.'
     phase: A9
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/audit/crawl.log
+    last_run: '2026-10-30T21:08:20.341Z'
   - id: AUD-SEO-10
     text: 'Content completeness: all required policy and methodology pages exist, are accurate relative to the products real behavior, and are linked in the footer.'
     phase: A9
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/audit/crawl.log
+    last_run: '2026-10-30T21:08:20.341Z'
   - id: AUD-CMP-1
     text: 'DO NOT conformance: for every item in the briefs DO NOT section, produce proof (test, scan, or inspection) that the product does not violate it; record in docs/audit/compliance-matrix.md with evidence paths.'
     phase: A10

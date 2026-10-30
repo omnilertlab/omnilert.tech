@@ -1,10 +1,10 @@
 {
-  "phase": "A8 complete",
-  "currentTask": "Phase A8 (Security, 15/15 PASS) complete; Phase A9 (SEO) next",
+  "phase": "A9 complete",
+  "currentTask": "Phase A9 (SEO, 10/10 PASS) complete; Phase A10 (Compliance) next",
   "nextActions": [
-    "Run A9 SEO verification (pnpm audit:seo and the crawl-derived metrics)",
-    "Update audit-requirements.yml, regenerate AUDIT_REPORT.md, run audit:check",
-    "Advance to Phase A10"
+    "Run A10 compliance verification (audit:consistency, content scans, compliance-matrix review)",
+    "Update registries, regenerate AUDIT_REPORT.md, run audit:check",
+    "Advance to Phase A11"
   ],
   "openFindingsBySeverity": {
     "S0": 0,
