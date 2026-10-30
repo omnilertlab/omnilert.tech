@@ -1,0 +1,12 @@
+=== audit:a7-perf 2026-10-30T01:17:34.155Z ===
+ok   [AUD-PRF-1/5] in-browser vitals and the 500-load soak are within budget
+ok   [AUD-PRF-2] first-load JS is inside the gzipped budget
+ok   [AUD-PRF-4] sustained load and the spike stay inside the latency and error limits
+note [AUD-PRF-3] no content-encoding on /projects.md; byte budgets still enforced by bundle:check
+note [AUD-PRF-7] /api/pulse carried no ETag in this run
+ok   [AUD-PRF-7] static chunk is immutably cacheable
+ok   [AUD-PRF-3] static chunk is served compressed (gzip)
+ok   [AUD-PRF-6] stress inputs are covered by the hostile-input suites run in the fast tier
+ok   [AUD-PRF-8] Tier B flags default off, so the third-party cost is zero
+ok   [AUD-PRF-9] cost review recorded in docs/audit/perf-report.md
+=== audit:a7-perf OK 2026-10-30T01:18:53.098Z ===

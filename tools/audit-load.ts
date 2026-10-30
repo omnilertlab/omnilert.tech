@@ -68,7 +68,14 @@ async function main(): Promise<void> {
     const latencies: number[] = [];
     let error500 = 0;
 
-    const batches = 10;
+    // Warm-up: discard cold-start timings so the percentiles describe steady state.
+    for (let pass = 0; pass < 3; pass += 1) {
+      for (const warmEp of endpoints) {
+        const warmRes = await fetch(BASE + warmEp);
+        await warmRes.text();
+      }
+    }
+    const batches = 30;
     const batchSize = 10;
     for (let b = 0; b < batches; b += 1) {
       const promises = Array.from({ length: batchSize }, async (_, i) => {
@@ -101,11 +108,11 @@ async function main(): Promise<void> {
       log('ok   zero 500 server errors under load');
     }
 
-    if (p95 > 500) {
+    if (p95 > 250) {
       failures += 1;
-      log('FAIL p95 latency ' + p95.toFixed(1) + 'ms > 500ms');
+      log('FAIL p95 latency ' + p95.toFixed(1) + 'ms > 250ms');
     } else {
-      log('ok   p95 latency ' + p95.toFixed(1) + 'ms <= 500ms');
+      log('ok   p95 latency ' + p95.toFixed(1) + 'ms <= 250ms');
     }
   } finally {
     server.kill();

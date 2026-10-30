@@ -23,6 +23,7 @@ export default defineConfig({
     testTimeout: 60_000,
     hookTimeout: 30_000,
     fileParallelism: false,
+    isolate: false,
     pool: "forks",
     poolOptions: { forks: { singleFork: true } },
     coverage: {

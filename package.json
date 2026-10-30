@@ -13,7 +13,7 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
-    "test": "vitest run --coverage --pool=forks --poolOptions.forks.singleFork=true",
+    "test": "node --max-old-space-size=4096 node_modules/vitest/vitest.mjs run --coverage --pool=forks --poolOptions.forks.singleFork=true",
     "test:watch": "vitest",
     "coverage:check": "tsx tools/coverage-check.ts",
     "db:generate": "tsx --conditions=react-server tools/db-generate.ts",
@@ -68,7 +68,8 @@
     "audit:a3-data": "tsx --conditions=react-server tools/audit-a3-data.ts",
     "audit:a4-functional": "tsx --conditions=react-server tools/audit-a4-functional.ts",
     "audit:a5-uix": "tsx tools/audit-a5-uix.ts",
-    "audit:a6-a11y": "tsx tools/audit-a6-a11y.ts"
+    "audit:a6-a11y": "tsx tools/audit-a6-a11y.ts",
+    "audit:a7-perf": "tsx tools/audit-a7-perf.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.39.0",

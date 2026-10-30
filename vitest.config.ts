@@ -42,6 +42,7 @@ export default defineConfig({
     exclude: ["node_modules/**", ".next/**", ".cleanroom/**"],
     testTimeout: 20_000,
     fileParallelism: false,
+    isolate: false,
     pool: "forks",
     poolOptions: { forks: { singleFork: true } },
     coverage,

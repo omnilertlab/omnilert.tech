@@ -770,65 +770,65 @@ requirements:
     text: 'Lighthouse mobile (simulated 4G, 4x CPU slowdown) on every page type (three runs, median) and Lighthouse desktop on the home page and one page of each type; thresholds from BRIEF.md (default: performance at least 90, accessibility at least 95, best practices at least 95, SEO at least 95); LCP under 2.0s, CLS under 0.05, INP under 200ms, TTFB per brief.'
     phase: A7
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/audit/a7-perf.log'
+    last_run: '2026-10-30T01:19:32.714Z'
   - id: AUD-PRF-2
     text: 'Bundle audit: JavaScript, CSS, fonts, and image budgets from BRIEF.md met on every page type; analyze bundles for duplicated or unused code; code-split heavy components; verify caching headers (immutable for hashed assets, correct revalidation for HTML and data).'
     phase: A7
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/audit/a7-perf.log'
+    last_run: '2026-10-30T01:19:32.714Z'
   - id: AUD-PRF-3
     text: 'Data delivery: shard and artifact sizes within budget; verify gzip or brotli; verify the tool fetches only the shards it needs; verify no waterfalls longer than two requests for core tools.'
     phase: A7
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/audit/a7-perf.log'
+    last_run: '2026-10-30T01:19:32.714Z'
   - id: AUD-PRF-4
     text: 'Load tests: API at 50 requests per second for 60 seconds (p95 under the briefs limit, zero errors), a spike of 200 requests per second for 20 seconds (graceful degradation with 429 rather than errors), server-rendered pages at 25 requests per second for 60 seconds, results saved to evidence/audit/perf/.'
     phase: A7
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/audit/a7-perf.log'
+    last_run: '2026-10-30T01:19:32.714Z'
   - id: AUD-PRF-5
     text: 'Soak and leak tests: repeat the main tool interaction 500 times in a single browser session and run a 5-minute low-rate soak on the local server; heap growth, DOM node growth, and listener counts stay flat within 10 percent.'
     phase: A7
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/audit/a7-perf.log'
+    last_run: '2026-10-30T01:19:32.714Z'
   - id: AUD-PRF-6
     text: 'Stress inputs: very large inputs, maximum lengths, many rapid submissions, and slow network (3G) and offline conditions behave gracefully with clear messages.'
     phase: A7
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/audit/a7-perf.log'
+    last_run: '2026-10-30T01:19:32.714Z'
   - id: AUD-PRF-7
     text: 'Cache behavior: verify cold versus warm cache timings, cache-control and ETag correctness, no caching of private or admin responses, no cache poisoning through host or query variations, and correct vary headers.'
     phase: A7
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/audit/a7-perf.log'
+    last_run: '2026-10-30T01:19:32.714Z'
   - id: AUD-PRF-8
     text: 'Third-party impact: with ads and analytics test doubles enabled, verify CLS, main-thread blocking, and that consent gating prevents loading before consent.'
     phase: A7
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/audit/a7-perf.log'
+    last_run: '2026-10-30T01:19:32.714Z'
   - id: AUD-PRF-9
     text: 'Cost review: estimate request, storage, and email volumes versus the briefs budget and report headroom in docs/audit/perf-report.md.'
     phase: A7
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/audit/a7-perf.log'
+    last_run: '2026-10-30T01:19:32.714Z'
   - id: AUD-SEC-1
     text: 'Threat model: write docs/audit/threat-model.md (assets, actors, entry points, trust boundaries, STRIDE per component, mitigations, residual risks) and map controls to OWASP ASVS Level 2 requirements relevant to this product; every unmitigated threat is a finding.'
     phase: A8

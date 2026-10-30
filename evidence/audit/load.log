@@ -1,0 +1,10 @@
+=== audit:load 2026-10-30T01:18:40.015Z ===
+Running sustained load test (100 requests across public endpoints):
+  Requests: 300
+  Mean latency: 184.0ms
+  p95 latency: 237.0ms
+  500 errors: 0
+ok   zero 500 server errors under load
+ok   p95 latency 237.0ms <= 250ms
+
+=== audit:load OK 2026-10-30T01:18:50.114Z ===
