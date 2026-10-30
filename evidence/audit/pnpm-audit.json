@@ -10,16 +10,6 @@
           "dev": true,
           "optional": false,
           "bundled": false
-        },
-        {
-          "version": "0.19.12",
-          "paths": [
-            ".>drizzle-kit>esbuild-register>esbuild",
-            ".>drizzle-kit>esbuild"
-          ],
-          "dev": true,
-          "optional": false,
-          "bundled": false
         }
       ],
       "id": 1102341,
@@ -31,179 +21,19 @@
       "cwe": "CWE-346",
       "github_advisory_id": "GHSA-67mh-4wv8-2f99",
       "url": "https://github.com/advisories/GHSA-67mh-4wv8-2f99"
-    },
-    "1116251": {
-      "findings": [
-        {
-          "version": "0.39.3",
-          "paths": [
-            ".>drizzle-orm"
-          ],
-          "dev": false,
-          "optional": false,
-          "bundled": false
-        }
-      ],
-      "id": 1116251,
-      "title": "Drizzle ORM has SQL injection via improperly escaped SQL identifiers",
-      "module_name": "drizzle-orm",
-      "vulnerable_versions": "<0.45.2",
-      "patched_versions": ">=0.45.2",
-      "severity": "high",
-      "cwe": "CWE-89",
-      "github_advisory_id": "GHSA-gpj5-g38j-94v9",
-      "url": "https://github.com/advisories/GHSA-gpj5-g38j-94v9"
-    },
-    "1193683": {
-      "findings": [
-        {
-          "version": "3.2.7",
-          "paths": [
-            ".>vitest",
-            ".>@vitest/coverage-v8>vitest"
-          ],
-          "dev": true,
-          "optional": false,
-          "bundled": false
-        }
-      ],
-      "id": 1193683,
-      "title": "Vitest: Path Traversal / Arbitrary File Read via @vitest/mocker Redirect Mock",
-      "module_name": "vitest",
-      "vulnerable_versions": ">=2.1.0 <4.1.11",
-      "patched_versions": ">=4.1.11",
-      "severity": "moderate",
-      "cwe": "CWE-22",
-      "github_advisory_id": "GHSA-82fw-gwwq-j7x9",
-      "url": "https://github.com/advisories/GHSA-82fw-gwwq-j7x9"
-    },
-    "1193684": {
-      "findings": [
-        {
-          "version": "3.2.7",
-          "paths": [
-            ".>vitest>@vitest/mocker",
-            ".>@vitest/coverage-v8>vitest>@vitest/mocker"
-          ],
-          "dev": true,
-          "optional": false,
-          "bundled": false
-        }
-      ],
-      "id": 1193684,
-      "title": "Vitest: Path Traversal / Arbitrary File Read via @vitest/mocker Redirect Mock",
-      "module_name": "@vitest/mocker",
-      "vulnerable_versions": ">=2.1.0 <4.1.11",
-      "patched_versions": ">=4.1.11",
-      "severity": "moderate",
-      "cwe": "CWE-22",
-      "github_advisory_id": "GHSA-82fw-gwwq-j7x9",
-      "url": "https://github.com/advisories/GHSA-82fw-gwwq-j7x9"
-    },
-    "1241260": {
-      "findings": [
-        {
-          "version": "1.1.1",
-          "paths": [
-            ".>vitest>tinypool",
-            ".>@vitest/coverage-v8>vitest>tinypool"
-          ],
-          "dev": true,
-          "optional": false,
-          "bundled": false
-        }
-      ],
-      "id": 1241260,
-      "title": "Tinypool: Prototype Pollution gadget in worker options leads to Remote Code Execution",
-      "module_name": "tinypool",
-      "vulnerable_versions": "<=2.1.0",
-      "patched_versions": ">=2.1.1",
-      "severity": "critical",
-      "cwe": "CWE-1321",
-      "github_advisory_id": "GHSA-5gmw-xhrv-c9v3",
-      "url": "https://github.com/advisories/GHSA-5gmw-xhrv-c9v3"
-    },
-    "1241261": {
-      "findings": [
-        {
-          "version": "1.1.1",
-          "paths": [
-            ".>vitest>tinypool",
-            ".>@vitest/coverage-v8>vitest>tinypool"
-          ],
-          "dev": true,
-          "optional": false,
-          "bundled": false
-        }
-      ],
-      "id": 1241261,
-      "title": "Tinypool: Prototype Pollution Gadget to RCE in run() options",
-      "module_name": "tinypool",
-      "vulnerable_versions": "<2.1.2",
-      "patched_versions": ">=2.1.2",
-      "severity": "critical",
-      "cwe": "CWE-94, CWE-1321",
-      "github_advisory_id": "GHSA-85c8-ppgw-ccpr",
-      "url": "https://github.com/advisories/GHSA-85c8-ppgw-ccpr"
-    },
-    "1242767": {
-      "findings": [
-        {
-          "version": "3.2.7",
-          "paths": [
-            ".>vitest>@vitest/mocker",
-            ".>@vitest/coverage-v8>vitest>@vitest/mocker"
-          ],
-          "dev": true,
-          "optional": false,
-          "bundled": false
-        }
-      ],
-      "id": 1242767,
-      "title": "Vitest: Code injection via unauthenticated manual mock registration",
-      "module_name": "@vitest/mocker",
-      "vulnerable_versions": ">=2.1.0-beta.7 <4.1.12",
-      "patched_versions": ">=4.1.12",
-      "severity": "moderate",
-      "cwe": "CWE-94, CWE-116, CWE-306",
-      "github_advisory_id": "GHSA-qxg6-89mg-rqv8",
-      "url": "https://github.com/advisories/GHSA-qxg6-89mg-rqv8"
-    },
-    "1243066": {
-      "findings": [
-        {
-          "version": "3.25.76",
-          "paths": [
-            ".>openai>zod",
-            ".>zod"
-          ],
-          "dev": false,
-          "optional": false,
-          "bundled": false
-        }
-      ],
-      "id": 1243066,
-      "title": "Zod can exhaust memory while validating oversized constrained collections",
-      "module_name": "zod",
-      "vulnerable_versions": "<4.6.6",
-      "patched_versions": ">=4.6.6",
-      "severity": "high",
-      "cwe": "CWE-770",
-      "github_advisory_id": "GHSA-mrhx-c7xc-m3w5",
-      "url": "https://github.com/advisories/GHSA-mrhx-c7xc-m3w5"
     }
   },
   "metadata": {
     "vulnerabilities": {
       "info": 0,
       "low": 0,
-      "moderate": 4,
-      "high": 2,
-      "critical": 2
+      "moderate": 1,
+      "high": 0,
+      "critical": 0
     },
-    "dependencies": 363,
-    "devDependencies": 805,
-    "optionalDependencies": 285,
-    "totalDependencies": 1230
+    "dependencies": 364,
+    "devDependencies": 777,
+    "optionalDependencies": 313,
+    "totalDependencies": 1208
   }
 }

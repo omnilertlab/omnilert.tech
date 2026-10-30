@@ -12,6 +12,7 @@ import {
   markDeliveryResult,
   type DeliveryStatus,
 } from '@/lib/webhooks/ledger';
+import { isUniqueConstraintError } from '@/lib/webhooks/errors';
 
 /**
  * Signed outbound webhooks ([WHK-3]).
@@ -161,8 +162,10 @@ export async function dispatchEvent(db: DbClient, options: DispatchOptions): Pro
       });
     } catch (error) {
       // Already delivered under this idempotency key: exactly-once fan-out.
-      const message = error instanceof Error ? error.message : String(error);
-      if (/UNIQUE|constraint/i.test(message)) {
+      // The violation can sit anywhere down the cause chain depending on the
+      // driver stack (drizzle >= 0.45 wraps SQLite errors under "Failed
+      // query"), so detection walks the chain - see lib/webhooks/errors.ts.
+      if (isUniqueConstraintError(error)) {
         summary.skipped += 1;
         continue;
       }

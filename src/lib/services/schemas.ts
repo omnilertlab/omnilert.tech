@@ -37,6 +37,30 @@ export const hexColorSchema = z
 
 const jsonStringArray = z.array(z.string().max(200)).max(40);
 
+/**
+ * Builds the shape of a partial update payload from a create schema's shape.
+ *
+ * Zod 4 no longer short-circuits `ZodDefault` inside `ZodOptional`, so a plain
+ * `.partial()` over a create schema would apply every default to absent keys and
+ * a patch would clobber untouched columns (and never fail the "no fields
+ * supplied" refine). Defaults are stripped before optionality so a parsed patch
+ * carries only the fields the caller actually supplied.
+ */
+type StripDefault<T> = T extends z.ZodDefault<infer Inner> ? Inner : T;
+type PartialNoDefaults<T extends Record<string, z.ZodType>> = {
+  -readonly [K in keyof T]: z.ZodOptional<StripDefault<T[K]>>;
+};
+
+function partialWithoutDefaults<T extends Record<string, z.ZodType>>(shape: T): PartialNoDefaults<T> {
+  const out: Record<string, z.ZodType> = {};
+  for (const [key, field] of Object.entries(shape)) {
+    let inner: z.ZodType = field;
+    while (inner instanceof z.ZodDefault) inner = inner.unwrap() as z.ZodType;
+    out[key] = inner.optional();
+  }
+  return out as PartialNoDefaults<T>;
+}
+
 export const projectCreateSchema = z.object({
   slug: slugSchema,
   name: z.string().min(1).max(120),
@@ -74,9 +98,8 @@ export const projectCreateSchema = z.object({
 });
 
 /** Update accepts every create field except the slug (slug changes go through `changeSlug`). */
-export const projectUpdateSchema = projectCreateSchema
-  .omit({ slug: true, tags: true })
-  .partial()
+export const projectUpdateSchema = z
+  .object(partialWithoutDefaults(projectCreateSchema.omit({ slug: true, tags: true }).shape))
   .refine((value) => Object.keys(value).length > 0, { message: 'no fields supplied' });
 
 export const projectReorderSchema = z.object({
@@ -102,9 +125,11 @@ export const docCreateSchema = z.object({
   sortOrder: z.number().int().min(0).default(0),
 });
 
-export const docUpdateSchema = docCreateSchema.partial().refine((value) => Object.keys(value).length > 0, {
-  message: 'no fields supplied',
-});
+export const docUpdateSchema = z
+  .object(partialWithoutDefaults(docCreateSchema.shape))
+  .refine((value) => Object.keys(value).length > 0, {
+    message: 'no fields supplied',
+  });
 
 export const docReorderSchema = z.object({
   entries: z.array(z.object({ id: z.string().min(1), sortOrder: z.number().int().min(0) })).min(1).max(500),
@@ -133,9 +158,8 @@ export const releaseCreateSchema = z.object({
   releasedAt: z.number().int().nullable().default(null),
 });
 
-export const releaseUpdateSchema = releaseCreateSchema
-  .omit({ version: true })
-  .partial()
+export const releaseUpdateSchema = z
+  .object(partialWithoutDefaults(releaseCreateSchema.omit({ version: true }).shape))
   .extend({ version: semverSchema.optional() })
   .refine((value) => Object.keys(value).length > 0, { message: 'no fields supplied' });
 
@@ -151,9 +175,11 @@ export const roadmapCreateSchema = z.object({
   releaseId: z.string().max(80).nullable().default(null),
 });
 
-export const roadmapUpdateSchema = roadmapCreateSchema.partial().refine((value) => Object.keys(value).length > 0, {
-  message: 'no fields supplied',
-});
+export const roadmapUpdateSchema = z
+  .object(partialWithoutDefaults(roadmapCreateSchema.shape))
+  .refine((value) => Object.keys(value).length > 0, {
+    message: 'no fields supplied',
+  });
 
 export const roadmapConvertSchema = z.object({
   version: semverSchema,

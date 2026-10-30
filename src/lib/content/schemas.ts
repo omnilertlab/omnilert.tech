@@ -2,10 +2,10 @@ import { z } from "zod";
 
 /** Zod contracts for every *_json column read by the public read model (DB-3). */
 
-export const socialLinksSchema = z.record(z.string().url());
+export const socialLinksSchema = z.record(z.string(), z.string().url());
 export type SocialLinks = z.infer<typeof socialLinksSchema>;
 
-export const featureFlagsSchema = z.record(z.boolean());
+export const featureFlagsSchema = z.record(z.string(), z.boolean());
 export type FeatureFlags = z.infer<typeof featureFlagsSchema>;
 
 export const seoDefaultsSchema = z.object({

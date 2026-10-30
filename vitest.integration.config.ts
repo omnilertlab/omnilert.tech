@@ -25,17 +25,8 @@ export default defineConfig({
     fileParallelism: false,
     isolate: false,
     pool: "forks",
-    poolOptions: { forks: { singleFork: true } },
-    coverage: {
-      provider: "v8",
-      reportsDirectory: "coverage",
-      reporter: ["text", "json-summary"],
-      // Two projects write shards into the same reportsDirectory; a fresh directory per
-      // run stops the merge step racing a previous run's leftovers.
-      clean: false,
-      include: ["src/lib/**/*.ts", "tools/**/*.ts"],
-      exclude: ["src/lib/db/migrations/**", "src/lib/seed/**", "**/*.d.ts"],
-    },
+    // vitest 4+ removed test.poolOptions; `singleFork` is now `maxWorkers: 1`.
+    maxWorkers: 1,
   },
   resolve: {
     alias: {

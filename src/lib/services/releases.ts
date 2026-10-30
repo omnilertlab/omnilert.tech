@@ -60,7 +60,7 @@ export function compareSemver(left: string, right: string): number {
   return a.major - b.major || a.minor - b.minor || a.patch - b.patch;
 }
 
-function parseInput<T>(schema: { safeParse: (value: unknown) => { success: boolean; data?: T; error?: { issues: { path: (string | number)[]; message: string }[] } } }, value: unknown): T {
+function parseInput<T>(schema: { safeParse: (value: unknown) => { success: boolean; data?: T; error?: { issues: { path: (string | number | symbol)[]; message: string }[] } } }, value: unknown): T {
   const result = schema.safeParse(value);
   if (!result.success) {
     const issues = result.error?.issues ?? [];

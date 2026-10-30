@@ -81,7 +81,7 @@ export async function getFeatureFlags(executor: DbExecutor): Promise<Record<stri
   return resolveFeatureFlags(raw);
 }
 
-function parseInput<T>(schema: { safeParse: (value: unknown) => { success: boolean; data?: T; error?: { issues: { path: (string | number)[]; message: string }[] } } }, value: unknown): T {
+function parseInput<T>(schema: { safeParse: (value: unknown) => { success: boolean; data?: T; error?: { issues: { path: (string | number | symbol)[]; message: string }[] } } }, value: unknown): T {
   const result = schema.safeParse(value);
   if (!result.success) {
     const issues = result.error?.issues ?? [];

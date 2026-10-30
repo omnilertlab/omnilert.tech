@@ -738,3 +738,38 @@ directory - which contradicts [PRJ-2] and is why it never passed. The product ke
 documented behaviour; the assertion was corrected to match the requirement rather than
 narrowing the public query to satisfy a test. Hiding archived projects from the public site
 would need a brief change, not a code change.
+
+## AD-70: FND-001 closed by three dependency migrations, not overrides alone
+
+The last high/critical advisories could not be silenced with `overrides` because the
+vulnerable code is ours to migrate: vitest 3 pinned tinypool 1.x (2 critical), the direct
+zod 3.25 path carried the memory-exhaustion high, and drizzle-orm 0.39 carried the
+identifier-escaping high. The migrations are:
+
+1. **vitest 3 -> 5.0.5.** `vitest.workspace.ts` is gone; the root `vitest.config.ts` now
+   declares `test.projects` (unit + integration) and owns the coverage policy, because
+   vitest 5 resolves coverage options from the root config only. `poolOptions.forks.singleFork`
+   became `maxWorkers: 1`. Coverage emission was verified by the `coverage:check` gate.
+2. **zod 3.25 -> 4.6.7.** Mechanical renames (`z.record(k, v)`, `ZodSafeParseSuccess`,
+   `path: PropertyKey[]`) plus one real fix: `.partial()` over a schema with `ZodDefault`
+   fields applied every default in v4, so an empty patch passed the non-empty refine and
+   services clobbered untouched columns. `partialWithoutDefaults()` strips the default
+   wrappers before optionality, restoring the exact v3 patch semantics; patch validation
+   strength is unchanged.
+3. **drizzle-orm 0.39.3 -> 0.45.4, drizzle-kit 0.30.6 -> 0.31.11.** The earlier attempt
+   (53ed2ab) failed because `recordInboundDelivery` and outbound fan-out detected insert
+   conflicts by regexing `error.message`, and drizzle 0.45 now wraps the SQLite error in a
+   generic "Failed query" wrapper with `SQLITE_CONSTRAINT_UNIQUE` nested in the `cause`
+   chain (verified by probe: top-message match `false`, chain-walk match `true` at depth 3).
+   `src/lib/webhooks/errors.ts` walks the chain (message or `SQLITE_CONSTRAINT*` code,
+   bounded depth, cycle-safe) and both catch sites use it; `tests/unit/webhook-errors.test.ts`
+   pins both shapes and WHK-3/WHK-5 prove exactly-once end to end. `pnpm db:generate`
+   confirms kit 0.31 accepts the six checked-in migrations with no churn.
+
+Remaining after the migrations: one **moderate** esbuild advisory (0.18.20) reachable only
+via drizzle-kit's vendored `@esbuild-kit` dev loader. It is dev-only (never bundled into the
+production build), its build script is not approved in `onlyBuiltDependencies`, and the
+upstream fix ships with drizzle-kit's next loader rewrite. AUD-SEC-8 and AUD-EXT-5 require
+zero high or critical, which holds. Accepted and re-checked at every audit run.
+
+Result: `pnpm audit --audit-level high` exits 0; advisories 32 -> 1 (high+critical 21 -> 0).

@@ -156,7 +156,7 @@ export async function callMcpTool(
     case 'list_projects': {
       const parsed = listProjectsArgs.safeParse(args ?? {});
       if (!parsed.success) reject('limit must be an integer between 1 and 100');
-      const limit = (parsed as z.SafeParseSuccess<{ limit: number }>).data.limit;
+      const limit = (parsed as z.ZodSafeParseSuccess<{ limit: number }>).data.limit;
       const projects = visibleProjects(await listPublicProjects(), access).slice(0, limit);
       const structured = projects.map((project) => ({
         id: project.id,
@@ -170,7 +170,7 @@ export async function callMcpTool(
     case 'get_project': {
       const parsed = slugArgs.safeParse(args ?? {});
       if (!parsed.success) reject('slug is required');
-      const slug = (parsed as z.SafeParseSuccess<{ slug: string }>).data.slug;
+      const slug = (parsed as z.ZodSafeParseSuccess<{ slug: string }>).data.slug;
       const project = await getPublicProject(slug);
       if (!project) throw new McpToolError(JSONRPC_ERRORS.invalid_params, 'no public project with slug ' + slug);
       if (access.allowedProjectIds && !access.allowedProjectIds.includes(project.id)) {
@@ -181,7 +181,7 @@ export async function callMcpTool(
     case 'search': {
       const parsed = searchArgs.safeParse(args ?? {});
       if (!parsed.success) reject('query is required');
-      const query = (parsed as z.SafeParseSuccess<{ query: string }>).data.query;
+      const query = (parsed as z.ZodSafeParseSuccess<{ query: string }>).data.query;
       const index = await buildSearchIndex(Date.now());
       const results = searchDocuments(index, query)
         .filter((document) => !access.allowedProjectIds || access.allowedProjectIds.includes(document.id))
@@ -191,7 +191,7 @@ export async function callMcpTool(
     case 'get_changelog': {
       const parsed = slugArgs.safeParse(args ?? {});
       if (!parsed.success) reject('slug is required');
-      const slug = (parsed as z.SafeParseSuccess<{ slug: string }>).data.slug;
+      const slug = (parsed as z.ZodSafeParseSuccess<{ slug: string }>).data.slug;
       const project = await getPublicProject(slug);
       if (!project) throw new McpToolError(JSONRPC_ERRORS.invalid_params, 'no public project with slug ' + slug);
       if (access.allowedProjectIds && !access.allowedProjectIds.includes(project.id)) {

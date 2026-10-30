@@ -3,6 +3,7 @@ import { and, eq, isNull, lte } from 'drizzle-orm';
 import type { DbClient } from '@/lib/db';
 import { webhookDeliveries, webhooksOutbound } from '@/lib/db/schema';
 import { createId, stableId } from '@/lib/ids';
+import { isUniqueConstraintError } from '@/lib/webhooks/errors';
 
 /**
  * Delivery ledger for inbound webhooks ([WHK-1], [WHK-2], [WHK-5]).
@@ -114,9 +115,11 @@ export async function recordInboundDelivery(db: DbClient, input: RecordInboundIn
     return { id, duplicate: false };
   } catch (error) {
     // The read above can lose a race with a simultaneous replay; the unique
-    // index is the real guard, so a conflict means "already delivered".
-    const message = error instanceof Error ? error.message : String(error);
-    if (/UNIQUE|constraint/i.test(message)) {
+    // index is the real guard, so a conflict means "already delivered". The
+    // violation can sit anywhere down the cause chain depending on the driver
+    // stack (drizzle >= 0.45 wraps SQLite errors under "Failed query"), so
+    // detection walks the chain - see lib/webhooks/errors.ts.
+    if (isUniqueConstraintError(error)) {
       const raced = await db
         .select({ id: webhookDeliveries.id })
         .from(webhookDeliveries)
