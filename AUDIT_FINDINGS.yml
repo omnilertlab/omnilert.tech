@@ -23,7 +23,7 @@ findings:
     status: VERIFIED
     location: scripts/rotate-keys.ts, tsconfig.json
     requirements: 'AUD-OPS-2, AUD-OPS-6, AUD-OPS-10'
-    fix_commit: pending-commit
+    fix_commit: f6c5b68
     regression_test: 'tests/unit/security.test.ts'
-    verified_at: ''
+    verified_at: '2026-10-30T22:26:53.100Z'
     progress: 'found by the A11 RUNBOOK walkthrough (AUD-OPS-6) on a clean DATA_DIR: rotation crashed with "Cannot read properties of undefined (reading split)" because the script probed users.emailCiphertext - a column that only exists on waitlist_entries - and read getConfig().masterKeyHex instead of getConfig().security.masterKeyHex; it escaped typecheck because scripts/** was outside the tsconfig include list. Fixed all three: correct key path, correct envelope columns (user TOTP secrets, outbound webhook secrets, waitlist emails), scripts added to typecheck, isEnvelope rejects non-strings.'

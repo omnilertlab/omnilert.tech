@@ -1,10 +1,10 @@
 {
-  "phase": "A10 complete",
-  "currentTask": "Phase A10 (Compliance, 10/10 PASS) complete; Phase A11 (Operations) next",
+  "phase": "A11 complete",
+  "currentTask": "Phase A11 (Operations, 10/10 PASS) complete; FND-002 found+fixed+verified; Phase A12 (Live) next",
   "nextActions": [
-    "Run pnpm audit:chaos (D1-D8), backup/restore drill, rollback rehearsal, RUNBOOK walkthrough",
-    "Write docs/audit/ops-resilience-report.md updates",
-    "Advance to Phase A12"
+    "Mark live-only items BLOCKED_OWNER with test-double proofs per AUD-LIV-4 (no cloud credentials in zero-env)",
+    "Verify pnpm verify:live readiness",
+    "Advance to Phase A13"
   ],
   "openFindingsBySeverity": {
     "S0": 0,
