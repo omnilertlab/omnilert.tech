@@ -7,13 +7,18 @@
  * rotated. Prints the new key only after the commit: a rotation that reports
  * success before the data is safe is worse than no rotation at all.
  *
+ * The envelope columns are the user TOTP secrets, the outbound webhook secrets
+ * and the waitlist emails - the three tables that actually carry ciphertexts
+ * (verified against the schema; users have no email ciphertext column, their
+ * emails are plaintext identifiers).
+ *
  *   pnpm tsx scripts/rotate-keys.ts --new-key <64 hex chars>
  */
 import { randomBytes } from 'node:crypto';
 import process from 'node:process';
 import { eq } from 'drizzle-orm';
 import { getDb } from '@/lib/db';
-import { webhooksOutbound, users } from '@/lib/db/schema';
+import { waitlistEntries, webhooksOutbound, users } from '@/lib/db/schema';
 import { getConfig } from '@/lib/config';
 import { isEnvelope, rotateEnvelope } from '@/lib/security/crypto';
 
@@ -32,7 +37,7 @@ function newKeyFromArgs(): string {
 
 async function main(): Promise<void> {
   const handle = getDb();
-  const oldKey = getConfig().masterKeyHex;
+  const oldKey = getConfig().security.masterKeyHex;
   const newKey = newKeyFromArgs();
   if (newKey === oldKey) {
     console.error('rotate-keys FAIL - the new key equals the current key');
@@ -43,13 +48,11 @@ async function main(): Promise<void> {
   await handle.db.transaction(async (tx) => {
     const userRows = await tx.select().from(users);
     for (const row of userRows) {
-      const patch: Record<string, string> = {};
-      if (isEnvelope(row.emailCiphertext)) patch.emailCiphertext = rotateEnvelope(row.emailCiphertext, oldKey, newKey);
-      if (row.totpSecretCiphertext !== null && isEnvelope(row.totpSecretCiphertext)) {
-        patch.totpSecretCiphertext = rotateEnvelope(row.totpSecretCiphertext, oldKey, newKey);
-      }
-      if (Object.keys(patch).length === 0) continue;
-      await tx.update(users).set(patch).where(eq(users.id, row.id));
+      if (row.totpSecretCiphertext === null || !isEnvelope(row.totpSecretCiphertext)) continue;
+      await tx
+        .update(users)
+        .set({ totpSecretCiphertext: rotateEnvelope(row.totpSecretCiphertext, oldKey, newKey) })
+        .where(eq(users.id, row.id));
       rotated += 1;
     }
     const endpointRows = await tx.select().from(webhooksOutbound);
@@ -59,6 +62,15 @@ async function main(): Promise<void> {
         .update(webhooksOutbound)
         .set({ secretCiphertext: rotateEnvelope(row.secretCiphertext, oldKey, newKey) })
         .where(eq(webhooksOutbound.id, row.id));
+      rotated += 1;
+    }
+    const waitlistRows = await tx.select().from(waitlistEntries);
+    for (const row of waitlistRows) {
+      if (!isEnvelope(row.emailCiphertext)) continue;
+      await tx
+        .update(waitlistEntries)
+        .set({ emailCiphertext: rotateEnvelope(row.emailCiphertext, oldKey, newKey) })
+        .where(eq(waitlistEntries.id, row.id));
       rotated += 1;
     }
   });

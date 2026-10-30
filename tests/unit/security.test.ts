@@ -111,6 +111,11 @@ describe('SEC-7 / SEC-10: AES-256-GCM envelope encryption', () => {
     expect(isEnvelope(a)).toBe(true);
     expect(isEnvelope('nope')).toBe(false);
     expect(isEnvelope('v2:aa:bb:cc')).toBe(false);
+    // Rotation probes arbitrary row values, so non-strings must be rejected
+    // rather than crash the probe (found by the A11 RUNBOOK walkthrough).
+    expect(isEnvelope(undefined as unknown as string)).toBe(false);
+    expect(isEnvelope(null as unknown as string)).toBe(false);
+    expect(isEnvelope(42 as unknown as string)).toBe(false);
   });
 
   it('rejects tampering, wrong keys and malformed envelopes', () => {

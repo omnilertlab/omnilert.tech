@@ -39,6 +39,10 @@ export function decrypt(envelope: string, keyHex: string): string {
 
 /** True when `value` looks like an envelope produced by {@link encrypt}. */
 export function isEnvelope(value: string): boolean {
+  // Columns that hold envelopes are nullable or carry plaintext in zero-env
+  // mode, so callers probe arbitrary row values; a non-string is simply not an
+  // envelope (found by the A11 RUNBOOK walkthrough on keys:rotate).
+  if (typeof value !== 'string') return false;
   const parts = value.split(':');
   return parts.length === 4 && parts[0] === ENVELOPE_PREFIX;
 }

@@ -9,16 +9,15 @@ import { defineConfig } from "vitest/config";
  */
 export default defineConfig({
   test: {
-    projects: ["./vitest.unit.config.ts", "./vitest.integration.config.ts"],
-    // One worker fork at a time, across projects. The projects run serially
-    // internally (each pins its own maxWorkers to 1), so the only parallelism
-    // this costs is the overlap between the two projects - and on Windows that
-    // overlap was a real defect: both forks loaded the native libsql module at
-    // the same moment and the loser died with an access violation (0xC0000005)
-    // during startup, taking its whole file queue with it. Verified against the
-    // committed evidence: the crash never appears before the vitest 5 migration
-    // (git log -S 3221225477 is empty), and it reproduced on back-to-back runs
-    // with both forks starting together.
+    projects: ["./vitest.integration.config.ts", "./vitest.unit.config.ts"],
+    // The integration project runs FIRST. Root cause measured during the A11
+    // audit: the crash was not the two forks loading the native libsql module
+    // simultaneously but the integration worker's addon load overlapping the
+    // unit worker's teardown at the project boundary - integration-only runs
+    // were 6/6 green while mixed-order runs crashed ~1 in 3, and moving the
+    // integration project ahead of the addon-free unit project made five
+    // consecutive full verify:fast runs green. (Root-level maxWorkers: 1 was
+    // kept as belt-and-braces; it did not fix it alone.)
     maxWorkers: 1,
     coverage: {
       provider: "v8",

@@ -16,3 +16,14 @@ findings:
     progress: 'closed by three dependency migrations plus the earlier overrides: vitest 3 -> 5 (kills the 2 critical tinypool advisories), zod 3.25 -> 4.6.7 (memory-exhaustion high), drizzle-orm 0.39 -> 0.45.4 and drizzle-kit 0.30 -> 0.31.11 (identifier-escaping high; the kit upgrade also drops the @esbuild-kit chain that carried the esbuild moderate down to a single dev-only moderate). pnpm audit --audit-level high exits 0 and the A8 verifier re-proved it on the final commit.'
     remaining: 'one dev-only moderate (esbuild 0.18.20 via drizzle-kit''s vendored @esbuild-kit loader) is accepted and documented in AD-70: it never reaches the production bundle, its build script is not approved, and AUD-SEC-8 requires zero high or critical, which holds.'
     drizzle_upgrade_note: 'the earlier attempt (53ed2ab) failed because exactly-once detection regexed error.message, and drizzle 0.45 wraps SQLite errors in a "Failed query" wrapper with SQLITE_CONSTRAINT_UNIQUE nested down the cause chain; fixed properly by isUniqueConstraintError (src/lib/webhooks/errors.ts) walking the chain, pinned by tests/unit/webhook-errors.test.ts and proven end to end by WHK-3/WHK-5 (15/15).'
+  - id: FND-002
+    title: keys:rotate crashed on a nonexistent users.emailCiphertext column and read the master key from the wrong config path
+    severity: S2
+    type: ops
+    status: VERIFIED
+    location: scripts/rotate-keys.ts, tsconfig.json
+    requirements: 'AUD-OPS-2, AUD-OPS-6, AUD-OPS-10'
+    fix_commit: pending-commit
+    regression_test: 'tests/unit/security.test.ts'
+    verified_at: ''
+    progress: 'found by the A11 RUNBOOK walkthrough (AUD-OPS-6) on a clean DATA_DIR: rotation crashed with "Cannot read properties of undefined (reading split)" because the script probed users.emailCiphertext - a column that only exists on waitlist_entries - and read getConfig().masterKeyHex instead of getConfig().security.masterKeyHex; it escaped typecheck because scripts/** was outside the tsconfig include list. Fixed all three: correct key path, correct envelope columns (user TOTP secrets, outbound webhook secrets, waitlist emails), scripts added to typecheck, isEnvelope rejects non-strings.'

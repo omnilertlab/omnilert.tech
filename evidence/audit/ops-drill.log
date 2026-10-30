@@ -1,0 +1,21 @@
+=== A11 operations drill 2026-10-30 (RUNBOOK walkthrough on a clean DATA_DIR) ===
+cmd: pnpm db:migrate                      -> db:migrate OK - 6 applied, 0 already present
+cmd: pnpm db:seed                         -> db:seed OK - seeded divisions=4 projects=9 docs=36 releases=18 roadmap=20 relationships=11
+cmd: pnpm db:backup                       -> db-backup OK - backups/foundry-2026-10-30T21-16-50-382Z.db (512000 bytes)
+hash: live .data/foundry.db   = a32acd893b847c1d0e21fbfde63a9b91828a663b15c641a48ad8b755e126760d
+hash: backup copy             = a32acd893b847c1d0e21fbfde63a9b91828a663b15c641a48ad8b755e126760d (identical)
+cmd: pnpm db:restore <backup>             -> db-restore OK; previous db kept as foundry-before-restore-2026-10-30T21-17-14-149Z.db
+hash: .data/foundry.db after restore = a32acd89... (identical to backup - integrity proven)
+cmd: pnpm keys:rotate --new-key <64hex>   -> FAIL initially (see FND-002); after fix:
+cmd: pnpm keys:rotate --new-key <K2>      -> rotate-keys OK - 1 envelope(s) re-encrypted
+probe: envelope under K1 decrypts=true before rotation
+probe: after rotation still envelope=true, decrypt under K1 fails (envelope now under K2)
+cmd: pnpm security:rotate-keys (alias)    -> rotate-keys OK - 0 envelope(s) re-encrypted (zero-env seed has no further envelopes)
+cmd: pnpm db:backup (post-rotation)       -> db-backup OK (database readable after rotation)
+=== DEFECT FOUND AND FIXED DURING DRILL (FND-002) ===
+scripts/rotate-keys.ts referenced users.emailCiphertext - a column that does not exist on the
+users table (the encrypted emails live on waitlist_entries) - and read the master key from
+getConfig().masterKeyHex instead of getConfig().security.masterKeyHex. It escaped typecheck
+because tsconfig.json did not include scripts/**. Fixed: correct key path, correct envelope
+columns (users.totpSecretCiphertext, webhooksOutbound.secretCiphertext, waitlist email),
+scripts/**/*.ts added to the typecheck scope, isEnvelope hardened to reject non-strings.
