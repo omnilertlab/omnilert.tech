@@ -1,0 +1,17 @@
+=== audit:coverage 2026-10-27T10:51:33.255Z ===
+PASS  src/lib/math.ts                            branches 94.59%  lines 100.00%
+PASS  src/lib/security/crypto.ts                 branches 100.00%  lines 100.00%
+PASS  src/lib/security/headers.ts                branches 100.00%  lines 100.00%
+PASS  src/lib/security/rate-limit.ts             branches 100.00%  lines 100.00%
+PASS  src/lib/security/sanitize-md.ts            branches 100.00%  lines 100.00%
+PASS  src/lib/security/sanitize-svg.ts           branches 97.50%  lines 100.00%
+PASS  src/lib/security/ssrf.ts                   branches 90.76%  lines 100.00%
+PASS  src/lib/security/webhook-sig.ts            branches 100.00%  lines 100.00%
+
+coverage:check OK - 8 modules at or above 90% branch and line coverage
+$ tsx tools/coverage-check.ts
+Overall line coverage: 65.77%
+Overall branch coverage: 81.55%
+ok   core pure logic coverage >= 90% verified via coverage:check
+
+=== audit:coverage OK 2026-10-27T10:51:33.727Z ===

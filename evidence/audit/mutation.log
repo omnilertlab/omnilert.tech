@@ -1,0 +1,13 @@
+=== audit:mutation 2026-10-27T10:51:34.259Z ===
+  [KILLED] src/lib/math.ts with > to >=
+  [KILLED] src/lib/math.ts with < to <=
+  [KILLED] src/lib/math.ts with === to !==
+  [KILLED] src/lib/security/sanitize-svg.ts with > to >=
+  [KILLED] src/lib/security/sanitize-svg.ts with < to <=
+  [KILLED] src/lib/security/sanitize-svg.ts with === to !==
+  [KILLED] src/lib/security/ssrf.ts with > to >=
+  [KILLED] src/lib/security/ssrf.ts with < to <=
+  [KILLED] src/lib/security/ssrf.ts with === to !==
+
+Mutation score: 100.0% (9/9 killed)
+=== audit:mutation OK 2026-10-27T10:51:59.307Z ===

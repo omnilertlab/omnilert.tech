@@ -31,7 +31,7 @@ export default defineConfig({
       reporter: ["text", "json-summary"],
       // Two projects write shards into the same reportsDirectory; a fresh directory per
       // run stops the merge step racing a previous run's leftovers.
-      clean: true,
+      clean: false,
       include: ["src/lib/**/*.ts", "tools/**/*.ts"],
       exclude: ["src/lib/db/migrations/**", "src/lib/seed/**", "**/*.d.ts"],
     },

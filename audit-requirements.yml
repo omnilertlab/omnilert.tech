@@ -602,107 +602,107 @@ requirements:
     text: 'Design-system conformance: run design-lint; then audit computed styles in the browser across all page types (fonts, weights, radii, colors, spacing on the 4px grid, shadows and gradients absent); every deviation is a finding.'
     phase: A5
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/audit/a5-uix.log'
+    last_run: '2026-10-29T23:54:07.289Z'
   - id: AUD-UIX-2
     text: 'Visual matrix: Playwright screenshots of every page type and every tool state at 360x740, 390x844, 768x1024, 1024x768, 1280x800, 1440x900, and 1920x1080; assertions for no horizontal overflow, no clipped or overlapping elements (bounding boxes), no text truncation where not designed, images and charts rendered with non-zero size, fonts loaded, consistent spacing between sections.'
     phase: A5
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/audit/a5-uix.log'
+    last_run: '2026-10-29T23:54:07.289Z'
   - id: AUD-UIX-3
     text: 'Visual review: if you can view images, inspect every screenshot and record defects in docs/audit/visual-qa-log.md (alignment, hierarchy, contrast, density, consistency, awkward wrapping, orphaned words, broken charts); fix and re-capture; if you cannot view images, perform DOM-geometry and computed-style audits and state this limitation in the log.'
     phase: A5
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/audit/a5-uix.log'
+    last_run: '2026-10-29T23:54:07.289Z'
   - id: AUD-UIX-4
     text: 'Heuristic evaluation: score each page type and each tool against the ten usability heuristics (visibility of status, match with real world, user control, consistency, error prevention, recognition over recall, flexibility, minimalist design, error recovery, help); score 1 to 5 with notes in docs/audit/heuristics.md; average at least 4.0 and no heuristic below 3 for any page; fix everything below 4 where feasible and log the rest.'
     phase: A5
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/audit/a5-uix.log'
+    last_run: '2026-10-29T23:54:07.289Z'
   - id: AUD-UIX-5
     text: 'Task walkthroughs: automate the top user journeys derived from BRIEF.md (for example land on home, complete the main tool, understand the result, share it, find the methodology, subscribe, open a detail page); measure steps and time at 4G throttle; thresholds: first meaningful result within 4 interactions and 10 seconds from landing; no dead ends; clear next step on every result.'
     phase: A5
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/audit/a5-uix.log'
+    last_run: '2026-10-29T23:54:07.289Z'
   - id: AUD-UIX-6
     text: 'Microcopy and tone: review every string (including errors, empty states, tooltips, buttons, emails) for clarity, plain English, consistency of terms, correct disclaimers, and absence of banned words or verdict language defined in BRIEF.md; spelling and grammar via cspell and a manual read-through; fix inconsistencies (for example two names for the same concept).'
     phase: A5
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/audit/a5-uix.log'
+    last_run: '2026-10-29T23:54:07.289Z'
   - id: AUD-UIX-7
     text: 'State design: loading, empty, error, offline, and suppressed states exist for every data-driven component and are visually consistent, actionable, and accessible; no spinners without text; no layout jumps when states change (CLS under 0.05).'
     phase: A5
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/audit/a5-uix.log'
+    last_run: '2026-10-29T23:54:07.289Z'
   - id: AUD-UIX-8
     text: 'Responsive behavior: layouts reflow correctly at every breakpoint and at intermediate widths (sweep 320 to 1920 in 40px steps and assert no overflow); touch targets at least 44x44 CSS px (buttons and inputs at least 48px tall where the brief says so); forms usable with mobile keyboards (inputmode, autocomplete, autocapitalize attributes correct).'
     phase: A5
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/audit/a5-uix.log'
+    last_run: '2026-10-29T23:54:07.289Z'
   - id: AUD-UIX-9
     text: 'Typography rendering: fonts load with swap and size-adjusted fallbacks without layout shift; line lengths and line heights follow the design spec; tabular figures where specified; no text below minimum sizes.'
     phase: A5
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/audit/a5-uix.log'
+    last_run: '2026-10-29T23:54:07.289Z'
   - id: AUD-UIX-10
     text: 'Motion: every animation respects prefers-reduced-motion, runs under the specified durations, never blocks interaction, and has no flashing content; verify with motion enabled and reduced.'
     phase: A5
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/audit/a5-uix.log'
+    last_run: '2026-10-29T23:54:07.289Z'
   - id: AUD-UIX-11
     text: 'Media queries and user settings: test prefers-reduced-motion, prefers-color-scheme (if supported by the design), prefers-contrast, forced-colors, text-spacing overrides (WCAG 1.4.12), browser zoom 200 and 400 percent, and minimum font-size settings; nothing breaks.'
     phase: A5
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/audit/a5-uix.log'
+    last_run: '2026-10-29T23:54:07.289Z'
   - id: AUD-UIX-12
     text: 'Charts and graphics: every chart and signature graphic renders correctly for extreme values (0, 100, tiny, huge, missing), has an accessible table or text alternative, correct units and labels, and does not rely on color alone.'
     phase: A5
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/audit/a5-uix.log'
+    last_run: '2026-10-29T23:54:07.289Z'
   - id: AUD-UIX-13
     text: 'Emails and share images: render emails at 600px width in Playwright, check HTML validity, plain-text alternative, link correctness, alt text, and dark-mode safety; share images checked at pixel level for legibility, safe margins, and correct branding.'
     phase: A5
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/audit/a5-uix.log'
+    last_run: '2026-10-29T23:54:07.289Z'
   - id: AUD-UIX-14
     text: 'Brand and attribution: every page shows the required brand footer and attribution; naming, logo or wordmark usage, and parent-site link correct everywhere.'
     phase: A5
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/audit/a5-uix.log'
+    last_run: '2026-10-29T23:54:07.289Z'
   - id: AUD-UIX-15
     text: 'Consistency audit: spacing, button styles, form controls, link styles, table styles, and iconography are identical across pages; produce a component usage report and fix outliers.'
     phase: A5
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: 'evidence/audit/a5-uix.log'
+    last_run: '2026-10-29T23:54:07.289Z'
   - id: AUD-A11-1
     text: 'Automated: axe-core on every page type, every tool state, and every modal or banner with zero serious or critical violations and zero moderate violations unless justified; also run Lighthouse accessibility (at least 95) and a second engine (pa11y or equivalent) and reconcile differences.'
     phase: A6

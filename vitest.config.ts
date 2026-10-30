@@ -41,6 +41,7 @@ export default defineConfig({
     include: ["tests/unit/**/*.test.ts", "tests/helpers/**/*.test.ts"],
     exclude: ["node_modules/**", ".next/**", ".cleanroom/**"],
     testTimeout: 20_000,
+    fileParallelism: false,
     pool: "forks",
     poolOptions: { forks: { singleFork: true } },
     coverage,

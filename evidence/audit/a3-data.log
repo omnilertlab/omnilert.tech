@@ -1,0 +1,11 @@
+=== audit:a3-data 2026-10-27T11:27:38.902Z ===
+ok   [AUD-DAT-1/6] cross-surface consistency verified
+ok   [AUD-DAT-4/7] schema migrations and seed integrity verified
+ok   [AUD-DAT-2/3/8] math boundaries, percentiles, and UTC dates verified
+ok   [AUD-DAT-11] calculation-examples.md documented and verified
+ok   [AUD-DAT-5] external validation gates verified
+ok   [AUD-DAT-9] URL-safe, lowercase, unique slugs and label sanity verified
+ok   [AUD-DAT-10] privacy of public data products verified
+ok   [AUD-DAT-12] data lifecycle and versioning verified
+
+=== audit:a3-data OK 2026-10-27T11:28:06.425Z ===

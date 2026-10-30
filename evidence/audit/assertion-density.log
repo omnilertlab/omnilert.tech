@@ -1,0 +1,8 @@
+=== audit:assertion-density 2026-10-27T10:51:59.827Z ===
+Scanned 44 test files
+Total tests: 693
+Total expect assertions: 2686
+Assertion density: 3.88 assertions per test
+ok   assertion density >= 1.0 satisfied
+
+=== audit:assertion-density OK 2026-10-27T10:51:59.840Z ===

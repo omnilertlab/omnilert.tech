@@ -44,4 +44,7 @@ npm-debug.log*
 
 # Evidence logs are tracked (HARNESS.md H5/H8)
 !evidence/*.log
+# Audit-mode evidence is a deliverable ([AUD-DLV-3]); keep these tracked too.
+!evidence/audit/*.log
+!evidence/audit/*.json
 .data-smoke

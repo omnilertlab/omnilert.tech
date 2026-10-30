@@ -1,10 +1,10 @@
 {
-  "phase": "A5",
-  "currentTask": "Phase A4 Complete; transitioning to Phase A5 (Security, Auth & Hostile Inputs)",
+  "phase": "A6",
+  "currentTask": "Phase A5 complete; Phase A6 (Accessibility) next",
   "nextActions": [
-    "Execute A5 security verification (audit:security, audit:secrets, hostile corpus, auth)",
-    "Run audit:check and verify AUD-SEC-* requirements",
-    "Advance to Phase A6"
+    "Run A6 accessibility verification (axe, keyboard, focus order)",
+    "Run audit:check and pnpm  audit:report",
+    "Advance to Phase A7"
   ],
   "openFindingsBySeverity": {
     "S0": 0,
