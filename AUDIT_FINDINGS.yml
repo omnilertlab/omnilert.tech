@@ -27,3 +27,14 @@ findings:
     regression_test: 'tests/unit/security.test.ts'
     verified_at: '2026-10-30T22:26:53.100Z'
     progress: 'found by the A11 RUNBOOK walkthrough (AUD-OPS-6) on a clean DATA_DIR: rotation crashed with "Cannot read properties of undefined (reading split)" because the script probed users.emailCiphertext - a column that only exists on waitlist_entries - and read getConfig().masterKeyHex instead of getConfig().security.masterKeyHex; it escaped typecheck because scripts/** was outside the tsconfig include list. Fixed all three: correct key path, correct envelope columns (user TOTP secrets, outbound webhook secrets, waitlist emails), scripts added to typecheck, isEnvelope rejects non-strings.'
+  - id: FND-003
+    title: footer Trust column linked to a /security route that the brief never defined (404)
+    severity: S3
+    type: content
+    status: VERIFIED
+    location: src/app/(public)/layout.tsx
+    requirements: 'AUD-SEO-10, AUD-CMP-2, AUD-FUN-2'
+    fix_commit: ''
+    regression_test: 'tools/audit-links.ts'
+    verified_at: ''
+    progress: 'caught by audit:links in the A13 clean-checkout run: [FAIL 404] /security linked from /. The brief page tree (brief.md line ~256-262) defines no /security route; the footer link was an implementation defect. Fixed by pointing the Trust column at /disclosures - the real, brief-sanctioned trust surface, which also puts the required disclosures link in the footer ([AUD-CMP-3]).'

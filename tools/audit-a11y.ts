@@ -61,7 +61,11 @@ async function main(): Promise<void> {
     const browser = await chromium.launch();
     try {
       for (const route of ROUTES) {
-        const page = await browser.newPage();
+        // Playwright 1.64 removed browser.newPage(); axe's finishRun also needs a
+        // context-owned page (dequelabs error-handling guide), so the context is
+        // created explicitly and closed per route.
+        const context = await browser.newContext();
+        const page = await context.newPage();
         await page.goto(BASE + route, { waitUntil: 'load', timeout: 30000 });
         const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
         const serious = results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
@@ -71,7 +75,7 @@ async function main(): Promise<void> {
         } else {
           log('  [OK] ' + route + ' - zero serious/critical violations (rules checked: ' + results.passes.length + ')');
         }
-        await page.close();
+        await context.close();
       }
     } finally {
       await browser.close();

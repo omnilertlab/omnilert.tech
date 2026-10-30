@@ -44,7 +44,10 @@ export default async function PublicLayout({ children }: { children: React.React
     {
       title: "Trust",
       links: [
-        { label: "Security", href: "/security" },
+        // "Security" pointed at a /security route the brief never defined (FND-003,
+        // caught by audit:links); Disclosures is the real, brief-sanctioned trust
+        // surface and belongs in the footer ([AUD-CMP-3]).
+        { label: "Disclosures", href: "/disclosures" },
         { label: "Privacy", href: "/privacy" },
         { label: "Accessibility", href: "/accessibility" },
         { label: "Terms", href: "/terms" },
