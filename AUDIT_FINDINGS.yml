@@ -15,3 +15,4 @@ findings:
     verified_at: ''
     progress: 'overrides in pnpm-workspace.yaml cut advisories 32 -> 13 -> 8 and high/critical 21 -> 7 -> 4; verify:fast and the production build stay green'
     remaining: 'critical tinypool x2 (vitest 3 pins tinypool 1.x; needs the vitest 5 migration to test.projects), high zod (production, needs the zod 4 major), high drizzle-orm (production, needs 0.45)'
+    drizzle_upgrade_note: 'attempted orm 0.39.3 -> 0.45.4 with kit 0.31.11; verify:fast then failed in tests/integration/webhooks-security.test.ts (WHK-3/WHK-5 exactly-once per idempotency key) with SQLITE_CONSTRAINT_UNIQUE on webhook_deliveries(webhook_id, idempotency_key), so the upgrade needs a code fix in the idempotent insert path, not just a version bump; reverted to keep the gate green'
