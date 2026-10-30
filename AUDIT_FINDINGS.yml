@@ -9,6 +9,7 @@ findings:
     type: security
     status: OPEN
     location: pnpm-lock.yaml
+    scope: two production deps (zod, drizzle-orm) need breaking majors; the rest are dev or transitive and are pnpm.overrides candidates
     requirements: 'AUD-SEC-8, AUD-SUP-2'
     fix_commit: ''
     regression_test: 'tools/audit-a8-security.ts'
