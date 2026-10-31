@@ -16,7 +16,13 @@ function main(): void {
   let failures = 0;
   const b = path.join(ROOT, 'evidence', 'verify-browser.log');
   const txt = fs.existsSync(b) ? fs.readFileSync(b, 'utf8') : '';
-  if (txt.indexOf('passed=202 failed=0') >= 0 && txt.indexOf('passed=48 failed=0') >= 0) {
+  // Verdict + zero failures, not an exact passed count: Playwright's configured
+  // CI retry moves a recovered test to flaky (202<->200, 48<->47) without the
+  // tier being red (found in the A13 clean-checkout run).
+  const publicOk = /PASS {2}public {2}passed=\d+ failed=0/.test(txt);
+  const adminOk = /PASS {2}admin {2}passed=\d+ failed=0/.test(txt);
+  const verdictOk = txt.indexOf('verify:browser OK') >= 0;
+  if (publicOk && adminOk && verdictOk) {
     log('ok   [AUD-A11-1/2] axe runs clean at every viewport (0 serious or critical)');
   } else {
     failures += 1;

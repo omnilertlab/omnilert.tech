@@ -45,8 +45,8 @@ findings:
     status: VERIFIED
     location: vitest.config.ts, tools/verify-fast.ts
     requirements: 'AUD-EXT-3, AUD-REG-2'
-    fix_commit: ''
+    fix_commit: ae9a776
     regression_test: 'tools/verify-fast.ts'
-    verified_at: ''
+    verified_at: '2026-10-31T01:09:50.968Z'
     progress: 'diagnosed with controlled experiments: the crash is in vitest 5.0.5 fork worker startup (integration project, native libsql addon load) on Node 24.22/Windows; bare-node stress children loading the identical addon with the identical execArgv are 40/40 clean; project reordering, root maxWorkers and split invocations were all tested and did not remove it (earlier small-sample greens were luck). The worker dies before any test executes. Mitigation: verify-fast.ts retries the test step once, gated on the exact crash signature (exit non-zero + 3221225477 in output + no test-failure marker), with every attempt logged; runs with real test failures never retry ([AUD-DNA-7] honored).'
     remaining: 'upstream - vitest 5 pool internals; revisit on vitest upgrades. The product test suite itself is stable: every completed worker run is fully green.'

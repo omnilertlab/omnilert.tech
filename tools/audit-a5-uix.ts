@@ -62,9 +62,15 @@ async function main(): Promise<void> {
   let passed = false;
   if (fs.existsSync(browserLog)) {
     const txt = fs.readFileSync(browserLog, 'utf8');
-    const publicOk = txt.indexOf('passed=202 failed=0') >= 0;
-    const adminOk = txt.indexOf('passed=48 failed=0') >= 0;
-    passed = publicOk && adminOk;
+    // The gate is the runner's own verdict plus zero failed tests in both
+    // suites. The passed count is not asserted exactly: Playwright's configured
+    // CI retry legitimately moves a recovered test from expected to flaky
+    // (202<->200, 48<->47), and hardcoding it made the check fail on a green
+    // tier (found in the A13 clean-checkout run).
+    const publicOk = /PASS {2}public {2}passed=\d+ failed=0/.test(txt);
+    const adminOk = /PASS {2}admin {2}passed=\d+ failed=0/.test(txt);
+    const verdictOk = txt.indexOf('verify:browser OK') >= 0;
+    passed = publicOk && adminOk && verdictOk;
   }
   if (passed) {
     log('ok   [AUD-UIX-2/3/8] visual matrix across 7 viewports verified (63 combos, zero overflow)');
