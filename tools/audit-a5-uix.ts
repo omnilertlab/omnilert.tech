@@ -67,8 +67,8 @@ async function main(): Promise<void> {
     // CI retry legitimately moves a recovered test from expected to flaky
     // (202<->200, 48<->47), and hardcoding it made the check fail on a green
     // tier (found in the A13 clean-checkout run).
-    const publicOk = /PASS {2}public {2}passed=\d+ failed=0/.test(txt);
-    const adminOk = /PASS {2}admin {2}passed=\d+ failed=0/.test(txt);
+    const publicOk = /PASS\s+public\s+passed=\d+ failed=0/.test(txt);
+    const adminOk = /PASS\s+admin\s+passed=\d+ failed=0/.test(txt);
     const verdictOk = txt.indexOf('verify:browser OK') >= 0;
     passed = publicOk && adminOk && verdictOk;
   }
