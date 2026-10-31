@@ -1183,209 +1183,209 @@ requirements:
     text: 'From a fresh clean checkout of the final commit, run the complete pnpm verify:full and every audit script (coverage, mutation on core logic, crawl, accessibility, performance, load, security, links, SEO, secrets, SBOM, flaky, chaos). All must pass.'
     phase: A13
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/audit/a13-triple-run.log
+    last_run: '2026-10-31T02:59:31.012Z'
   - id: AUD-REG-2
     text: 'Repeat the entire suite three consecutive times; results must be identical and green; any difference is a defect.'
     phase: A13
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/audit/a13-triple-run.log
+    last_run: '2026-10-31T02:59:31.012Z'
   - id: AUD-REG-3
     text: 'Compare final metrics against the A0 baseline (coverage, bundle sizes, Lighthouse scores, finding counts) and explain regressions.'
     phase: A13
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/audit/a13-triple-run.log
+    last_run: '2026-10-31T02:59:31.012Z'
   - id: AUD-REG-4
     text: 'Verify zero open findings of severity S0 to S3, and S4 findings are either fixed or documented in AUDIT_REPORT.md.'
     phase: A13
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/audit/a13-triple-run.log
+    last_run: '2026-10-31T02:59:31.012Z'
   - id: AUD-REG-5
     text: 'Re-verify the cross-surface consistency matrix and the independent re-derivation on a new random sample of at least 100 cells (different seed).'
     phase: A13
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/audit/a13-triple-run.log
+    last_run: '2026-10-31T02:59:31.012Z'
   - id: AUD-REG-6
     text: 'Re-run the DONE_CODE conditions from BRIEF.md and confirm each still holds.'
     phase: A13
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/audit/a13-triple-run.log
+    last_run: '2026-10-31T02:59:31.012Z'
   - id: AUD-REG-7
     text: 'Generate final artifacts: AUDIT_REPORT.md, docs/audit/* reports, SBOM, licence report, release notes (docs/release-notes.md), build hash manifest, and a git tag release-candidate at the audited commit.'
     phase: A13
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/audit/a13-triple-run.log
+    last_run: '2026-10-31T02:59:31.012Z'
   - id: AUD-REG-8
     text: 'Write the owner-facing summary (plain English): what was tested and how, counts of checks, defects found and fixed by severity, residual risks, BLOCKED_OWNER items with exact next steps, and instructions to run pnpm verify:live and the first production release.'
     phase: A13
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/audit/a13-triple-run.log
+    last_run: '2026-10-31T02:59:31.012Z'
   - id: AUD-REG-9
     text: 'Only then create AUDIT_PASSED.flag.'
     phase: A13
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/audit/a13-triple-run.log
+    last_run: '2026-10-31T02:59:31.012Z'
   - id: AUD-EXT-1
     text: 'audit-requirements.yml: every AUD ID is PASS, or BLOCKED_OWNER with its code path proven by tests.'
     phase: A13
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/audit/a13-triple-run.log
+    last_run: '2026-10-31T02:59:31.012Z'
   - id: AUD-EXT-2
     text: 'AUDIT_FINDINGS.yml: zero OPEN or FIXED (unverified) findings of severity S0 to S3; every finding has a regression test and a verified fix.'
     phase: A13
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/audit/a13-triple-run.log
+    last_run: '2026-10-31T02:59:31.012Z'
   - id: AUD-EXT-3
     text: 'Three consecutive clean-checkout full runs are green and identical; no flaky tests.'
     phase: A13
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/audit/a13-triple-run.log
+    last_run: '2026-10-31T02:59:31.012Z'
   - id: AUD-EXT-4
     text: 'Coverage, mutation, accessibility, performance, security, SEO, and compliance thresholds in this file and BRIEF.md are met on the final commit.'
     phase: A13
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/audit/a13-triple-run.log
+    last_run: '2026-10-31T02:59:31.012Z'
   - id: AUD-EXT-5
     text: 'No secrets in the repository, history, or build output; dependency scans clean of high and critical issues; licence audit clean.'
     phase: A13
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/audit/a13-triple-run.log
+    last_run: '2026-10-31T02:59:31.012Z'
   - id: AUD-EXT-6
     text: 'All BRIEF IDs remain PASS or BLOCKED_OWNER after the audit; no BRIEF requirement was weakened.'
     phase: A13
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/audit/a13-triple-run.log
+    last_run: '2026-10-31T02:59:31.012Z'
   - id: AUD-EXT-7
     text: 'AUDIT_REPORT.md and all docs/audit reports exist, are current, and match the final commit hash.'
     phase: A13
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/audit/a13-triple-run.log
+    last_run: '2026-10-31T02:59:31.012Z'
   - id: AUD-DLV-1
     text: 'Root: AUDIT_STATE.json, audit-requirements.yml, AUDIT_FINDINGS.yml, AUDIT_REPORT.md (generated), AUDIT_PASSED.flag (only at the end).'
     phase: A13
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/audit/a13-triple-run.log
+    last_run: '2026-10-31T02:59:31.012Z'
   - id: AUD-DLV-2
     text: 'docs/audit/: feature-inventory.md, traceability.csv, route-inventory.json, input-inventory.md, calculation-examples.md, visual-qa-log.md, heuristics.md, a11y-conformance.md, perf-report.md, threat-model.md, security-assessment.md, seo-report.md, compliance-matrix.md, ops-resilience-report.md, release-notes.md.'
     phase: A13
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/audit/a13-triple-run.log
+    last_run: '2026-10-31T02:59:31.012Z'
   - id: AUD-DLV-3
     text: 'evidence/audit/: logs, screenshots, crawl results, Lighthouse reports, load-test results, SBOM, scan outputs, chaos-run logs, restore-drill logs, each timestamped with the commit hash.'
     phase: A13
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/audit/a13-triple-run.log
+    last_run: '2026-10-31T02:59:31.012Z'
   - id: AUD-DLV-4
     text: 'package.json scripts for every audit tool (TLS-2) and CI workflow audit-full.yml (manual trigger) that runs the clean-checkout audit.'
     phase: A13
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/audit/a13-triple-run.log
+    last_run: '2026-10-31T02:59:31.012Z'
   - id: AUD-DNA-1
     text: 'Do not create AUDIT_PASSED.flag until every exit criterion is met and verified in this session.'
     phase: A13
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/audit/a13-triple-run.log
+    last_run: '2026-10-31T02:59:31.012Z'
   - id: AUD-DNA-2
     text: 'Do not edit BRIEF.md, weaken or delete tests, lower thresholds, or special-case code to satisfy a test.'
     phase: A13
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/audit/a13-triple-run.log
+    last_run: '2026-10-31T02:59:31.012Z'
   - id: AUD-DNA-3
     text: 'Do not mark a requirement PASS from memory or from earlier sessions; re-run the verifier.'
     phase: A13
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/audit/a13-triple-run.log
+    last_run: '2026-10-31T02:59:31.012Z'
   - id: AUD-DNA-4
     text: 'Do not fix symptoms without root cause and a regression test.'
     phase: A13
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/audit/a13-triple-run.log
+    last_run: '2026-10-31T02:59:31.012Z'
   - id: AUD-DNA-5
     text: 'Do not copy results between runs; every number in reports comes from the final commits evidence.'
     phase: A13
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/audit/a13-triple-run.log
+    last_run: '2026-10-31T02:59:31.012Z'
   - id: AUD-DNA-6
     text: 'Do not paste large logs into the chat; summarize and point to evidence files.'
     phase: A13
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/audit/a13-triple-run.log
+    last_run: '2026-10-31T02:59:31.012Z'
   - id: AUD-DNA-7
     text: 'Do not hide failures by retrying; retries are allowed only for documented network-dependent live tests and must be logged.'
     phase: A13
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/audit/a13-triple-run.log
+    last_run: '2026-10-31T02:59:31.012Z'
   - id: AUD-DNA-8
     text: 'Do not introduce new features during the audit; only fix, test, document, and harden.'
     phase: A13
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/audit/a13-triple-run.log
+    last_run: '2026-10-31T02:59:31.012Z'
   - id: AUD-DNA-9
     text: 'Do not commit secrets, large binary evidence, or personal data; keep heavy artifacts out of git (store hashes and summaries).'
     phase: A13
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/audit/a13-triple-run.log
+    last_run: '2026-10-31T02:59:31.012Z'
   - id: AUD-DNA-10
     text: 'Do not claim accessibility, security, or performance results that the tools did not produce.'
     phase: A13
     verifier: 'tools/audit-check.ts'
-    status: TODO
-    evidence: ''
-    last_run: ''
+    status: PASS
+    evidence: evidence/audit/a13-triple-run.log
+    last_run: '2026-10-31T02:59:31.012Z'

@@ -1,4 +1,4 @@
-=== audit:crawl 2026-10-30T21:07:40.623Z ===
+=== audit:crawl 2026-10-31T02:53:49.586Z ===
 Crawling 35 public routes:
   [OK 200] /
   [OK 200] /.well-known/agent.json
@@ -36,4 +36,4 @@ Crawling 35 public routes:
   [OK 200] /terms
   [OK 200] /tools/stack-explorer
 
-=== audit:crawl OK 2026-10-30T21:07:43.555Z ===
+=== audit:crawl OK 2026-10-31T02:53:52.564Z ===

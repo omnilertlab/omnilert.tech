@@ -1,10 +1,8 @@
 {
-  "phase": "A12 complete",
-  "currentTask": "Phase A12 (Live, 1 PASS + 4 BLOCKED_OWNER) complete; Phase A13 (Final Regression) next",
+  "phase": "A13 complete - AUDIT_PASSED",
+  "currentTask": "All 14 audit phases complete; AUDIT_PASSED.flag created and committed",
   "nextActions": [
-    "Run A13: three consecutive clean-checkout full runs (pnpm verify:full + all audit scripts + audit:check)",
-    "Generate release notes, tag release-candidate, write owner summary",
-    "Create and commit AUDIT_PASSED.flag only when every exit criterion holds"
+    "Owner: provision live cloud credentials per OWNER_TODO.md, then run pnpm verify:live"
   ],
   "openFindingsBySeverity": {
     "S0": 0,

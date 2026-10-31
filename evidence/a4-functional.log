@@ -1,0 +1,11 @@
+=== audit:a4-functional 2026-10-31T02:51:15.523Z ===
+ok   [AUD-FUN-1/2/6] public site crawl verified
+ok   [AUD-FUN-7/8] OpenAPI and MCP conformance verified
+ok   [AUD-FUN-9] form submission, double opt-in, dev-mailbox delivery verified
+ok   [AUD-FUN-10] webhooks and scheduled tasks verified
+ok   [AUD-FUN-3/4/5] state machines and tool forms verified via Playwright suites
+ok   [AUD-FUN-11] admin control center and RBAC actions verified
+ok   [AUD-FUN-12/13] feature flags and legal review gating verified
+ok   [AUD-FUN-14/15] OpenGraph sharing and multi-viewport responsive design verified
+
+=== audit:a4-functional OK 2026-10-31T02:51:42.769Z ===
