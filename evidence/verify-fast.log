@@ -1,210 +1,190 @@
-=== verify:fast 2026-10-30T22:23:05.375Z ===
+=== verify:fast 2026-10-31T00:37:49.566Z ===
 
-$ pnpm typecheck  (4.5s, exit 0)
+$ pnpm typecheck  (3.4s, exit 0)
 $ tsc --noEmit
 
-$ pnpm lint  (10.2s, exit 0)
+$ pnpm lint  (7.8s, exit 0)
 $ eslint .
 
-$ pnpm test  (135.9s, exit 0)
+$ pnpm test  (124.3s, exit 0)
 
 [1m[30m[46m RUN [49m[39m[22m [36mv5.0.5 [39m[90mP:/Old Projects/omnilertlab[39m
       [2mCoverage enabled with [22m[33mv8[39m
 
- [32m✓[39m [30m[45m integration [49m[39m tests/integration/middleware-in-path.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 19129[2mms[22m[39m
-   [32m✓[39m SEC-3/SEC-4: guards and CSRF are enforced over HTTP [2m(6)[22m
-     [33m[2m✓[22m[39m redirects an anonymous GET /admin to the login page with the return path[33m 908[2mms[22m[39m
-     [33m[2m✓[22m[39m separates server-action POSTs from plain cross-site posts[33m 3190[2mms[22m[39m
-     [33m[2m✓[22m[39m lets a plain public GET through the middleware without a CSRF rejection[33m 6266[2mms[22m[39m
-     [33m[2m✓[22m[39m rewrites a public page to its markdown twin only because the middleware runs[33m 1152[2mms[22m[39m
- [32m✓[39m [30m[45m integration [49m[39m tests/integration/agent-surfaces.test.ts [2m([22m[2m34 tests[22m[2m)[22m[33m 19077[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/agent-surfaces.test.ts [2m([22m[2m34 tests[22m[2m)[22m[33m 15918[2mms[22m[39m
    [32m✓[39m [AGT-5] Accept: text/markdown is negotiated over real HTTP [2m(4)[22m
-     [33m[2m✓[22m[39m serves markdown to an agent and HTML to a browser on the same URL[33m 5491[2mms[22m[39m
-     [33m[2m✓[22m[39m honours the X-Agent-Client header as well as the Accept media type[33m 2303[2mms[22m[39m
-     [33m[2m✓[22m[39m serves the studio root as markdown for an agent[33m 976[2mms[22m[39m
-     [33m[2m✓[22m[39m negotiates markdown on a single project page[33m 650[2mms[22m[39m
- [32m✓[39m [30m[45m integration [49m[39m tests/integration/db-schema.test.ts [2m([22m[2m27 tests[22m[2m)[22m[33m 11808[2mms[22m[39m
+     [33m[2m✓[22m[39m serves markdown to an agent and HTML to a browser on the same URL[33m 4491[2mms[22m[39m
+     [33m[2m✓[22m[39m honours the X-Agent-Client header as well as the Accept media type[33m 1784[2mms[22m[39m
+     [33m[2m✓[22m[39m serves the studio root as markdown for an agent[33m 779[2mms[22m[39m
+     [33m[2m✓[22m[39m negotiates markdown on a single project page[33m 576[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/middleware-in-path.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 16648[2mms[22m[39m
+   [32m✓[39m SEC-3/SEC-4: guards and CSRF are enforced over HTTP [2m(6)[22m
+     [33m[2m✓[22m[39m redirects an anonymous GET /admin to the login page with the return path[33m 505[2mms[22m[39m
+     [33m[2m✓[22m[39m separates server-action POSTs from plain cross-site posts[33m 3243[2mms[22m[39m
+     [33m[2m✓[22m[39m lets a plain public GET through the middleware without a CSRF rejection[33m 5178[2mms[22m[39m
+     [33m[2m✓[22m[39m rewrites a public page to its markdown twin only because the middleware runs[33m 976[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/db-schema.test.ts [2m([22m[2m27 tests[22m[2m)[22m[33m 12451[2mms[22m[39m
    [32m✓[39m DB-1: schema and migrations [2m(5)[22m
-     [33m[2m✓[22m[39m applies migrations once and records them in __migrations[33m 595[2mms[22m[39m
-     [33m[2m✓[22m[39m enables foreign keys and WAL via the documented pragmas[33m 580[2mms[22m[39m
+     [33m[2m✓[22m[39m applies migrations once and records them in __migrations[33m 693[2mms[22m[39m
+     [33m[2m✓[22m[39m enables foreign keys and WAL via the documented pragmas[33m 691[2mms[22m[39m
    [32m✓[39m DB-2: idempotent seed [2m(5)[22m
-     [33m[2m✓[22m[39m seeds the documented portfolio then reports a no-op re-run[33m 747[2mms[22m[39m
-     [33m[2m✓[22m[39m bootstraps migrations and seed on first read, then stays a no-op[33m 577[2mms[22m[39m
-     [33m[2m✓[22m[39m stores exactly one site settings row with the seeded domain[33m 599[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps private and unlisted seeds out of the public set[33m 707[2mms[22m[39m
-     [33m[2m✓[22m[39m spreads seed content across the projects so pages can render[33m 565[2mms[22m[39m
+     [33m[2m✓[22m[39m seeds the documented portfolio then reports a no-op re-run[33m 899[2mms[22m[39m
+     [33m[2m✓[22m[39m bootstraps migrations and seed on first read, then stays a no-op[33m 559[2mms[22m[39m
+     [33m[2m✓[22m[39m stores exactly one site settings row with the seeded domain[33m 576[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps private and unlisted seeds out of the public set[33m 882[2mms[22m[39m
+     [33m[2m✓[22m[39m spreads seed content across the projects so pages can render[33m 591[2mms[22m[39m
    [32m✓[39m DB-3/DB-4: rows and JSON payloads survive a round trip [2m(4)[22m
-     [33m[2m✓[22m[39m round-trips every *_json column through JSON.parse[33m 582[2mms[22m[39m
-     [33m[2m✓[22m[39m tolerates corrupt JSON without throwing[33m 919[2mms[22m[39m
-     [33m[2m✓[22m[39m scripts the relationships consistently[33m 568[2mms[22m[39m
+     [33m[2m✓[22m[39m round-trips every *_json column through JSON.parse[33m 592[2mms[22m[39m
+     [33m[2m✓[22m[39m tolerates corrupt JSON without throwing[33m 802[2mms[22m[39m
+     [33m[2m✓[22m[39m scripts the relationships consistently[33m 559[2mms[22m[39m
    [32m✓[39m DB-5: cascade deletes and transactions [2m(4)[22m
-     [33m[2m✓[22m[39m deletes child rows when a project is removed[33m 592[2mms[22m[39m
-     [33m[2m✓[22m[39m nulls the division reference instead of deleting the project[33m 813[2mms[22m[39m
-     [33m[2m✓[22m[39m rolls a transaction back when the callback throws[33m 581[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps media assets when their project is deleted[33m 564[2mms[22m[39m
+     [33m[2m✓[22m[39m deletes child rows when a project is removed[33m 572[2mms[22m[39m
+     [33m[2m✓[22m[39m nulls the division reference instead of deleting the project[33m 785[2mms[22m[39m
+     [33m[2m✓[22m[39m rolls a transaction back when the callback throws[33m 610[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps media assets when their project is deleted[33m 576[2mms[22m[39m
    [32m✓[39m DB-3: strict JSON column validation [2m(6)[22m
-     [33m[2m✓[22m[39m parses whole rows without mutating non-JSON fields[33m 757[2mms[22m[39m
-     [33m[2m✓[22m[39m degrades a corrupted row to defaults instead of throwing[33m 585[2mms[22m[39m
+     [33m[2m✓[22m[39m parses whole rows without mutating non-JSON fields[33m 857[2mms[22m[39m
+     [33m[2m✓[22m[39m degrades a corrupted row to defaults instead of throwing[33m 626[2mms[22m[39m
    [32m✓[39m BRAND requirements ([BRAND-1]–[BRAND-4]) [2m(3)[22m
-     [33m[2m✓[22m[39m [BRAND-1]/[BRAND-2] seeds the default white-label studio profile[33m 555[2mms[22m[39m
-     [33m[2m✓[22m[39m [BRAND-3] allows white-label updates without touching code[33m 662[2mms[22m[39m
- [32m✓[39m [30m[45m integration [49m[39m tests/integration/rbac-and-scopes.test.ts [2m([22m[2m42 tests[22m[2m)[22m[33m 10365[2mms[22m[39m
+     [33m[2m✓[22m[39m [BRAND-1]/[BRAND-2] seeds the default white-label studio profile[33m 560[2mms[22m[39m
+     [33m[2m✓[22m[39m [BRAND-3] allows white-label updates without touching code[33m 883[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/rbac-and-scopes.test.ts [2m([22m[2m42 tests[22m[2m)[22m[33m 9883[2mms[22m[39m
    [32m✓[39m SEC-2: session lifecycle [2m(7)[22m
-     [33m[2m✓[22m[39m resolves a valid token to an identity and rejects garbage[33m 403[2mms[22m[39m
-     [33m[2m✓[22m[39m refuses an expired session and one belonging to a disabled user[33m 327[2mms[22m[39m
-     [33m[2m✓[22m[39m rotates on demand and invalidates the presented token[33m 319[2mms[22m[39m
-     [33m[2m✓[22m[39m revokes one session, then all sessions for a user[33m 328[2mms[22m[39m
-     [33m[2m✓[22m[39m purges dead session rows without touching live ones[33m 309[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses an expired session and one belonging to a disabled user[33m 303[2mms[22m[39m
+     [33m[2m✓[22m[39m rotates on demand and invalidates the presented token[33m 304[2mms[22m[39m
+     [33m[2m✓[22m[39m revokes one session, then all sessions for a user[33m 302[2mms[22m[39m
+     [33m[2m✓[22m[39m purges dead session rows without touching live ones[33m 304[2mms[22m[39m
    [32m✓[39m SEC-2: password login [2m(5)[22m
-     [33m[2m✓[22m[39m accepts the right password and refuses the wrong one[33m 595[2mms[22m[39m
-     [33m[2m✓[22m[39m reports totp_required when the second factor is enrolled[33m 667[2mms[22m[39m
-     [33m[2m✓[22m[39m refuses a disabled account and stamps lastLoginAt on success[33m 622[2mms[22m[39m
-     [33m[2m✓[22m[39m never stores the plaintext password[33m 311[2mms[22m[39m
+     [33m[2m✓[22m[39m accepts the right password and refuses the wrong one[33m 573[2mms[22m[39m
+     [33m[2m✓[22m[39m reports totp_required when the second factor is enrolled[33m 558[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses a disabled account and stamps lastLoginAt on success[33m 463[2mms[22m[39m
+     [33m[2m✓[22m[39m never stores the plaintext password[33m 337[2mms[22m[39m
    [32m✓[39m SEC-7/SEC-2: TOTP secrets are encrypted at rest [2m(5)[22m
-     [33m[2m✓[22m[39m issues eight recovery codes, each usable exactly once[33m 313[2mms[22m[39m
+     [33m[2m✓[22m[39m issues eight recovery codes, each usable exactly once[33m 304[2mms[22m[39m
    [32m✓[39m SEC-10/ADM-18: API tokens and scopes [2m(6)[22m
-     [33m[2m✓[22m[39m stores only a hash and a readable prefix[33m 334[2mms[22m[39m
-     [33m[2m✓[22m[39m [ADM-16] records the project allow-list and per-token rate limit it was created with[33m 316[2mms[22m[39m
-     [33m[2m✓[22m[39m requires review unless the token carries auto_apply[33m 316[2mms[22m[39m
-     [33m[2m✓[22m[39m refuses a revoked or expired token[33m 316[2mms[22m[39m
+     [33m[2m✓[22m[39m requires review unless the token carries auto_apply[33m 303[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses a revoked or expired token[33m 303[2mms[22m[39m
    [32m✓[39m ADM-18: the proposals queue [2m(9)[22m
-     [33m[2m✓[22m[39m applies an editor mutation directly with no proposal[33m 316[2mms[22m[39m
-     [33m[2m✓[22m[39m approves a proposal and actually mutates the target entity[33m 308[2mms[22m[39m
-     [33m[2m✓[22m[39m refuses to approve when no applier is registered and leaves the row pending[33m 308[2mms[22m[39m
- [32m✓[39m [30m[45m integration [49m[39m tests/integration/csrf-protection.test.ts [2m([22m[2m25 tests[22m[2m)[22m[33m 7214[2mms[22m[39m
+     [33m[2m✓[22m[39m approves a proposal and actually mutates the target entity[33m 322[2mms[22m[39m
+     [33m[2m✓[22m[39m rejects a proposal without applying it, and refuses a second review[33m 449[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses review from a role without proposal.review[33m 320[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/csrf-protection.test.ts [2m([22m[2m25 tests[22m[2m)[22m[33m 7152[2mms[22m[39m
    [32m✓[39m SEC-4: CSRF reject matrix on the real login handler [2m(6)[22m
-     [33m[2m✓[22m[39m accepts a same-origin scripted POST past the CSRF gate[33m 366[2mms[22m[39m
+     [33m[2m✓[22m[39m accepts a same-origin scripted POST past the CSRF gate[33m 340[2mms[22m[39m
    [32m✓[39m SEC-2: login handler issues HttpOnly SameSite=Lax cookies [2m(4)[22m
-     [33m[2m✓[22m[39m sets foundry_session (HttpOnly) and foundry_csrf (script readable) on success[33m 502[2mms[22m[39m
-     [33m[2m✓[22m[39m does not issue a session cookie when TOTP is still required[33m 486[2mms[22m[39m
-     [33m[2m✓[22m[39m answers 401 identically for an unknown account and a wrong password[33m 486[2mms[22m[39m
-   [32m✓[39m SEC-2: logout revokes the session and clears cookies [2m(2)[22m
-     [33m[2m✓[22m[39m rejects a logout that omits the double-submit token[33m 341[2mms[22m[39m
-   [32m✓[39m SEC-2: session handler [2m(1)[22m
-     [33m[2m✓[22m[39m returns the identity and CSRF token, and 401s without a cookie[33m 358[2mms[22m[39m
-   [32m✓[39m SEC-2/CFG-7: dev quick-login is impossible in production [2m(3)[22m
-     [33m[2m✓[22m[39m signs the owner in on a fresh clone and refuses when the config forbids it[33m 382[2mms[22m[39m
+     [33m[2m✓[22m[39m sets foundry_session (HttpOnly) and foundry_csrf (script readable) on success[33m 572[2mms[22m[39m
+     [33m[2m✓[22m[39m does not issue a session cookie when TOTP is still required[33m 575[2mms[22m[39m
+     [33m[2m✓[22m[39m answers 401 identically for an unknown account and a wrong password[33m 447[2mms[22m[39m
    [32m✓[39m SEC-2/SEC-3: magic-link single use [2m(3)[22m
-     [33m[2m✓[22m[39m always answers 202, with no account enumeration[33m 343[2mms[22m[39m
+     [33m[2m✓[22m[39m always answers 202, with no account enumeration[33m 321[2mms[22m[39m
    [32m✓[39m SEC-3/ADM-18: proposal review over HTTP enforces role AND token scope [2m(6)[22m
-     [33m[2m✓[22m[39m returns 401 for an anonymous caller and 409 for a second review[33m 485[2mms[22m[39m
- [32m✓[39m [30m[45m integration [49m[39m tests/integration/services-projects.test.ts [2m([22m[2m30 tests[22m[2m)[22m[33m 6407[2mms[22m[39m
-   [32m✓[39m PRJ-1: project creation [2m(5)[22m
-     [33m[2m✓[22m[39m rejects a duplicate slug with a conflict[33m 304[2mms[22m[39m
-   [32m✓[39m PRJ-2: read, update, clone, delete and restore [2m(7)[22m
-     [33m[2m✓[22m[39m reads by id and resolves slugs through redirects[33m 306[2mms[22m[39m
-   [32m✓[39m PRJ-6: publishing is atomic and creates slug redirects [2m(5)[22m
-     [33m[2m✓[22m[39m unpublishes back to draft[33m 323[2mms[22m[39m
-     [33m[2m✓[22m[39m records a redirect when the slug changes through changeSlug[33m 338[2mms[22m[39m
- [32m✓[39m [30m[45m integration [49m[39m tests/integration/fresh-boot.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 6776[2mms[22m[39m
+     [33m[2m✓[22m[39m approves over the cookie path and the entity really changes[33m 383[2mms[22m[39m
+     [33m[2m✓[22m[39m enforces the token scope: a bearer without proposals:review gets 403[33m 370[2mms[22m[39m
+     [33m[2m✓[22m[39m accepts a bearer token that carries proposals:review, with no CSRF header[33m 369[2mms[22m[39m
+     [33m[2m✓[22m[39m returns 401 for an anonymous caller and 409 for a second review[33m 401[2mms[22m[39m
+     [33m[2m✓[22m[39m rejects a proposal over the token path without touching the entity[33m 384[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/fresh-boot.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 6326[2mms[22m[39m
    [32m✓[39m DB-2: a fresh data directory bootstraps [2m(6)[22m
-     [33m[2m✓[22m[39m creates the schema, seeds the studio and records every migration once[33m 569[2mms[22m[39m
-     [33m[2m✓[22m[39m survives concurrent first requests: one row per migration, no throw[33m 745[2mms[22m[39m
-     [33m[2m✓[22m[39m answers the dev quick-login as the very first request, before any page load[33m 662[2mms[22m[39m
-     [33m[2m✓[22m[39m answers /api/auth/session as the very first request[33m 1292[2mms[22m[39m
-     [33m[2m✓[22m[39m answers the admin review route as the very first request without a 500[33m 597[2mms[22m[39m
-     [33m[2m✓[22m[39m seeds the owner at the configured ADMIN_EMAIL with no option passed[33m 566[2mms[22m[39m
+     [33m[2m✓[22m[39m creates the schema, seeds the studio and records every migration once[33m 560[2mms[22m[39m
+     [33m[2m✓[22m[39m survives concurrent first requests: one row per migration, no throw[33m 672[2mms[22m[39m
+     [33m[2m✓[22m[39m answers the dev quick-login as the very first request, before any page load[33m 657[2mms[22m[39m
+     [33m[2m✓[22m[39m answers /api/auth/session as the very first request[33m 655[2mms[22m[39m
+     [33m[2m✓[22m[39m answers the admin review route as the very first request without a 500[33m 608[2mms[22m[39m
+     [33m[2m✓[22m[39m seeds the owner at the configured ADMIN_EMAIL with no option passed[33m 773[2mms[22m[39m
    [32m✓[39m DB-2: an existing database upgrades [2m(3)[22m
-     [33m[2m✓[22m[39m applies a pre-P4 database and repairs the missing column from 0001[33m 646[2mms[22m[39m
-     [33m[2m✓[22m[39m ends at the schema shape even when 0000 runs alone first[33m 597[2mms[22m[39m
-     [33m[2m✓[22m[39m is idempotent on a database that is already current[33m 548[2mms[22m[39m
- [32m✓[39m [30m[45m integration [49m[39m tests/integration/projects-crud.test.ts [2m([22m[2m26 tests[22m[2m)[22m[33m 6419[2mms[22m[39m
+     [33m[2m✓[22m[39m applies a pre-P4 database and repairs the missing column from 0001[33m 560[2mms[22m[39m
+     [33m[2m✓[22m[39m ends at the schema shape even when 0000 runs alone first[33m 543[2mms[22m[39m
+     [33m[2m✓[22m[39m is idempotent on a database that is already current[33m 754[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/services-projects.test.ts [2m([22m[2m30 tests[22m[2m)[22m[33m 5689[2mms[22m[39m
+   [32m✓[39m PRJ-5: revision history is append-only [2m(3)[22m
+     [33m[2m✓[22m[39m snapshots every mutation and keeps history immutable[33m 368[2mms[22m[39m
+     [33m[2m✓[22m[39m restores an old revision as a NEW revision without rewriting history[33m 305[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/projects-crud.test.ts [2m([22m[2m26 tests[22m[2m)[22m[33m 6143[2mms[22m[39m
    [32m✓[39m read and list: visibility filtering ([PRJ-2]) [2m(3)[22m
-     [33m[2m✓[22m[39m hides soft-deleted rows from reads, slug resolution and listings until asked[33m 468[2mms[22m[39m
+     [33m[2m✓[22m[39m hides soft-deleted rows from reads, slug resolution and listings until asked[33m 305[2mms[22m[39m
+     [33m[2m✓[22m[39m lists only public, live rows by default and widens for the admin filter[33m 336[2mms[22m[39m
+     [33m[2m✓[22m[39m requires public, published and not-deleted for the public content layer[33m 432[2mms[22m[39m
+   [32m✓[39m update: partial patches, revisions and audit ([PRJ-2]) [2m(2)[22m
+     [33m[2m✓[22m[39m patches only the supplied fields and appends a snapshot plus an audit diff[33m 321[2mms[22m[39m
+   [32m✓[39m archive and unarchive ([PRJ-1], [PRJ-2]) [2m(1)[22m
+     [33m[2m✓[22m[39m archives a project out of the working list and unarchives it back to live[33m 433[2mms[22m[39m
    [32m✓[39m delete semantics: trash, restore, permanent purge ([PRJ-1], [PRJ-2]) [2m(1)[22m
-     [33m[2m✓[22m[39m moves a project to Trash, restores it, then purges it with its children[33m 334[2mms[22m[39m
-   [32m✓[39m PRJ-12: pricing models and encrypted waitlists [2m(2)[22m
-     [33m[2m✓[22m[39m stores waitlist addresses encrypted under a blind index with a double opt-in[33m 337[2mms[22m[39m
-   [32m✓[39m PRJ-17: CSV export of the public portfolio [2m(1)[22m
-     [33m[2m✓[22m[39m exports only public rows and neutralises spreadsheet formulas[33m 500[2mms[22m[39m
- [32m✓[39m [30m[45m integration [49m[39m tests/integration/mcp-and-openapi.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 4566[2mms[22m[39m
+     [33m[2m✓[22m[39m moves a project to Trash, restores it, then purges it with its children[33m 318[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/services-releases-roadmap.test.ts [2m([22m[2m24 tests[22m[2m)[22m[33m 5085[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/mcp-and-openapi.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 4113[2mms[22m[39m
    [32m✓[39m AGT-7: MCP discovery and protocol [2m(8)[22m
-     [33m[2m✓[22m[39m publishes a discovery document listing the four tools[33m 323[2mms[22m[39m
-     [33m[2m✓[22m[39m initializes, lists tools and calls list_projects[33m 433[2mms[22m[39m
-     [33m[2m✓[22m[39m answers -32601 for an unknown method and -32602 for malformed params[33m 486[2mms[22m[39m
-     [33m[2m✓[22m[39m returns a JSON-RPC error, not a 500, when a tool fails[33m 403[2mms[22m[39m
-     [33m[2m✓[22m[39m answers a parse error for a body that is not JSON and unauthorized without a token[33m 375[2mms[22m[39m
-     [33m[2m✓[22m[39m rejects a token without the read:projects scope[33m 364[2mms[22m[39m
-     [33m[2m✓[22m[39m narrows every tool result with the token project allow-list[33m 409[2mms[22m[39m
-     [33m[2m✓[22m[39m answers a notification with 202 and no body[33m 358[2mms[22m[39m
+     [33m[2m✓[22m[39m initializes, lists tools and calls list_projects[33m 416[2mms[22m[39m
+     [33m[2m✓[22m[39m answers -32601 for an unknown method and -32602 for malformed params[33m 430[2mms[22m[39m
+     [33m[2m✓[22m[39m returns a JSON-RPC error, not a 500, when a tool fails[33m 366[2mms[22m[39m
+     [33m[2m✓[22m[39m answers a parse error for a body that is not JSON and unauthorized without a token[33m 334[2mms[22m[39m
+     [33m[2m✓[22m[39m rejects a token without the read:projects scope[33m 336[2mms[22m[39m
+     [33m[2m✓[22m[39m narrows every tool result with the token project allow-list[33m 383[2mms[22m[39m
+     [33m[2m✓[22m[39m answers a notification with 202 and no body[33m 335[2mms[22m[39m
    [32m✓[39m AGT-11: the OpenAPI document cannot drift [2m(4)[22m
-     [33m[2m✓[22m[39m renders a valid OpenAPI 3.1 document[33m 302[2mms[22m[39m
-     [33m[2m✓[22m[39m documents only paths that exist on disk[33m 310[2mms[22m[39m
-     [33m[2m✓[22m[39m documents every route file under src/app/api[33m 318[2mms[22m[39m
-     [33m[2m✓[22m[39m serves the document from /api/openapi.json with a strong ETag[33m 483[2mms[22m[39m
- [32m✓[39m [30m[45m integration [49m[39m tests/integration/services-releases-roadmap.test.ts [2m([22m[2m24 tests[22m[2m)[22m[33m 5675[2mms[22m[39m
-   [32m✓[39m PRJ-8: release CRUD [2m(8)[22m
-     [33m[2m✓[22m[39m rejects an invalid semantic version[33m 348[2mms[22m[39m
-   [32m✓[39m PRJ-15: site settings and feature-flag tiers [2m(7)[22m
-     [33m[2m✓[22m[39m updates settings with validation and audits the change[33m 350[2mms[22m[39m
-     [33m[2m✓[22m[39m rejects an invalid accent colour and an invalid domain[33m 308[2mms[22m[39m
- [32m✓[39m [30m[45m integration [49m[39m tests/integration/gdpr-data-rights.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 5693[2mms[22m[39m
-   [32m✓[39m PRIV-4: export and erasure need the holder of the address [2m(3)[22m
-     [33m[2m✓[22m[39m exports only rows the blind index matches[33m 319[2mms[22m[39m
+     [33m[2m✓[22m[39m documents every route file under src/app/api[33m 335[2mms[22m[39m
+     [33m[2m✓[22m[39m serves the document from /api/openapi.json with a strong ETag[33m 398[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/gdpr-data-rights.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 4723[2mms[22m[39m
+   [32m✓[39m PRIV-3: waitlist keeps no readable address at rest [2m(3)[22m
+     [33m[2m✓[22m[39m answers an identical result for a duplicate signup[33m 415[2mms[22m[39m
    [32m✓[39m PRIV-3 route: signup, rate limit and no echo [2m(2)[22m
-     [33m[2m✓[22m[39m answers 202 with no address in the body and rate-limits after ten tries[33m 549[2mms[22m[39m
-   [32m✓[39m OPS-1 and PRIV-2: health and anonymous counters [2m(6)[22m
-     [33m[2m✓[22m[39m serves pulse and search-index without leaking private fields[33m 1866[2mms[22m[39m
- [32m✓[39m [30m[45m integration [49m[39m tests/integration/webhooks-security.test.ts [2m([22m[2m15 tests[22m[2m)[22m[33m 3616[2mms[22m[39m
+     [33m[2m✓[22m[39m answers 202 with no address in the body and rate-limits after ten tries[33m 448[2mms[22m[39m
+     [33m[2m✓[22m[39m rejects a body without consent or with an invalid address[33m 318[2mms[22m[39m
+   [32m✓[39m MED: media serving [2m(4)[22m
+     [33m[2m✓[22m[39m serves a single byte range[33m 306[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/webhooks-security.test.ts [2m([22m[2m15 tests[22m[2m)[22m[33m 2969[2mms[22m[39m
    [32m✓[39m WHK-1: GitHub hook refuses what it cannot verify [2m(7)[22m
-     [33m[2m✓[22m[39m accepts a signed ping, then answers a replay with 200 and no second effect[33m 504[2mms[22m[39m
-   [32m✓[39m WHK-3/WHK-5: outbound fan-out, signing and retry ladder [2m(5)[22m
-     [33m[2m✓[22m[39m parks a delivery after the last ladder rung instead of retrying forever[33m 414[2mms[22m[39m
- [32m✓[39m [30m[45m integration [49m[39m tests/integration/services-documents.test.ts [2m([22m[2m15 tests[22m[2m)[22m[33m 3155[2mms[22m[39m
-   [32m✓[39m PRJ-7: publishing and ordering [2m(7)[22m
-     [33m[2m✓[22m[39m reorders docs and returns the doc tree in sort order[33m 301[2mms[22m[39m
-     [33m[2m✓[22m[39m reads a single doc by slug and by id[32m 300[2mms[22m[39m
-     [33m[2m✓[22m[39m invalidates the docs tag on every write[33m 332[2mms[22m[39m
- [32m✓[39m [30m[45m integration [49m[39m tests/integration/public-surfaces.test.ts [2m([22m[2m36 tests[22m[2m)[22m[33m 2791[2mms[22m[39m
- [32m✓[39m [30m[45m integration [49m[39m tests/integration/ai-copilot-and-cache.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 2955[2mms[22m[39m
-   [32m✓[39m zero-env copilot [2m(4)[22m
-     [33m[2m✓[22m[39m wraps untrusted input, strips comment directives and clips it[33m 350[2mms[22m[39m
- [32m✓[39m [30m[45m integration [49m[39m tests/integration/seed-consistency.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 1577[2mms[22m[39m
- [32m✓[39m [30m[45m integration [49m[39m tests/integration/agent-write-contract.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 1052[2mms[22m[39m
- [32m✓[39m [30m[45m integration [49m[39m tests/integration/services-cache.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 7[2mms[22m[39m
- [32m✓[39m [30m[42m unit [49m[39m tests/unit/req-check-controls.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 4075[2mms[22m[39m
+     [33m[2m✓[22m[39m accepts a signed ping, then answers a replay with 200 and no second effect[33m 320[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/services-documents.test.ts [2m([22m[2m15 tests[22m[2m)[22m[33m 2675[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/public-surfaces.test.ts [2m([22m[2m36 tests[22m[2m)[22m[33m 2654[2mms[22m[39m
+   [32m✓[39m PUB-13: the status page only claims what it can measure [2m(11)[22m
+     [33m[2m✓[22m[39m says the ledger is empty rather than printing a fake 100%[33m 302[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/ai-copilot-and-cache.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 2864[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/seed-consistency.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 1156[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/agent-write-contract.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 1143[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/services-cache.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/req-check-controls.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 3087[2mms[22m[39m
    [32m✓[39m req-check negative controls [2m(6)[22m
-     [33m[2m✓[22m[39m passes on the real registry (control baseline)[33m 793[2mms[22m[39m
-     [33m[2m✓[22m[39m FAILS when a PASS entry has an empty evidence path[33m 695[2mms[22m[39m
-     [33m[2m✓[22m[39m FAILS when a PASS entry cites an evidence file that does not exist[33m 628[2mms[22m[39m
-     [33m[2m✓[22m[39m FAILS when an entry claims a result from a verifier that does not exist[33m 620[2mms[22m[39m
-     [33m[2m✓[22m[39m does not exempt a TODO entry with a stale verifier path from the existence pass[33m 681[2mms[22m[39m
-     [33m[2m✓[22m[39m FAILS when a PASS entry appears with an empty evidence path under --strict too[33m 654[2mms[22m[39m
- [32m✓[39m [30m[42m unit [49m[39m tests/unit/auth-crypto.test.ts [2m([22m[2m22 tests[22m[2m)[22m[33m 1154[2mms[22m[39m
+     [33m[2m✓[22m[39m passes on the real registry (control baseline)[33m 556[2mms[22m[39m
+     [33m[2m✓[22m[39m FAILS when a PASS entry has an empty evidence path[33m 506[2mms[22m[39m
+     [33m[2m✓[22m[39m FAILS when a PASS entry cites an evidence file that does not exist[33m 517[2mms[22m[39m
+     [33m[2m✓[22m[39m FAILS when an entry claims a result from a verifier that does not exist[33m 500[2mms[22m[39m
+     [33m[2m✓[22m[39m does not exempt a TODO entry with a stale verifier path from the existence pass[33m 502[2mms[22m[39m
+     [33m[2m✓[22m[39m FAILS when a PASS entry appears with an empty evidence path under --strict too[33m 505[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/auth-crypto.test.ts [2m([22m[2m22 tests[22m[2m)[22m[33m 926[2mms[22m[39m
    [32m✓[39m SEC-2: PBKDF2-HMAC-SHA512 known answers [2m(5)[22m
-     [33m[2m✓[22m[39m verifies the right password, rejects the wrong one, and salts differ[33m 813[2mms[22m[39m
- [32m✓[39m [30m[42m unit [49m[39m tests/unit/kv.test.ts [2m([22m[2m19 tests[22m[2m)[22m[33m 1056[2mms[22m[39m
+     [33m[2m✓[22m[39m verifies the right password, rejects the wrong one, and salts differ[33m 654[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/kv.test.ts [2m([22m[2m19 tests[22m[2m)[22m[33m 781[2mms[22m[39m
    [32m✓[39m FileKV [2m(6)[22m
-     [33m[2m✓[22m[39m property: file driver round-trips values[33m 766[2mms[22m[39m
- [32m✓[39m [30m[42m unit [49m[39m tests/unit/tooling.test.ts [2m([22m[2m27 tests[22m[2m)[22m[33m 802[2mms[22m[39m
+     [33m[2m✓[22m[39m property: file driver round-trips values[33m 509[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/math.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 626[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/tooling.test.ts [2m([22m[2m27 tests[22m[2m)[22m[33m 599[2mms[22m[39m
    [32m✓[39m CMP-4: legal-gating on commercial flags [2m(2)[22m
-     [33m[2m✓[22m[39m refuses to enable commercial flags without a signed legal review[33m 789[2mms[22m[39m
- [32m✓[39m [30m[42m unit [49m[39m tests/unit/math.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 723[2mms[22m[39m
- [32m✓[39m [30m[42m unit [49m[39m tests/unit/db6-math.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 541[2mms[22m[39m
- [32m✓[39m [30m[42m unit [49m[39m tests/unit/security.test.ts [2m([22m[2m48 tests[22m[2m)[22m[33m 395[2mms[22m[39m
- [32m✓[39m [30m[42m unit [49m[39m tests/unit/blob.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 291[2mms[22m[39m
- [32m✓[39m [30m[42m unit [49m[39m tests/unit/rate-limit-webhook.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 255[2mms[22m[39m
- [32m✓[39m [30m[42m unit [49m[39m tests/unit/config-modes.test.ts [2m([22m[2m21 tests[22m[2m)[22m[32m 179[2mms[22m[39m
- [32m✓[39m [30m[42m unit [49m[39m tests/unit/sanitize.test.ts [2m([22m[2m27 tests[22m[2m)[22m[32m 177[2mms[22m[39m
- [32m✓[39m [30m[42m unit [49m[39m tests/unit/api-guard.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 10[2mms[22m[39m
- [32m✓[39m [30m[42m unit [49m[39m tests/unit/openapi-validity.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 6[2mms[22m[39m
- [32m✓[39m [30m[42m unit [49m[39m tests/unit/design-lint.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 8[2mms[22m[39m
- [32m✓[39m [30m[42m unit [49m[39m tests/unit/architecture-diagram.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 3[2mms[22m[39m
- [32m✓[39m [30m[42m unit [49m[39m tests/unit/verify-browser-summary.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 2[2mms[22m[39m
- [32m✓[39m [30m[42m unit [49m[39m tests/unit/rel1-inverse-kinds.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 2[2mms[22m[39m
- [32m✓[39m [30m[42m unit [49m[39m tests/unit/webhook-errors.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses to enable commercial flags without a signed legal review[33m 588[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/db6-math.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 479[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/security.test.ts [2m([22m[2m48 tests[22m[2m)[22m[33m 344[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/blob.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 254[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/rate-limit-webhook.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 221[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/config-modes.test.ts [2m([22m[2m21 tests[22m[2m)[22m[32m 156[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/sanitize.test.ts [2m([22m[2m27 tests[22m[2m)[22m[32m 146[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/api-guard.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/openapi-validity.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/design-lint.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/architecture-diagram.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 4[2mms[22m[39m
  [32m✓[39m [30m[42m unit [49m[39m tests/unit/arc-stack.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/rel1-inverse-kinds.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/verify-browser-summary.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/webhook-errors.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 1[2mms[22m[39m
 
 [2m Test Files [22m [1m[32m37 passed[39m[22m[90m (37)[39m
 [2m      Tests [22m [1m[32m677 passed[39m[22m[90m (677)[39m
-[2m   Start at [22m 23:23:21
-[2m   Duration [22m 134.19s[2m (tests 98%, import 2%)[22m
+[2m   Start at [22m 01:38:02
+[2m   Duration [22m 122.80s[2m (tests 98%, import 1%, transform 1%)[22m
 
 [34m % [39m[2mCoverage report from [22m[33mv8[39m
 -------------------|---------|----------|---------|---------|-------------------
 File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
 -------------------|---------|----------|---------|---------|-------------------
-All files          |   52.71 |    49.42 |    64.9 |   55.56 |                   
+All files          |   52.58 |    49.23 |   64.85 |   55.41 |                   
  src/lib           |   90.34 |    81.84 |   93.58 |   91.92 |                   
   api.ts           |   91.04 |    92.45 |   91.66 |   92.98 | 181-184           
   cache.ts         |   98.41 |    86.84 |    92.3 |     100 | 75,77,122,152-176 
@@ -320,10 +300,10 @@ All files          |   52.71 |    49.42 |    64.9 |   55.56 |
   errors.ts        |     100 |      100 |     100 |     100 |                   
   ledger.ts        |   86.84 |    58.97 |   85.71 |   86.11 | 122-130,209       
   outbound.ts      |   86.07 |     65.9 |   72.72 |    91.3 | ...96,172,219,259 
- tools             |       1 |     1.86 |     1.4 |    0.94 |                   
+ tools             |    0.99 |     1.84 |     1.4 |    0.94 |                   
   ...-preflight.ts |       0 |        0 |       0 |       0 | 19-90             
   ...st-quality.ts |       0 |        0 |       0 |       0 | 24-94             
-  audit-a11y.ts    |       0 |        0 |       0 |       0 | 17-90             
+  audit-a11y.ts    |       0 |        0 |       0 |       0 | 17-94             
   audit-a2-code.ts |       0 |        0 |       0 |       0 | 24-128            
   audit-a3-data.ts |       0 |        0 |       0 |       0 | 26-102            
   ...functional.ts |       0 |        0 |       0 |       0 | 29-112            
@@ -365,7 +345,7 @@ All files          |   52.71 |    49.42 |    64.9 |   55.56 |
   req-check.ts     |       0 |        0 |       0 |       0 | 23-142            
   security-scan.ts |       0 |        0 |       0 |       0 | 7-75              
   ...fy-browser.ts |       0 |        0 |       0 |       0 | 28-165            
-  verify-fast.ts   |       0 |        0 |       0 |       0 | 8-37              
+  verify-fast.ts   |       0 |        0 |       0 |       0 | 8-74              
   verify-full.ts   |       0 |        0 |       0 |       0 | 23-87             
   verify-live.ts   |       0 |        0 |       0 |       0 | 21-81             
   ...k-simulate.ts |       0 |        0 |       0 |       0 | 26-115            
@@ -376,7 +356,7 @@ $ node --max-old-space-size=4096 node_modules/vitest/vitest.mjs run --coverage
 [90mstderr[2m | tests/unit/kv.test.ts[2m > [22m[2mcreateKv resolution ([CFG-3.2])[2m > [22m[2mfalls back to memory when the data directory is not writable
 [22m[39m[kv] data directory is not writable, falling back to the memory driver
 
-$ pnpm coverage:check  (0.6s, exit 0)
+$ pnpm coverage:check  (0.5s, exit 0)
 PASS  src/lib/math.ts                            branches 93.61%  lines 100.00%
 PASS  src/lib/security/crypto.ts                 branches 100.00%  lines 100.00%
 PASS  src/lib/security/headers.ts                branches 100.00%  lines 100.00%
@@ -389,29 +369,29 @@ PASS  src/lib/security/webhook-sig.ts            branches 100.00%  lines 100.00%
 coverage:check OK - 8 modules at or above 90% branch and line coverage
 $ tsx tools/coverage-check.ts
 
-$ pnpm design:lint  (0.7s, exit 0)
+$ pnpm design:lint  (0.6s, exit 0)
 design:lint - scanned 245 source file(s)
 design:lint OK
 $ tsx tools/design-lint.ts
 
-$ pnpm content:scan  (0.8s, exit 0)
+$ pnpm content:scan  (0.6s, exit 0)
 content:scan - scanned 245 file(s)
 content:scan OK
 $ tsx tools/content-scan.ts
 
-$ pnpm license:audit  (1.0s, exit 0)
+$ pnpm license:audit  (0.8s, exit 0)
 license:audit - 1142 installed package(s) inspected
   licences: MIT=949, ISC=76, Apache-2.0=50, BSD-2-Clause=22, BSD-3-Clause=15, BlueOak-1.0.0=11, MPL-2.0=4, CC0-1.0=3, CC-BY-4.0=2, WTFPL=1, CC BY-SA 4.0=1, MIT-0=1
 license:audit OK
 $ tsx tools/license-audit.ts
 
-$ pnpm req:check  (0.7s, exit 0)
+$ pnpm req:check  (0.6s, exit 0)
 req:check - 178 requirements (brief tokens: 178), TODO=0 PASS=178 FAIL=0 BLOCKED_OWNER=0
 req:check OK
 $ tsx tools/req-check.ts
 
-$ pnpm hygiene:ps  (2.9s, exit 0)
+$ pnpm hygiene:ps  (2.3s, exit 0)
 hygiene:ps OK - no project-owned orphan processes
 $ tsx tools/kill-orphans.ts
 
-=== verify:fast OK 2026-10-30T22:25:42.650Z ===
+=== verify:fast OK 2026-10-31T00:40:10.336Z ===

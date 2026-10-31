@@ -10,14 +10,14 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   test: {
     projects: ["./vitest.integration.config.ts", "./vitest.unit.config.ts"],
-    // The integration project runs FIRST. Root cause measured during the A11
-    // audit: the crash was not the two forks loading the native libsql module
-    // simultaneously but the integration worker's addon load overlapping the
-    // unit worker's teardown at the project boundary - integration-only runs
-    // were 6/6 green while mixed-order runs crashed ~1 in 3, and moving the
-    // integration project ahead of the addon-free unit project made five
-    // consecutive full verify:fast runs green. (Root-level maxWorkers: 1 was
-    // kept as belt-and-braces; it did not fix it alone.)
+    // The integration project runs FIRST. Earlier theories (simultaneous fork
+    // startup, project-boundary overlap) were small-sample illusions; the real
+    // story is finding FND-004: the vitest 5 fork worker dies intermittently at
+    // native-addon load during module-runner startup, with clean bare-node
+    // loads 40/40, so the mitigation lives in tools/verify-fast.ts (a logged,
+    // crash-signature-gated single retry). Integration runs first because it is
+    // the pool that loads native code at all, and because its 10+ minutes of
+    // serial work give the fastest signal about worker health.
     maxWorkers: 1,
     coverage: {
       provider: "v8",
