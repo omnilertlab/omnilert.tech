@@ -1,6 +1,0 @@
-=== audit:a0-preflight 2026-10-31T02:49:24.620Z ===
-ok   DONE_CODE.flag verified in repository root
-ok   audit:check passed with 0 errors
-ok   all 15 audit deliverables verified under docs/audit/
-
-=== audit:a0-preflight OK 2026-10-31T02:49:25.439Z ===
