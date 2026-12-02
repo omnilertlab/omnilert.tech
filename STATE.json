@@ -9,8 +9,8 @@
   ],
   "lastVerifyTier": "verify:fast",
   "lastVerifyStatus": "PASS",
-  "lastVerifyTimestamp": "2026-11-28T09:42:03.167Z",
-  "lastVerifyAppliesTo": "superseded precision-observatory tree; not evidence for the founder-led redesign",
+  "lastVerifyTimestamp": "2026-12-02T21:20:00Z",
+  "lastVerifyAppliesTo": "contact email hi@omnilert.tech + primary domain omnilert.tech (seed profile)",
   "commitHash": "10a146a",
   "counts": {
     "pass": 178,

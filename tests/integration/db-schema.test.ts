@@ -366,7 +366,7 @@ describe('BRAND requirements ([BRAND-1]–[BRAND-4])', () => {
     expect(settings).toHaveLength(1);
     const row = settings[0];
     expect(row?.studioName).toBe('Omnilert Lab');
-    expect(row?.primaryDomain).toBe('omnilertlab.com');
+    expect(row?.primaryDomain).toBe('omnilert.tech');
     expect(row?.accentHex).toBeTruthy();
   });
 

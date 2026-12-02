@@ -172,13 +172,13 @@ describe('SEO public origin fallback', () => {
     resetConfigCache();
 
     expect(getConfig().raw.NODE_ENV).toBe('production');
-    expect((await getStudioProfile()).primaryDomain).toBe('omnilertlab.com');
-    expect(await getPublicBaseUrl()).toBe('https://omnilertlab.com/');
+    expect((await getStudioProfile()).primaryDomain).toBe('omnilert.tech');
+    expect(await getPublicBaseUrl()).toBe('https://omnilert.tech/');
     const sitemapEntries = await sitemap();
-    expect(sitemapEntries.every((entry) => new URL(entry.url).origin === 'https://omnilertlab.com'), sitemapEntries[0]?.url).toBe(true);
-    expect((await robots()).sitemap).toBe('https://omnilertlab.com/sitemap.xml');
+    expect(sitemapEntries.every((entry) => new URL(entry.url).origin === 'https://omnilert.tech'), sitemapEntries[0]?.url).toBe(true);
+    expect((await robots()).sitemap).toBe('https://omnilert.tech/sitemap.xml');
     const xml = await (await getFeed()).text();
-    expect(xml).toContain('https://omnilertlab.com/projects/real-second/changelog#1.2.3');
+    expect(xml).toContain('https://omnilert.tech/projects/real-second/changelog#1.2.3');
     expect(xml).not.toContain('localhost:3000');
   });
 });
