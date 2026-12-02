@@ -32,7 +32,7 @@ test.describe("PUB-12: stack explorer filters the public source record", () => {
 
   test("does not promote unsynced records into observatory metrics", async ({ page }) => {
     await page.goto("/tools/stack-explorer");
-    await expect(page.getByRole("link", { name: "Omnilert Lab" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Omnilert Lab", exact: true })).toBeVisible();
     await expect(page.getByRole("link", { name: /Chronicle DB|Specter Eval|Quantum Ledger/ })).toHaveCount(0);
     await expect(page.getByText(
       /Total stars|Commits \/ 30d|Mean health|Mean uptime|Median stars|Mean commits|Grade distribution|Ranked by health|Health percentile|Stars percentile/i,

@@ -136,18 +136,18 @@ describe('DB-2: idempotent seed', () => {
     expect(first.seeded).toBe(true);
     expect(first.siteSettings).toBe(1);
     expect(first.divisions).toBe(4);
-    expect(first.projects).toBe(9);
+    expect(first.projects).toBe(10);
     // Project docs plus the twelve studio guides ([PUB-11]).
     expect(first.docs).toBe(seededDocCount() + SEED_GUIDES.length);
-    expect(first.docs).toBe(36);
+    expect(first.docs).toBe(37);
     expect(first.releases).toBe(18);
     expect(first.roadmapItems).toBe(20);
     expect(first.relationships).toBe(11);
     const second = await seedStudioDatabase(db.db);
     expect(second.seeded).toBe(false);
     expect(await needsSeed(db)).toBe(false);
-    expect(await db.db.select().from(projects)).toHaveLength(9);
-    expect(await db.db.select().from(projectDocs)).toHaveLength(36);
+    expect(await db.db.select().from(projects)).toHaveLength(10);
+    expect(await db.db.select().from(projectDocs)).toHaveLength(37);
   });
 
   it('bootstraps migrations and seed on first read, then stays a no-op', async () => {
@@ -156,7 +156,7 @@ describe('DB-2: idempotent seed', () => {
     const first = await ensureDatabaseReady({ handle: db });
     expect(first.migrations.applied.length).toBeGreaterThanOrEqual(1);
     expect(first.seeded?.seeded).toBe(true);
-    expect(first.seeded?.projects).toBe(9);
+    expect(first.seeded?.projects).toBe(10);
     const second = await ensureDatabaseReady({ handle: db });
     expect(second.migrations.applied).toHaveLength(0);
     expect(second.seeded).toBeNull();
@@ -179,7 +179,7 @@ describe('DB-2: idempotent seed', () => {
     await seedStudioDatabase(db.db);
     const rows = await db.db.select().from(projects);
     const publicSlugs = rows.filter((row) => row.visibility === 'public').map((row) => row.slug);
-    expect(publicSlugs).toHaveLength(7);
+    expect(publicSlugs).toHaveLength(8);
     for (const slug of PRIVATE_SEED_SLUGS) expect(publicSlugs).not.toContain(slug);
     for (const slug of UNLISTED_SEED_SLUGS) expect(publicSlugs).not.toContain(slug);
     const privateRows = rows.filter((row) => row.visibility === 'private');
@@ -197,7 +197,7 @@ describe('DB-2: idempotent seed', () => {
     // still have to reach every project that ships documentation.
     const projectDocsRows = docs.filter((row) => row.projectId !== null);
     expect(projectDocsRows.length).toBe(docs.length - SEED_GUIDES.length);
-    expect(new Set(projectDocsRows.map((row) => row.projectId)).size).toBe(8);
+    expect(new Set(projectDocsRows.map((row) => row.projectId)).size).toBe(9);
     expect(new Set(releases.map((row) => row.projectId)).size).toBe(7);
     for (const row of projectDocsRows) {
       expect(row.isPublished).toBe(true);
@@ -248,8 +248,8 @@ describe('DB-3/DB-4: rows and JSON payloads survive a round trip', () => {
     expect(SEED_GUIDES).toHaveLength(12);
     expect(SEED_ROADMAP_ITEMS).toHaveLength(20);
     expect(SEED_RELEASES).toHaveLength(18);
-    expect(SEED_DOCS.length).toBe(24);
-    expect(SEED_COUNTS).toMatchObject({ divisions: 4, projects: 9, guides: 12 });
+    expect(SEED_DOCS.length).toBe(25);
+    expect(SEED_COUNTS).toMatchObject({ divisions: 4, projects: 10, guides: 12 });
   });
 });
 
@@ -276,7 +276,7 @@ describe('DB-5: cascade deletes and transactions', () => {
     expect((await db.db.select().from(projects).where(eq(projects.divisionId, divisionId))).length).toBeGreaterThan(0);
     await db.db.delete(divisions).where(eq(divisions.id, divisionId));
     expect(await db.db.select().from(projects).where(eq(projects.divisionId, divisionId))).toHaveLength(0);
-    expect(await db.db.select().from(projects)).toHaveLength(9);
+    expect(await db.db.select().from(projects)).toHaveLength(10);
   });
 
   it('rolls a transaction back when the callback throws', async () => {
@@ -365,8 +365,8 @@ describe('BRAND requirements ([BRAND-1]–[BRAND-4])', () => {
     const settings = await db.db.select().from(siteSettings).limit(1);
     expect(settings).toHaveLength(1);
     const row = settings[0];
-    expect(row?.studioName).toBe('Atelier Foundry');
-    expect(row?.primaryDomain).toBe('foundry.studio');
+    expect(row?.studioName).toBe('Omnilert Lab');
+    expect(row?.primaryDomain).toBe('omnilertlab.com');
     expect(row?.accentHex).toBeTruthy();
   });
 

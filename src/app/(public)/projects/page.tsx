@@ -84,7 +84,7 @@ export default async function ProjectsPage({ searchParams }: PageProps) {
         />
       ) : (
         <ProjectDirectory
-          projects={projects.map((project) => ({
+          projects={projects.filter((project) => project.contentOrigin !== "demo").map((project) => ({
             slug: project.slug,
             name: project.name,
             tagline: project.tagline,
@@ -102,7 +102,7 @@ export default async function ProjectsPage({ searchParams }: PageProps) {
       )}
 
       <CompareMatrix
-        projects={projects.map((project) => ({
+        projects={projects.filter((project) => project.contentOrigin !== "demo").map((project) => ({
           slug: project.slug,
           name: project.name,
           status: project.status,

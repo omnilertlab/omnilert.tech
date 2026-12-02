@@ -30,9 +30,12 @@ export default async function OpenGraphImage() {
           <span>{studio.primaryDomain}</span>
         </div>
         <div style={{ display: "flex", alignItems: "stretch" }}>
-          <div style={{ display: "flex", width: 10, background: OG_THEME.accent }} />
+          <div style={{ display: "flex", width: 8, background: OG_THEME.accent }} />
           <div style={{ display: "flex", flexDirection: "column", marginLeft: 36 }}>
-            <div style={{ display: "flex", fontSize: 26, color: OG_THEME.muted }}>{studio.founderName} / {studio.founderRole}</div>
+            <div style={{ display: "flex", alignItems: "baseline", fontSize: 26, color: OG_THEME.muted }}>
+              <span>{studio.founderName}</span>
+              <span style={{ marginLeft: 8 }}>/ {studio.founderRole}</span>
+            </div>
             <div style={{ marginTop: 24, maxWidth: 980, fontSize: 76, fontWeight: 600, letterSpacing: -2, lineHeight: 1.08 }}>
               {studio.heroHeadline}
             </div>

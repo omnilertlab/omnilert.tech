@@ -46,7 +46,7 @@ export default async function AboutPage() {
         <div className="grid gap-10 md:grid-cols-12">
           <div className="min-w-0 md:col-span-8">
             <p className="text-sm font-medium text-muted-foreground">{studio.founderRole}</p>
-            <h1 className="mt-5 text-balance text-4xl font-semibold tracking-[-0.04em] text-foreground sm:text-5xl md:text-6xl">
+            <h1 className="mt-5 text-balance text-4xl font-semibold text-foreground sm:text-5xl md:text-6xl">
               {studio.founderName}
             </h1>
           </div>

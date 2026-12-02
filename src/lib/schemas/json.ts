@@ -40,6 +40,9 @@ const demoLineSchema = z.object({
   tone: z.enum(['default', 'muted', 'success', 'danger', 'accent']).optional(),
 });
 
+/** `site_settings.founder_same_as_json`: profile URLs for the founder entity. */
+export const founderSameAsSchema = z.array(z.string().url().max(2048)).max(10);
+
 /** `projects.demo_spec_json` ([PRJ-11]): discriminated by `kind`. */
 export const demoSpecSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('none') }),
@@ -181,6 +184,7 @@ export const recoveryCodeHashesSchema = z.array(z.string().regex(/^[0-9a-f]{64}$
 export const JSON_COLUMN_SCHEMAS = {
   recovery_codes_json: { schema: recoveryCodeHashesSchema, fallback: [] },
   social_links_json: { schema: socialLinksSchema, fallback: [] },
+  founder_same_as_json: { schema: founderSameAsSchema, fallback: [] },
   feature_flags_json: { schema: featureFlagsSchema, fallback: {} },
   seo_defaults_json: { schema: seoDefaultsSchema, fallback: {} },
   demo_spec_json: { schema: z.union([demoSpecSchema, jsonObjectSchema]), fallback: { kind: 'none' } },

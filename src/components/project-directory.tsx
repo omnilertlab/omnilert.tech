@@ -74,7 +74,7 @@ export function ProjectDirectory({ projects }: { projects: DirectoryProject[] })
       <div key={view} data-testid="directory-view" className="editorial-view mt-5">
         {view === "table" ? (
           <div className="scroll-region overflow-x-auto border-y border-border" tabIndex={0}>
-          <table data-testid="directory-table" className="w-full min-w-[48rem] border-collapse text-left text-sm">
+          <table data-testid="directory-table" className="w-full min-w-table border-collapse text-left text-sm">
             <caption className="sr-only">Public projects with source, publication and stack records</caption>
             <thead className="bg-surface">
               <tr>

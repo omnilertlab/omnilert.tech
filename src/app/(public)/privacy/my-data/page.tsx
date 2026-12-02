@@ -18,7 +18,7 @@ export default async function MyDataPage({ searchParams }: { searchParams: Promi
     <Section className="pt-16">
       <p className="text-xs font-medium uppercase tracking-widest text-muted">Privacy</p>
       <h1 className="mt-3 text-4xl font-semibold tracking-tight text-ink">Your data</h1>
-      <p className="mt-2 text-sm text-muted">
+      <p className="mt-2 text-base text-muted">
         Effective {studio.policyEffectiveDate} · Version {studio.policyVersion} · {" "}
         <a className="text-ink underline underline-offset-4" href="/privacy">Privacy policy</a>
       </p>

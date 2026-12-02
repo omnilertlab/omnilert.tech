@@ -37,7 +37,7 @@ export default async function StackExplorerPage({ searchParams }: PageProps) {
   const docsEnabled = studio.featureFlags.docsEnabled !== false;
   const releasesEnabled = studio.featureFlags.releasesEnabled !== false;
   const [projects, divisions] = await Promise.all([
-    listPublicProjects({ docsEnabled, releasesEnabled }),
+    listPublicProjects({ docsEnabled, releasesEnabled, excludeDemo: true }),
     getPublicDivisions(),
   ]);
   const divisionNameById = new Map(divisions.map((division) => [division.id, division]));

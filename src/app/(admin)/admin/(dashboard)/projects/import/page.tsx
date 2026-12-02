@@ -106,7 +106,7 @@ export default async function ImportGithubPage({
           ) : (
             <ul className="mt-4 divide-y divide-line border-y border-line">
               {repositories.map((repository) => (
-                <li key={repository.id} className="grid gap-4 py-5 md:grid-cols-[1fr_auto] md:items-center">
+                <li key={repository.id} className="flex flex-col gap-4 py-5 md:flex-row md:items-center md:justify-between">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
                       <a

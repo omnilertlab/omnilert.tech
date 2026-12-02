@@ -53,7 +53,7 @@ export default async function HomePage() {
             <p className="text-base font-medium text-muted-foreground">
               <span>{studio.founderName}</span> <span className="text-border-strong">/</span> {studio.founderRole}
             </p>
-            <h1 className="mt-6 max-w-4xl text-balance text-4xl font-semibold leading-[1.08] tracking-[-0.04em] text-foreground sm:text-5xl md:text-6xl xl:text-7xl">
+            <h1 className="mt-6 max-w-4xl text-balance text-4xl font-semibold text-foreground sm:text-5xl md:text-6xl xl:text-7xl">
               {studio.heroHeadline}
             </h1>
             <p className="mt-7 max-w-2xl text-lg leading-8 text-muted-foreground">{studio.heroSubheadline}</p>
@@ -112,7 +112,7 @@ export default async function HomePage() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="grid min-h-24 grid-cols-[1fr_auto] items-center gap-6 border-b border-border py-5 hover:bg-surface-subtle"
+                  className="flex min-h-24 items-center justify-between gap-6 border-b border-border py-5 hover:bg-surface-subtle"
                 >
                   <span>
                     <span className="block text-base font-medium text-foreground">{item.title}</span>

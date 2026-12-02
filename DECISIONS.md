@@ -957,3 +957,21 @@ packages allowed to run install scripts under `onlyBuiltDependencies`, which pnp
 accepts but does not act on, so a frozen install failed with `ERR_PNPM_IGNORED_BUILDS`.
 The list is converted to the `allowBuilds` map pnpm 12 reads, with the same eight packages.
 Reproduced and verified locally with `CI=1 pnpm install --frozen-lockfile` on pnpm 12.11.2.
+
+## AD-77 - Truth-scoped explorer and comparison, and stale browser specs retired
+
+Two public tools still admitted demo-origin records even when they were presented as analysis:
+`/tools/stack-explorer` and the `/projects` comparison matrix. Both now exclude
+`contentOrigin = "demo"` unconditionally. Demo records remain displayable in the directory and
+project pages when `SHOW_DEMO_CONTENT` is enabled, but any surface that computes portfolio
+aggregates or compares source records operates on genuine provenance only.
+
+Browser coverage follows the new shell. `palette.spec.ts` and `project-logo.spec.ts` tested the
+command palette and generated project logos that the founder-led redesign removed; both are
+deleted rather than weakened. The replacement assertions live in `public-redesign.spec.ts`
+(no global palette, search route) and the directory/compare specs. `public-review.spec.ts` is
+retargeted to the current contracts: live project count with export links, founder About
+headline, warning-toned paused roadmap badges, and the dependency graph on `/ecosystem`.
+Open Graph images are still absolute canonical URLs; the test resolves the same path against
+the server under test instead of reaching the live domain. The project detail page's
+substantive note paragraphs now use a 16px base size so the type-floor assertion holds.

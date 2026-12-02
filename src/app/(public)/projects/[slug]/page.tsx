@@ -170,7 +170,7 @@ export default async function ProjectPage({ params }: PageProps) {
           </div>
         </div>
 
-        <p className="mt-6 max-w-prose text-sm leading-6 text-muted-foreground">
+        <p className="mt-6 max-w-prose text-base leading-7 text-muted-foreground">
           {sourceSyncedAt
             ? "GitHub source last synced " + syncDateFormat.format(sourceSyncedAt) + "."
             : repository
@@ -261,7 +261,7 @@ export default async function ProjectPage({ params }: PageProps) {
             <div id="demo" className="mt-16 scroll-mt-52">
               <h2 className="text-2xl font-semibold tracking-tight text-foreground">Demo</h2>
               {project.demoSpec.kind === "none" ? (
-                <p className="mt-4 text-sm text-muted-foreground">No interactive demo recorded for this project.</p>
+                <p className="mt-4 text-base text-muted-foreground">No interactive demo recorded for this project.</p>
               ) : (
                 <div className="mt-6">
                   <DemoRunner spec={project.demoSpec} />
@@ -298,7 +298,7 @@ export default async function ProjectPage({ params }: PageProps) {
                   <Link href={"/projects/" + project.slug + "/changelog"} className={buttonStyles("ghost", "sm")}>All releases</Link>
                 </div>
                 {releases.length === 0 ? (
-                  <p className="mt-4 text-sm text-muted-foreground">No releases have been published for this project yet.</p>
+                  <p className="mt-4 text-base text-muted-foreground">No releases have been published for this project yet.</p>
                 ) : (
                   <ol className="mt-6 space-y-4">
                     {releases.slice(0, 4).map((release) => (
@@ -368,7 +368,7 @@ export default async function ProjectPage({ params }: PageProps) {
                   ))}
                 </ul>
               ) : (
-                <p className="mt-3 text-xs text-muted-foreground">No ecosystem dependencies or related projects recorded.</p>
+                <p className="mt-3 text-base text-muted-foreground">No ecosystem dependencies or related projects recorded.</p>
               )}
             </div>
           </aside>

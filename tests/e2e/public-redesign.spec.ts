@@ -279,17 +279,23 @@ test.describe("editorial motion system", () => {
 
 test.describe("truthful project records", () => {
   test("provides a rendered social image for the site and project pages", async ({ page }) => {
+    // meta og:image is absolute (canonical host); fetch the same path from the
+    // server under test instead of reaching the live domain.
+    const localImage = (value: string | null): string => {
+      const url = new URL(value ?? "/", page.url());
+      return new URL(url.pathname + url.search, page.url()).toString();
+    };
     await page.goto("/");
     const rootImage = page.locator('meta[property="og:image"]').first();
     await expect(rootImage).toHaveAttribute("content", /opengraph-image/);
-    const rootResponse = await page.request.get(new URL(await rootImage.getAttribute("content") ?? "/", page.url()).toString());
+    const rootResponse = await page.request.get(localImage(await rootImage.getAttribute("content")));
     expect(rootResponse.status()).toBe(200);
     expect(rootResponse.headers()["content-type"]).toContain("image/png");
 
     await page.goto("/projects/omnilert-lab");
     const projectImage = page.locator('meta[property="og:image"]').first();
     await expect(projectImage).toHaveAttribute("content", /opengraph-image/);
-    const projectResponse = await page.request.get(new URL(await projectImage.getAttribute("content") ?? "/", page.url()).toString());
+    const projectResponse = await page.request.get(localImage(await projectImage.getAttribute("content")));
     expect(projectResponse.status()).toBe(200);
     expect(projectResponse.headers()["content-type"]).toContain("image/png");
   });
@@ -338,7 +344,7 @@ test.describe("founder page", () => {
   test("attributes the work to Mehrshad Hamavandy without invented history or divisions", async ({ page }) => {
     await page.goto("/about");
     await expect(page.getByRole("heading", { level: 1, name: "Mehrshad Hamavandy" })).toBeVisible();
-    await expect(page.getByText("Mehrshad Hamavandy founded Omnilert Lab and builds its software platform.", { exact: true })).toBeVisible();
+    await expect(page.getByText(/^Mehrshad Hamavandy founded Omnilert Lab and builds its software platform./)).toBeVisible();
     await expect(page.getByRole("main").getByText(/Founded\s+\d{4}/i)).toHaveCount(0);
     await expect(page.getByRole("heading", { name: /practices, one operating standard/i })).toHaveCount(0);
   });

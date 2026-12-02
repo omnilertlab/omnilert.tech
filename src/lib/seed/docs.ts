@@ -1,5 +1,5 @@
 /**
- * Seeded documentation pages ([PRJ-7]): 24 published pages across the eight
+ * Seeded documentation pages ([PRJ-7]): 25 published pages across the nine
  * seeded projects, three per project, with version tags and token estimates.
  */
 import type { NewProjectDocRow } from '@/lib/db/schema';
@@ -362,6 +362,20 @@ export const SEED_DOCS: readonly SeedDoc[] = [
       'The check runs in under a second on the compiled output, so it can sit in the pre-commit hook.',
       'Violations report the file, the token and the expected value; there are no warnings without a rule.',
       'Contracts are versioned with the repository, so a design change is a reviewable diff.',
+    ]),
+  },
+  {
+    projectSlug: 'omnilert-lab',
+    slug: 'local-development',
+    title: 'Local development',
+    summary: 'Clone the repository, run the zero-configuration development server and open the seeded studio.',
+    section: 'operations',
+    versionTag: '1.0.0',
+    sortOrder: 1,
+    bodyMarkdown: body('Local development', [
+      'Requires Node.js 20.11 or newer and pnpm. Run pnpm install --frozen-lockfile, then pnpm dev and open http://localhost:3000.',
+      'No environment variables are needed: the app creates .data/foundry.db, runs the checked-in migrations and seeds the studio profile on first read.',
+      'Run pnpm verify:fast before opening a pull request; it typechecks, lints, runs the unit and integration suites, and checks the requirement registry.',
     ]),
   },
 ];

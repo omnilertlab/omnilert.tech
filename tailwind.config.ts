@@ -78,6 +78,7 @@ const config: Config = {
       },
       minWidth: {
         graph: "45rem",
+        table: "48rem",
       },
       maxWidth: {
         prose: "68ch",

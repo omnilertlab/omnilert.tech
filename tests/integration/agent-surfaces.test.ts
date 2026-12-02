@@ -22,8 +22,12 @@ import { apiTokens } from '@/lib/db/schema';
 import { hashApiToken, tokenPrefix } from '@/lib/auth/tokens';
 import { estimateTokens } from '@/lib/content/agent-surfaces';
 import { JSONRPC_ERRORS, MCP_PROTOCOL_VERSION, MCP_TOOLS } from '@/lib/mcp';
-import { SEED_IDS, seededPublicSlugs } from '@/lib/seed';
+import { SEED_IDS, SEED_PROJECTS, seededPublicSlugs } from '@/lib/seed';
 import { createHarness, type Harness } from './service-harness';
+
+// The public truth layer serves only records with a real source provenance; demo
+// projects stay displayable but are not part of the machine surface.
+const TRUTH_SLUGS = SEED_PROJECTS.filter((project) => project.visibility === 'public' && project.contentOrigin !== undefined && project.contentOrigin !== 'demo').map((project) => project.slug);
 import { pointRuntimeAt } from './auth-route-harness';
 import { getConfig } from '@/lib/config';
 
@@ -126,7 +130,9 @@ beforeAll(async () => {
     createdAt: Date.now(),
   });
   token = raw;
-  const firstSlug = seededPublicSlugs()[0];
+  // The public truth layer serves only records with a real source provenance;
+  // demo projects stay displayable but are not part of the machine surface.
+  const firstSlug = TRUTH_SLUGS[0];
   if (!firstSlug) throw new Error('seed produced no public project');
   slug = firstSlug;
   const detail = await loadRoute<{ publicDocs: string[] }>('@/lib/content/agent-surfaces')
@@ -183,7 +189,7 @@ describe('[AGT-2] agent.json and the API catalog describe the machine surface', 
     expect(markdown.sitemap).toBe('/sitemap.md');
     expect(body['api-catalog']).toBe('/.well-known/api-catalog');
     const content = body.content as Record<string, number>;
-    expect(content.projects).toBe(seededPublicSlugs().length);
+    expect(content.projects).toBe(TRUTH_SLUGS.length);
   });
 
   it('publishes an RFC 9727 linkset pointing at the OpenAPI document', async () => {
@@ -234,8 +240,11 @@ describe('[AGT-3] llms.txt is a directory and llms-full.txt is the whole bundle'
     const directory = await (await fetchRoute('/llms.txt')).text();
     const full = await (await fetchRoute('/llms-full.txt')).text();
     expect(full.length).toBeGreaterThan(directory.length * 2);
-    for (const publicSlug of seededPublicSlugs()) {
+    for (const publicSlug of TRUTH_SLUGS) {
       expect(full, 'bundle must include ' + publicSlug).toContain(publicSlug);
+    }
+    for (const demoSlug of seededPublicSlugs().filter((demoSlug) => !TRUTH_SLUGS.includes(demoSlug))) {
+      expect(full, 'bundle must not carry demo record ' + demoSlug).not.toContain(demoSlug);
     }
     expect(full).toContain('## Studio');
   });

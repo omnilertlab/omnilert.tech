@@ -14,7 +14,7 @@ export default async function Page() {
       <p className="text-xs font-medium uppercase tracking-widest text-muted">Legal</p>
       <h1 className="mt-3 text-4xl font-semibold tracking-tight text-ink">Privacy policy</h1>
       <p className="mt-4 max-w-prose text-lg text-muted">How {studio.studioName} handles information, why it is processed and how long it is kept.</p>
-      <p className="mt-2 text-sm text-muted">
+      <p className="mt-2 text-base text-muted">
         Effective {studio.policyEffectiveDate} · Version {studio.policyVersion} · Contact: {" "}
         <a className="text-ink underline underline-offset-4" href={"mailto:" + studio.supportEmail}>{studio.supportEmail}</a>
       </p>
