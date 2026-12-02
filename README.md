@@ -20,6 +20,11 @@ reintroduced.
   Cloudflare: apex `A 76.76.21.21`, `www` `CNAME cname.vercel-dns.com`.
 - **Code:** https://github.com/omnilertlab/omnilert.tech (`main`, branch
   protection: `verify:fast` + `verify:browser` must pass before merge).
+- **Contact:** hi@omnilert.tech is the official email of the OmniLertLab brand.
+  It is the published address for now; no mailbox or MX records exist for
+  omnilert.tech yet, so mail there cannot be received until forwarding or a
+  mailbox is set up. (`omnilertlab@gmail.com` stays the Gmail account for
+  logins and registrations, including the admin owner account.)
 - **Runtime notes:** Vercel's filesystem is read-only outside `/tmp`, so the app
   runs with `DATA_DIR=/tmp/.data` and `APP_BASE_URL=https://omnilert.tech`. The
   SQLite database is therefore per-instance and ephemeral: admin edits and
