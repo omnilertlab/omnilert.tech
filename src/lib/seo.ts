@@ -115,6 +115,11 @@ export function buildRootMetadata(studio: StudioProfile, baseUrl: string): Metad
     metadataBase: new URL(baseUrl),
     title: { default: defaultTitle, template: titleTemplate },
     description,
+    icons: {
+      icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+      shortcut: [{ url: "/favicon.ico" }],
+      apple: [{ url: "/icon-512.png", sizes: "512x512", type: "image/png" }],
+    },
     alternates: {
       canonical: './',
       ...(studio.featureFlags.releasesEnabled !== false

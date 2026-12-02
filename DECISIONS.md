@@ -975,3 +975,16 @@ headline, warning-toned paused roadmap badges, and the dependency graph on `/eco
 Open Graph images are still absolute canonical URLs; the test resolves the same path against
 the server under test instead of reaching the live domain. The project detail page's
 substantive note paragraphs now use a 16px base size so the type-floor assertion holds.
+
+## AD-78: OmniLertLab Shield replaces the retired Beacon icon
+
+The site's only logo asset (`public/icon.svg`, green dashed circle + dot) was the retired
+Beacon mark, not the OmniLertLab brand mark. `public/icon.svg` is now a vector trace of the
+chosen Shield master (`omnilertlab-shield-master-512.png`: white arch with chevron base +
+center dot on black), produced by contour-tracing the master PNG at 512px and simplifying
+to 64x64 viewBox coordinates; the rendered trace was visually compared against the master.
+The exact master PNG ships as `public/icon-512.png` (manifest + Apple touch icon) and a
+32px `public/favicon.ico` is derived from it. The site header now shows the Shield tile
+(`<img src="/icon.svg">`, 28px) instead of the accent square, and root metadata declares
+the SVG icon, ICO shortcut and PNG Apple icon. No other brand strings were changed: the
+studio name/domain/email rebrand is a separate, still-open owner decision.
