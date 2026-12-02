@@ -943,3 +943,11 @@ The public shell no longer serializes the portfolio into every route; search rem
 server-rendered destination and nonessential client islands are removed. Default database
 content is repaired only when it exactly matches the retired observatory defaults, preserving
 owner-edited settings.
+
+## AD-76: CI takes the pnpm version only from package.json
+
+The `ci` and `audit-full` workflows pinned pnpm 9 in `pnpm/action-setup` while
+`package.json` declares `packageManager: pnpm@12.11.2`. The action refuses to run with
+two conflicting versions, so every job failed before the install step. Both workflows
+now omit the pin and install the version declared in `package.json`, which is the single
+source of truth. No verification step was changed.
