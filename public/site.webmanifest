@@ -1,14 +1,20 @@
 {
-  "name": "Omnilert",
-  "short_name": "Omnilert",
+  "background_color": "#09090b",
+  "display": "standalone",
   "icons": [
     {
-      "src": "/icon.svg",
       "sizes": "any",
+      "src": "/icon.svg",
       "type": "image/svg+xml"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "/icon-512.png",
+      "type": "image/png"
     }
   ],
-  "theme_color": "#09090b",
-  "background_color": "#09090b",
-  "display": "standalone"
+  "name": "Omnilert",
+  "short_name": "Omnilert",
+  "theme_color": "#09090b"
 }

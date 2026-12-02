@@ -34,7 +34,7 @@ export function SiteHeader({ studioName, nav, className }: SiteHeaderProps) {
           className="inline-flex min-h-11 min-w-0 items-center gap-3 text-sm font-semibold tracking-tight text-foreground"
           aria-label={studioName + " home"}
         >
-          <span aria-hidden="true" className="size-2 shrink-0 bg-accent" />
+          <img src="/icon.svg" alt="" aria-hidden="true" className="size-7 shrink-0 rounded-sm" />
           <span className="truncate">{studioName}</span>
         </Link>
 
