@@ -1,9 +1,35 @@
-# Independent Software Studio — Platform
+# OmniLertLab — omnilert.tech
+
+**Live site (official website of the OmniLertLab brand): https://omnilert.tech**
 
 A single Next.js application that is three things at once: the studio's public
 website, an administration console for running it, and a machine-readable surface
 for autonomous agents. One deployable, one database, zero required environment
 variables.
+
+Brand mark: the OmniLertLab **Shield** — a white arch with a chevron base and a
+center dot on black. It ships as `public/icon.svg` (traced from the Shield
+master), `public/icon-512.png` (the master itself) and `public/favicon.ico`, and
+appears in the site header. The retired green dashed-circle mark must not be
+reintroduced.
+
+## Live deployment
+
+- **Production:** https://omnilert.tech (apex) and https://www.omnilert.tech,
+  hosted on Vercel (project `omnilert-tech`, Hobby) with the domain's DNS in
+  Cloudflare: apex `A 76.76.21.21`, `www` `CNAME cname.vercel-dns.com`.
+- **Code:** https://github.com/omnilertlab/omnilert.tech (`main`, branch
+  protection: `verify:fast` + `verify:browser` must pass before merge).
+- **Runtime notes:** Vercel's filesystem is read-only outside `/tmp`, so the app
+  runs with `DATA_DIR=/tmp/.data` and `APP_BASE_URL=https://omnilert.tech`. The
+  SQLite database is therefore per-instance and ephemeral: admin edits and
+  sessions do not survive a cold start. A hosted database (`TURSO_DATABASE_URL` +
+  `TURSO_AUTH_TOKEN`) is still the outstanding fix before the console can be
+  relied on. `/api/health` reports `ok` on a warm instance and `degraded` on a
+  fresh one until it bootstraps.
+- **Status:** homepage, projects, docs, changelog, `/llms.txt`, `/sitemap.xml`
+  and `/admin` (→ login) verified live on 2026-12-02. The public site currently
+  lists one project, Omnilert Lab, in development.
 
 ## Quick start
 
@@ -13,17 +39,29 @@ pnpm dev            # http://localhost:3000
 ```
 
 That is the whole setup. On the first request the app creates its SQLite database
-under `.data/`, applies migrations, and seeds the studio profile: nine projects
-(eight public, one private draft), divisions, documentation, releases, roadmap
-items, guides and an owner account. No API keys, no external services, no manual
-seeding step.
+under `.data/`, applies migrations, and seeds the studio profile: ten projects
+(eight demo-origin records, one private draft, one live studio project),
+divisions, documentation, releases, roadmap items, guides and an owner account.
+No API keys, no external services, no manual seeding step. The demo-origin
+records are hidden on the public site unless `SHOW_DEMO_CONTENT=true`.
 
 ### Signing in
 
-The console lives at `/admin`. In development, `/admin/login` offers a one-click
+The console lives at `/admin` (→ `/admin/login`). Sign in with the owner email
+(`ADMIN_EMAIL`, `omnilertlab@gmail.com`) plus a password, then a six-digit code
+from an authenticator app when TOTP is enrolled; a magic-link sign-in is offered
+as an alternative. In development, `/admin/login` offers a one-click
 owner sign-in backed by `POST /api/auth/dev-login`. Outside a development
 environment that endpoint is refused unconditionally — production never honours
 it, whatever the flags say.
+
+**Production first sign-in (current state): the seeded owner account has no
+password yet, and no mail provider is configured, so password sign-in fails and
+magic-link mail has nowhere to go.** To unlock it, set `RESEND_API_KEY` +
+`EMAIL_FROM` in the Vercel project, request a magic link at `/admin/login`,
+sign in from the emailed link, then set a password and enrol TOTP under
+`/admin/account`. Until the database is hosted (Turso, above), that password and
+enrolment live only in the ephemeral per-instance database.
 
 To exercise the password and TOTP flows instead:
 
@@ -124,6 +162,7 @@ configure it. The variables that matter in deployment:
 | `APP_BASE_URL` | `http://localhost:3000` | Canonical origin for absolute URLs, mail links and metadata |
 | `DATA_DIR` | `.data` | SQLite database, KV documents, blob media, dev mailbox |
 | `TURSO_DATABASE_URL` + `TURSO_AUTH_TOKEN` | unset | Use a hosted libSQL database instead of the local file |
+| `RESEND_API_KEY` + `EMAIL_FROM` | unset | Send real mail (magic links, notifications); without them mail goes to the local mailbox |
 | `SESSION_SECRET` | derived in development | Session token signing (at least 32 characters) |
 | `MASTER_ENCRYPTION_KEY` | derived in development | 64 hex characters; AES-256-GCM key for TOTP secrets and encrypted AI settings |
 | `ADMIN_EMAIL` | seeded owner address | The owner account the seed creates and dev sign-in uses |
