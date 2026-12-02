@@ -126,7 +126,7 @@ export function ActivityClient({ rows }: { rows: readonly AuditRow[] }) {
       </div>
 
       {open ? (
-        <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-canvas/80 p-4 pt-16 backdrop-blur-sm" role="presentation" onClick={() => setOpenId(null)}>
+        <div className="surface-blur fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-canvas/80 p-4 pt-16 backdrop-blur-sm" role="presentation" onClick={() => setOpenId(null)}>
           <div role="dialog" aria-modal="true" aria-label={"Audit entry " + open.action} className="w-full max-w-3xl rounded border border-line bg-surface p-6 shadow-xl" onClick={(event) => event.stopPropagation()}>
             <div className="flex items-start justify-between gap-4">
               <div>

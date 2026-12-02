@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { createElement } from 'react';
 import { applyPragmas, createDb, getDb, resetDb, type DbHandle } from '@/lib/db';
 import {
   ensureDatabaseReady,
@@ -100,6 +101,17 @@ describe('DB-2: a fresh data directory bootstraps', () => {
     for (const row of rows.rows) expect(Number(row.count)).toBe(1);
     const projects = await getDb().client.execute('SELECT COUNT(*) AS count FROM projects');
     expect(Number(projects.rows[0]?.count)).toBeGreaterThan(0);
+  });
+
+  it('renders the homepage data as the very first request on an empty database', async () => {
+    await withCookieJar({}, async () => {
+      const { default: HomePage } = await import('@/app/(public)/page');
+      (globalThis as unknown as { React?: unknown }).React = { createElement };
+      const page = await HomePage();
+      expect(page).not.toBeNull();
+    });
+    const tables = await getDb().client.execute("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'analytics_rollups'");
+    expect(tables.rows).toHaveLength(1);
   });
 
   it('answers the dev quick-login as the very first request, before any page load', async () => {

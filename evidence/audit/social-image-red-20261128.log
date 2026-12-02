@@ -1,0 +1,43 @@
+
+Running 1 test using 1 worker
+
+  x  1 [desktop-1440] › tests\e2e\public-redesign.spec.ts:192:3 › truthful project records › provides a rendered social image for the site and project pages (1.0m)
+
+
+  1) [desktop-1440] › tests\e2e\public-redesign.spec.ts:192:3 › truthful project records › provides a rendered social image for the site and project pages 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: apiRequestContext.get: Test timeout of 60000ms exceeded.
+    Call log:
+      - → GET http://localhost:3001/opengraph-image?e8ed1f0d78e15554
+        - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36
+        - accept: */*
+        - accept-encoding: gzip,deflate,br
+
+
+      194 |     const rootImage = page.locator('meta[property="og:image"]').first();
+      195 |     await expect(rootImage).toHaveAttribute("content", /opengraph-image/);
+    > 196 |     const rootResponse = await page.request.get(new URL(await rootImage.getAttribute("content") ?? "/", page.url()).toString());
+          |                                             ^
+      197 |     expect(rootResponse.status()).toBe(200);
+      198 |     expect(rootResponse.headers()["content-type"]).toContain("image/png");
+      199 |
+        at P:\Old Projects\omnilertlab\tests\e2e\public-redesign.spec.ts:196:45
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    evidence\audit\social-image-red-20261128\public-redesign-truthful-p-eba2a--the-site-and-project-pages-desktop-1440\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: evidence\audit\social-image-red-20261128\public-redesign-truthful-p-eba2a--the-site-and-project-pages-desktop-1440\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    evidence\audit\social-image-red-20261128\public-redesign-truthful-p-eba2a--the-site-and-project-pages-desktop-1440\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace evidence\audit\social-image-red-20261128\public-redesign-truthful-p-eba2a--the-site-and-project-pages-desktop-1440\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [desktop-1440] › tests\e2e\public-redesign.spec.ts:192:3 › truthful project records › provides a rendered social image for the site and project pages 

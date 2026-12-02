@@ -1,7 +1,7 @@
 import { listPublicProjects } from "@/lib/content/projects";
 import { getPublicDivisions, getStudioProfile } from "@/lib/content/studio";
 import { listPublicGuides } from "@/lib/content/guides";
-import { estimateTokens, markdownHeaders } from "@/lib/content/agent-surfaces";
+import { estimateTokens, guardPublicMachineRoute, markdownHeaders } from "@/lib/content/agent-surfaces";
 
 export const dynamic = "force-dynamic";
 
@@ -12,11 +12,12 @@ export const dynamic = "force-dynamic";
  * short summary, and the cost of fetching it, so an agent can plan a crawl.
  */
 async function build(): Promise<string> {
-  const [studio, divisions, projects, guides] = await Promise.all([
-    getStudioProfile(),
+  const studio = await getStudioProfile();
+  const flags = studio.featureFlags;
+  const [divisions, projects, guides] = await Promise.all([
     getPublicDivisions(),
-    listPublicProjects(),
-    listPublicGuides(),
+    listPublicProjects({ excludeDemo: true }),
+    flags.docsEnabled === false ? Promise.resolve([]) : listPublicGuides(),
   ]);
   const lines = ["# Sitemap", "", "> " + studio.studioName + " - " + studio.tagline, ""];
   const section = (title: string, rows: Array<[string, string]>) => {
@@ -28,14 +29,14 @@ async function build(): Promise<string> {
   section("Studio", [
     ["/", "studio overview and featured work"],
     ["/about", "who runs the studio and how it works"],
-    ["/roadmap", "cross-project roadmap"],
-    ["/changelog", "studio-wide release stream"],
+    ...(flags.roadmapEnabled === false ? [] : [["/roadmap", "cross-project roadmap"] as [string, string]]),
+    ...(flags.releasesEnabled === false ? [] : [["/changelog", "studio-wide release stream"] as [string, string]]),
     ["/status", "public status and incident history"],
     ["/ecosystem", "how the projects relate to each other"],
   ]);
   section("Projects", projects.slice(0, 200).map((project) => ["/" + "projects/" + project.slug, project.name + " - " + project.tagline]));
   section("Divisions", divisions.map((division) => ["/division/" + division.slug, division.name + " - " + division.tagline]));
-  section("Documentation", guides.map((guide) => ["/docs/" + guide.slug, guide.title]));
+  if (flags.docsEnabled !== false) section("Documentation", guides.map((guide) => ["/docs/" + guide.slug, guide.title]));
   section("Machine-readable", [
     ["/llms.txt", "compact directory map"],
     ["/llms-full.txt", "complete markdown bundle of all public content"],
@@ -51,6 +52,8 @@ async function build(): Promise<string> {
 }
 
 export async function GET() {
+  const unavailable = await guardPublicMachineRoute();
+  if (unavailable) return unavailable;
   const text = await build();
   return new Response(text, { status: 200, headers: markdownHeaders(text) });
 }

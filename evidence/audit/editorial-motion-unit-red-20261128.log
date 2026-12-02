@@ -1,0 +1,190 @@
+
+ RUN  v5.0.5 P:/Old Projects/omnilertlab
+
+ ❯ |unit| tests/unit/motion-system.test.ts (2 tests | 2 failed) 23ms
+   ❯ editorial motion system (2)
+     × does not ship an unused client motion framework 10ms
+     × defines composited editorial motion with a reduced-motion fallback 11ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/unit/motion-system.test.ts > editorial motion system > does not ship an unused client motion framework
+AssertionError: expected { …(43) } to not have property "framer-motion"
+
+- Expected:
+undefined
+
++ Received:
+"^11.18.2"
+
+ ❯ tests/unit/motion-system.test.ts:14:39
+     12|       devDependencies: Record<string, string>;
+     13|     };
+     14|     expect(manifest.dependencies).not.toHaveProperty("framer-motion");
+       |                                       ^
+     15|     expect(manifest.devDependencies).not.toHaveProperty("framer-motion…
+     16|     expect(read("src/components/providers.tsx")).not.toContain("Motion…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |unit| tests/unit/motion-system.test.ts > editorial motion system > defines composited editorial motion with a reduced-motion fallback
+AssertionError: expected '/* [DSN-2] [DSN-5] [DSN-6] [DSN-7] [D…' to contain '@keyframes editorial-fade-in'
+
+- Expected
++ Received
+
+- @keyframes editorial-fade-in
++ /* [DSN-2] [DSN-5] [DSN-6] [DSN-7] [DSN-8] [DSN-9] [DSN-12] source-first engineering workbench */
++ @tailwind base;
++ @tailwind components;
++ @tailwind utilities;
++ 
++ @layer base {
++   :root {
++     --background: 210 20% 96%;
++     --surface: 0 0% 100%;
++     --surface-subtle: 210 24% 92%;
++     --foreground: 215 24% 16%;
++     --muted-foreground: 214 12% 39%;
++     --border: 212 18% 85%;
++     --border-strong: 213 14% 66%;
++     --accent: 226 72% 51%;
++     --accent-ink: 0 0% 100%;
++     --ring: 226 72% 51%;
++     --status-ok: 151 61% 28%;
++     --status-warn: 32 88% 29%;
++     --status-danger: 354 68% 41%;
++     --status-info: 217 82% 40%;
++     --canvas: var(--background);
++     --ink: var(--foreground);
++     --muted: var(--muted-foreground);
++     --line: var(--border);
++     --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
++     --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
++     color-scheme: light;
++   }
++ 
++   .dark {
++     --background: 216 24% 9%;
++     --surface: 216 20% 13%;
++     --surface-subtle: 216 16% 19%;
++     --foreground: 210 20% 96%;
++     --muted-foreground: 212 10% 72%;
++     --border: 215 14% 25%;
++     --border-strong: 213 12% 42%;
++     --accent: 224 100% 76%;
++     --accent-ink: 222 40% 12%;
++     --ring: 224 100% 76%;
++     --status-ok: 151 58% 65%;
++     --status-warn: 38 94% 67%;
++     --status-danger: 354 84% 72%;
++     --status-info: 213 94% 74%;
++     color-scheme: dark;
++   }
++ 
++   * {
++     @apply border-line;
++     scrollbar-color: hsl(var(--border-strong)) hsl(var(--background));
++     scrollbar-width: thin;
++   }
++ 
++   html {
++     scroll-behavior: smooth;
++     scroll-padding-top: 8rem;
++   }
++ 
++   body {
++     @apply bg-background font-sans text-foreground antialiased;
++     min-width: 0;
++     text-rendering: optimizeLegibility;
++   }
++ 
++   button,
++   a,
++   summary,
++   input,
++   textarea,
++   select {
++     -webkit-tap-highlight-color: transparent;
++   }
++ 
++   input,
++   textarea,
++   select {
++     caret-color: hsl(var(--accent));
++   }
++ 
++   ::selection {
++     background: hsl(var(--accent));
++     color: hsl(var(--accent-ink));
++   }
++ 
++   :focus-visible {
++     outline: 2px solid hsl(var(--ring));
++     outline-offset: 2px;
++   }
++ 
++   .scroll-region:focus-visible {
++     outline: 2px solid hsl(var(--ring));
++     outline-offset: 2px;
++   }
++ 
++   @media (prefers-reduced-motion: reduce) {
++     html {
++       scroll-behavior: auto;
++     }
++ 
++     *,
++     *::before,
++     *::after {
++       animation: none !important;
++       transition: none !important;
++     }
++   }
++ }
++ 
++ @layer components {
++   .text-balance {
++     text-wrap: balance;
++   }
++ 
++   .project-card {
++     container-type: inline-size;
++   }
++ }
++ 
++ @container (min-width: 28rem) {
++   .project-card-telemetry {
++     flex-wrap: nowrap;
++   }
++ }
++ 
++ @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
++   .surface-blur {
++     background-color: hsl(var(--background));
++   }
++ }
++ 
++ .skip-link:focus-visible {
++   outline: 2px solid hsl(var(--ring));
++   outline-offset: 2px;
++ }
++ 
++
+
+ ❯ tests/unit/motion-system.test.ts:22:17
+     20|   it("defines composited editorial motion with a reduced-motion fallba…
+     21|     const css = read("src/app/globals.css");
+     22|     expect(css).toContain("@keyframes editorial-fade-in");
+       |                 ^
+     23|     expect(css).toContain("@keyframes editorial-view-in");
+     24|     expect(css).toContain("@keyframes editorial-dialog-in");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  18:00:05
+   Duration  6.14s (transform 51%, worker 24%, tests 13%, import 12%)
+

@@ -1,4 +1,4 @@
-import { estimateTokens } from "@/lib/content/agent-surfaces";
+import { estimateTokens, guardPublicMachineRoute } from "@/lib/content/agent-surfaces";
 import { getPublicGuide, guideMarkdown } from "@/lib/content/guides";
 import { SEED_GUIDES } from "@/lib/seed/guides";
 
@@ -18,6 +18,8 @@ interface RouteContext {
  * touches the database.
  */
 export async function GET(request: Request, context: RouteContext): Promise<Response> {
+  const unavailable = await guardPublicMachineRoute("docsEnabled");
+  if (unavailable) return unavailable;
   const { path } = await context.params;
   const notFound = (): Response =>
     new Response("# Not found\n", {

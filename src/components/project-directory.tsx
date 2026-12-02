@@ -3,19 +3,7 @@
 import { useId, useState } from "react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
-import { HealthBadge } from "@/components/ui/health-badge";
 import { StatusBadge } from "@/components/ui/status-badge";
-
-/**
- * Grid/table toggle for the project directory ([PUB-6]).
- *
- * The brief asks for both presentations. The grid was the only one that existed,
- * so a visitor comparing eight projects had to scroll a bento wall; the table
- * view puts the same rows in one scannable matrix.
- *
- * Both views render the same data. The toggle is a real radio group inside a
- * labelled group, so it is operable from the keyboard and announced correctly.
- */
 
 export interface DirectoryProject {
   slug: string;
@@ -23,23 +11,40 @@ export interface DirectoryProject {
   tagline: string;
   status: string;
   division: string;
-  stars: number;
-  commits30d: number;
-  healthScore: number;
-  latestRelease: string | null;
+  contentOrigin: "manual" | "github" | "demo";
+  githubSyncedAt: Date | null;
+  repositoryHref: string | null;
+  docsCount?: number;
+  releasesCount?: number;
+  stack: string[];
   languages: string[];
 }
 
-const numberFormat = new Intl.NumberFormat("en-US");
+const syncDateFormat = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+function sourceLabel(project: DirectoryProject): string {
+  if (project.contentOrigin === "github" && project.githubSyncedAt) {
+    return "GitHub, synced " + syncDateFormat.format(project.githubSyncedAt);
+  }
+  if (project.repositoryHref) return "Repository linked";
+  return project.contentOrigin === "demo" ? "Demonstration record" : "Founder-maintained record";
+}
 
 export function ProjectDirectory({ projects }: { projects: DirectoryProject[] }) {
   const [view, setView] = useState<"grid" | "table">("grid");
   const uid = useId();
+  const showDocs = projects.some((project) => project.docsCount !== undefined);
+  const showReleases = projects.some((project) => project.releasesCount !== undefined);
 
   return (
-    <div className="mt-8">
+    <div className="mt-10">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-xs text-muted">
+        <p className="text-sm text-muted-foreground" aria-live="polite">
           Showing {projects.length} project{projects.length === 1 ? "" : "s"}
         </p>
         <fieldset data-testid="view-toggle" className="flex items-center gap-2">
@@ -48,8 +53,8 @@ export function ProjectDirectory({ projects }: { projects: DirectoryProject[] })
             <label
               key={option}
               className={cn(
-                "cursor-pointer rounded border px-3 py-1.5 text-xs font-medium capitalize",
-                view === option ? "border-ink bg-ink text-canvas" : "border-line text-muted hover:text-ink",
+                "inline-flex min-h-11 cursor-pointer items-center rounded-md border px-4 text-sm font-medium capitalize focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring",
+                view === option ? "border-foreground bg-foreground text-background" : "border-border text-muted-foreground hover:text-foreground",
               )}
             >
               <input
@@ -66,74 +71,73 @@ export function ProjectDirectory({ projects }: { projects: DirectoryProject[] })
         </fieldset>
       </div>
 
-      {view === "table" ? (
-        <div className="mt-4 scroll-region overflow-x-auto rounded border border-line" tabIndex={0}>
-          <table data-testid="directory-table" className="w-full border-collapse text-sm">
-            <caption className="sr-only">Every public project with its headline metrics</caption>
-            <thead className="bg-surface text-left">
+      <div key={view} data-testid="directory-view" className="editorial-view mt-5">
+        {view === "table" ? (
+          <div className="scroll-region overflow-x-auto border-y border-border" tabIndex={0}>
+          <table data-testid="directory-table" className="w-full min-w-[48rem] border-collapse text-left text-sm">
+            <caption className="sr-only">Public projects with source, publication and stack records</caption>
+            <thead className="bg-surface">
               <tr>
-                <th scope="col" className="border-b border-line px-4 py-3 font-medium text-ink">Project</th>
-                <th scope="col" className="border-b border-line px-4 py-3 font-medium text-ink">Division</th>
-                <th scope="col" className="border-b border-line px-4 py-3 font-medium text-ink">Status</th>
-                <th scope="col" className="border-b border-line px-4 py-3 text-right font-medium text-ink">Stars</th>
-                <th scope="col" className="border-b border-line px-4 py-3 text-right font-medium text-ink">Commits / 30d</th>
-                <th scope="col" className="border-b border-line px-4 py-3 font-medium text-ink">Health</th>
-                <th scope="col" className="border-b border-line px-4 py-3 font-medium text-ink">Release</th>
+                <th scope="col" className="border-b border-border px-4 py-3 font-medium text-foreground">Project</th>
+                <th scope="col" className="border-b border-border px-4 py-3 font-medium text-foreground">Status</th>
+                <th scope="col" className="border-b border-border px-4 py-3 font-medium text-foreground">Source</th>
+                <th scope="col" className="border-b border-border px-4 py-3 font-medium text-foreground">Stack</th>
+                {showDocs ? <th scope="col" className="border-b border-border px-4 py-3 text-right font-medium text-foreground">Docs</th> : null}
+                {showReleases ? <th scope="col" className="border-b border-border px-4 py-3 text-right font-medium text-foreground">Releases</th> : null}
               </tr>
             </thead>
             <tbody>
               {projects.map((project) => (
-                <tr key={project.slug} className="border-b border-line last:border-0">
-                  <th scope="row" className="px-4 py-3 text-left font-normal">
-                    <Link href={"/projects/" + project.slug} className="font-medium text-ink hover:underline">
+                <tr key={project.slug} className="border-b border-border last:border-0">
+                  <th scope="row" className="px-4 py-4 text-left font-normal">
+                    <Link href={"/projects/" + project.slug} className="font-medium text-foreground hover:underline hover:underline-offset-4">
                       {project.name}
                     </Link>
-                    <p className="mt-1 max-w-xs text-xs text-muted">{project.tagline}</p>
+                    <p className="mt-1 max-w-sm text-base leading-7 text-muted-foreground">{project.tagline}</p>
                   </th>
-                  <td className="px-4 py-3 text-muted">{project.division}</td>
-                  <td className="px-4 py-3"><StatusBadge status={project.status} /></td>
-                  <td className="px-4 py-3 text-right font-mono text-xs text-ink">{numberFormat.format(project.stars)}</td>
-                  <td className="px-4 py-3 text-right font-mono text-xs text-ink">{numberFormat.format(project.commits30d)}</td>
-                  <td className="px-4 py-3"><HealthBadge score={project.healthScore} /></td>
-                  <td className="px-4 py-3 font-mono text-xs text-muted">{project.latestRelease ?? "—"}</td>
+                  <td className="px-4 py-4"><StatusBadge status={project.status} /></td>
+                  <td className="px-4 py-4 text-muted-foreground">
+                    {project.repositoryHref ? (
+                      <a href={project.repositoryHref} target="_blank" rel="noreferrer noopener" className="inline-flex min-h-11 items-center hover:text-foreground hover:underline">
+                        {sourceLabel(project)}
+                      </a>
+                    ) : sourceLabel(project)}
+                  </td>
+                  <td className="px-4 py-4 text-muted-foreground">{project.stack.slice(0, 4).join(", ") || "Not recorded"}</td>
+                  {showDocs ? <td className="px-4 py-4 text-right tabular-nums text-muted-foreground">{project.docsCount}</td> : null}
+                  {showReleases ? <td className="px-4 py-4 text-right tabular-nums text-muted-foreground">{project.releasesCount}</td> : null}
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
       ) : (
-        <div data-testid="directory-grid" className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div data-testid="directory-grid" className="grid border-t border-border md:grid-cols-2">
           {projects.map((project) => (
-            <article key={project.slug} className="rounded border border-line p-4">
-              <div className="flex items-start justify-between gap-3">
-                <Link href={"/projects/" + project.slug} className="text-sm font-medium text-ink hover:underline">
-                  {project.name}
-                </Link>
-                <HealthBadge score={project.healthScore} />
-              </div>
-              <p className="mt-2 text-sm text-muted">{project.tagline}</p>
-              <div className="mt-3 flex flex-wrap items-center gap-2">
+            <article key={project.slug} className="flex min-w-0 flex-col border-b border-border py-7 md:odd:pr-8 md:even:border-l md:even:pl-8">
+              <p className="text-sm text-muted-foreground">{sourceLabel(project)}</p>
+              <h2 className="mt-2 text-2xl font-semibold tracking-tight text-foreground">
+                <Link href={"/projects/" + project.slug} className="hover:underline hover:decoration-2 hover:underline-offset-4">{project.name}</Link>
+              </h2>
+              <p className="mt-3 text-base leading-7 text-muted-foreground">{project.tagline}</p>
+              <div className="mt-5 flex flex-wrap items-center gap-3">
                 <StatusBadge status={project.status} />
-                <span className="text-xs text-muted">{project.division}</span>
+                <span className="text-sm text-muted-foreground">{project.division}</span>
               </div>
-              <dl className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
-                <div className="flex gap-1">
-                  <dt>Stars</dt>
-                  <dd className="font-mono text-ink">{numberFormat.format(project.stars)}</dd>
-                </div>
-                <div className="flex gap-1">
-                  <dt>Commits</dt>
-                  <dd className="font-mono text-ink">{numberFormat.format(project.commits30d)}</dd>
-                </div>
-                <div className="flex gap-1">
-                  <dt>Release</dt>
-                  <dd className="font-mono text-ink">{project.latestRelease ?? "—"}</dd>
-                </div>
-              </dl>
+              <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-5 text-sm text-muted-foreground">
+                {showDocs ? <span>{project.docsCount} docs</span> : null}
+                {showReleases ? <span>{project.releasesCount} releases</span> : null}
+                {project.repositoryHref ? (
+                  <a href={project.repositoryHref} target="_blank" rel="noreferrer noopener" className="inline-flex min-h-11 items-center font-medium text-foreground hover:underline">
+                    View source
+                  </a>
+                ) : null}
+              </div>
             </article>
           ))}
         </div>
       )}
+      </div>
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import 'server-only';
-import { sql } from 'drizzle-orm';
+import { and, eq, isNotNull, isNull, ne, sql } from 'drizzle-orm';
 import type { DbClient } from '@/lib/db';
 import { analyticsRollups, projects, projectReleases, waitlistEntries } from '@/lib/db/schema';
 
@@ -42,8 +42,26 @@ export async function pulseCounters(db: DbClient, now: number, days = 7): Promis
     .from(analyticsRollups)
     .where(sql`day >= ${since}`);
   const totals = rollups[0] ?? { pageviews: 0, visitors: 0, clicks: 0 };
-  const publishedProjects = await db.select({ id: projects.id }).from(projects).where(sql`status = 'published'`);
-  const publishedReleases = await db.select({ id: projectReleases.id }).from(projectReleases);
+  const publishedProjects = await db
+    .select({ id: projects.id })
+    .from(projects)
+    .where(and(
+      eq(projects.visibility, 'public'),
+      isNotNull(projects.publishedAt),
+      isNull(projects.deletedAt),
+      ne(projects.contentOrigin, 'demo'),
+    ));
+  const publishedReleases = await db
+    .select({ id: projectReleases.id })
+    .from(projectReleases)
+    .innerJoin(projects, eq(projects.id, projectReleases.projectId))
+    .where(and(
+      eq(projectReleases.isPublished, true),
+      eq(projects.visibility, 'public'),
+      isNotNull(projects.publishedAt),
+      isNull(projects.deletedAt),
+      ne(projects.contentOrigin, 'demo'),
+    ));
   const confirmed = await db.select({ id: waitlistEntries.id }).from(waitlistEntries).where(sql`status = 'confirmed'`);
   return {
     pageviews7d: asCount(totals.pageviews),

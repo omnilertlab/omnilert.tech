@@ -1,0 +1,4 @@
+$ tsx tools/bundle-check.ts
+bundle:check - 116 client chunk(s), total 348.6 KiB gzipped
+  largest: .next\static\chunks\framework-f9e1014d1d1c6d0e.js=55.9KiB, .next\static\chunks\b0fe05dd-44e9cbed30d28cd7.js=53.0KiB, .next\static\chunks\807-5a17f28937e26581.js=45.4KiB, .next\static\chunks\polyfills-42372ed130431b0a.js=38.6KiB, .next\static\chunks\main-439c6f9704c81fa4.js=34.7KiB
+bundle:check OK

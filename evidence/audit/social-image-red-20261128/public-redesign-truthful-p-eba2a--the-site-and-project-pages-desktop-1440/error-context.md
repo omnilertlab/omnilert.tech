@@ -1,0 +1,177 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: public-redesign.spec.ts >> truthful project records >> provides a rendered social image for the site and project pages
+- Location: tests\e2e\public-redesign.spec.ts:192:3
+
+# Error details
+
+```
+Test timeout of 60000ms exceeded.
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - link "Skip to content" [ref=e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - link "Omnilert home" [ref=e5] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e7]: Omnilert
+      - navigation "Primary" [ref=e8]:
+        - link "Projects" [ref=e9] [cursor=pointer]:
+          - /url: /projects
+        - link "Roadmap" [ref=e10] [cursor=pointer]:
+          - /url: /roadmap
+        - link "Docs" [ref=e11] [cursor=pointer]:
+          - /url: /docs
+        - link "About" [ref=e12] [cursor=pointer]:
+          - /url: /about
+      - generic [ref=e13]:
+        - link "Search" [ref=e14] [cursor=pointer]:
+          - /url: /search
+        - button "Switch to light theme" [ref=e15] [cursor=pointer]
+  - main [ref=e22]:
+    - generic [ref=e24]:
+      - generic [ref=e25]:
+        - paragraph [ref=e26]: Mehrshad Hamavandy / Founder & software developer
+        - heading "I build useful software and show how it works." [level=1] [ref=e27]
+        - paragraph [ref=e28]: Omnilert Lab is Mehrshad Hamavandy's engineering workspace for production-minded web platforms, tools and documented source code.
+        - generic [ref=e29]:
+          - link "View projects" [ref=e30] [cursor=pointer]:
+            - /url: /projects
+          - link "About Mehrshad Hamavandy" [ref=e31] [cursor=pointer]:
+            - /url: /about
+      - complementary [ref=e32]:
+        - heading "A note on the work" [level=2] [ref=e33]
+        - paragraph [ref=e34]: Mehrshad Hamavandy founded Omnilert Lab and builds its software platform.
+        - link "Founder profile on GitHub" [ref=e35] [cursor=pointer]:
+          - /url: https://github.com/omnilertlab
+    - region [ref=e36]:
+      - generic [ref=e37]:
+        - generic [ref=e38]:
+          - heading "Public work, with its sources." [level=2] [ref=e40]
+          - paragraph [ref=e41]: Each entry links to the repository or published project notes. Source-backed drafts stay private until they are reviewed.
+        - article [ref=e44]:
+          - generic [ref=e45]:
+            - paragraph [ref=e46]: Source available
+            - heading [level=3] [ref=e47]:
+              - link "Omnilert Lab" [ref=e48] [cursor=pointer]:
+                - /url: /projects/omnilert-lab
+          - generic [ref=e49]:
+            - paragraph [ref=e50]: A production-minded publishing and engineering platform, built in the open
+            - paragraph [ref=e51]: Next.js / React / TypeScript / Tailwind CSS / Drizzle ORM
+          - generic [ref=e52]:
+            - generic [ref=e53]: In development
+            - link "View source" [ref=e59] [cursor=pointer]:
+              - /url: https://github.com/omnilertlab/omnilertlab
+    - region [ref=e60]:
+      - generic [ref=e62]:
+        - generic [ref=e63]:
+          - heading "Inspect the work" [level=2] [ref=e64]
+          - paragraph [ref=e65]: Read the engineering record without inflated portfolio metrics or simulated activity.
+        - generic [ref=e66]:
+          - link "Documentation Architecture, APIs and implementation notes." [ref=e67] [cursor=pointer]:
+            - /url: /docs
+            - generic [ref=e68]:
+              - generic [ref=e69]: Documentation
+              - generic [ref=e70]: Architecture, APIs and implementation notes.
+            - generic [aria-hidden] [ref=e71]: ↗
+          - link "Changelog Published changes, fixes and security notes." [ref=e72] [cursor=pointer]:
+            - /url: /changelog
+            - generic [ref=e73]:
+              - generic [ref=e74]: Changelog
+              - generic [ref=e75]: Published changes, fixes and security notes.
+            - generic [aria-hidden] [ref=e76]: ↗
+          - link "Stack explorer Compare the technologies behind public projects." [ref=e77] [cursor=pointer]:
+            - /url: /tools/stack-explorer
+            - generic [ref=e78]:
+              - generic [ref=e79]: Stack explorer
+              - generic [ref=e80]: Compare the technologies behind public projects.
+            - generic [aria-hidden] [ref=e81]: ↗
+    - region [ref=e82]:
+      - generic [ref=e83]:
+        - generic [ref=e84]:
+          - heading "Latest releases and roadmap" [level=2] [ref=e85]
+          - paragraph [ref=e86]: What just shipped, what is in progress, and where the public portfolio is heading next.
+        - generic [ref=e87]:
+          - generic [ref=e88]:
+            - generic [ref=e89]:
+              - heading "Latest releases" [level=3] [ref=e90]
+              - link "Full changelog" [ref=e91] [cursor=pointer]:
+                - /url: /changelog
+            - paragraph [ref=e95]: No public releases have been published yet.
+          - generic [ref=e96]:
+            - generic [ref=e97]:
+              - heading "On the roadmap" [level=3] [ref=e98]
+              - link "Full roadmap" [ref=e99] [cursor=pointer]:
+                - /url: /roadmap
+            - paragraph [ref=e103]: No public roadmap items are available yet.
+  - contentinfo [ref=e104]:
+    - generic [ref=e105]:
+      - generic [ref=e106]:
+        - generic [ref=e107]:
+          - paragraph [ref=e108]: Omnilert
+          - paragraph [ref=e109]: Software by Mehrshad Hamavandy, built in the open with clear engineering decisions.
+          - paragraph [ref=e110]: Founded and built by Mehrshad Hamavandy.
+          - generic "Configuration healthy" [ref=e112]: Local workspace
+        - generic [ref=e117]:
+          - navigation "Explore" [ref=e118]:
+            - paragraph [ref=e119]: Explore
+            - list [ref=e120]:
+              - listitem [ref=e121]:
+                - link "Projects" [ref=e122] [cursor=pointer]:
+                  - /url: /projects
+              - listitem [ref=e123]:
+                - link "Roadmap" [ref=e124] [cursor=pointer]:
+                  - /url: /roadmap
+              - listitem [ref=e125]:
+                - link "Documentation" [ref=e126] [cursor=pointer]:
+                  - /url: /docs
+              - listitem [ref=e127]:
+                - link "About Mehrshad" [ref=e128] [cursor=pointer]:
+                  - /url: /about
+          - navigation "Engineering" [ref=e129]:
+            - paragraph [ref=e130]: Engineering
+            - list [ref=e131]:
+              - listitem [ref=e132]:
+                - link "Changelog" [ref=e133] [cursor=pointer]:
+                  - /url: /changelog
+              - listitem [ref=e134]:
+                - link "System status" [ref=e135] [cursor=pointer]:
+                  - /url: /status
+              - listitem [ref=e136]:
+                - link "Stack explorer" [ref=e137] [cursor=pointer]:
+                  - /url: /tools/stack-explorer
+              - listitem [ref=e138]:
+                - link "Search" [ref=e139] [cursor=pointer]:
+                  - /url: /search
+          - navigation "Trust" [ref=e140]:
+            - paragraph [ref=e141]: Trust
+            - list [ref=e142]:
+              - listitem [ref=e143]:
+                - link "Disclosures" [ref=e144] [cursor=pointer]:
+                  - /url: /disclosures
+              - listitem [ref=e145]:
+                - link "Privacy" [ref=e146] [cursor=pointer]:
+                  - /url: /privacy
+              - listitem [ref=e147]:
+                - link "Accessibility" [ref=e148] [cursor=pointer]:
+                  - /url: /accessibility
+              - listitem [ref=e149]:
+                - link "Terms" [ref=e150] [cursor=pointer]:
+                  - /url: /terms
+      - generic [ref=e151]:
+        - paragraph [ref=e152]: © 2026 Omnilert. All rights reserved.
+        - paragraph [ref=e153]: omnilert.tech
+  - button "Open Next.js Dev Tools" [ref=e159] [cursor=pointer]
+  - alert [ref=e163]
+```

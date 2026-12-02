@@ -14,7 +14,7 @@ import { StatusBadge } from "@/components/ui/status-badge";
 import { buttonStyles } from "@/components/ui/button";
 import { Checkbox, Field, Select, TextArea } from "@/components/admin/fields";
 import { ActionForm } from "@/components/admin/action-form";
-import { setProjectStateAction, updateProjectAction } from "@/app/(admin)/_actions/admin-actions";
+import { setProjectStateAction, syncGithubProjectAction, updateProjectAction } from "@/app/(admin)/_actions/admin-actions";
 import { DiffDrawer } from "@/components/admin/diff-drawer";
 
 export const dynamic = "force-dynamic";
@@ -70,6 +70,28 @@ export default async function AdminProjectDetailPage({ params }: { params: Promi
           </div>
           <Checkbox label="Featured" name="featured" defaultChecked={project.featured} />
         </ActionForm>
+
+        {project.githubRepo ? (
+          <div className="mt-6 border-y border-line py-5">
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <h3 className="text-sm font-semibold text-ink">GitHub source</h3>
+                <p className="mt-1 text-sm text-muted">{project.githubRepo}</p>
+                <p className="mt-1 text-xs text-muted">
+                  {project.githubSyncedAt
+                    ? "Last synced " + new Date(project.githubSyncedAt).toISOString().replace("T", " ").slice(0, 16) + " UTC"
+                    : "Not synced yet"}
+                </p>
+              </div>
+              <ActionForm action={syncGithubProjectAction} submitLabel="Sync now" variant="secondary">
+                <input type="hidden" name="id" value={project.id} />
+              </ActionForm>
+            </div>
+            <p className="mt-3 max-w-2xl text-xs text-muted">
+              Sync refreshes repository metrics and writes a revision. Locked fields stay unchanged, and publishing remains a separate review step.
+            </p>
+          </div>
+        ) : null}
 
         <div className="mt-6 flex flex-wrap gap-3 border-t border-line pt-6">
           <div className="flex items-center gap-3">

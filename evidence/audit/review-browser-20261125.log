@@ -1,0 +1,34 @@
+{
+  "file": "P:\\Old Projects\\omnilertlab\\evidence\\audit\\review-browser-20261125.json",
+  "pages": 12,
+  "performance": [
+    {
+      "label": "home",
+      "lcp": 1764,
+      "cls": 0,
+      "ttfb": 81.60000000149012,
+      "longTask": 1320
+    },
+    {
+      "label": "projects",
+      "lcp": 1860,
+      "cls": 0,
+      "ttfb": 238.5,
+      "longTask": 1079
+    },
+    {
+      "label": "project-detail",
+      "lcp": 1568,
+      "cls": 0,
+      "ttfb": 56.20000000298023,
+      "longTask": 537
+    },
+    {
+      "label": "stack-explorer",
+      "lcp": 1436,
+      "cls": 0,
+      "ttfb": 44,
+      "longTask": 1083
+    }
+  ]
+}

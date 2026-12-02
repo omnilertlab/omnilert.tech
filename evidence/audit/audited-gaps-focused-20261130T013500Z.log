@@ -1,0 +1,27 @@
+
+ RUN  v5.0.5 P:/Old Projects/omnilertlab
+
+ ❯ |integration| tests/integration/public-feature-flags.test.ts (28 tests | 1 failed) 12309ms
+   ❯ disabled content is not fetched or advertised (2)
+     × removes disabled docs links and demo Markdown controls from project records 430ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > disabled content is not fetched or advertised > removes disabled docs links and demo Markdown controls from project records
+TypeError: .toHaveProperty() expects to receive a valid object, but got undefined
+ ❯ tests/integration/public-feature-flags.test.ts:675:44
+    673|
+    674|     const metadata = await projectPage.generateMetadata({ params: Prom…
+    675|     expect(metadata.alternates?.types).not.toHaveProperty('text/markdo…
+       |                                            ^
+    676|
+    677|     const ledgerModule = await import('@/components/project-ledger');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 41 passed (42)
+   Start at  00:20:26
+   Duration  14.16s (tests 90%, import 9%, transform 1%)
+

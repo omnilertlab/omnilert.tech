@@ -1,11 +1,17 @@
-import { getPublicChangelog } from "@/lib/content/projects";
-import { getConfig } from "@/lib/config";
-import { getStudioProfile } from "@/lib/content/studio";
+import { getPublicReleases, listPublicProjects, type ProjectRelease } from "@/lib/content/projects";
+import { getStudioProfile, getPublicBaseUrl } from "@/lib/content/studio";
+import { absoluteSiteUrl } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
+interface FeedEntry extends ProjectRelease {
+  projectSlug: string;
+  projectName: string;
+}
+
 function escapeXml(value: string): string {
   return value
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "")
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
@@ -14,35 +20,61 @@ function escapeXml(value: string): string {
 }
 
 async function build(): Promise<string> {
-  const [entries, studio] = await Promise.all([getPublicChangelog(50), getStudioProfile()]);
-  const base = getConfig().raw.APP_BASE_URL;
+  const [studio, allProjects] = await Promise.all([getStudioProfile(), listPublicProjects()]);
+  const projects = allProjects.filter((project) => project.contentOrigin !== "demo");
+  const releasesByProject = await Promise.all(projects.map(async (project) => ({
+    project,
+    releases: await getPublicReleases(project.id),
+  })));
+  const entries: FeedEntry[] = releasesByProject
+    .flatMap(({ project, releases }) => releases.map((release) => ({
+      ...release,
+      projectSlug: project.slug,
+      projectName: project.name,
+    })))
+    .sort((a, b) => b.releasedAt.getTime() - a.releasedAt.getTime() || a.projectSlug.localeCompare(b.projectSlug))
+    .slice(0, 50);
+  const base = await getPublicBaseUrl();
   const items = entries.map((entry) => {
-    const link = base + "/projects/" + entry.projectSlug + "/changelog#" + entry.version;
+    const projectPath = "/projects/" + encodeURIComponent(entry.projectSlug);
+    const link = absoluteSiteUrl(base, projectPath + "/changelog#" + encodeURIComponent(entry.version));
     return [
       "    <item>",
       "      <title>" + escapeXml(entry.projectName + " " + entry.version + " - " + entry.title) + "</title>",
       "      <link>" + escapeXml(link) + "</link>",
-      "      <guid isPermaLink=\"false\">" + escapeXml(entry.id) + "</guid>",
+      "      <guid isPermaLink=\"true\">" + escapeXml(link) + "</guid>",
       "      <pubDate>" + entry.releasedAt.toUTCString() + "</pubDate>",
       "      <description>" + escapeXml(entry.added.join(" / ")) + "</description>",
       "    </item>",
     ].join("\n");
   });
-  return [
-    '<?xml version="1.0" encoding="UTF-8"?>',
-    '<rss version="2.0">',
+  const channel = [
     "  <channel>",
     "    <title>" + escapeXml(studio.studioName + " changelog") + "</title>",
-    "    <link>" + escapeXml(base + "/changelog") + "</link>",
+    "    <link>" + escapeXml(absoluteSiteUrl(base, "/changelog")) + "</link>",
     "    <description>" + escapeXml(studio.tagline) + "</description>",
-    "    <language>en</language>",
+    "    <language>" + escapeXml(studio.locale) + "</language>",
+    "    <dc:creator>" + escapeXml(studio.founderName) + "</dc:creator>",
+    ...(entries[0] ? ["    <lastBuildDate>" + entries[0].releasedAt.toUTCString() + "</lastBuildDate>"] : []),
     ...items,
     "  </channel>",
+  ];
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">',
+    ...channel,
     "</rss>",
   ].join("\n");
 }
 
 export async function GET() {
+  const studio = await getStudioProfile();
+  if (studio.featureFlags.publicSiteEnabled === false || studio.featureFlags.releasesEnabled === false) {
+    return new Response("Not found\n", {
+      status: 404,
+      headers: { "Content-Type": "text/plain; charset=utf-8", "X-Content-Type-Options": "nosniff" },
+    });
+  }
   return new Response(await build(), {
     status: 200,
     headers: {

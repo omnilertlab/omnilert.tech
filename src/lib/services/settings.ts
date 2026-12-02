@@ -111,8 +111,18 @@ export async function updateSiteSettings(context: ServiceContext, input: unknown
       action: 'settings.update',
       entityType: 'site_settings',
       entityId: before.id,
-      before: { studioName: before.studioName, primaryDomain: before.primaryDomain, accentHex: before.accentHex },
-      after: { studioName: after.studioName, primaryDomain: after.primaryDomain, accentHex: after.accentHex },
+      before: {
+        studioName: before.studioName, primaryDomain: before.primaryDomain, accentHex: before.accentHex,
+        policyVersion: before.policyVersion, policyEffectiveDate: before.policyEffectiveDate,
+        founderName: before.founderName, founderRole: before.founderRole,
+        founderBio: before.founderBio, founderProfileUrl: before.founderProfileUrl,
+      },
+      after: {
+        studioName: after.studioName, primaryDomain: after.primaryDomain, accentHex: after.accentHex,
+        policyVersion: after.policyVersion, policyEffectiveDate: after.policyEffectiveDate,
+        founderName: after.founderName, founderRole: after.founderRole,
+        founderBio: after.founderBio, founderProfileUrl: after.founderProfileUrl,
+      },
       metadata: { fields: Object.keys(data) },
     });
     if (context.invalidate) await context.invalidate([TAGS.sitesettings]);

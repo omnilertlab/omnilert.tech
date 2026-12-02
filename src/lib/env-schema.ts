@@ -18,7 +18,8 @@ export interface EnvSpec {
 export const ENV_SPECS = {
   NODE_ENV: { format: 'one of development|test|production', zeroEnvDefault: 'development', liveTrigger: 'set to production on deployed environments' },
   FORCE_MOCK: { format: 'true or false', zeroEnvDefault: 'false', liveTrigger: 'set to true to force every subsystem into mock mode' },
-  APP_BASE_URL: { format: 'absolute http(s) URL', zeroEnvDefault: 'http://localhost:3000', liveTrigger: 'set to the deployed public origin' },
+  SHOW_DEMO_CONTENT: { format: 'true or false', zeroEnvDefault: 'false', liveTrigger: 'set to true only for tests or deliberate demo display' },
+  APP_BASE_URL: { format: 'absolute http(s) URL', zeroEnvDefault: '(resolved from site settings in production; localhost in development)', liveTrigger: 'set to override the deployed public origin' },
   DATA_DIR: { format: 'relative directory path', zeroEnvDefault: '.data', liveTrigger: 'points database, KV and media at a persistent volume' },
   TURSO_DATABASE_URL: { format: 'libsql://<database>.turso.io', zeroEnvDefault: '(unset)', liveTrigger: 'set together with TURSO_AUTH_TOKEN for cloud LibSQL' },
   TURSO_AUTH_TOKEN: { format: 'Turso database auth token', zeroEnvDefault: '(unset)', liveTrigger: 'set together with TURSO_DATABASE_URL' },

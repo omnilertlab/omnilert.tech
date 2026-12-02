@@ -1,0 +1,58 @@
+
+ RUN  v5.0.5 P:/Old Projects/omnilertlab
+
+ ❯ |unit| tests/unit/seo.test.ts (10 tests | 2 failed) 402ms
+   ❯ root SEO metadata (2)
+     × uses configured branding, APP_BASE_URL, founder authorship and configured keywords 241ms
+   ❯ founder repository attribution (1)
+     × accepts only HTTPS repositories in the founder profile namespace 149ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/unit/seo.test.ts > root SEO metadata > uses configured branding, APP_BASE_URL, founder authorship and configured keywords
+AssertionError: expected { index: true, follow: true, …(1) } to be undefined
+
+- Expected:
+undefined
+
++ Received:
+{
+  "follow": true,
+  "googleBot": {
+    "follow": true,
+    "index": true,
+    "max-image-preview": "large",
+    "max-snippet": -1,
+    "max-video-preview": -1,
+  },
+  "index": true,
+}
+
+ ❯ tests/unit/seo.test.ts:81:29
+     79|       description: 'A configured description from site settings.',
+     80|     });
+     81|     expect(metadata.robots).toBeUndefined();
+       |                             ^
+     82|   });
+     83|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |unit| tests/unit/seo.test.ts > founder repository attribution > accepts only HTTPS repositories in the founder profile namespace
+TypeError: repositoryBelongsToFounderProfile is not a function
+ ❯ tests/unit/seo.test.ts:92:12
+     90| describe('founder repository attribution', () => {
+     91|   it('accepts only HTTPS repositories in the founder profile namespace…
+     92|     expect(repositoryBelongsToFounderProfile('https://github.com/omnil…
+       |            ^
+     93|     expect(repositoryBelongsToFounderProfile('https://github.com/other…
+     94|     expect(repositoryBelongsToFounderProfile('http://github.com/omnile…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 8 passed (10)
+   Start at  17:26:27
+   Duration  28.40s (import 66%, transform 25%, tests 6%, worker 2%)
+

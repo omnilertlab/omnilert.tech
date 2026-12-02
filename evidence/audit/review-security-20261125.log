@@ -1,0 +1,3 @@
+security:scan - scanned 475 tracked file(s)
+  tools/audit-consistency.ts:39 [generic-assignment] Potential secret material
+security:scan FAIL - 1 finding(s)

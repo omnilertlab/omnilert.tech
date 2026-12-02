@@ -9,6 +9,7 @@ import {
   PRICING_MODELS,
   PROJECT_STATUSES,
   PROJECT_VISIBILITIES,
+  PROJECT_CONTENT_ORIGINS,
   RELATIONSHIP_KINDS,
   ROADMAP_STATUSES,
 } from '@/lib/db/schema';
@@ -70,6 +71,7 @@ export const projectCreateSchema = z.object({
   divisionId: z.string().max(80).nullable().default(null),
   status: z.enum(PROJECT_STATUSES).default('concept'),
   visibility: z.enum(PROJECT_VISIBILITIES).default('private'),
+  contentOrigin: z.enum(PROJECT_CONTENT_ORIGINS).default('manual'),
   featured: z.boolean().default(false),
   brandColorHex: hexColorSchema.default(DEFAULT_BRAND_COLOR),
   demoKind: z.enum(['none', 'terminal', 'api', 'config']).default('none'),
@@ -83,6 +85,7 @@ export const projectCreateSchema = z.object({
   demoSpecJson: z.string().max(40000).default('{}'),
   customMetricsJson: z.string().max(8000).default('[]'),
   githubRepo: z.string().max(200).nullable().default(null),
+  githubSyncedAt: z.number().int().nullable().default(null),
   githubDefaultBranch: z.string().max(80).default('main'),
   githubSyncLockFieldsJson: z.string().max(8000).default('[]'),
   stars: z.number().int().min(0).default(0),
@@ -195,6 +198,20 @@ export const settingsUpdateSchema = z
     tagline: z.string().min(1).max(200),
     heroHeadline: z.string().min(1).max(200),
     heroSubheadline: z.string().min(1).max(400),
+    founderName: z.string().trim().min(1).max(120),
+    founderRole: z.string().trim().min(1).max(160),
+    founderBio: z.string().trim().min(1).max(2000),
+    founderProfileUrl: z.string().url().max(2048).refine((value) => new URL(value).protocol === 'https:', 'expected an HTTPS URL'),
+    founderSameAsJson: z.string().max(12000).refine((value) => {
+      try {
+        const parsed: unknown = JSON.parse(value);
+        return Array.isArray(parsed) && parsed.length <= 20 && parsed.every((entry) =>
+          typeof entry === 'string' && entry.length <= 2048 && new URL(entry).protocol === 'https:',
+        );
+      } catch {
+        return false;
+      }
+    }, 'expected a JSON array of HTTPS profile URLs'),
     primaryDomain: z
       .string()
       .min(3)
@@ -206,6 +223,8 @@ export const settingsUpdateSchema = z
     socialLinksJson: z.string().max(8000),
     featureFlagsJson: z.string().max(8000),
     seoDefaultsJson: z.string().max(8000),
+    policyVersion: z.string().trim().min(1).max(40),
+    policyEffectiveDate: z.iso.date(),
   })
   .partial()
   .refine((value) => Object.keys(value).length > 0, { message: 'no fields supplied' });

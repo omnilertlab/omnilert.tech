@@ -3,8 +3,8 @@
  * [PUB-12], [PUB-13]).
  *
  * Three kinds of proof, one file:
- *   - the stack explorer maths and its query-string contract, asserted against
- *     the real seeded portfolio;
+ *   - the stack explorer's publication-record aggregates and its query-string
+ *     contract, asserted against the real seeded portfolio;
  *   - the status page's data layer, asserted to read real tables and to say
  *     "not instrumented" where no source exists ([PUB-13] honesty rule);
  *   - the project directory and landing page contracts the brief names: seven
@@ -14,6 +14,8 @@
  * requirements.yml, so each describe block names the requirement it proves.
  */
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import fs from 'node:fs';
 import path from 'node:path';
 import { analyticsRollups, aiRuns, webhookDeliveries, webhooksOutbound } from '@/lib/db/schema';
@@ -23,19 +25,16 @@ import {
   aggregate,
   divisionFacets,
   filterProjects,
-  healthBreakdown,
   languageFacets,
   languageShare,
-  mean,
-  median,
-  percentileRank,
-  rankProjects,
   statusFacets,
   type ExplorerProject,
 } from '@/lib/tools/stack-explorer';
 import { MAX_COMPARE, toggleSelection } from '@/components/compare-matrix';
+import { HealthBadge } from '@/components/ui/health-badge';
+import { ReleaseRoadmap } from '@/components/release-roadmap';
 import { createHarness, type Harness } from './service-harness';
-import { seedStudioDatabase } from '@/lib/seed';
+import { seedStudioDatabase, seededPublicSlugs } from '@/lib/seed';
 import { resetDb } from '@/lib/db';
 import { resetConfigCache } from '@/lib/config';
 import { resetKv } from '@/lib/kv';
@@ -73,7 +72,7 @@ function readSource(relative: string): string {
   return fs.readFileSync(path.join(REPO, relative), 'utf8');
 }
 
-/** Deterministic fixture rows so the maths is asserted without the database. */
+/** Deterministic publication records so aggregates are asserted without the database. */
 function fixture(overrides: Partial<ExplorerProject> = {}): ExplorerProject {
   return {
     slug: 'fixture',
@@ -85,44 +84,38 @@ function fixture(overrides: Partial<ExplorerProject> = {}): ExplorerProject {
     stack: ['TypeScript', 'SQLite'],
     languages: [{ name: 'TypeScript', percentage: 80 }, { name: 'SQL', percentage: 20 }],
     tags: ['queue'],
-    stars: 100,
-    forks: 10,
-    openIssues: 3,
-    commits30d: 20,
-    uptime90dPct: 99.5,
     docsCount: 2,
     releasesCount: 3,
     hasArchitecture: true,
-    healthScore: 90,
-    healthGrade: 'A',
     ...overrides,
   };
 }
 
-describe('PUB-12: the stack explorer computes real sub-aggregates', () => {
-  it('sums stars, commits and means over exactly the selected members', () => {
+describe('PUB-12: the stack explorer aggregates truthful publication records', () => {
+  it('sums documentation, releases and architecture over exactly the selected members', () => {
     const projects = [
-      fixture({ slug: 'a', stars: 100, commits30d: 20, healthScore: 90, healthGrade: 'A' }),
-      fixture({ slug: 'b', stars: 300, commits30d: 40, healthScore: 60, healthGrade: 'D', languages: [{ name: 'Rust', percentage: 100 }], divisionSlug: 'labs' }),
+      fixture({ slug: 'a', docsCount: 2, releasesCount: 3, hasArchitecture: true }),
+      fixture({ slug: 'b', docsCount: 5, releasesCount: 0, hasArchitecture: false, languages: [{ name: 'Rust', percentage: 100 }], divisionSlug: 'labs' }),
     ];
-    const totals = aggregate(projects);
-    expect(totals.projectCount).toBe(2);
-    expect(totals.totalStars).toBe(400);
-    expect(totals.totalCommits30d).toBe(60);
-    expect(totals.meanHealth).toBe(75);
-    expect(totals.meanCommits).toBe(30);
-    expect(totals.medianStars).toBe(200);
-    expect(totals.gradeHistogram.A).toBe(1);
-    expect(totals.gradeHistogram.D).toBe(1);
+    expect(aggregate(projects)).toEqual({
+      projectCount: 2,
+      documentedProjects: 2,
+      totalDocs: 7,
+      releasedProjects: 1,
+      totalReleases: 3,
+      architectureCount: 1,
+    });
   });
 
   it('reports zeroes for an empty selection instead of NaN', () => {
-    const totals = aggregate([]);
-    expect(totals.projectCount).toBe(0);
-    expect(totals.totalStars).toBe(0);
-    expect(totals.meanHealth).toBe(0);
-    expect(totals.meanUptime).toBe(0);
-    expect(totals.medianStars).toBe(0);
+    expect(aggregate([])).toEqual({
+      projectCount: 0,
+      documentedProjects: 0,
+      totalDocs: 0,
+      releasedProjects: 0,
+      totalReleases: 0,
+      architectureCount: 0,
+    });
   });
 
   it('ORs facets inside a dimension and ANDs across dimensions', () => {
@@ -159,45 +152,56 @@ describe('PUB-12: the stack explorer computes real sub-aggregates', () => {
     expect(statusFacets(projects).map((facet) => facet.value)).toEqual(['beta', 'live']);
   });
 
-  it('ranks by health and computes percentiles inside the selection', () => {
+  it('computes publication-record aggregates inside the filtered selection', () => {
     const projects = [
-      fixture({ slug: 'low', healthScore: 40, healthGrade: 'F', stars: 1 }),
-      fixture({ slug: 'mid', healthScore: 70, healthGrade: 'C', stars: 5 }),
-      fixture({ slug: 'top', healthScore: 95, healthGrade: 'A', stars: 9 }),
+      fixture({ slug: 'low', docsCount: 1, releasesCount: 0, hasArchitecture: false, status: 'live', divisionSlug: 'infrastructure', languages: [{ name: 'Rust', percentage: 100 }] }),
+      fixture({ slug: 'mid', docsCount: 3, releasesCount: 2, hasArchitecture: true, status: 'beta', divisionSlug: 'labs', languages: [{ name: 'Go', percentage: 100 }] }),
+      fixture({ slug: 'top', docsCount: 5, releasesCount: 4, hasArchitecture: true, status: 'live', divisionSlug: 'infrastructure', languages: [{ name: 'Rust', percentage: 100 }] }),
     ];
-    const ranked = rankProjects(projects);
-    expect(ranked.map((entry) => entry.project.slug)).toEqual(['top', 'mid', 'low']);
-    expect(ranked[0]?.healthPercentile).toBe(83.3);
-    expect(ranked[0]?.starsPercentile).toBe(83.3);
+    const selected = filterProjects(projects, { languages: ['Rust'], divisions: ['infrastructure'], statuses: ['live'], query: '' });
+    expect(selected.map((project) => project.slug)).toEqual(['low', 'top']);
+    expect(aggregate(selected)).toEqual({
+      projectCount: 2,
+      documentedProjects: 2,
+      totalDocs: 6,
+      releasedProjects: 1,
+      totalReleases: 4,
+      architectureCount: 1,
+    });
   });
 
-  it('computes the health breakdown that sums to the stored score', () => {
-    const project = fixture({ uptime90dPct: 100, commits30d: 25, docsCount: 3, releasesCount: 4, hasArchitecture: true });
-    const breakdown = healthBreakdown(project);
-    expect(breakdown.uptime).toBe(100);
-    expect(breakdown.activity).toBe(100);
-    expect(breakdown.docs).toBe(100);
-    expect(breakdown.releases).toBe(100);
-    expect(breakdown.score).toBe(100);
+  it('counts the documentation, releases and architecture records that are present', () => {
+    expect(aggregate([fixture({ docsCount: 3, releasesCount: 4, hasArchitecture: true })])).toEqual({
+      projectCount: 1,
+      documentedProjects: 1,
+      totalDocs: 3,
+      releasedProjects: 1,
+      totalReleases: 4,
+      architectureCount: 1,
+    });
   });
 
-  it('caps the breakdown components at 100', () => {
-    const breakdown = healthBreakdown(fixture({ uptime90dPct: 250, commits30d: 999, docsCount: 50, releasesCount: 50 }));
-    expect(breakdown.uptime).toBe(100);
-    expect(breakdown.activity).toBe(100);
-    expect(breakdown.docs).toBe(100);
-    expect(breakdown.releases).toBe(100);
+  it('does not infer publication records from project metadata', () => {
+    expect(aggregate([fixture({ docsCount: 0, releasesCount: 0, hasArchitecture: false })])).toEqual({
+      projectCount: 1,
+      documentedProjects: 0,
+      totalDocs: 0,
+      releasedProjects: 0,
+      totalReleases: 0,
+      architectureCount: 0,
+    });
   });
 
-  it('computes mean, median and percentile for the edge cases', () => {
-    expect(mean([])).toBe(0);
-    expect(mean([1, 2])).toBe(1.5);
-    expect(median([])).toBe(0);
-    expect(median([5, 1, 3])).toBe(3);
-    expect(median([4, 1, 3, 2])).toBe(2);
-    expect(percentileRank([], 5)).toBe(0);
-    expect(percentileRank([10], 10)).toBe(50);
-    expect(percentileRank([10, 20], 20)).toBe(75);
+  it('normalises language share across multiple project records', () => {
+    const share = languageShare([
+      fixture({ languages: [{ name: 'A', percentage: 60 }, { name: 'B', percentage: 40 }] }),
+      fixture({ languages: [{ name: 'A', percentage: 20 }, { name: 'C', percentage: 80 }] }),
+    ]);
+    expect(share).toEqual([
+      { value: 'A', label: 'A', count: 40 },
+      { value: 'C', label: 'C', count: 40 },
+      { value: 'B', label: 'B', count: 20 },
+    ]);
   });
 
   it('normalises the language share to whole percents', () => {
@@ -231,19 +235,48 @@ describe('PUB-12: the stack explorer computes real sub-aggregates', () => {
     expect(explorer).not.toContain('autoFocus');
   });
 
-  it('computes the same answer a browser would, against the seeded portfolio', async () => {
+  it('computes the same publication-record aggregates a browser would, against the seeded portfolio', async () => {
+    const previousDataDir = process.env.DATA_DIR;
     const harness = await createHarness();
     try {
       await seedStudioDatabase(harness.db);
-      const projects: ExplorerProject[] = [
-        fixture({ slug: 'a', stars: 10, healthScore: 80, healthGrade: 'B' }),
-        fixture({ slug: 'b', stars: 30, healthScore: 60, healthGrade: 'D' }),
-      ];
-      // The aggregation is pure, so the seeded row count is what ties it to reality.
-      const totals = aggregate(projects);
-      expect(totals.totalStars).toBe(40);
-      expect(totals.meanHealth).toBe(70);
+      useProcessDatabase(harness);
+      const [{ listPublicProjects }, { getPublicDivisions }] = await Promise.all([
+        import('@/lib/content/projects'),
+        import('@/lib/content/studio'),
+      ]);
+      const [listed, divisions] = await Promise.all([listPublicProjects(), getPublicDivisions()]);
+      const divisionById = new Map(divisions.map((division) => [division.id, division]));
+      const projects: ExplorerProject[] = listed.map((project) => {
+        const division = project.divisionId === null ? undefined : divisionById.get(project.divisionId);
+        return {
+          slug: project.slug,
+          name: project.name,
+          tagline: project.tagline,
+          status: project.status,
+          divisionSlug: division?.slug ?? '',
+          divisionName: division?.name ?? 'Unassigned',
+          stack: project.stack,
+          languages: project.languages.map((language) => ({ name: language.name, percentage: language.percentage })),
+          tags: project.tags,
+          docsCount: project.docsCount,
+          releasesCount: project.releasesCount,
+          hasArchitecture: project.architecture.nodes.length > 0,
+        };
+      });
+
+      expect(projects.length).toBeGreaterThan(0);
+      expect(projects.map((project) => project.slug).sort()).toEqual([...seededPublicSlugs()].sort());
+      expect(aggregate(projects)).toEqual({
+        projectCount: projects.length,
+        documentedProjects: projects.filter((project) => (project.docsCount ?? 0) > 0).length,
+        totalDocs: projects.reduce((sum, project) => sum + (project.docsCount ?? 0), 0),
+        releasedProjects: projects.filter((project) => (project.releasesCount ?? 0) > 0).length,
+        totalReleases: projects.reduce((sum, project) => sum + (project.releasesCount ?? 0), 0),
+        architectureCount: projects.filter((project) => project.hasArchitecture).length,
+      });
     } finally {
+      dropProcessDatabase(previousDataDir);
       harness.close();
     }
   });
@@ -531,6 +564,26 @@ describe('PUB-4: the project landing page matches the brief', () => {
   });
 });
 
+describe('public content stays database-backed', () => {
+  it('uses founder and studio settings instead of hard-coded identity on About', () => {
+    const about = readSource('src/app/(public)/about/page.tsx');
+    expect(about).toContain('{studio.founderName}');
+    expect(about).toContain('{studio.founderBio}');
+    expect(about).toContain('{studio.studioName}');
+    expect(about).not.toContain('Four practices');
+    expect(about).not.toContain('Mehrshad Hamavandy');
+    expect(about).not.toContain('Omnilert Lab');
+  });
+
+  it('builds project metadata from the editable founder profile', () => {
+    const projects = readSource('src/app/(public)/projects/page.tsx');
+    expect(projects).toContain('generateMetadata');
+    expect(projects).toContain('getStudioProfile');
+    expect(projects).toContain('studio.founderName');
+    expect(projects).not.toContain('Mehrshad Hamavandy');
+  });
+});
+
 describe('PUB-6: the directory and comparison matrix match the brief', () => {
   it('enforces the three-project cap in the state reducer, not just the button', () => {
     expect(MAX_COMPARE).toBe(3);
@@ -549,14 +602,16 @@ describe('PUB-6: the directory and comparison matrix match the brief', () => {
     expect(selection).toEqual(['a', 'c', 'd']);
   });
 
-  it('exposes the comparison as a dialog with an escape hatch', () => {
+  it('uses the shared focus-trapping dialog for the comparison drawer', () => {
     const compare = readSource('src/components/compare-matrix.tsx');
-    expect(compare).toContain('role="dialog"');
-    expect(compare).toContain('aria-modal="true"');
+    const modal = readSource('src/components/ui/dialog.tsx');
+    expect(compare).toContain('import { Modal } from "@/components/ui/dialog"');
     expect(compare).toContain('aria-haspopup="dialog"');
-    expect(compare).toContain('Escape');
-    expect(compare).toContain('compare-drawer');
-    expect(compare).toContain('triggerRef.current?.focus()');
+    expect(compare).toContain('contentTestId="compare-drawer"');
+    expect(compare).toContain('initialFocusRef={panelRef}');
+    expect(compare).toContain('returnFocusRef={triggerRef}');
+    expect(modal).toContain('<Dialog.Root');
+    expect(modal).toContain('onCloseAutoFocus');
   });
 
   it('offers a grid and a table presentation of the same rows', () => {
@@ -600,6 +655,45 @@ describe('PUB-6: the directory and comparison matrix match the brief', () => {
     } finally {
       dropProcessDatabase(previousDataDir);
       harness.close();
+    }
+  });
+});
+
+describe('DSN-10: health and release states have non-colour cues', () => {
+  it('pairs health, prerelease and roadmap badges with decorative icons', () => {
+    const globals = globalThis as unknown as { React?: unknown };
+    const previousReact = globals.React;
+    globals.React = { createElement };
+    try {
+      const health = renderToStaticMarkup(createElement(HealthBadge, { score: 95 }));
+      expect(health).toContain('<svg');
+      expect(health).toContain('aria-hidden="true"');
+      expect(health).toContain('Health grade A, score 95 out of 100');
+
+      const preview = renderToStaticMarkup(createElement(ReleaseRoadmap, {
+        releases: [{
+          id: 'release-1',
+          projectSlug: 'fixture',
+          projectName: 'Fixture',
+          version: '1.0.0-rc.1',
+          title: 'Release candidate',
+          isPrerelease: true,
+          releasedAt: new Date('2026-01-01T00:00:00.000Z'),
+        }],
+        roadmap: [{
+          id: 'roadmap-1',
+          projectSlug: 'fixture',
+          projectName: 'Fixture',
+          title: 'Next milestone',
+          description: 'A public roadmap item.',
+          status: 'in_progress',
+          quarterLabel: '2026-Q1',
+        }],
+      }));
+      expect(preview.match(/<svg/g)).toHaveLength(4);
+    } finally {
+      if (previousReact === undefined) delete globals.React;
+      else globals.React = previousReact;
     }
   });
 });

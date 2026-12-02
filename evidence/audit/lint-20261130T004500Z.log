@@ -1,0 +1,7 @@
+$ eslint .
+
+P:\Old Projects\omnilertlab\tests\integration\public-feature-flags.test.ts
+  14:7  warning  'FLAG_NAMES' is assigned a value but only used as a type. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+✖ 1 problem (0 errors, 1 warning)
+

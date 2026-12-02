@@ -1,10 +1,14 @@
 import { listPublicProjects } from "@/lib/content/projects";
-import { estimateTokens } from "@/lib/content/agent-surfaces";
+import { estimateTokens, guardPublicMachineRoute } from "@/lib/content/agent-surfaces";
+import { getStudioProfile } from "@/lib/content/studio";
 
 export const dynamic = "force-dynamic";
 
 async function build(): Promise<string> {
-  const projects = await listPublicProjects();
+  const studio = await getStudioProfile();
+  const docsEnabled = studio.featureFlags.docsEnabled !== false;
+  const releasesEnabled = studio.featureFlags.releasesEnabled !== false;
+  const projects = await listPublicProjects({ excludeDemo: true, docsEnabled, releasesEnabled });
   const lines = ["# Projects", ""];
   for (const project of projects) {
     lines.push("## " + project.name);
@@ -13,14 +17,16 @@ async function build(): Promise<string> {
     lines.push("- status: " + project.status);
     lines.push("- tagline: " + project.tagline);
     lines.push("- summary: " + project.summary);
-    lines.push("- health: " + project.healthScore);
-    lines.push("- docs: " + project.docsCount + ", releases: " + project.releasesCount);
+    if (docsEnabled) lines.push("- docs: " + project.docsCount);
+    if (releasesEnabled) lines.push("- releases: " + project.releasesCount);
     lines.push("");
   }
   return lines.join("\n");
 }
 
 export async function GET() {
+  const unavailable = await guardPublicMachineRoute();
+  if (unavailable) return unavailable;
   const text = await build();
   return new Response(text, {
     status: 200,

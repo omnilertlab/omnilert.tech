@@ -1,17 +1,25 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { Badge, Section, SectionHeading } from "@/components/ui";
 import { getPublicChangelog } from "@/lib/content/projects";
+import { getStudioProfile } from "@/lib/content/studio";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Changelog",
-  description: "Every release across the studio portfolio, newest first.",
-  alternates: { canonical: "/changelog", types: { "text/markdown": "/changelog.md" } },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const studio = await getStudioProfile();
+  if (studio.featureFlags.publicSiteEnabled === false || studio.featureFlags.releasesEnabled === false) notFound();
+  return {
+    title: "Changelog",
+    description: "Every release across the studio portfolio, newest first.",
+    alternates: { canonical: "/changelog", types: { "text/markdown": "/changelog.md" } },
+  };
+}
 
 export default async function ChangelogPage() {
+  const studio = await getStudioProfile();
+  if (studio.featureFlags.publicSiteEnabled === false || studio.featureFlags.releasesEnabled === false) notFound();
   const entries = await getPublicChangelog(40);
   return (
     <Section className="pt-16">

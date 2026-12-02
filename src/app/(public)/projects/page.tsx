@@ -1,18 +1,27 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { EmptyState, Section, SectionHeading, buttonStyles } from "@/components/ui";
 import { ProjectDirectory } from "@/components/project-directory";
 import { CompareMatrix } from "@/components/compare-matrix";
 import { listPublicProjects, type ProjectFilters } from "@/lib/content/projects";
-import { getPublicDivisions } from "@/lib/content/studio";
+import { getPublicDivisions, getStudioProfile } from "@/lib/content/studio";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Projects",
-  description: "Every public project shipped by the studio: live systems, documentation, releases and telemetry.",
-  alternates: { canonical: "/projects", types: { "text/markdown": "/projects.md" } },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const studio = await getStudioProfile();
+  if (studio.featureFlags.publicSiteEnabled === false) notFound();
+  const sections = [
+    studio.featureFlags.docsEnabled !== false ? "documentation" : null,
+    studio.featureFlags.releasesEnabled !== false ? "release records" : null,
+  ].filter((section): section is string => section !== null);
+  return {
+    title: "Projects",
+    description: `Public software projects by ${studio.founderName}, with source links${sections.length > 0 ? ", " + sections.join(" and ") : ""}.`,
+    alternates: { canonical: "/projects", types: { "text/markdown": "/projects.md" } },
+  };
+}
 
 interface PageProps {
   searchParams: Promise<{ division?: string; tag?: string; status?: string; q?: string }>;
@@ -20,29 +29,35 @@ interface PageProps {
 
 export default async function ProjectsPage({ searchParams }: PageProps) {
   const params = await searchParams;
+  const studio = await getStudioProfile();
+  if (studio.featureFlags.publicSiteEnabled === false) notFound();
+  const docsEnabled = studio.featureFlags.docsEnabled !== false;
+  const releasesEnabled = studio.featureFlags.releasesEnabled !== false;
   const filters: ProjectFilters = {
     division: params.division,
     tag: params.tag,
     status: params.status,
     query: params.q,
+    docsEnabled,
+    releasesEnabled,
   };
   const [projects, divisions] = await Promise.all([listPublicProjects(filters), getPublicDivisions()]);
   const activeDivision = divisions.find((division) => division.slug === params.division);
 
   return (
-    <Section className="pt-16">
+    <Section className="pt-14 md:pt-20">
       <SectionHeading
         level={1}
-        eyebrow="Portfolio"
+        eyebrow="Public work"
         title={activeDivision ? activeDivision.name : "Projects"}
-        description={activeDivision?.description ?? "Eight public projects and one private draft, all generated from the studio database."}
+        description={activeDivision?.description ?? "A source-led record of public projects and the engineering evidence attached to them."}
       />
 
       <div className="mt-4 flex flex-wrap items-center gap-3 text-sm">
-        <span className="text-muted">Export:</span>
-        <a href="/projects.csv" className="text-accent underline-offset-4 hover:underline" download>CSV</a>
-        <a href="/projects.json" className="text-accent underline-offset-4 hover:underline" download>JSON</a>
-        <a href="/projects.md" className="text-accent underline-offset-4 hover:underline">Markdown</a>
+        <span className="text-muted-foreground">Export:</span>
+        <a href="/projects.csv" className="inline-flex min-h-11 items-center text-accent underline-offset-4 hover:underline" download>CSV</a>
+        <a href="/projects.json" className="inline-flex min-h-11 items-center text-accent underline-offset-4 hover:underline" download>JSON</a>
+        <a href="/projects.md" className="inline-flex min-h-11 items-center text-accent underline-offset-4 hover:underline">Markdown</a>
       </div>
 
       <nav aria-label="Filter by division" className="mt-8 flex flex-wrap gap-2">
@@ -64,7 +79,7 @@ export default async function ProjectsPage({ searchParams }: PageProps) {
         <EmptyState
           className="mt-8"
           title="No projects match this filter"
-          description="Clear the filters or browse every division to see the full portfolio."
+          description="Clear the filters or browse every division to see the full public record."
           action={<Link href="/projects" className={buttonStyles("secondary", "sm")}>Clear filters</Link>}
         />
       ) : (
@@ -74,11 +89,13 @@ export default async function ProjectsPage({ searchParams }: PageProps) {
             name: project.name,
             tagline: project.tagline,
             status: project.status,
-            division: divisions.find((division) => division.id === project.divisionId)?.shortName ?? "Studio",
-            stars: project.stars,
-            commits30d: project.commits30d,
-            healthScore: project.healthScore,
-            latestRelease: project.latestRelease?.version ?? null,
+            division: divisions.find((division) => division.id === project.divisionId)?.shortName ?? "General",
+            contentOrigin: project.contentOrigin,
+            githubSyncedAt: project.githubSyncedAt,
+            repositoryHref: project.links.find((link) => link.kind === "repo" || link.kind === "repository")?.href ?? null,
+            ...(docsEnabled ? { docsCount: project.docsCount } : {}),
+            ...(releasesEnabled ? { releasesCount: project.releasesCount } : {}),
+            stack: project.stack,
             languages: project.languages.map((language) => language.name),
           }))}
         />
@@ -89,11 +106,12 @@ export default async function ProjectsPage({ searchParams }: PageProps) {
           slug: project.slug,
           name: project.name,
           status: project.status,
-          stars: project.stars,
-          commits30d: project.commits30d,
-          healthScore: project.healthScore,
-          docsCount: project.docsCount,
-          releasesCount: project.releasesCount,
+          contentOrigin: project.contentOrigin,
+          githubSyncedAt: project.githubSyncedAt,
+          repositoryHref: project.links.find((link) => link.kind === "repo" || link.kind === "repository")?.href ?? null,
+          ...(docsEnabled ? { docsCount: project.docsCount } : {}),
+          ...(releasesEnabled ? { releasesCount: project.releasesCount } : {}),
+          stack: project.stack,
           languages: project.languages.map((language) => language.name),
         }))}
       />

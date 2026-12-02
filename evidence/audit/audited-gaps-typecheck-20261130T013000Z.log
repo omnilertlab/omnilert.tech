@@ -1,0 +1,10 @@
+$ tsc --noEmit
+tests/integration/projects-crud.test.ts(1212,56): error TS18048: 'project.docsCount' is possibly 'undefined'.
+tests/integration/projects-crud.test.ts(1213,58): error TS18048: 'project.docsCount' is possibly 'undefined'.
+tests/integration/projects-crud.test.ts(1214,54): error TS18048: 'project.releasesCount' is possibly 'undefined'.
+tests/integration/projects-crud.test.ts(1215,62): error TS18048: 'project.releasesCount' is possibly 'undefined'.
+tests/integration/public-surfaces.test.ts(272,58): error TS18048: 'project.docsCount' is possibly 'undefined'.
+tests/integration/public-surfaces.test.ts(273,60): error TS18048: 'project.docsCount' is possibly 'undefined'.
+tests/integration/public-surfaces.test.ts(274,56): error TS18048: 'project.releasesCount' is possibly 'undefined'.
+tests/integration/public-surfaces.test.ts(275,64): error TS18048: 'project.releasesCount' is possibly 'undefined'.
+[ELIFECYCLE] Command failed with exit code 2.

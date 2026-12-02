@@ -9,10 +9,10 @@ export interface MetricProps {
 
 export function Metric({ label, value, hint, className }: MetricProps) {
   return (
-    <div className={cn("min-w-0 border-t border-line pt-4", className)}>
-      <dt className="text-xs font-medium uppercase tracking-widest text-muted break-words">{label}</dt>
-      <dd className="mt-2 text-2xl font-semibold tracking-tight text-ink break-words">{value}</dd>
-      {hint ? <dd className="mt-1 text-xs text-muted">{hint}</dd> : null}
+    <div className={cn("min-w-0 border-t border-border pt-4", className)}>
+      <dt className="break-words font-mono text-micro uppercase text-muted-foreground">{label}</dt>
+      <dd className="mt-2 break-words text-2xl font-semibold tabular-nums tracking-tight text-foreground">{value}</dd>
+      {hint ? <dd className="mt-1 text-xs text-muted-foreground">{hint}</dd> : null}
     </div>
   );
 }

@@ -1,0 +1,8 @@
+$ eslint .
+
+P:\Old Projects\omnilertlab\src\lib\mcp.ts
+  205:56  warning  'healthScore' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+  205:69  warning  'healthGrade' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+✖ 2 problems (0 errors, 2 warnings)
+

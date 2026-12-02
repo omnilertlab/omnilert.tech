@@ -1,4 +1,4 @@
-import { estimateTokens } from "@/lib/content/agent-surfaces";
+import { estimateTokens, guardPublicMachineRoute } from "@/lib/content/agent-surfaces";
 import { getPublicDoc, getPublicProject } from "@/lib/content/projects";
 
 export const dynamic = "force-dynamic";
@@ -21,12 +21,14 @@ const markdownHeaders = {
  * rewrites "/projects/<slug>/docs/<doc>.md" here, which keeps both URLs working.
  */
 export async function GET(_request: Request, context: RouteContext): Promise<Response> {
+  const unavailable = await guardPublicMachineRoute("docsEnabled");
+  if (unavailable) return unavailable;
   const { slug, doc: docSlug } = await context.params;
   const notFound = (): Response =>
     new Response("# Not found\n", { status: 404, headers: markdownHeaders });
 
-  const project = await getPublicProject(slug);
-  if (project === null) return notFound();
+  const project = await getPublicProject(slug, { docsEnabled: false, releasesEnabled: false });
+  if (project === null || project.contentOrigin === "demo") return notFound();
   const doc = await getPublicDoc(project.id, docSlug);
   if (doc === null) return notFound();
 

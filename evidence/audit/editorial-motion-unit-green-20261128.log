@@ -1,0 +1,9 @@
+
+ RUN  v5.0.5 P:/Old Projects/omnilertlab
+
+
+ Test Files  2 passed (2)
+      Tests  12 passed (12)
+   Start at  18:19:41
+   Duration  19.05s (import 49%, transform 45%, worker 5%)
+

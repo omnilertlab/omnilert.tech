@@ -1,0 +1,31 @@
+
+ RUN  v5.0.5 P:/Old Projects/omnilertlab
+
+ ❯ |integration| tests/integration/seo-routes.test.ts (4 tests | 1 failed | 3 skipped) 1479ms
+   ❯ SEO public origin fallback (1)
+     × uses the persisted primary domain instead of localhost when APP_BASE_URL is unset 1475ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |integration| tests/integration/seo-routes.test.ts > SEO public origin fallback > uses the persisted primary domain instead of localhost when APP_BASE_URL is unset
+AssertionError: expected 'omnilertlab.com' to be 'fallback.example.test' // Object.is equality
+
+Expected: "fallback.example.test"
+Received: "omnilertlab.com"
+
+ ❯ tests/integration/seo-routes.test.ts:176:54
+    174|
+    175|     expect(getConfig().raw.NODE_ENV).toBe('production');
+    176|     expect((await getStudioProfile()).primaryDomain).toBe('fallback.ex…
+       |                                                      ^
+    177|     expect(await getPublicBaseUrl()).toBe('https://fallback.example.te…
+    178|     const sitemapEntries = await sitemap();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 skipped (4)
+   Start at  17:19:17
+   Duration  4.18s (import 50%, tests 40%, transform 9%, worker 1%)
+

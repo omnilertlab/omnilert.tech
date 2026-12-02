@@ -1,6 +1,6 @@
 import { getStudioProfile } from "@/lib/content/studio";
-import { estimateTokens } from "@/lib/content/agent-surfaces";
-import { MCP_TOOLS } from "@/lib/mcp";
+import { estimateTokens, guardPublicMachineRoute } from "@/lib/content/agent-surfaces";
+import { availableMcpTools } from "@/lib/mcp";
 
 export const dynamic = "force-dynamic";
 
@@ -12,6 +12,7 @@ export const dynamic = "force-dynamic";
  */
 export async function buildAgentGuide(): Promise<string> {
   const studio = await getStudioProfile();
+  const flags = studio.featureFlags;
   const lines = [
     "# Agent Operating Guide",
     "",
@@ -32,9 +33,9 @@ export async function buildAgentGuide(): Promise<string> {
     "- / - studio overview via Accept: text/markdown or X-Agent-Client: true",
     "- /projects.md - directory of all public projects",
     "- /projects/[slug].md - full single-project document with docs and releases",
-    "- /projects/[slug]/docs/[docSlug].md - dedicated project documentation page",
-    "- /changelog.md - studio release stream",
-    "- /roadmap.md - strategic roadmap and milestones",
+    ...(flags.docsEnabled === false ? [] : ["- /projects/[slug]/docs/[docSlug].md - dedicated project documentation page"]),
+    ...(flags.releasesEnabled === false ? [] : ["- /changelog.md - studio release stream"]),
+    ...(flags.roadmapEnabled === false ? [] : ["- /roadmap.md - strategic roadmap and milestones"]),
     "",
     "## Section Slicing Parameters",
     "",
@@ -44,7 +45,7 @@ export async function buildAgentGuide(): Promise<string> {
     "## MCP Tools",
     "",
     "- Endpoint: /api/mcp (transport: HTTP JSON-RPC 2.0)",
-    ...MCP_TOOLS.map((tool) => "- " + tool.name + ": " + tool.description),
+    ...availableMcpTools(flags).map((tool) => "- " + tool.name + ": " + tool.description),
     "",
     "## Admin API Conventions",
     "",
@@ -59,6 +60,8 @@ export async function buildAgentGuide(): Promise<string> {
 }
 
 export async function GET() {
+  const unavailable = await guardPublicMachineRoute();
+  if (unavailable) return unavailable;
   const body = await buildAgentGuide();
   return new Response(body, {
     status: 200,

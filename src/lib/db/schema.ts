@@ -21,6 +21,9 @@ export type ProjectStatus = (typeof PROJECT_STATUSES)[number];
 export const PROJECT_VISIBILITIES = ['public', 'unlisted', 'password_protected', 'private'] as const;
 export type ProjectVisibility = (typeof PROJECT_VISIBILITIES)[number];
 
+export const PROJECT_CONTENT_ORIGINS = ['manual', 'github', 'demo'] as const;
+export type ProjectContentOrigin = (typeof PROJECT_CONTENT_ORIGINS)[number];
+
 /** Pricing models ([PRJ-12]). */
 export const PRICING_MODELS = ['free_oss', 'freemium', 'tiered_saas', 'enterprise', 'waitlist', 'internal'] as const;
 export type PricingModel = (typeof PRICING_MODELS)[number];
@@ -45,6 +48,11 @@ export const siteSettings = sqliteTable('site_settings', {
   tagline: text('tagline').notNull(),
   heroHeadline: text('hero_headline').notNull(),
   heroSubheadline: text('hero_subheadline').notNull(),
+  founderName: text('founder_name').notNull().default(''),
+  founderRole: text('founder_role').notNull().default(''),
+  founderBio: text('founder_bio').notNull().default(''),
+  founderProfileUrl: text('founder_profile_url').notNull().default(''),
+  founderSameAsJson: text('founder_same_as_json').notNull().default('[]'),
   primaryDomain: text('primary_domain').notNull(),
   supportEmail: text('support_email').notNull(),
   accentHex: text('accent_hex').notNull(),
@@ -52,6 +60,9 @@ export const siteSettings = sqliteTable('site_settings', {
   socialLinksJson: text('social_links_json').notNull().default('[]'),
   featureFlagsJson: text('feature_flags_json').notNull().default('{}'),
   seoDefaultsJson: text('seo_defaults_json').notNull().default('{}'),
+  /** Public policy publication metadata; never derived from updatedAt. */
+  policyVersion: text('policy_version').notNull().default('1.0'),
+  policyEffectiveDate: text('policy_effective_date').notNull().default('2026-11-28'),
   /** Daily USD ceiling for live copilot calls ([AI-6]). */
   aiDailyBudgetUsd: real('ai_daily_budget_usd').notNull().default(2),
   /** When true every machine write is staged for review ([AGT-10]). */
@@ -90,6 +101,7 @@ export const projects = sqliteTable('projects', {
   divisionId: text('division_id').references(() => divisions.id, { onDelete: 'set null' }),
   status: text('status').$type<ProjectStatus>().notNull().default('concept'),
   visibility: text('visibility').$type<ProjectVisibility>().notNull().default('private'),
+  contentOrigin: text('content_origin').$type<ProjectContentOrigin>().notNull().default('manual'),
   featured: integer('featured', { mode: 'boolean' }).notNull().default(false),
   sortOrder: integer('sort_order').notNull().default(0),
   // No default: brand colour is seeded from the studio profile ([BRAND-2]) so no
@@ -128,6 +140,7 @@ export const projects = sqliteTable('projects', {
   slugIdx: uniqueIndex('projects_slug_idx').on(table.slug),
   statusIdx: index('projects_status_idx').on(table.status),
   visibilityIdx: index('projects_visibility_idx').on(table.visibility),
+  contentOriginIdx: index('projects_content_origin_idx').on(table.contentOrigin),
   divisionIdx: index('projects_division_idx').on(table.divisionId),
   deletedIdx: index('projects_deleted_idx').on(table.deletedAt),
   orderIdx: index('projects_sort_order_idx').on(table.sortOrder),

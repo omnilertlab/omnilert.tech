@@ -1,6 +1,7 @@
 import 'server-only';
 import { apiOk, problem, readJsonBody } from '@/lib/api';
 import { route } from '@/lib/api/route';
+import { getPublicBaseUrl } from '@/lib/content/studio';
 import { getConfig } from '@/lib/config';
 import { getDb } from '@/lib/db';
 import { getMailer } from '@/lib/email';
@@ -15,8 +16,9 @@ import { eraseWaitlistEntries, exportWaitlistEntries, unsubscribeWaitlistEntry, 
  *
  * POST asks for an export or an erasure: the response is a generic 202 and the
  * link is emailed to the address on the list, so a caller cannot read or delete
- * somebody else's record by guessing an address. GET with the emailed token
- * returns the export; DELETE with it performs the erasure.
+ * somebody else's record by guessing an address. GET with an export token
+ * returns the export and redirects an erasure token to a confirmation page;
+ * only an explicit DELETE from that page performs the erasure.
  */
 
 export const runtime = 'nodejs';
@@ -47,12 +49,15 @@ export const POST = route(
     const body = await readJsonBody(request, requestSchema, { requestId });
     const token = randomToken(24);
     await kv.set(tokenKey(token), { email: body.email, action: body.action }, TOKEN_TTL_SECONDS);
-    const link = getConfig().raw.APP_BASE_URL + '/api/waitlist/data?token=' + token;
+    const baseUrl = (await getPublicBaseUrl()).replace(/\/$/, '');
+    const link = body.action === 'erase'
+      ? baseUrl + '/privacy/my-data?confirm=erase&token=' + encodeURIComponent(token)
+      : baseUrl + '/api/waitlist/data?token=' + encodeURIComponent(token);
     await getMailer().send({
       to: body.email,
       subject: body.action === 'erase' ? 'Confirm deleting your waitlist data' : 'Your waitlist data export',
       text: body.action === 'erase'
-        ? 'Open this link within 30 minutes to delete your waitlist data: ' + link
+        ? 'Open this link within 30 minutes to confirm deleting your waitlist data: ' + link
         : 'Open this link within 30 minutes to download your waitlist data: ' + link,
       html: '<p><a href="' + link + '">' + link + '</a></p>',
       tag: 'privacy',
@@ -76,6 +81,10 @@ export const GET = route(
   async ({ request, requestId }) => {
     const resolved = await resolveToken(request);
     if (!resolved) return problem(404, 'invalid_token', 'This link is invalid or has expired', { requestId });
+    if (resolved.action === 'erase') {
+      const confirmationUrl = (await getPublicBaseUrl()).replace(/\/$/, '') + '/privacy/my-data?confirm=erase&token=' + encodeURIComponent(resolved.token);
+      return new Response(null, { status: 303, headers: { Location: confirmationUrl } });
+    }
     const rows = await exportWaitlistEntries(getDb().db, resolved.email, keys());
     return apiOk({ entries: rows }, { requestId });
   },
@@ -86,6 +95,7 @@ export const DELETE = route(
   async ({ request, requestId }) => {
     const resolved = await resolveToken(request);
     if (!resolved) return problem(404, 'invalid_token', 'This link is invalid or has expired', { requestId });
+    if (resolved.action !== 'erase') return problem(409, 'wrong_action', 'This link only permits a data export', { requestId });
     const erased = await eraseWaitlistEntries(getDb().db, resolved.email, keys());
     const unsubscribed = await unsubscribeWaitlistEntry(getDb().db, resolved.email, keys(), Date.now());
     const kv = await resolveKv();

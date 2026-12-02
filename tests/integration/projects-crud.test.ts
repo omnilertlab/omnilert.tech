@@ -21,6 +21,7 @@ import {
   projectRevisions,
   projectRoadmapItems,
   projects,
+  mediaAssets,
   waitlistEntries,
 } from '@/lib/db/schema';
 import { resetDb } from '@/lib/db';
@@ -44,13 +45,17 @@ import {
 import { listRevisions } from '@/lib/services/revisions';
 import { isServiceError, type ServiceError } from '@/lib/services/errors';
 import { runAtomically } from '@/lib/services/batch';
-import { getPublicProject, getPublicRelationships, listPublicProjects } from '@/lib/content/projects';
+import { getPublicProject, getPublicRelationships, getPublicRoadmap, listPublicProjects } from '@/lib/content/projects';
+import { getPublicDivisions } from '@/lib/content/studio';
+import * as projectContent from '@/lib/content/projects';
+import { resetBlob, resolveBlob } from '@/lib/blob';
+import { GET as getProjectLogo } from '@/app/api/projects/[slug]/logo/route';
 import { seedStudioDatabase, seededPublicSlugs, SEED_PROJECTS } from '@/lib/seed';
 import { computeHealthGrade, computePercentileRank, computeProjectHealthScore, computeVelocityDeltaPct } from '@/lib/math';
 import { lockedFields, syncProjectFromGithub } from '@/lib/github/sync';
 import type { GithubClient, GithubRepo } from '@/lib/github/client';
 import { confirmWaitlistEntry, emailBlindIndex, exportWaitlistEntries, submitWaitlistEntry, type WaitlistKeys } from '@/lib/waitlist';
-import { aggregate, filterProjects, healthBreakdown, percentileRank, type ExplorerProject } from '@/lib/tools/stack-explorer';
+import { aggregate, filterProjects, type ExplorerProject } from '@/lib/tools/stack-explorer';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { EcosystemGraph } from '@/components/ecosystem-graph';
@@ -283,6 +288,194 @@ describe('read and list: visibility filtering ([PRJ-2])', () => {
     expect((await withProcessDatabase(() => listPublicProjects())).map((project) => project.slug)).not.toContain('draft-public');
     expect(await withProcessDatabase(() => getPublicProject('draft-public'))).toBeNull();
     expect(hidden.visibility).toBe('private');
+  });
+});
+
+describe('public project logo projection', () => {
+  beforeEach(() => {
+    resetBlob();
+  });
+
+  function logoRequest(slug: string, headers: Record<string, string> = {}): Request {
+    return new Request('http://localhost:3000/api/projects/' + encodeURIComponent(slug) + '/logo', { headers });
+  }
+
+  async function serveLogo(slug: string, headers: Record<string, string> = {}): Promise<Response> {
+    return withProcessDatabase(() => getProjectLogo(logoRequest(slug, headers), { params: Promise.resolve({ slug }) }));
+  }
+
+  async function insertLogoAsset(options: {
+    id: string;
+    key: string;
+    contentType?: string;
+    altText?: string;
+  }): Promise<void> {
+    await harness.db.insert(mediaAssets).values({
+      id: options.id,
+      key: options.key,
+      filename: options.key.split('/').at(-1) ?? 'logo',
+      contentType: options.contentType ?? 'image/svg+xml',
+      byteSize: 4,
+      checksumSha256: 'private-checksum-' + options.id,
+      altText: options.altText ?? 'Custom project mark',
+      uploadedBy: 'private-uploader@example.test',
+      createdAt: 1,
+    });
+  }
+
+  async function attachLogo(slug: string, assetId: string | null): Promise<void> {
+    await harness.db.update(projects).set({ logoAssetId: assetId }).where(eq(projects.slug, slug));
+  }
+
+  it('projects an opaque same-origin logo URL without private metadata', async () => {
+    await publishedProject({ slug: 'logo-project', name: 'Logo Project', githubRepo: 'private/repository' });
+    await insertLogoAsset({ id: 'med_logo_safe', key: 'assets/med_logo_safe/private-original-name.svg', altText: '  Custom mark  ' });
+    await attachLogo('logo-project', 'med_logo_safe');
+
+    const project = await withProcessDatabase(() => getPublicProject('logo-project'));
+    expect(project?.logo).toEqual({
+      src: '/api/projects/logo-project/logo',
+      alt: 'Custom mark',
+    });
+    const listed = await withProcessDatabase(() => listPublicProjects());
+    expect(listed.find((entry) => entry.slug === 'logo-project')?.logo).toEqual(project?.logo);
+
+    const serialized = JSON.stringify(project);
+    for (const privateValue of [
+      'logoAssetId', 'med_logo_safe', 'private-original-name', 'private/repository', 'private-checksum', 'private-uploader',
+      'checksumSha256', 'uploadedBy', 'data:image/',
+    ]) {
+      expect(serialized).not.toContain(privateValue);
+    }
+    expect(project).not.toHaveProperty('logoAssetId');
+    expect(project).not.toHaveProperty('githubRepo');
+  });
+
+  it('serves safe SVG bytes through the opaque route without redirecting to storage', async () => {
+    await publishedProject({ slug: 'logo-route', name: 'Logo Route' });
+    const key = 'assets/med_logo_route/private-original-name.svg';
+    const svg = '  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#123456"/></svg>  ';
+    await insertLogoAsset({ id: 'med_logo_route', key, altText: 'Route mark' });
+    await attachLogo('logo-route', 'med_logo_route');
+
+    await withProcessDatabase(async () => {
+      await resolveBlob().put(key, new TextEncoder().encode(svg), 'image/svg+xml');
+      const response = await getProjectLogo(logoRequest('logo-route'), { params: Promise.resolve({ slug: 'logo-route' }) });
+      expect(response.status).toBe(200);
+      expect(response.headers.get('content-type')).toBe('image/svg+xml');
+      expect(response.headers.get('location')).toBeNull();
+      expect(response.headers.get('etag')).toMatch(/^"[a-f0-9]+"$/);
+      expect(response.headers.get('content-security-policy')).toContain('sandbox');
+      expect(await response.text()).toBe(svg.trim());
+    });
+
+    const first = await serveLogo('logo-route');
+    const etag = first.headers.get('etag') ?? '';
+    const conditional = await serveLogo('logo-route', { 'if-none-match': 'W/' + etag });
+    expect(conditional.status).toBe(304);
+    for (const privateValue of ['med_logo_route', 'private-original-name', '/api/media/']) {
+      expect(JSON.stringify([...first.headers])).not.toContain(privateValue);
+    }
+  });
+
+  it('refuses unsafe stored SVG bytes through the public logo route', async () => {
+    await publishedProject({ slug: 'unsafe-svg-route', name: 'Unsafe SVG Route' });
+    const key = 'assets/unsafe-svg-route.svg';
+    await insertLogoAsset({ id: 'med_unsafe_svg_route', key });
+    await attachLogo('unsafe-svg-route', 'med_unsafe_svg_route');
+
+    await withProcessDatabase(async () => {
+      await resolveBlob().put(key, new TextEncoder().encode('<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>'), 'image/svg+xml');
+      const response = await getProjectLogo(logoRequest('unsafe-svg-route'), { params: Promise.resolve({ slug: 'unsafe-svg-route' }) });
+      expect(response.status).toBe(422);
+      expect(response.headers.get('cache-control')).toBe('no-store');
+      expect(response.headers.get('content-security-policy')).toContain('sandbox');
+      expect(await response.text()).not.toContain('<script');
+    });
+  });
+
+  it('returns null for absent, dangling, unsafe and disallowed logo assets', async () => {
+    await publishedProject({ slug: 'no-logo', name: 'No Logo' });
+    await publishedProject({ slug: 'dangling-logo', name: 'Dangling Logo' });
+    await publishedProject({ slug: 'unsafe-logo', name: 'Unsafe Logo' });
+    await publishedProject({ slug: 'gif-logo', name: 'GIF Logo' });
+    await publishedProject({ slug: 'pdf-logo', name: 'PDF Logo' });
+    await insertLogoAsset({ id: 'med_logo_unsafe', key: '../outside.svg' });
+    await insertLogoAsset({ id: 'med_logo_gif', key: 'assets/animated.gif', contentType: 'image/gif' });
+    await insertLogoAsset({ id: 'med_logo_pdf', key: 'assets/document.pdf', contentType: 'application/pdf' });
+    await attachLogo('dangling-logo', 'med_missing');
+    await attachLogo('unsafe-logo', 'med_logo_unsafe');
+    await attachLogo('gif-logo', 'med_logo_gif');
+    await attachLogo('pdf-logo', 'med_logo_pdf');
+
+    const listed = await withProcessDatabase(() => listPublicProjects());
+    for (const slug of ['no-logo', 'dangling-logo', 'unsafe-logo', 'gif-logo', 'pdf-logo']) {
+      expect(listed.find((entry) => entry.slug === slug)?.logo).toBeNull();
+      const response = await serveLogo(slug);
+      expect(response.status).toBe(404);
+      expect(response.headers.get('location')).toBeNull();
+    }
+  });
+
+  it('returns 404 when a safe logo row has no stored object', async () => {
+    await publishedProject({ slug: 'missing-object-logo', name: 'Missing Object Logo' });
+    await insertLogoAsset({ id: 'med_missing_object', key: 'assets/missing-object.svg' });
+    await attachLogo('missing-object-logo', 'med_missing_object');
+
+    const response = await serveLogo('missing-object-logo');
+    expect(response.status).toBe(404);
+    expect(response.headers.get('location')).toBeNull();
+  });
+
+  it('uses the project name when a legacy logo asset has blank alt text', async () => {
+    await publishedProject({ slug: 'blank-alt-logo', name: 'Blank Alt' });
+    await insertLogoAsset({ id: 'med_logo_blank_alt', key: 'assets/blank-alt.png', contentType: 'image/png', altText: '   ' });
+    await attachLogo('blank-alt-logo', 'med_logo_blank_alt');
+
+    const project = await withProcessDatabase(() => getPublicProject('blank-alt-logo'));
+    expect(project?.logo).toEqual({ src: '/api/projects/blank-alt-logo/logo', alt: 'Blank Alt logo' });
+  });
+
+  it('never exposes logos belonging to private, unlisted, unpublished or deleted projects', async () => {
+    const privateProject = await createProject(harness.context, projectInput({
+      slug: 'private-logo', name: 'Private Logo', visibility: 'private', status: 'live',
+    }));
+    const unlistedProject = await createProject(harness.context, projectInput({
+      slug: 'unlisted-logo', name: 'Unlisted Logo', visibility: 'unlisted', status: 'live',
+    }));
+    await publishProject(harness.context, unlistedProject.id);
+    const draftProject = await createProject(harness.context, projectInput({
+      slug: 'draft-logo', name: 'Draft Logo', visibility: 'public', status: 'live',
+    }));
+    const deletedProject = await createProject(harness.context, projectInput({
+      slug: 'deleted-logo', name: 'Deleted Logo', visibility: 'public', status: 'live',
+    }));
+    await publishProject(harness.context, deletedProject.id);
+
+    const hidden = [
+      { project: privateProject, assetId: 'med_private_logo', key: 'assets/private.svg' },
+      { project: unlistedProject, assetId: 'med_unlisted_logo', key: 'assets/unlisted.svg' },
+      { project: draftProject, assetId: 'med_draft_logo', key: 'assets/draft.svg' },
+      { project: deletedProject, assetId: 'med_deleted_logo', key: 'assets/deleted.svg' },
+    ];
+    for (const entry of hidden) {
+      await insertLogoAsset({ id: entry.assetId, key: entry.key });
+      await attachLogo(entry.project.slug, entry.assetId);
+    }
+    await softDeleteProject(harness.context, deletedProject.id);
+
+    const listed = await withProcessDatabase(() => listPublicProjects());
+    const serialized = JSON.stringify(listed);
+    for (const entry of hidden) {
+      expect(listed.map((project) => project.slug)).not.toContain(entry.project.slug);
+      expect(await withProcessDatabase(() => getPublicProject(entry.project.slug))).toBeNull();
+      expect(serialized).not.toContain(entry.assetId);
+      expect(serialized).not.toContain(entry.key);
+      const response = await serveLogo(entry.project.slug);
+      expect(response.status).toBe(404);
+      expect(response.headers.get('location')).toBeNull();
+      expect(JSON.stringify([...response.headers])).not.toContain(entry.key);
+    }
   });
 });
 
@@ -669,6 +862,7 @@ describe('PRJ-13: field-level GitHub sync locks', () => {
         { sha: 'a2', date: new Date(base - 2 * 86_400_000).toISOString() },
       ],
       getLatestRelease: async () => null,
+      listRepos: async () => [],
     };
 
     harness.setNow(base + 3_600_000);
@@ -713,7 +907,8 @@ describe('PRJ-16: the seeded portfolio', () => {
     expect(unlisted[0]?.visibility).toBe('unlisted');
 
     const publicSlugs = seededPublicSlugs();
-    expect(publicSlugs).toHaveLength(7);
+    expect(publicSlugs).toHaveLength(8);
+    expect(publicSlugs).toContain('omnilert-lab');
     const listed = (await withProcessDatabase(() => listPublicProjects())).map((project) => project.slug).sort();
     expect(listed).toEqual([...publicSlugs].sort());
     expect(listed).not.toContain('quantum-ledger');
@@ -744,7 +939,8 @@ describe('PRJ-17: CSV export of the public portfolio', () => {
     });
 
     const lines = csv.trimEnd().split(RFC);
-    expect(lines[0]).toBe('slug,name,status,featured,stars,forks,open_issues,stack,tags,canonical');
+    expect(lines[0]).toBe('slug,name,status,featured,docs,releases,content_origin,repository,source_synced,stack,tags,canonical');
+    expect(lines[0]).not.toMatch(/stars|forks|open_issues/i);
     expect(csv).toContain('/projects/csv-public');
     expect(csv).not.toContain('quantum-ledger');
 
@@ -844,44 +1040,189 @@ describe('REL-5: edges to non-public projects on public views', () => {
   });
 });
 
-describe('PRJ-18: portfolio stack and metric explorer', () => {
+describe('batched public portfolio reads', () => {
+  type RoadmapBatch = (projectIds: readonly string[]) => Promise<Map<string, Awaited<ReturnType<typeof getPublicRoadmap>>>>;
+  type RelationshipBatch = (projectIds: readonly string[]) => Promise<Map<string, Awaited<ReturnType<typeof getPublicRelationships>>>>;
+  const batchContent = projectContent as typeof projectContent & {
+    getPublicRoadmapForProjects?: RoadmapBatch;
+    getPublicRelationshipsForProjects?: RelationshipBatch;
+  };
+
+  function roadmapBatch(): RoadmapBatch {
+    expect(batchContent.getPublicRoadmapForProjects).toBeTypeOf('function');
+    if (!batchContent.getPublicRoadmapForProjects) throw new Error('Batched roadmap reader is not implemented');
+    return batchContent.getPublicRoadmapForProjects;
+  }
+
+  function relationshipBatch(): RelationshipBatch {
+    expect(batchContent.getPublicRelationshipsForProjects).toBeTypeOf('function');
+    if (!batchContent.getPublicRelationshipsForProjects) throw new Error('Batched relationship reader is not implemented');
+    return batchContent.getPublicRelationshipsForProjects;
+  }
+
+  it('matches single-project roadmap reads, including visibility and ordering', async () => {
+    const first = await publishedProject({ slug: 'batch-roadmap-first', name: 'Batch Roadmap First' });
+    const second = await publishedProject({ slug: 'batch-roadmap-second', name: 'Batch Roadmap Second' });
+    const empty = await publishedProject({ slug: 'batch-roadmap-empty', name: 'Batch Roadmap Empty' });
+    await harness.db.insert(projectRoadmapItems).values([
+      {
+        id: 'rm_batch_first_later', projectId: first.id, title: 'Later', status: 'planned', priority: 5,
+        isPublic: true, sortOrder: 1, targetDate: 1_700_000_000_000, shippedAt: null, createdAt: 1, updatedAt: 1,
+      },
+      {
+        id: 'rm_batch_first_low', projectId: first.id, title: 'First low', status: 'planned', priority: 1,
+        isPublic: true, sortOrder: 0, targetDate: null, shippedAt: null, createdAt: 1, updatedAt: 1,
+      },
+      {
+        id: 'rm_batch_first_high', projectId: first.id, title: 'First high', status: 'in_progress', priority: 4,
+        isPublic: true, sortOrder: 0, targetDate: null, shippedAt: 1_700_000_100_000, createdAt: 1, updatedAt: 1,
+      },
+      {
+        id: 'rm_batch_first_private', projectId: first.id, title: 'Private milestone', status: 'planned', priority: 5,
+        isPublic: false, sortOrder: 0, targetDate: null, shippedAt: null, createdAt: 1, updatedAt: 1,
+      },
+      {
+        id: 'rm_batch_second', projectId: second.id, title: 'Second project milestone', status: 'shipped', priority: 3,
+        isPublic: true, sortOrder: 0, targetDate: null, shippedAt: 1_700_000_200_000, createdAt: 1, updatedAt: 1,
+      },
+    ]);
+
+    await withProcessDatabase(async () => {
+      const ids = [first.id, second.id, empty.id, 'missing-project'];
+      const batched = await roadmapBatch()(ids);
+      expect([...batched.keys()]).toEqual(ids);
+      expect(batched.get(first.id)).toEqual(await getPublicRoadmap(first.id));
+      expect(batched.get(second.id)).toEqual(await getPublicRoadmap(second.id));
+      expect(batched.get(empty.id)).toEqual([]);
+      expect(batched.get('missing-project')).toEqual([]);
+      expect(batched.get(first.id)?.map((item) => item.id)).toEqual([
+        'rm_batch_first_high', 'rm_batch_first_low', 'rm_batch_first_later',
+      ]);
+      expect(batched.get(first.id)?.[2]?.targetDate).toEqual(new Date(1_700_000_000_000));
+      expect(JSON.stringify(batched)).not.toContain('Private milestone');
+      expect(await roadmapBatch()([])).toEqual(new Map());
+    });
+  });
+
+  it('matches single-project relationship reads and suppresses hidden targets and edges', async () => {
+    const source = await publishedProject({ slug: 'batch-edge-source', name: 'Batch Edge Source' });
+    const otherSource = await publishedProject({ slug: 'batch-edge-other', name: 'Batch Edge Other' });
+    const empty = await publishedProject({ slug: 'batch-edge-empty', name: 'Batch Edge Empty' });
+    const firstTarget = await publishedProject({ slug: 'batch-edge-target-one', name: 'Batch Edge Target One' });
+    const secondTarget = await publishedProject({ slug: 'batch-edge-target-two', name: 'Batch Edge Target Two' });
+    const privateTarget = await createProject(harness.context, projectInput({
+      slug: 'batch-edge-private', name: 'Private Target', visibility: 'private', status: 'live',
+    }));
+    const unlistedTarget = await createProject(harness.context, projectInput({
+      slug: 'batch-edge-unlisted', name: 'Unlisted Target', visibility: 'unlisted', status: 'live',
+    }));
+    await publishProject(harness.context, unlistedTarget.id);
+    const draftTarget = await createProject(harness.context, projectInput({
+      slug: 'batch-edge-draft', name: 'Draft Target', visibility: 'public', status: 'live',
+    }));
+    const deletedTarget = await createProject(harness.context, projectInput({
+      slug: 'batch-edge-deleted', name: 'Deleted Target', visibility: 'public', status: 'live',
+    }));
+    await publishProject(harness.context, deletedTarget.id);
+    await softDeleteProject(harness.context, deletedTarget.id);
+
+    await harness.db.insert(projectRelationships).values([
+      {
+        id: 'rln_batch_first_later', sourceProjectId: source.id, targetProjectId: firstTarget.id,
+        kind: 'depends_on', label: 'later', isPublic: true, sortOrder: 1, createdAt: 1,
+      },
+      {
+        id: 'rln_batch_first_earlier', sourceProjectId: source.id, targetProjectId: secondTarget.id,
+        kind: 'depends_on', label: 'earlier', isPublic: true, sortOrder: 0, createdAt: 1,
+      },
+      {
+        id: 'rln_batch_private_edge', sourceProjectId: source.id, targetProjectId: firstTarget.id,
+        kind: 'companion_to', label: 'private edge', isPublic: false, sortOrder: 0, createdAt: 1,
+      },
+      {
+        id: 'rln_batch_private_target', sourceProjectId: source.id, targetProjectId: privateTarget.id,
+        kind: 'depends_on', label: 'private target', isPublic: true, sortOrder: 0, createdAt: 1,
+      },
+      {
+        id: 'rln_batch_unlisted_target', sourceProjectId: source.id, targetProjectId: unlistedTarget.id,
+        kind: 'depends_on', label: 'unlisted target', isPublic: true, sortOrder: 0, createdAt: 1,
+      },
+      {
+        id: 'rln_batch_draft_target', sourceProjectId: source.id, targetProjectId: draftTarget.id,
+        kind: 'depends_on', label: 'draft target', isPublic: true, sortOrder: 0, createdAt: 1,
+      },
+      {
+        id: 'rln_batch_deleted_target', sourceProjectId: source.id, targetProjectId: deletedTarget.id,
+        kind: 'depends_on', label: 'deleted target', isPublic: true, sortOrder: 0, createdAt: 1,
+      },
+      {
+        id: 'rln_batch_other_source', sourceProjectId: otherSource.id, targetProjectId: firstTarget.id,
+        kind: 'depends_on', label: 'other source', isPublic: true, sortOrder: 0, createdAt: 1,
+      },
+    ]);
+
+    await withProcessDatabase(async () => {
+      const ids = [source.id, otherSource.id, empty.id, 'missing-project'];
+      const batched = await relationshipBatch()(ids);
+      expect([...batched.keys()]).toEqual(ids);
+      expect(batched.get(source.id)).toEqual(await getPublicRelationships(source.id));
+      expect(batched.get(otherSource.id)).toEqual(await getPublicRelationships(otherSource.id));
+      expect(batched.get(source.id)?.map((relationship) => relationship.slug)).toEqual([
+        'batch-edge-target-two', 'batch-edge-target-one',
+      ]);
+      expect(batched.get(empty.id)).toEqual([]);
+      expect(batched.get('missing-project')).toEqual([]);
+      const serialized = JSON.stringify(batched);
+      for (const hidden of ['Private Target', 'Unlisted Target', 'Draft Target', 'Deleted Target', 'private edge']) {
+        expect(serialized).not.toContain(hidden);
+      }
+      expect(await relationshipBatch()([])).toEqual(new Map());
+    });
+  });
+});
+
+describe('PRJ-18: portfolio stack and publication-record explorer', () => {
   it('aggregates and filters exactly the rows the public directory lists', async () => {
     await seedStudioDatabase(harness.db, { now: Date.UTC(2026, 0, 1), ownerEmail: 'owner@studio.test' });
-    const listed = await withProcessDatabase(() => listPublicProjects());
-    const explorer: ExplorerProject[] = listed.map((project) => ({
-      slug: project.slug,
-      name: project.name,
-      tagline: project.tagline,
-      status: project.status,
-      divisionSlug: project.divisionId ?? '',
-      divisionName: project.divisionId ?? '',
-      stack: project.stack,
-      languages: project.languages.map((language) => ({ name: language.name, percentage: language.percentage })),
-      tags: project.tags,
-      stars: project.stars,
-      forks: project.forks,
-      openIssues: project.openIssues,
-      commits30d: project.commits30d,
-      uptime90dPct: project.uptime90dPct,
-      docsCount: project.docsCount,
-      releasesCount: project.releasesCount,
-      hasArchitecture: project.architecture.nodes.length > 0,
-      healthScore: project.healthScore,
-      healthGrade: project.healthGrade,
-    }));
+    const { listed, divisions } = await withProcessDatabase(async () => {
+      const [listed, divisions] = await Promise.all([listPublicProjects(), getPublicDivisions()]);
+      return { listed, divisions };
+    });
+    const divisionById = new Map(divisions.map((division) => [division.id, division]));
+    const explorer: ExplorerProject[] = listed.map((project) => {
+      const division = project.divisionId === null ? undefined : divisionById.get(project.divisionId);
+      return {
+        slug: project.slug,
+        name: project.name,
+        tagline: project.tagline,
+        status: project.status,
+        divisionSlug: division?.slug ?? '',
+        divisionName: division?.name ?? 'Unassigned',
+        stack: project.stack,
+        languages: project.languages.map((language) => ({ name: language.name, percentage: language.percentage })),
+        tags: project.tags,
+        docsCount: project.docsCount,
+        releasesCount: project.releasesCount,
+        hasArchitecture: project.architecture.nodes.length > 0,
+      };
+    });
 
     const totals = aggregate(explorer);
-    expect(totals.projectCount).toBe(explorer.length);
+    expect(totals).toEqual({
+      projectCount: explorer.length,
+      documentedProjects: explorer.filter((project) => (project.docsCount ?? 0) > 0).length,
+      totalDocs: explorer.reduce((sum, project) => sum + (project.docsCount ?? 0), 0),
+      releasedProjects: explorer.filter((project) => (project.releasesCount ?? 0) > 0).length,
+      totalReleases: explorer.reduce((sum, project) => sum + (project.releasesCount ?? 0), 0),
+      architectureCount: explorer.filter((project) => project.hasArchitecture).length,
+    });
     expect(totals.projectCount).toBe(seededPublicSlugs().length);
-    expect(totals.totalStars).toBe(explorer.reduce((sum, project) => sum + project.stars, 0));
-    expect(totals.totalDocs).toBe(explorer.reduce((sum, project) => sum + project.docsCount, 0));
 
     for (const project of explorer) {
-      expect(healthBreakdown(project).score).toBeGreaterThanOrEqual(0);
-      expect(healthBreakdown(project).score).toBeLessThanOrEqual(100);
-      const percentile = percentileRank(explorer.map((entry) => entry.healthScore), project.healthScore);
-      expect(percentile).toBeGreaterThanOrEqual(0);
-      expect(percentile).toBeLessThanOrEqual(100);
+      expect(Object.keys(project).sort()).toEqual([
+        'divisionName', 'divisionSlug', 'docsCount', 'hasArchitecture', 'languages', 'name',
+        'releasesCount', 'slug', 'stack', 'status', 'tagline', 'tags',
+      ]);
     }
 
     const language = explorer[0]?.languages[0]?.name ?? 'TypeScript';

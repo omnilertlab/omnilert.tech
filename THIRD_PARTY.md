@@ -15,7 +15,6 @@ Python-2.0, Artistic-2.0, Zlib, MIT-0).
 | @libsql/client | 0.14.x | MIT | LibSQL/Turso driver |
 | zod | 3.24.x | MIT | Validation schemas |
 | tailwindcss | 3.4.x | MIT | Design-token styling |
-| framer-motion | 11.x | MIT | Restricted motion primitives |
 | lucide-react | 0.475.x | ISC | Icon set |
 | react-markdown + rehype/remark plugins | latest | MIT | Safe Markdown rendering |
 | shiki | 1.29.x | MIT | Syntax highlighting |

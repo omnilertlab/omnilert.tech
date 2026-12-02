@@ -15,6 +15,9 @@ import { authSecrets } from "@/lib/auth/current";
 import { requireSiteSettings } from "@/lib/services/settings";
 import { users } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
+import { getConfig } from "@/lib/config";
+import { importGithubProject } from "@/lib/github/import";
+import { syncProjectFromGithub } from "@/lib/github/sync";
 
 export interface ActionResult {
   readonly ok: boolean;
@@ -63,6 +66,46 @@ export async function createProjectAction(formData: FormData): Promise<ActionRes
     // Land on the new record instead of leaving the operator on a filled-in form
     // with only a text message: the detail page is where the next step lives.
     return { ok: true, message: "Created " + row.name, redirectTo: "/admin/projects/" + row.id };
+  } catch (error) {
+    return failure(error);
+  }
+}
+
+export async function importGithubProjectAction(formData: FormData): Promise<ActionResult> {
+  try {
+    const context = await contextFor("project.write");
+    const row = await importGithubProject(context, {
+      repoSlug: String(formData.get("repoSlug") ?? ""),
+      divisionId: String(formData.get("divisionId") ?? "") || null,
+      token: getConfig().raw.GITHUB_TOKEN ?? undefined,
+    });
+    revalidatePath("/admin/projects");
+    return {
+      ok: true,
+      message: "Imported " + row.name + " as a private draft",
+      redirectTo: "/admin/projects/" + row.id,
+    };
+  } catch (error) {
+    return failure(error);
+  }
+}
+
+export async function syncGithubProjectAction(formData: FormData): Promise<ActionResult> {
+  try {
+    const context = await contextFor("project.write");
+    const id = String(formData.get("id") ?? "");
+    const result = await syncProjectFromGithub(context, {
+      projectId: id,
+      token: getConfig().raw.GITHUB_TOKEN ?? undefined,
+    });
+    revalidatePath("/admin/projects");
+    revalidatePath("/admin/projects/" + id);
+    return {
+      ok: true,
+      message: result.updated.length > 0
+        ? "Synced " + result.updated.length + " fields from " + result.repo
+        : "Repository is unchanged; locked fields were preserved",
+    };
   } catch (error) {
     return failure(error);
   }
@@ -135,9 +178,15 @@ export async function updateSettingsAction(formData: FormData): Promise<ActionRe
       actor: { type: actor.kind === "token" ? "api_token" : "user", id: actor.userId, label: actor.label },
     });
     const patch: Record<string, unknown> = {};
-    for (const field of ["studioName", "tagline", "heroHeadline", "heroSubheadline", "legalEntityName", "supportEmail", "primaryDomain"] as const) {
+    for (const field of ["studioName", "tagline", "heroHeadline", "heroSubheadline", "legalEntityName", "supportEmail", "primaryDomain", "policyVersion", "policyEffectiveDate", "founderName", "founderRole", "founderBio", "founderProfileUrl"] as const) {
       const value = formData.get(field);
       if (typeof value === "string" && value.length > 0) patch[field] = value;
+    }
+    const founderSameAs = formData.get("founderSameAs");
+    if (typeof founderSameAs === "string") {
+      patch.founderSameAsJson = JSON.stringify(
+        founderSameAs.split(/\r?\n/).map((value) => value.trim()).filter((value) => value.length > 0),
+      );
     }
     await settings.updateSiteSettings(context, patch);
     revalidatePath("/admin/settings");

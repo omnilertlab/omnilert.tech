@@ -1,0 +1,47 @@
+
+Running 1 test using 1 worker
+
+  x  1 [desktop-1440] › tests\e2e\public-redesign.spec.ts:190:3 › truthful project records › does not present unsynced popularity, uptime or derived health as project evidence (46.4s)
+
+
+  1) [desktop-1440] › tests\e2e\public-redesign.spec.ts:190:3 › truthful project records › does not present unsynced popularity, uptime or derived health as project evidence 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByText(/Uptime \/ 90d|Health score|Health grade/i)
+    Expected: 0
+    Received: 2
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveCount" getByText(/Uptime \/ 90d|Health score|Health grade/i) with timeout 10000ms
+      - waiting for getByText(/Uptime \/ 90d|Health score|Health grade/i)
+        23 × locator resolved to 2 elements
+           - unexpected value "2"
+
+
+      191 |     await page.goto("/projects/omnilert-lab");
+      192 |     await expect(page.getByRole("heading", { level: 1, name: "Omnilert Lab" })).toBeVisible();
+    > 193 |     await expect(page.getByText(/Uptime \/ 90d|Health score|Health grade/i)).toHaveCount(0);
+          |                                                                              ^
+      194 |     await expect(page.getByText(/Stars|Commits \/ 30d/i)).toHaveCount(0);
+      195 |
+      196 |     await page.goto("/projects");
+        at P:\Old Projects\omnilertlab\tests\e2e\public-redesign.spec.ts:193:78
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\public-redesign-truthful-p-fb221--health-as-project-evidence-desktop-1440\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\public-redesign-truthful-p-fb221--health-as-project-evidence-desktop-1440\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\public-redesign-truthful-p-fb221--health-as-project-evidence-desktop-1440\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\public-redesign-truthful-p-fb221--health-as-project-evidence-desktop-1440\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [desktop-1440] › tests\e2e\public-redesign.spec.ts:190:3 › truthful project records › does not present unsynced popularity, uptime or derived health as project evidence 

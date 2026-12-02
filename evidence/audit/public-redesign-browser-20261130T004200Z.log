@@ -1,0 +1,640 @@
+[WebServer]    ▲ Next.js 15.5.28
+[WebServer]    - Local:        http://localhost:3210
+[WebServer]    - Network:      http://10.180.150.89:3210
+[WebServer] 
+[WebServer]  ✓ Starting...
+[WebServer]  ✓ Ready in 1314ms
+
+Running 81 tests using 1 worker
+
+  ok  1 [mobile-360] › tests\e2e\public-redesign.spec.ts:21:3 › founder-led public shell › exposes the semantic design system, Geist type and visible keyboard focus (1.2s)
+  ok  2 [mobile-360] › tests\e2e\public-redesign.spec.ts:45:3 › founder-led public shell › switches theme without a flash and remembers the choice (1.2s)
+  ok  3 [mobile-360] › tests\e2e\public-redesign.spec.ts:56:3 › founder-led public shell › uses a lightweight search route instead of a global command palette (1.1s)
+  ok  4 [mobile-360] › tests\e2e\public-redesign.spec.ts:67:3 › founder-led public shell › opens mobile navigation as a dismissible dialog with full-size controls (1.3s)
+  ok  5 [mobile-360] › tests\e2e\public-redesign.spec.ts:85:3 › founder-led public shell › keeps public controls at least 44px through the tablet boundary (1.7s)
+  ok  6 [mobile-360] › tests\e2e\public-redesign.spec.ts:124:3 › founder-led public shell › copies a project Markdown URL without navigating away (901ms)
+  x   7 [mobile-360] › tests\e2e\public-redesign.spec.ts:135:3 › founder-led public shell › keeps substantive public paragraphs at 16px or larger (3.0s)
+  ok  8 [mobile-360] › tests\e2e\public-redesign.spec.ts:163:3 › founder-led public shell › declares a solid fallback for approved blurred surfaces (999ms)
+  ok  9 [mobile-360] › tests\e2e\public-redesign.spec.ts:178:3 › founder-led public shell › keeps every core viewport free of horizontal overflow (1.9s)
+  ok 10 [mobile-360] › tests\e2e\public-redesign.spec.ts:192:3 › editorial motion system › uses one opacity-only editorial entrance without decorative travel (780ms)
+  ok 11 [mobile-360] › tests\e2e\public-redesign.spec.ts:206:3 › editorial motion system › draws the project source rule without shifting the ledger (905ms)
+  ok 12 [mobile-360] › tests\e2e\public-redesign.spec.ts:229:3 › editorial motion system › aligns the project section indicator with the selected tab (961ms)
+  ok 13 [mobile-360] › tests\e2e\public-redesign.spec.ts:244:3 › editorial motion system › cross-fades directory views and removes the animation for reduced motion (1.3s)
+  ok 14 [mobile-360] › tests\e2e\public-redesign.spec.ts:259:3 › editorial motion system › fades the mobile dialog without translating the panel (1.2s)
+  ok 15 [mobile-360] › tests\e2e\public-redesign.spec.ts:272:3 › editorial motion system › keeps release and roadmap surfaces flat instead of card-like (836ms)
+  x  16 [mobile-360] › tests\e2e\public-redesign.spec.ts:281:3 › truthful project records › provides a rendered social image for the site and project pages (2.1s)
+  ok 17 [mobile-360] › tests\e2e\public-redesign.spec.ts:297:3 › truthful project records › keeps demo projects displayable but non-indexable (1.1s)
+  ok 18 [mobile-360] › tests\e2e\public-redesign.spec.ts:304:3 › truthful project records › references the root founder entity from project structured data (849ms)
+  x  19 [mobile-360] › tests\e2e\public-redesign.spec.ts:313:3 › truthful project records › shows only publication and source records in the stack explorer (11.2s)
+  ok 20 [mobile-360] › tests\e2e\public-redesign.spec.ts:322:3 › truthful project records › does not present unsynced popularity, uptime or derived health as project evidence (1.6s)
+  x  21 [mobile-360] › tests\e2e\public-redesign.spec.ts:338:3 › founder page › attributes the work to Mehrshad Hamavandy without invented history or divisions (952ms)
+  ok 22 [mobile-360] › tests\e2e\public-redesign.spec.ts:348:3 › founder-led homepage › identifies Mehrshad Hamavandy and presents the public work as a source ledger (1.0s)
+  ok 23 [mobile-360] › tests\e2e\public-redesign.spec.ts:359:3 › founder-led homepage › does not invent popularity, uptime, health or aggregate activity (977ms)
+  ok 24 [mobile-360] › tests\e2e\public-redesign.spec.ts:370:3 › founder-led homepage › does not poll public activity in the background (936ms)
+  ok 25 [mobile-360] › tests\e2e\public-redesign.spec.ts:382:3 › founder-led homepage › exposes verified repository links with safe external behavior (901ms)
+  ok 26 [mobile-360] › tests\e2e\public-redesign.spec.ts:391:3 › founder-led homepage › meets automated WCAG A/AA checks in both themes (3.9s)
+  x  27 [mobile-360] › tests\e2e\public-redesign.spec.ts:407:3 › founder-led homepage › respects reduced motion without decorative homepage animation (1.2s)
+  ok 28 [tablet-768] › tests\e2e\public-redesign.spec.ts:21:3 › founder-led public shell › exposes the semantic design system, Geist type and visible keyboard focus (1.2s)
+  ok 29 [tablet-768] › tests\e2e\public-redesign.spec.ts:45:3 › founder-led public shell › switches theme without a flash and remembers the choice (1.4s)
+  ok 30 [tablet-768] › tests\e2e\public-redesign.spec.ts:56:3 › founder-led public shell › uses a lightweight search route instead of a global command palette (1.1s)
+  ok 31 [tablet-768] › tests\e2e\public-redesign.spec.ts:67:3 › founder-led public shell › opens mobile navigation as a dismissible dialog with full-size controls (1.3s)
+  ok 32 [tablet-768] › tests\e2e\public-redesign.spec.ts:85:3 › founder-led public shell › keeps public controls at least 44px through the tablet boundary (1.8s)
+  ok 33 [tablet-768] › tests\e2e\public-redesign.spec.ts:124:3 › founder-led public shell › copies a project Markdown URL without navigating away (1.0s)
+  x  34 [tablet-768] › tests\e2e\public-redesign.spec.ts:135:3 › founder-led public shell › keeps substantive public paragraphs at 16px or larger (2.9s)
+  ok 35 [tablet-768] › tests\e2e\public-redesign.spec.ts:163:3 › founder-led public shell › declares a solid fallback for approved blurred surfaces (1.1s)
+  ok 36 [tablet-768] › tests\e2e\public-redesign.spec.ts:178:3 › founder-led public shell › keeps every core viewport free of horizontal overflow (2.0s)
+  ok 37 [tablet-768] › tests\e2e\public-redesign.spec.ts:192:3 › editorial motion system › uses one opacity-only editorial entrance without decorative travel (732ms)
+  ok 38 [tablet-768] › tests\e2e\public-redesign.spec.ts:206:3 › editorial motion system › draws the project source rule without shifting the ledger (1.1s)
+  ok 39 [tablet-768] › tests\e2e\public-redesign.spec.ts:229:3 › editorial motion system › aligns the project section indicator with the selected tab (997ms)
+  ok 40 [tablet-768] › tests\e2e\public-redesign.spec.ts:244:3 › editorial motion system › cross-fades directory views and removes the animation for reduced motion (1.5s)
+  ok 41 [tablet-768] › tests\e2e\public-redesign.spec.ts:259:3 › editorial motion system › fades the mobile dialog without translating the panel (1.2s)
+  ok 42 [tablet-768] › tests\e2e\public-redesign.spec.ts:272:3 › editorial motion system › keeps release and roadmap surfaces flat instead of card-like (983ms)
+  x  43 [tablet-768] › tests\e2e\public-redesign.spec.ts:281:3 › truthful project records › provides a rendered social image for the site and project pages (2.3s)
+  ok 44 [tablet-768] › tests\e2e\public-redesign.spec.ts:297:3 › truthful project records › keeps demo projects displayable but non-indexable (974ms)
+  ok 45 [tablet-768] › tests\e2e\public-redesign.spec.ts:304:3 › truthful project records › references the root founder entity from project structured data (957ms)
+  x  46 [tablet-768] › tests\e2e\public-redesign.spec.ts:313:3 › truthful project records › shows only publication and source records in the stack explorer (11.2s)
+  ok 47 [tablet-768] › tests\e2e\public-redesign.spec.ts:322:3 › truthful project records › does not present unsynced popularity, uptime or derived health as project evidence (1.6s)
+  x  48 [tablet-768] › tests\e2e\public-redesign.spec.ts:338:3 › founder page › attributes the work to Mehrshad Hamavandy without invented history or divisions (872ms)
+  ok 49 [tablet-768] › tests\e2e\public-redesign.spec.ts:348:3 › founder-led homepage › identifies Mehrshad Hamavandy and presents the public work as a source ledger (1.3s)
+  ok 50 [tablet-768] › tests\e2e\public-redesign.spec.ts:359:3 › founder-led homepage › does not invent popularity, uptime, health or aggregate activity (1.0s)
+  ok 51 [tablet-768] › tests\e2e\public-redesign.spec.ts:370:3 › founder-led homepage › does not poll public activity in the background (936ms)
+  ok 52 [tablet-768] › tests\e2e\public-redesign.spec.ts:382:3 › founder-led homepage › exposes verified repository links with safe external behavior (904ms)
+  ok 53 [tablet-768] › tests\e2e\public-redesign.spec.ts:391:3 › founder-led homepage › meets automated WCAG A/AA checks in both themes (3.6s)
+  x  54 [tablet-768] › tests\e2e\public-redesign.spec.ts:407:3 › founder-led homepage › respects reduced motion without decorative homepage animation (1.1s)
+  ok 55 [desktop-1440] › tests\e2e\public-redesign.spec.ts:21:3 › founder-led public shell › exposes the semantic design system, Geist type and visible keyboard focus (1.2s)
+  ok 56 [desktop-1440] › tests\e2e\public-redesign.spec.ts:45:3 › founder-led public shell › switches theme without a flash and remembers the choice (1.5s)
+  ok 57 [desktop-1440] › tests\e2e\public-redesign.spec.ts:56:3 › founder-led public shell › uses a lightweight search route instead of a global command palette (965ms)
+  ok 58 [desktop-1440] › tests\e2e\public-redesign.spec.ts:67:3 › founder-led public shell › opens mobile navigation as a dismissible dialog with full-size controls (1.3s)
+  ok 59 [desktop-1440] › tests\e2e\public-redesign.spec.ts:85:3 › founder-led public shell › keeps public controls at least 44px through the tablet boundary (2.0s)
+  ok 60 [desktop-1440] › tests\e2e\public-redesign.spec.ts:124:3 › founder-led public shell › copies a project Markdown URL without navigating away (924ms)
+  x  61 [desktop-1440] › tests\e2e\public-redesign.spec.ts:135:3 › founder-led public shell › keeps substantive public paragraphs at 16px or larger (3.5s)
+  ok 62 [desktop-1440] › tests\e2e\public-redesign.spec.ts:163:3 › founder-led public shell › declares a solid fallback for approved blurred surfaces (1.1s)
+  ok 63 [desktop-1440] › tests\e2e\public-redesign.spec.ts:178:3 › founder-led public shell › keeps every core viewport free of horizontal overflow (2.4s)
+  ok 64 [desktop-1440] › tests\e2e\public-redesign.spec.ts:192:3 › editorial motion system › uses one opacity-only editorial entrance without decorative travel (893ms)
+  ok 65 [desktop-1440] › tests\e2e\public-redesign.spec.ts:206:3 › editorial motion system › draws the project source rule without shifting the ledger (1.1s)
+  ok 66 [desktop-1440] › tests\e2e\public-redesign.spec.ts:229:3 › editorial motion system › aligns the project section indicator with the selected tab (1.1s)
+  ok 67 [desktop-1440] › tests\e2e\public-redesign.spec.ts:244:3 › editorial motion system › cross-fades directory views and removes the animation for reduced motion (1.4s)
+  ok 68 [desktop-1440] › tests\e2e\public-redesign.spec.ts:259:3 › editorial motion system › fades the mobile dialog without translating the panel (1.2s)
+  ok 69 [desktop-1440] › tests\e2e\public-redesign.spec.ts:272:3 › editorial motion system › keeps release and roadmap surfaces flat instead of card-like (944ms)
+  x  70 [desktop-1440] › tests\e2e\public-redesign.spec.ts:281:3 › truthful project records › provides a rendered social image for the site and project pages (2.1s)
+  ok 71 [desktop-1440] › tests\e2e\public-redesign.spec.ts:297:3 › truthful project records › keeps demo projects displayable but non-indexable (984ms)
+  ok 72 [desktop-1440] › tests\e2e\public-redesign.spec.ts:304:3 › truthful project records › references the root founder entity from project structured data (1.1s)
+  x  73 [desktop-1440] › tests\e2e\public-redesign.spec.ts:313:3 › truthful project records › shows only publication and source records in the stack explorer (11.1s)
+  ok 74 [desktop-1440] › tests\e2e\public-redesign.spec.ts:322:3 › truthful project records › does not present unsynced popularity, uptime or derived health as project evidence (1.7s)
+  x  75 [desktop-1440] › tests\e2e\public-redesign.spec.ts:338:3 › founder page › attributes the work to Mehrshad Hamavandy without invented history or divisions (834ms)
+  ok 76 [desktop-1440] › tests\e2e\public-redesign.spec.ts:348:3 › founder-led homepage › identifies Mehrshad Hamavandy and presents the public work as a source ledger (1.1s)
+  ok 77 [desktop-1440] › tests\e2e\public-redesign.spec.ts:359:3 › founder-led homepage › does not invent popularity, uptime, health or aggregate activity (1.1s)
+  ok 78 [desktop-1440] › tests\e2e\public-redesign.spec.ts:370:3 › founder-led homepage › does not poll public activity in the background (866ms)
+  ok 79 [desktop-1440] › tests\e2e\public-redesign.spec.ts:382:3 › founder-led homepage › exposes verified repository links with safe external behavior (1.1s)
+  ok 80 [desktop-1440] › tests\e2e\public-redesign.spec.ts:391:3 › founder-led homepage › meets automated WCAG A/AA checks in both themes (4.3s)
+  x  81 [desktop-1440] › tests\e2e\public-redesign.spec.ts:407:3 › founder-led homepage › respects reduced motion without decorative homepage animation (1.1s)
+
+
+  1) [mobile-360] › tests\e2e\public-redesign.spec.ts:135:3 › founder-led public shell › keeps substantive public paragraphs at 16px or larger 
+
+    Error: /docs/api
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 6
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "size": "14px",
+    +     "text": "Machine-readable API contract generated from the live route registry.",
+    +   },
+    + ]
+
+      157 |           .map((paragraph) => ({ text: paragraph.textContent?.trim(), size: getComputedStyle(paragraph).fontSize })),
+      158 |       );
+    > 159 |       expect(undersized, route).toEqual([]);
+          |                                 ^
+      160 |     }
+      161 |   });
+      162 |
+        at P:\Old Projects\omnilertlab\tests\e2e\public-redesign.spec.ts:159:33
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\public-redesign-founder-le-2082b-aragraphs-at-16px-or-larger-mobile-360\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\public-redesign-founder-le-2082b-aragraphs-at-16px-or-larger-mobile-360\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\public-redesign-founder-le-2082b-aragraphs-at-16px-or-larger-mobile-360\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\public-redesign-founder-le-2082b-aragraphs-at-16px-or-larger-mobile-360\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [mobile-360] › tests\e2e\public-redesign.spec.ts:281:3 › truthful project records › provides a rendered social image for the site and project pages 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 451
+
+      284 |     await expect(rootImage).toHaveAttribute("content", /opengraph-image/);
+      285 |     const rootResponse = await page.request.get(new URL(await rootImage.getAttribute("content") ?? "/", page.url()).toString());
+    > 286 |     expect(rootResponse.status()).toBe(200);
+          |                                   ^
+      287 |     expect(rootResponse.headers()["content-type"]).toContain("image/png");
+      288 |
+      289 |     await page.goto("/projects/omnilert-lab");
+        at P:\Old Projects\omnilertlab\tests\e2e\public-redesign.spec.ts:286:35
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\public-redesign-truthful-p-eba2a--the-site-and-project-pages-mobile-360\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\public-redesign-truthful-p-eba2a--the-site-and-project-pages-mobile-360\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\public-redesign-truthful-p-eba2a--the-site-and-project-pages-mobile-360\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\public-redesign-truthful-p-eba2a--the-site-and-project-pages-mobile-360\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [mobile-360] › tests\e2e\public-redesign.spec.ts:313:3 › truthful project records › shows only publication and source records in the stack explorer 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('explorer-aggregates')
+    Expected pattern: /Releases/
+    Received string:  "Projects8Documented projects7Published docs21Projects with releases6Published releases15Architecture diagrams8"
+    Timeout: 10000ms
+
+    Call log:
+      - Expect "toContainText" getByTestId('explorer-aggregates') with timeout 10000ms
+      - waiting for getByTestId('explorer-aggregates')
+        23 × locator resolved to <dl data-testid="explorer-aggregates" class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">…</dl>
+           - unexpected value "Projects8Documented projects7Published docs21Projects with releases6Published releases15Architecture diagrams8"
+
+
+      316 |     await expect(page.getByTestId("explorer-aggregates")).toContainText(/Projects/);
+      317 |     await expect(page.getByTestId("explorer-aggregates")).toContainText(/Published docs/);
+    > 318 |     await expect(page.getByTestId("explorer-aggregates")).toContainText(/Releases/);
+          |                                                           ^
+      319 |     await expect(page.getByRole("main")).not.toContainText(/Total stars|Mean health|Mean uptime|Commits \/ 30d|Ranked by health|percentile|Grade distribution/i);
+      320 |   });
+      321 |
+        at P:\Old Projects\omnilertlab\tests\e2e\public-redesign.spec.ts:318:59
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\public-redesign-truthful-p-ebeed-cords-in-the-stack-explorer-mobile-360\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\public-redesign-truthful-p-ebeed-cords-in-the-stack-explorer-mobile-360\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\public-redesign-truthful-p-ebeed-cords-in-the-stack-explorer-mobile-360\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\public-redesign-truthful-p-ebeed-cords-in-the-stack-explorer-mobile-360\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [mobile-360] › tests\e2e\public-redesign.spec.ts:338:3 › founder page › attributes the work to Mehrshad Hamavandy without invented history or divisions 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText(/founded Omnilert Lab/i)
+    Expected: visible
+    Error: strict mode violation: getByText(/founded Omnilert Lab/i) resolved to 2 elements:
+        1) <p class="text-lg leading-8 text-muted-foreground">Mehrshad Hamavandy founded Omnilert Lab and build…</p> aka getByText('Mehrshad Hamavandy founded Omnilert Lab and builds its software platform.')
+        2) <p class="mt-4 max-w-prose text-base leading-7 text-muted-foreground">…</p> aka getByText('Mehrshad Hamavandy founded Omnilert Lab as a single-founder engineering')
+
+    Call log:
+      - Expect "toBeVisible" getByText(/founded Omnilert Lab/i) with timeout 10000ms
+      - waiting for getByText(/founded Omnilert Lab/i)
+
+
+      339 |     await page.goto("/about");
+      340 |     await expect(page.getByRole("heading", { level: 1, name: "Mehrshad Hamavandy" })).toBeVisible();
+    > 341 |     await expect(page.getByText(/founded Omnilert Lab/i)).toBeVisible();
+          |                                                           ^
+      342 |     await expect(page.getByRole("main").getByText(/Founded\s+\d{4}/i)).toHaveCount(0);
+      343 |     await expect(page.getByRole("heading", { name: /practices, one operating standard/i })).toHaveCount(0);
+      344 |   });
+        at P:\Old Projects\omnilertlab\tests\e2e\public-redesign.spec.ts:341:59
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\public-redesign-founder-pa-079b6-vented-history-or-divisions-mobile-360\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\public-redesign-founder-pa-079b6-vented-history-or-divisions-mobile-360\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\public-redesign-founder-pa-079b6-vented-history-or-divisions-mobile-360\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\public-redesign-founder-pa-079b6-vented-history-or-divisions-mobile-360\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [mobile-360] › tests\e2e\public-redesign.spec.ts:407:3 › founder-led homepage › respects reduced motion without decorative homepage animation 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 244
+
+      411 |       elements.filter((element) => parseFloat(getComputedStyle(element).animationDuration) > 0).length,
+      412 |     );
+    > 413 |     expect(animated).toBe(0);
+          |                      ^
+      414 |   });
+      415 | });
+      416 |
+        at P:\Old Projects\omnilertlab\tests\e2e\public-redesign.spec.ts:413:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\public-redesign-founder-le-70aa9-corative-homepage-animation-mobile-360\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\public-redesign-founder-le-70aa9-corative-homepage-animation-mobile-360\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\public-redesign-founder-le-70aa9-corative-homepage-animation-mobile-360\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\public-redesign-founder-le-70aa9-corative-homepage-animation-mobile-360\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [tablet-768] › tests\e2e\public-redesign.spec.ts:135:3 › founder-led public shell › keeps substantive public paragraphs at 16px or larger 
+
+    Error: /docs/api
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 6
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "size": "14px",
+    +     "text": "Machine-readable API contract generated from the live route registry.",
+    +   },
+    + ]
+
+      157 |           .map((paragraph) => ({ text: paragraph.textContent?.trim(), size: getComputedStyle(paragraph).fontSize })),
+      158 |       );
+    > 159 |       expect(undersized, route).toEqual([]);
+          |                                 ^
+      160 |     }
+      161 |   });
+      162 |
+        at P:\Old Projects\omnilertlab\tests\e2e\public-redesign.spec.ts:159:33
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\public-redesign-founder-le-2082b-aragraphs-at-16px-or-larger-tablet-768\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\public-redesign-founder-le-2082b-aragraphs-at-16px-or-larger-tablet-768\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\public-redesign-founder-le-2082b-aragraphs-at-16px-or-larger-tablet-768\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\public-redesign-founder-le-2082b-aragraphs-at-16px-or-larger-tablet-768\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [tablet-768] › tests\e2e\public-redesign.spec.ts:281:3 › truthful project records › provides a rendered social image for the site and project pages 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 451
+
+      284 |     await expect(rootImage).toHaveAttribute("content", /opengraph-image/);
+      285 |     const rootResponse = await page.request.get(new URL(await rootImage.getAttribute("content") ?? "/", page.url()).toString());
+    > 286 |     expect(rootResponse.status()).toBe(200);
+          |                                   ^
+      287 |     expect(rootResponse.headers()["content-type"]).toContain("image/png");
+      288 |
+      289 |     await page.goto("/projects/omnilert-lab");
+        at P:\Old Projects\omnilertlab\tests\e2e\public-redesign.spec.ts:286:35
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\public-redesign-truthful-p-eba2a--the-site-and-project-pages-tablet-768\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\public-redesign-truthful-p-eba2a--the-site-and-project-pages-tablet-768\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\public-redesign-truthful-p-eba2a--the-site-and-project-pages-tablet-768\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\public-redesign-truthful-p-eba2a--the-site-and-project-pages-tablet-768\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [tablet-768] › tests\e2e\public-redesign.spec.ts:313:3 › truthful project records › shows only publication and source records in the stack explorer 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('explorer-aggregates')
+    Expected pattern: /Releases/
+    Received string:  "Projects8Documented projects7Published docs21Projects with releases6Published releases15Architecture diagrams8"
+    Timeout: 10000ms
+
+    Call log:
+      - Expect "toContainText" getByTestId('explorer-aggregates') with timeout 10000ms
+      - waiting for getByTestId('explorer-aggregates')
+        23 × locator resolved to <dl data-testid="explorer-aggregates" class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">…</dl>
+           - unexpected value "Projects8Documented projects7Published docs21Projects with releases6Published releases15Architecture diagrams8"
+
+
+      316 |     await expect(page.getByTestId("explorer-aggregates")).toContainText(/Projects/);
+      317 |     await expect(page.getByTestId("explorer-aggregates")).toContainText(/Published docs/);
+    > 318 |     await expect(page.getByTestId("explorer-aggregates")).toContainText(/Releases/);
+          |                                                           ^
+      319 |     await expect(page.getByRole("main")).not.toContainText(/Total stars|Mean health|Mean uptime|Commits \/ 30d|Ranked by health|percentile|Grade distribution/i);
+      320 |   });
+      321 |
+        at P:\Old Projects\omnilertlab\tests\e2e\public-redesign.spec.ts:318:59
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\public-redesign-truthful-p-ebeed-cords-in-the-stack-explorer-tablet-768\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\public-redesign-truthful-p-ebeed-cords-in-the-stack-explorer-tablet-768\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\public-redesign-truthful-p-ebeed-cords-in-the-stack-explorer-tablet-768\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\public-redesign-truthful-p-ebeed-cords-in-the-stack-explorer-tablet-768\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) [tablet-768] › tests\e2e\public-redesign.spec.ts:338:3 › founder page › attributes the work to Mehrshad Hamavandy without invented history or divisions 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText(/founded Omnilert Lab/i)
+    Expected: visible
+    Error: strict mode violation: getByText(/founded Omnilert Lab/i) resolved to 2 elements:
+        1) <p class="text-lg leading-8 text-muted-foreground">Mehrshad Hamavandy founded Omnilert Lab and build…</p> aka getByText('Mehrshad Hamavandy founded Omnilert Lab and builds its software platform.')
+        2) <p class="mt-4 max-w-prose text-base leading-7 text-muted-foreground">…</p> aka getByText('Mehrshad Hamavandy founded Omnilert Lab as a single-founder engineering')
+
+    Call log:
+      - Expect "toBeVisible" getByText(/founded Omnilert Lab/i) with timeout 10000ms
+      - waiting for getByText(/founded Omnilert Lab/i)
+
+
+      339 |     await page.goto("/about");
+      340 |     await expect(page.getByRole("heading", { level: 1, name: "Mehrshad Hamavandy" })).toBeVisible();
+    > 341 |     await expect(page.getByText(/founded Omnilert Lab/i)).toBeVisible();
+          |                                                           ^
+      342 |     await expect(page.getByRole("main").getByText(/Founded\s+\d{4}/i)).toHaveCount(0);
+      343 |     await expect(page.getByRole("heading", { name: /practices, one operating standard/i })).toHaveCount(0);
+      344 |   });
+        at P:\Old Projects\omnilertlab\tests\e2e\public-redesign.spec.ts:341:59
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\public-redesign-founder-pa-079b6-vented-history-or-divisions-tablet-768\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\public-redesign-founder-pa-079b6-vented-history-or-divisions-tablet-768\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\public-redesign-founder-pa-079b6-vented-history-or-divisions-tablet-768\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\public-redesign-founder-pa-079b6-vented-history-or-divisions-tablet-768\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) [tablet-768] › tests\e2e\public-redesign.spec.ts:407:3 › founder-led homepage › respects reduced motion without decorative homepage animation 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 244
+
+      411 |       elements.filter((element) => parseFloat(getComputedStyle(element).animationDuration) > 0).length,
+      412 |     );
+    > 413 |     expect(animated).toBe(0);
+          |                      ^
+      414 |   });
+      415 | });
+      416 |
+        at P:\Old Projects\omnilertlab\tests\e2e\public-redesign.spec.ts:413:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\public-redesign-founder-le-70aa9-corative-homepage-animation-tablet-768\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\public-redesign-founder-le-70aa9-corative-homepage-animation-tablet-768\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\public-redesign-founder-le-70aa9-corative-homepage-animation-tablet-768\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\public-redesign-founder-le-70aa9-corative-homepage-animation-tablet-768\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  11) [desktop-1440] › tests\e2e\public-redesign.spec.ts:135:3 › founder-led public shell › keeps substantive public paragraphs at 16px or larger 
+
+    Error: /docs/api
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 6
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "size": "14px",
+    +     "text": "Machine-readable API contract generated from the live route registry.",
+    +   },
+    + ]
+
+      157 |           .map((paragraph) => ({ text: paragraph.textContent?.trim(), size: getComputedStyle(paragraph).fontSize })),
+      158 |       );
+    > 159 |       expect(undersized, route).toEqual([]);
+          |                                 ^
+      160 |     }
+      161 |   });
+      162 |
+        at P:\Old Projects\omnilertlab\tests\e2e\public-redesign.spec.ts:159:33
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\public-redesign-founder-le-2082b-aragraphs-at-16px-or-larger-desktop-1440\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\public-redesign-founder-le-2082b-aragraphs-at-16px-or-larger-desktop-1440\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\public-redesign-founder-le-2082b-aragraphs-at-16px-or-larger-desktop-1440\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\public-redesign-founder-le-2082b-aragraphs-at-16px-or-larger-desktop-1440\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12) [desktop-1440] › tests\e2e\public-redesign.spec.ts:281:3 › truthful project records › provides a rendered social image for the site and project pages 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 451
+
+      284 |     await expect(rootImage).toHaveAttribute("content", /opengraph-image/);
+      285 |     const rootResponse = await page.request.get(new URL(await rootImage.getAttribute("content") ?? "/", page.url()).toString());
+    > 286 |     expect(rootResponse.status()).toBe(200);
+          |                                   ^
+      287 |     expect(rootResponse.headers()["content-type"]).toContain("image/png");
+      288 |
+      289 |     await page.goto("/projects/omnilert-lab");
+        at P:\Old Projects\omnilertlab\tests\e2e\public-redesign.spec.ts:286:35
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\public-redesign-truthful-p-eba2a--the-site-and-project-pages-desktop-1440\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\public-redesign-truthful-p-eba2a--the-site-and-project-pages-desktop-1440\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\public-redesign-truthful-p-eba2a--the-site-and-project-pages-desktop-1440\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\public-redesign-truthful-p-eba2a--the-site-and-project-pages-desktop-1440\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  13) [desktop-1440] › tests\e2e\public-redesign.spec.ts:313:3 › truthful project records › shows only publication and source records in the stack explorer 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('explorer-aggregates')
+    Expected pattern: /Releases/
+    Received string:  "Projects8Documented projects7Published docs21Projects with releases6Published releases15Architecture diagrams8"
+    Timeout: 10000ms
+
+    Call log:
+      - Expect "toContainText" getByTestId('explorer-aggregates') with timeout 10000ms
+      - waiting for getByTestId('explorer-aggregates')
+        23 × locator resolved to <dl data-testid="explorer-aggregates" class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">…</dl>
+           - unexpected value "Projects8Documented projects7Published docs21Projects with releases6Published releases15Architecture diagrams8"
+
+
+      316 |     await expect(page.getByTestId("explorer-aggregates")).toContainText(/Projects/);
+      317 |     await expect(page.getByTestId("explorer-aggregates")).toContainText(/Published docs/);
+    > 318 |     await expect(page.getByTestId("explorer-aggregates")).toContainText(/Releases/);
+          |                                                           ^
+      319 |     await expect(page.getByRole("main")).not.toContainText(/Total stars|Mean health|Mean uptime|Commits \/ 30d|Ranked by health|percentile|Grade distribution/i);
+      320 |   });
+      321 |
+        at P:\Old Projects\omnilertlab\tests\e2e\public-redesign.spec.ts:318:59
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\public-redesign-truthful-p-ebeed-cords-in-the-stack-explorer-desktop-1440\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\public-redesign-truthful-p-ebeed-cords-in-the-stack-explorer-desktop-1440\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\public-redesign-truthful-p-ebeed-cords-in-the-stack-explorer-desktop-1440\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\public-redesign-truthful-p-ebeed-cords-in-the-stack-explorer-desktop-1440\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  14) [desktop-1440] › tests\e2e\public-redesign.spec.ts:338:3 › founder page › attributes the work to Mehrshad Hamavandy without invented history or divisions 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText(/founded Omnilert Lab/i)
+    Expected: visible
+    Error: strict mode violation: getByText(/founded Omnilert Lab/i) resolved to 2 elements:
+        1) <p class="text-lg leading-8 text-muted-foreground">Mehrshad Hamavandy founded Omnilert Lab and build…</p> aka getByText('Mehrshad Hamavandy founded Omnilert Lab and builds its software platform.')
+        2) <p class="mt-4 max-w-prose text-base leading-7 text-muted-foreground">…</p> aka getByText('Mehrshad Hamavandy founded Omnilert Lab as a single-founder engineering')
+
+    Call log:
+      - Expect "toBeVisible" getByText(/founded Omnilert Lab/i) with timeout 10000ms
+      - waiting for getByText(/founded Omnilert Lab/i)
+
+
+      339 |     await page.goto("/about");
+      340 |     await expect(page.getByRole("heading", { level: 1, name: "Mehrshad Hamavandy" })).toBeVisible();
+    > 341 |     await expect(page.getByText(/founded Omnilert Lab/i)).toBeVisible();
+          |                                                           ^
+      342 |     await expect(page.getByRole("main").getByText(/Founded\s+\d{4}/i)).toHaveCount(0);
+      343 |     await expect(page.getByRole("heading", { name: /practices, one operating standard/i })).toHaveCount(0);
+      344 |   });
+        at P:\Old Projects\omnilertlab\tests\e2e\public-redesign.spec.ts:341:59
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\public-redesign-founder-pa-079b6-vented-history-or-divisions-desktop-1440\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\public-redesign-founder-pa-079b6-vented-history-or-divisions-desktop-1440\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\public-redesign-founder-pa-079b6-vented-history-or-divisions-desktop-1440\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\public-redesign-founder-pa-079b6-vented-history-or-divisions-desktop-1440\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  15) [desktop-1440] › tests\e2e\public-redesign.spec.ts:407:3 › founder-led homepage › respects reduced motion without decorative homepage animation 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 244
+
+      411 |       elements.filter((element) => parseFloat(getComputedStyle(element).animationDuration) > 0).length,
+      412 |     );
+    > 413 |     expect(animated).toBe(0);
+          |                      ^
+      414 |   });
+      415 | });
+      416 |
+        at P:\Old Projects\omnilertlab\tests\e2e\public-redesign.spec.ts:413:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\public-redesign-founder-le-70aa9-corative-homepage-animation-desktop-1440\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\public-redesign-founder-le-70aa9-corative-homepage-animation-desktop-1440\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\public-redesign-founder-le-70aa9-corative-homepage-animation-desktop-1440\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\public-redesign-founder-le-70aa9-corative-homepage-animation-desktop-1440\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  15 failed
+    [mobile-360] › tests\e2e\public-redesign.spec.ts:135:3 › founder-led public shell › keeps substantive public paragraphs at 16px or larger 
+    [mobile-360] › tests\e2e\public-redesign.spec.ts:281:3 › truthful project records › provides a rendered social image for the site and project pages 
+    [mobile-360] › tests\e2e\public-redesign.spec.ts:313:3 › truthful project records › shows only publication and source records in the stack explorer 
+    [mobile-360] › tests\e2e\public-redesign.spec.ts:338:3 › founder page › attributes the work to Mehrshad Hamavandy without invented history or divisions 
+    [mobile-360] › tests\e2e\public-redesign.spec.ts:407:3 › founder-led homepage › respects reduced motion without decorative homepage animation 
+    [tablet-768] › tests\e2e\public-redesign.spec.ts:135:3 › founder-led public shell › keeps substantive public paragraphs at 16px or larger 
+    [tablet-768] › tests\e2e\public-redesign.spec.ts:281:3 › truthful project records › provides a rendered social image for the site and project pages 
+    [tablet-768] › tests\e2e\public-redesign.spec.ts:313:3 › truthful project records › shows only publication and source records in the stack explorer 
+    [tablet-768] › tests\e2e\public-redesign.spec.ts:338:3 › founder page › attributes the work to Mehrshad Hamavandy without invented history or divisions 
+    [tablet-768] › tests\e2e\public-redesign.spec.ts:407:3 › founder-led homepage › respects reduced motion without decorative homepage animation 
+    [desktop-1440] › tests\e2e\public-redesign.spec.ts:135:3 › founder-led public shell › keeps substantive public paragraphs at 16px or larger 
+    [desktop-1440] › tests\e2e\public-redesign.spec.ts:281:3 › truthful project records › provides a rendered social image for the site and project pages 
+    [desktop-1440] › tests\e2e\public-redesign.spec.ts:313:3 › truthful project records › shows only publication and source records in the stack explorer 
+    [desktop-1440] › tests\e2e\public-redesign.spec.ts:338:3 › founder page › attributes the work to Mehrshad Hamavandy without invented history or divisions 
+    [desktop-1440] › tests\e2e\public-redesign.spec.ts:407:3 › founder-led homepage › respects reduced motion without decorative homepage animation 
+  66 passed (2.8m)

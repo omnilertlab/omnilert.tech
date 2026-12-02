@@ -72,7 +72,7 @@ requirements:
     verifier: 'tests/integration/rbac-and-scopes.test.ts'
     status: PASS
     evidence: 'evidence/verify-fast.log'
-    last_run: '2026-10-26T18:11:18.398Z'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: ADM-2
     text: '- [ADM-2] Admin & Public Command Palette (`⌘K` / `Ctrl+K`): Instant fuzzy search across projects, docs, releases, settings, and actions (`Create Project`, `Publish Drafts`, `Run AI Copilot`, `Sync GitHub`, `Export Bac...'
     phase: P8
@@ -282,7 +282,7 @@ requirements:
     verifier: 'tests/unit/arc-stack.test.ts'
     status: PASS
     evidence: 'evidence/verify-fast.log'
-    last_run: '2026-10-26T17:20:02.411Z'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: ARC-2
     text: '2.3 Pluggable Storage Drivers ([ARC-2], [ARC-3]):'
     phase: P1
@@ -319,35 +319,35 @@ requirements:
     verifier: 'tests/unit/arc-stack.test.ts'
     status: PASS
     evidence: 'evidence/verify-fast.log'
-    last_run: '2026-10-26T17:20:02.411Z'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: BRAND-1
     text: '1.1 The "Mother of All Projects" Platform ([BRAND-1]):'
     phase: P2
     verifier: 'tests/integration/db-schema.test.ts'
     status: PASS
     evidence: 'evidence/verify-fast.log'
-    last_run: '2026-10-26T17:20:02.411Z'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: BRAND-2
     text: '1.2 Configurable White-Label Studio Identity ([BRAND-2], [BRAND-3]):'
     phase: P2
     verifier: 'tests/integration/db-schema.test.ts'
     status: PASS
     evidence: 'evidence/verify-fast.log'
-    last_run: '2026-10-26T17:20:02.411Z'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: BRAND-3
     text: '1.2 Configurable White-Label Studio Identity ([BRAND-2], [BRAND-3]):'
     phase: P2
     verifier: 'tests/integration/db-schema.test.ts'
     status: PASS
     evidence: 'evidence/verify-fast.log'
-    last_run: '2026-10-26T17:20:02.411Z'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: BRAND-4
     text: '1.3 Feature Tiering (Tier A vs. Tier B Flags) ([BRAND-4]):'
     phase: P2
     verifier: 'tests/integration/db-schema.test.ts'
     status: PASS
     evidence: 'evidence/verify-fast.log'
-    last_run: '2026-10-26T17:20:02.411Z'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: CFG-1
     text: '2.2 Central Configuration & Mode Matrix ([CFG-1]–[CFG-6]):'
     phase: P1
@@ -402,98 +402,98 @@ requirements:
     verifier: 'tests/unit/tooling.test.ts'
     status: PASS
     evidence: 'evidence/verify-fast.log'
-    last_run: '2026-10-26T16:54:59.508Z'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: CMP-2
     text: '- [CMP-2] `THIRD_PARTY.md` & License Audit (`pnpm license:audit`): Lists every npm dependency, self-hosted font (`Geist`), and icon set (`Lucide`) with its SPDX license; fails if any copyleft (`GPL`/`AGPL`) dependency...'
     phase: P10
     verifier: 'tests/unit/tooling.test.ts'
     status: PASS
     evidence: 'evidence/verify-fast.log'
-    last_run: '2026-10-26T16:54:59.508Z'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: CMP-3
     text: '- [CMP-3] Content & Readability Guard (`pnpm content:scan` -> `tools/content-scan.ts`): Verifies all 12 seeded studio guides achieve Flesch reading ease $ge 55$, zero banned marketing/guarantee phrases, and zero leake...'
     phase: P10
     verifier: 'tests/unit/tooling.test.ts'
     status: PASS
     evidence: 'evidence/verify-fast.log'
-    last_run: '2026-10-26T16:54:59.508Z'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: CMP-4
     text: '- [CMP-4] Legal-Gating on Tier B Flags: Enforces `docs/legal-review-signed.json` check before `enablePaidCheckout` or `enableExternalAds` can be enabled (`AUD-CMP-8`).'
     phase: P10
     verifier: 'tests/unit/tooling.test.ts'
     status: PASS
     evidence: 'evidence/verify-fast.log'
-    last_run: '2026-10-26T16:49:04.441Z'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: CMP-5
     text: '7.2 Privacy, GDPR & Policy Compliance ([PRIV-1]–[PRIV-6], [CMP-1]–[CMP-5]):'
     phase: P10
     verifier: 'tests/unit/tooling.test.ts'
     status: PASS
     evidence: 'evidence/verify-fast.log'
-    last_run: '2026-10-26T16:54:59.508Z'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: CON-1
     text: '0.1 Mission & Continuous Multi-Phase Execution ([CON-1]):'
     phase: P0
     verifier: 'tests/unit/tooling.test.ts'
     status: PASS
     evidence: 'evidence/verify-fast.log'
-    last_run: '2026-10-26T17:05:36.770Z'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: CON-2
     text: '0.2 Agent-Team Role Architecture ([CON-2]):'
     phase: P0
     verifier: 'tests/unit/tooling.test.ts'
     status: PASS
     evidence: 'evidence/verify-fast.log'
-    last_run: '2026-10-26T17:05:36.770Z'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: CON-3
     text: '0.3 Strict State & Tracking File Contract ([CON-3]):'
     phase: P0
     verifier: 'tests/unit/tooling.test.ts'
     status: PASS
     evidence: 'evidence/verify-fast.log'
-    last_run: '2026-10-26T17:05:36.770Z'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: CON-4
     text: '0.4 Requirements Registry & Phase-Aware Checking ([CON-4]):'
     phase: P0
     verifier: 'tests/unit/tooling.test.ts'
     status: PASS
     evidence: 'evidence/verify-fast.log'
-    last_run: '2026-10-26T17:05:36.770Z'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: CON-5
     text: '0.5 Evidence, Output Hygiene & Anti-Cheating ([CON-5]):'
     phase: P0
     verifier: 'tests/unit/tooling.test.ts'
     status: PASS
     evidence: 'evidence/verify-fast.log'
-    last_run: '2026-10-26T17:05:36.770Z'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: CON-6
     text: '0.6 Windows Cross-Platform & Process Hygiene Rules ([CON-6]):'
     phase: P0
     verifier: 'tests/unit/tooling.test.ts'
     status: PASS
     evidence: 'evidence/verify-fast.log'
-    last_run: '2026-10-26T17:05:36.770Z'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: CON-7
     text: '0.7 Zero-Environment First Launch Contract ([CON-7]):'
     phase: P0
     verifier: 'tests/unit/tooling.test.ts'
     status: PASS
     evidence: 'evidence/verify-fast.log'
-    last_run: '2026-10-26T17:05:36.770Z'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: CON-8
     text: '0.8 Missing Owner Assets Never Block Progress ([CON-8]):'
     phase: P0
     verifier: 'tests/unit/tooling.test.ts'
     status: PASS
     evidence: 'evidence/verify-fast.log'
-    last_run: '2026-10-26T17:05:36.770Z'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: CON-9
     text: '0.9 Single Source of Truth Rule ([CON-9]):'
     phase: P0
     verifier: 'tests/unit/tooling.test.ts'
     status: PASS
     evidence: 'evidence/verify-fast.log'
-    last_run: '2026-10-26T17:05:36.770Z'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: DB-1
     text: '3.1 Relational Schema (`src/lib/db/schema.ts`) ([DB-1]–[DB-6]):'
     phase: P2
@@ -640,84 +640,84 @@ requirements:
     verifier: 'tests/integration/gdpr-data-rights.test.ts'
     status: PASS
     evidence: 'evidence/verify-fast.log'
-    last_run: '2026-10-26T18:11:18.398Z'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: MED-2
     text: '- [MED-2] Automatic AST allowlist sanitization (`sanitizeSvg()`) on every uploaded or pasted SVG.'
     phase: P8
     verifier: 'tests/unit/sanitize.test.ts'
     status: PASS
     evidence: 'evidence/verify-fast.log'
-    last_run: '2026-10-26T18:11:18.398Z'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: MED-3
     text: '- [MED-3] Required `alt_text`, dimensions, and interactive focal-point coordinates (`focal_x`, `focal_y`).'
     phase: P8
     verifier: 'tests/integration/gdpr-data-rights.test.ts'
     status: PASS
     evidence: 'evidence/verify-fast.log'
-    last_run: '2026-10-26T23:43:46.655Z'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: MED-4
     text: '- [MED-4] SHA-256 content-hash deduplication.'
     phase: P8
     verifier: 'tests/integration/gdpr-data-rights.test.ts'
     status: PASS
     evidence: 'evidence/verify-fast.log'
-    last_run: '2026-10-26T23:43:46.655Z'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: MED-5
     text: '- [MED-5] Reference tracking across projects and docs before asset deletion.'
     phase: P8
     verifier: 'tests/integration/gdpr-data-rights.test.ts'
     status: PASS
     evidence: 'evidence/verify-fast.log'
-    last_run: '2026-10-26T23:43:46.655Z'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: MED-6
     text: '4.2 Revision History & Media Library ([REV-1]–[REV-5], [MED-1]–[MED-6]):'
     phase: P8
     verifier: 'tests/integration/gdpr-data-rights.test.ts'
     status: PASS
     evidence: 'evidence/verify-fast.log'
-    last_run: '2026-10-26T18:11:18.398Z'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: OPS-1
     text: 'Every bracketed requirement ID in this brief (e.g., [CON-1], [ARC-1], [PRJ-1], [ADM-1], [PUB-1], [DSN-1], [AGT-1], [AI-1], [WHK-1], [API-1], [SEC-1], [PRIV-1], [CMP-1], [OPS-1], [VER-1]) MUST be transcribed into requi...'
     phase: P10
     verifier: 'tests/unit/tooling.test.ts'
     status: PASS
     evidence: 'evidence/verify-fast.log'
-    last_run: '2026-10-26T17:05:36.770Z'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: OPS-2
     text: '- [OPS-2] Generating `MASTER_ENCRYPTION_KEY` (`openssl rand -hex 32`), `SESSION_SECRET`, `CRON_SECRET`, `GITHUB_WEBHOOK_SECRET`, and `DEPLOY_WEBHOOK_SECRET`.'
     phase: P10
     verifier: 'tests/unit/tooling.test.ts'
     status: PASS
     evidence: 'evidence/verify-fast.log'
-    last_run: '2026-10-26T17:05:36.770Z'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: OPS-3
     text: '- [OPS-3] Connecting optional Turso (`TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`), Upstash Redis (`UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`), Cloudflare R2 (`R2_*`), Resend (`RESEND_API_KEY`), GitHub PAT (`GIT...'
     phase: P10
     verifier: 'tests/unit/tooling.test.ts'
     status: PASS
     evidence: 'evidence/verify-fast.log'
-    last_run: '2026-10-26T17:05:36.770Z'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: OPS-4
     text: '- [OPS-4] Deploying via Vercel or self-hosted `docker compose up -d --build`.'
     phase: P10
     verifier: 'tests/unit/tooling.test.ts'
     status: PASS
     evidence: 'evidence/verify-fast.log'
-    last_run: '2026-10-26T17:05:36.770Z'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: OPS-5
     text: '- [OPS-5] Running `pnpm db:backup`, `pnpm db:restore`, and `pnpm security:rotate-keys`.'
     phase: P10
     verifier: 'tests/unit/tooling.test.ts'
     status: PASS
     evidence: 'evidence/verify-fast.log'
-    last_run: '2026-10-26T17:05:36.770Z'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: OPS-6
     text: 'Document exact, copy-pasteable commands in `OWNER_TODO.md` and `RUNBOOK.md` ([OPS-1]–[OPS-6]):'
     phase: P10
     verifier: 'tests/unit/tooling.test.ts'
     status: PASS
     evidence: 'evidence/verify-fast.log'
-    last_run: '2026-10-26T17:05:36.770Z'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: PRIV-1
     text: 'Every bracketed requirement ID in this brief (e.g., [CON-1], [ARC-1], [PRJ-1], [ADM-1], [PUB-1], [DSN-1], [AGT-1], [AI-1], [WHK-1], [API-1], [SEC-1], [PRIV-1], [CMP-1], [OPS-1], [VER-1]) MUST be transcribed into requi...'
     phase: P5
@@ -730,36 +730,36 @@ requirements:
     phase: P5
     verifier: 'tests/integration/gdpr-data-rights.test.ts'
     status: PASS
-    evidence: 'evidence/p5-platform.log'
-    last_run: '2026-10-24T20:09:16.590Z'
+    evidence: 'evidence/verify-fast.log'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: PRIV-3
     text: '- [PRIV-3] Waitlist Double Opt-In & Blind Indexing: Waitlist signups encrypt email with `AES-256-GCM`, index by HMAC-SHA256 `email_blind_index`, send a confirmation/unsubscribe link to the configured email driver (`.d...'
     phase: P5
     verifier: 'tests/integration/gdpr-data-rights.test.ts'
     status: PASS
-    evidence: 'evidence/p5-platform.log'
-    last_run: '2026-10-24T20:09:16.590Z'
+    evidence: 'evidence/verify-fast.log'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: PRIV-4
     text: '- [PRIV-4] Self-Service GDPR Export & Erasure (`/privacy/my-data` & `/api/waitlist`): Instant JSON export and complete erasure by email across all waitlist records.'
     phase: P5
     verifier: 'tests/integration/gdpr-data-rights.test.ts'
     status: PASS
-    evidence: 'evidence/p5-platform.log'
-    last_run: '2026-10-24T20:09:16.590Z'
+    evidence: 'evidence/verify-fast.log'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: PRIV-5
     text: '- [PRIV-5] Transactional Studio Backup & Restore (`pnpm db:backup` & `pnpm db:restore`) with SHA-256 manifest verification.'
     phase: P5
     verifier: 'tests/unit/tooling.test.ts'
     status: PASS
     evidence: 'evidence/verify-fast.log'
-    last_run: '2026-10-26T18:11:18.398Z'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: PRIV-6
     text: '7.2 Privacy, GDPR & Policy Compliance ([PRIV-1]–[PRIV-6], [CMP-1]–[CMP-5]):'
     phase: P5
     verifier: 'tests/unit/tooling.test.ts'
     status: PASS
     evidence: 'evidence/verify-fast.log'
-    last_run: '2026-10-26T18:11:18.398Z'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: PRJ-1
     text: 'Every bracketed requirement ID in this brief (e.g., [CON-1], [ARC-1], [PRJ-1], [ADM-1], [PUB-1], [DSN-1], [AGT-1], [AI-1], [WHK-1], [API-1], [SEC-1], [PRIV-1], [CMP-1], [OPS-1], [VER-1]) MUST be transcribed into requi...'
     phase: P3
@@ -772,64 +772,64 @@ requirements:
     phase: P3
     verifier: 'tests/integration/projects-crud.test.ts'
     status: PASS
-    evidence: 'evidence/projects-crud.log'
-    last_run: '2026-10-25T14:22:00.000Z'
+    evidence: 'evidence/verify-fast.log'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: PRJ-11
     text: '- [PRJ-11] Interactive Data-Driven `DemoSpec`: Supports `terminal` (command/stdout replay), `api` (endpoint picker + request/response inspector), and `config` (interactive form controls interpolating `{{key}}` placeho...'
     phase: P3
     verifier: 'tests/integration/projects-crud.test.ts'
     status: PASS
-    evidence: 'evidence/projects-crud.log'
-    last_run: '2026-10-25T14:22:00.000Z'
+    evidence: 'evidence/verify-fast.log'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: PRJ-12
     text: '- [PRJ-12] Pricing, Conversion CTAs & Encrypted Waitlists: Supports `free_oss`, `freemium`, `tiered_saas`, `enterprise`, `waitlist`, and `internal` models, plus encrypted waitlist capture (`waitlist_entries`).'
     phase: P3
     verifier: 'tests/integration/projects-crud.test.ts'
     status: PASS
-    evidence: 'evidence/projects-crud.log'
-    last_run: '2026-10-25T14:22:00.000Z'
+    evidence: 'evidence/verify-fast.log'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: PRJ-13
     text: '- [PRJ-13] Field-Level GitHub Sync Locks (`github_sync_lock_fields_json`): Manual admin edits to copy fields automatically lock those fields against being overwritten by future automated GitHub syncs until explicitly ...'
     phase: P3
     verifier: 'tests/integration/projects-crud.test.ts'
     status: PASS
-    evidence: 'evidence/projects-crud.log'
-    last_run: '2026-10-25T14:22:00.000Z'
+    evidence: 'evidence/verify-fast.log'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: PRJ-14
     text: '- [PRJ-14] One-Click Project Cloning: Clone any project''s structure, stack, demo template, and pricing tiers into a new draft project.'
     phase: P3
     verifier: 'tests/integration/projects-crud.test.ts'
     status: PASS
-    evidence: 'evidence/projects-crud.log'
-    last_run: '2026-10-25T14:22:00.000Z'
+    evidence: 'evidence/verify-fast.log'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: PRJ-15
     text: '- [PRJ-15] Atomic Bulk Actions: Multi-select projects in `/admin/projects` to batch-update status, division, visibility, featured flag, AI enrichment, JSON export, archive, or Trash.'
     phase: P3
     verifier: 'tests/integration/projects-crud.test.ts'
     status: PASS
-    evidence: 'evidence/projects-crud.log'
-    last_run: '2026-10-25T14:22:00.000Z'
+    evidence: 'evidence/verify-fast.log'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: PRJ-16
     text: '- [PRJ-16] Seeded 8-Project Portfolio (`src/lib/seed/sample-projects.ts`): Seed the 8 realistic projects (`vaulthouse`, `chronicle-db`, `specter-eval`, `lattice-ui`, `edge-pulse`, `wireframe-mcp`, `aether-queue` [unli...'
     phase: P3
     verifier: 'tests/integration/projects-crud.test.ts'
     status: PASS
-    evidence: 'evidence/projects-crud.log'
-    last_run: '2026-10-25T14:22:00.000Z'
+    evidence: 'evidence/verify-fast.log'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: PRJ-17
     text: '- [PRJ-17] Per-Project & Portfolio CSV/JSON Data Export (`/api/v1/admin/projects/[idOrSlug]/export` & `/projects?format=csv|json`): Public portfolio summary table can be downloaded as clean CSV or JSON (with CSV formu...'
     phase: P3
     verifier: 'tests/integration/projects-crud.test.ts'
     status: PASS
     evidence: 'evidence/verify-fast.log'
-    last_run: '2026-10-26T18:11:18.398Z'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: PRJ-18
     text: '3.2 Project-Management Core Requirements ([PRJ-1]–[PRJ-18], [REL-1]–[REL-5]):'
     phase: P3
     verifier: 'tests/integration/projects-crud.test.ts'
     status: PASS
     evidence: 'evidence/verify-fast.log'
-    last_run: '2026-10-26T18:11:18.398Z'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: PRJ-2
     text: '- [PRJ-2] Lifecycle Status & Visibility Enforcement:'
     phase: P3
@@ -1003,8 +1003,8 @@ requirements:
     phase: P3
     verifier: 'tests/integration/projects-crud.test.ts'
     status: PASS
-    evidence: 'evidence/projects-crud.log'
-    last_run: '2026-10-25T14:22:00.000Z'
+    evidence: 'evidence/verify-fast.log'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: REL-3
     text: '- [REL-3] Bidirectional resolution (`outbound` and inverse `inbound` edges) rendered on every project page.'
     phase: P3
@@ -1017,15 +1017,15 @@ requirements:
     phase: P3
     verifier: 'tests/integration/projects-crud.test.ts'
     status: PASS
-    evidence: 'evidence/projects-crud.log'
-    last_run: '2026-10-25T14:22:00.000Z'
+    evidence: 'evidence/verify-fast.log'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: REL-5
     text: '3.2 Project-Management Core Requirements ([PRJ-1]–[PRJ-18], [REL-1]–[REL-5]):'
     phase: P3
     verifier: 'tests/integration/projects-crud.test.ts'
     status: PASS
-    evidence: 'evidence/projects-crud.log'
-    last_run: '2026-10-25T14:22:00.000Z'
+    evidence: 'evidence/verify-fast.log'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: REV-1
     text: '4.2 Revision History & Media Library ([REV-1]–[REV-5], [MED-1]–[MED-6]):'
     phase: P8
@@ -1083,7 +1083,7 @@ requirements:
     verifier: 'tests/unit/tooling.test.ts'
     status: PASS
     evidence: 'evidence/verify-fast.log'
-    last_run: '2026-10-26T18:11:18.398Z'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: SEC-12
     text: '- [SEC-12] Hostile Input & HTTP Method Guard (`src/lib/api.ts`): Rejects prototype-pollution keys (`__proto__`, `constructor`, `prototype`), deeply nested JSON (depth $> 16$), oversized payloads ($> 1text{ MB}$ JSON),...'
     phase: P5
@@ -1097,7 +1097,7 @@ requirements:
     verifier: 'tests/unit/tooling.test.ts'
     status: PASS
     evidence: 'evidence/verify-fast.log'
-    last_run: '2026-10-26T18:11:18.398Z'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: SEC-2
     text: '- [SEC-2] Password Hashing (PBKDF2-SHA512 210k iterations, 16B salt) + RFC 6238 TOTP MFA + 8 hashed single-use recovery codes + `HttpOnly; SameSite=Lax` session cookies.'
     phase: P5
@@ -1160,21 +1160,21 @@ requirements:
     verifier: 'tests/integration/rbac-and-scopes.test.ts'
     status: PASS
     evidence: 'evidence/verify-fast.log'
-    last_run: '2026-10-26T18:11:18.398Z'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: VER-1
     text: 'Every bracketed requirement ID in this brief (e.g., [CON-1], [ARC-1], [PRJ-1], [ADM-1], [PUB-1], [DSN-1], [AGT-1], [AI-1], [WHK-1], [API-1], [SEC-1], [PRIV-1], [CMP-1], [OPS-1], [VER-1]) MUST be transcribed into requi...'
     phase: P0
     verifier: 'tests/unit/tooling.test.ts'
     status: PASS
     evidence: 'evidence/verify-fast.log'
-    last_run: '2026-10-26T17:05:36.770Z'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: VER-12
     text: '8.1 Required `package.json` Verification & Audit Scripts ([VER-1]–[VER-12]):'
     phase: P0
     verifier: 'tests/unit/tooling.test.ts'
     status: PASS
     evidence: 'evidence/verify-fast.log'
-    last_run: '2026-10-26T23:03:18.453Z'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: VER-2
     text: '- [VER-2] `pnpm verify:browser` (H7 — run at UI phases P7, P8, P9):'
     phase: P0
@@ -1188,14 +1188,14 @@ requirements:
     verifier: 'tests/unit/tooling.test.ts'
     status: PASS
     evidence: 'evidence/verify-fast.log'
-    last_run: '2026-10-26T23:27:20.810Z'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: VER-4
     text: '- [VER-4] `pnpm verify`: Alias for `pnpm verify:full`.'
     phase: P0
     verifier: 'tests/unit/tooling.test.ts'
     status: PASS
     evidence: 'evidence/verify-fast.log'
-    last_run: '2026-10-26T23:27:20.810Z'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: VER-5
     text: '- [VER-5] `pnpm verify:live`: Prepared smoke suite for live Turso, Upstash, R2, Resend, and LLM keys when provided by the owner.'
     phase: P0
@@ -1209,21 +1209,21 @@ requirements:
     verifier: 'tests/unit/tooling.test.ts'
     status: PASS
     evidence: 'evidence/verify-fast.log'
-    last_run: '2026-10-26T23:03:18.453Z'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: VER-7
     text: '- [VER-7] `pnpm audit:check` & `pnpm audit:report` (AUD-STT-2):'
     phase: P0
     verifier: 'tests/unit/tooling.test.ts'
     status: PASS
     evidence: 'evidence/verify-fast.log'
-    last_run: '2026-10-26T23:27:20.810Z'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: VER-8
     text: '- [VER-8] All 13 `pnpm audit:*` Tool Scripts (AUD-TLS-2):'
     phase: P0
     verifier: 'tests/unit/tooling.test.ts'
     status: PASS
     evidence: 'evidence/verify-fast.log'
-    last_run: '2026-10-26T23:03:18.453Z'
+    last_run: '2026-11-28T09:42:03.167Z'
   - id: VER-9
     text: '- [VER-9] Cross-Surface Consistency & Independent Re-Derivation (`pnpm audit:consistency` -> `tools/audit-consistency.ts`):'
     phase: P0

@@ -1,0 +1,21 @@
+$ next build
+   ▲ Next.js 15.5.28
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 4.2min
+   Linting and checking validity of types ...
+
+./src/lib/content/projects.ts
+4:62  Warning: 'or' is defined but never used. Allowed unused vars must match /^_/u.  @typescript-eslint/no-unused-vars
+
+info  - Need to disable some ESLint rules? Learn more here: https://nextjs.org/docs/app/api-reference/config/eslint#disabling-rules
+   Collecting page data ...
+   Generating static pages (0/6) ...
+   Generating static pages (1/6) 
+   Generating static pages (2/6) 
+Error occurred prerendering page "/opengraph-image". Read more: https://nextjs.org/docs/messages/prerender-error
+Error: Expected <div> to have explicit "display: flex" or "display: none" if it has more than one child node.
+    at Bt.next (<anonymous>)
+Export encountered an error on /opengraph-image/route: /opengraph-image, exiting the build.
+ ⨯ Next.js build worker exited with code: 1 and signal: null
+[ELIFECYCLE] Command failed with exit code 1.

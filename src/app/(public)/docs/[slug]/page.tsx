@@ -5,12 +5,15 @@ import { Section } from "@/components/ui";
 import { Markdown } from "@/components/markdown";
 import { CopyButton } from "@/components/ui/copy-button";
 import { getPublicGuide, listPublicGuides } from "@/lib/content/guides";
+import { getStudioProfile } from "@/lib/content/studio";
 
 export const dynamic = "force-dynamic";
 
 interface PageProps { params: Promise<{ slug: string }>; }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const studio = await getStudioProfile();
+  if (studio.featureFlags.publicSiteEnabled === false || studio.featureFlags.docsEnabled === false) notFound();
   const { slug } = await params;
   const guide = await getPublicGuide(slug);
   if (!guide) return { title: "Guide not found" };
@@ -18,6 +21,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 export default async function GuidePage({ params }: PageProps) {
+  const studio = await getStudioProfile();
+  if (studio.featureFlags.publicSiteEnabled === false || studio.featureFlags.docsEnabled === false) notFound();
   const { slug } = await params;
   const guide = await getPublicGuide(slug);
   if (!guide) notFound();

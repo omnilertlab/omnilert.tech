@@ -1,0 +1,12 @@
+=== audit:consistency 2026-11-25T03:13:45.127Z ===
+sample seed: 280096234 (replay with AUDIT_SAMPLE_SEED=280096234)
+info chronicle-db: velocityDeltaPct = 38.5 (no published surface)
+info specter-eval: velocityDeltaPct = 34.1 (no published surface)
+info lattice-ui: velocityDeltaPct = 23.9 (no published surface)
+info wireframe-mcp: velocityDeltaPct = 39 (no published surface)
+info vaulthouse: velocityDeltaPct = -9.1 (no published surface)
+info edge-pulse: velocityDeltaPct = 34.5 (no published surface)
+info foundry-blueprint: velocityDeltaPct = 43.6 (no published surface)
+raw SQL: 7 public projects, 21 published docs, 7 projects with releases
+re-derived 133 cells; 21 have at least one published surface
+FAIL only 21 published cells; [AUD-DAT-1] needs at least 100

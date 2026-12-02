@@ -1,0 +1,205 @@
+{
+  "/": [
+    {
+      "startTime": 293.20000000298023,
+      "duration": 307.5,
+      "renderStart": 321,
+      "styleAndLayoutStart": 321.20000000298023,
+      "blockingDuration": 239.8,
+      "scripts": []
+    },
+    {
+      "startTime": 619.2000000029802,
+      "duration": 453.1000000014901,
+      "renderStart": 640.4000000059605,
+      "styleAndLayoutStart": 640.4000000059605,
+      "blockingDuration": 392,
+      "scripts": []
+    },
+    {
+      "startTime": 1081.7000000029802,
+      "duration": 227.39999999850988,
+      "renderStart": 1097.9000000059605,
+      "styleAndLayoutStart": 1098.2000000029802,
+      "blockingDuration": 172.2,
+      "scripts": []
+    },
+    {
+      "startTime": 1348.8000000044703,
+      "duration": 555.5,
+      "renderStart": 1904,
+      "styleAndLayoutStart": 1904.2000000029802,
+      "blockingDuration": 501.7,
+      "scripts": [
+        {
+          "duration": 542.9000000059605,
+          "invoker": "http://127.0.0.1:3212/_next/static/chunks/webpack-52069ab4af7273d7.js",
+          "sourceURL": "http://127.0.0.1:3212/_next/static/chunks/webpack-52069ab4af7273d7.js",
+          "sourceFunctionName": "",
+          "sourceCharPosition": 0,
+          "forcedStyleAndLayoutDuration": 0
+        },
+        {
+          "duration": 8.399999998509884,
+          "invoker": "#document.onload",
+          "sourceURL": "http://127.0.0.1:3212/_next/static/chunks/b0fe05dd-44e9cbed30d28cd7.js",
+          "sourceFunctionName": "cc",
+          "sourceCharPosition": 163556,
+          "forcedStyleAndLayoutDuration": 0
+        }
+      ]
+    }
+  ],
+  "/projects": [
+    {
+      "startTime": 756.2999999970198,
+      "duration": 204.10000000149012,
+      "renderStart": 767.2000000029802,
+      "styleAndLayoutStart": 768.2000000029802,
+      "blockingDuration": 153.3,
+      "scripts": []
+    },
+    {
+      "startTime": 1015.2999999970198,
+      "duration": 116.70000000298023,
+      "renderStart": 1131.7999999970198,
+      "styleAndLayoutStart": 1132,
+      "blockingDuration": 1.6,
+      "scripts": [
+        {
+          "duration": 50.29999999701977,
+          "invoker": "http://127.0.0.1:3212/_next/static/chunks/b0fe05dd-44e9cbed30d28cd7.js",
+          "sourceURL": "http://127.0.0.1:3212/_next/static/chunks/b0fe05dd-44e9cbed30d28cd7.js",
+          "sourceFunctionName": "",
+          "sourceCharPosition": 0,
+          "forcedStyleAndLayoutDuration": 0
+        },
+        {
+          "duration": 39.399999998509884,
+          "invoker": "http://127.0.0.1:3212/_next/static/chunks/807-5a17f28937e26581.js",
+          "sourceURL": "http://127.0.0.1:3212/_next/static/chunks/807-5a17f28937e26581.js",
+          "sourceFunctionName": "",
+          "sourceCharPosition": 0,
+          "forcedStyleAndLayoutDuration": 0
+        },
+        {
+          "duration": 19.700000002980232,
+          "invoker": "http://127.0.0.1:3212/_next/static/chunks/313-377325caba63f604.js",
+          "sourceURL": "http://127.0.0.1:3212/_next/static/chunks/313-377325caba63f604.js",
+          "sourceFunctionName": "",
+          "sourceCharPosition": 0,
+          "forcedStyleAndLayoutDuration": 0
+        }
+      ]
+    },
+    {
+      "startTime": 1166.7999999970198,
+      "duration": 587.6000000014901,
+      "renderStart": 1754.2000000029802,
+      "styleAndLayoutStart": 1754.3999999985099,
+      "blockingDuration": 535.7,
+      "scripts": [
+        {
+          "duration": 578.4000000059605,
+          "invoker": "http://127.0.0.1:3212/_next/static/chunks/webpack-52069ab4af7273d7.js",
+          "sourceURL": "http://127.0.0.1:3212/_next/static/chunks/webpack-52069ab4af7273d7.js",
+          "sourceFunctionName": "",
+          "sourceCharPosition": 0,
+          "forcedStyleAndLayoutDuration": 0
+        },
+        {
+          "duration": 6.899999998509884,
+          "invoker": "#document.onload",
+          "sourceURL": "http://127.0.0.1:3212/_next/static/chunks/b0fe05dd-44e9cbed30d28cd7.js",
+          "sourceFunctionName": "cc",
+          "sourceCharPosition": 163556,
+          "forcedStyleAndLayoutDuration": 0
+        }
+      ]
+    },
+    {
+      "startTime": 2015.3999999985099,
+      "duration": 461.20000000298023,
+      "renderStart": 2075.7000000029802,
+      "styleAndLayoutStart": 2075.89999999851,
+      "blockingDuration": 389.8,
+      "scripts": [
+        {
+          "duration": 19.600000001490116,
+          "invoker": "MessagePort.onmessage",
+          "sourceURL": "http://127.0.0.1:3212/_next/static/chunks/807-5a17f28937e26581.js",
+          "sourceFunctionName": "w",
+          "sourceCharPosition": 155656,
+          "forcedStyleAndLayoutDuration": 0
+        },
+        {
+          "duration": 38.5,
+          "invoker": "IntersectionObserverCallback",
+          "sourceURL": "http://127.0.0.1:3212/_next/static/chunks/807-5a17f28937e26581.js",
+          "sourceFunctionName": "",
+          "sourceCharPosition": 111092,
+          "forcedStyleAndLayoutDuration": 0
+        }
+      ]
+    },
+    {
+      "startTime": 2502.39999999851,
+      "duration": 261.1000000014901,
+      "renderStart": 2533.10000000149,
+      "styleAndLayoutStart": 2763,
+      "blockingDuration": 191.9,
+      "scripts": [
+        {
+          "duration": 11.199999995529652,
+          "invoker": "MessagePort.onmessage",
+          "sourceURL": "http://127.0.0.1:3212/_next/static/chunks/807-5a17f28937e26581.js",
+          "sourceFunctionName": "w",
+          "sourceCharPosition": 155656,
+          "forcedStyleAndLayoutDuration": 0
+        },
+        {
+          "duration": 5.300000004470348,
+          "invoker": "#document.ontransitionstart",
+          "sourceURL": "http://127.0.0.1:3212/_next/static/chunks/b0fe05dd-44e9cbed30d28cd7.js",
+          "sourceFunctionName": "cc",
+          "sourceCharPosition": 163556,
+          "forcedStyleAndLayoutDuration": 0
+        }
+      ]
+    },
+    {
+      "startTime": 2765.5,
+      "duration": 382.8999999985099,
+      "renderStart": 2793.89999999851,
+      "styleAndLayoutStart": 2918.5,
+      "blockingDuration": 310.5,
+      "scripts": [
+        {
+          "duration": 5.700000002980232,
+          "invoker": "MessagePort.onmessage",
+          "sourceURL": "http://127.0.0.1:3212/_next/static/chunks/807-5a17f28937e26581.js",
+          "sourceFunctionName": "w",
+          "sourceCharPosition": 155656,
+          "forcedStyleAndLayoutDuration": 0
+        }
+      ]
+    },
+    {
+      "startTime": 3161.2000000029802,
+      "duration": 63.69999999552965,
+      "renderStart": 3178.39999999851,
+      "styleAndLayoutStart": 3195.7000000029802,
+      "blockingDuration": 3.9,
+      "scripts": [
+        {
+          "duration": 7.5,
+          "invoker": "MessagePort.onmessage",
+          "sourceURL": "http://127.0.0.1:3212/_next/static/chunks/807-5a17f28937e26581.js",
+          "sourceFunctionName": "w",
+          "sourceCharPosition": 155656,
+          "forcedStyleAndLayoutDuration": 0
+        }
+      ]
+    }
+  ]
+}

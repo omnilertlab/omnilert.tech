@@ -1,0 +1,73 @@
+
+ RUN  v5.0.5 P:/Old Projects/omnilertlab
+
+ ❯ |integration| tests/integration/public-feature-flags.test.ts (28 tests | 3 failed | 24 skipped) 5205ms
+   ❯ public metadata and social images honor access policy (3)
+     × does not serialize the public entity graph while the public site is disabled 701ms
+   ❯ disabled content is not fetched or advertised (2)
+     × does not fetch disabled homepage or project sections 827ms
+     × removes disabled docs links and demo Markdown controls from project records 336ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > public metadata and social images honor access policy > does not serialize the public entity graph while the public site is disabled
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/integration/public-feature-flags.test.ts:606:121
+    604|     }>('@/app/layout');
+    605|     const tree = await RootLayout({ children: createElement('span', nu…
+    606|     expect(elements(tree).some((element) => element.type === 'script' …
+       |                                                                                                                         ^
+    607|   });
+    608|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > disabled content is not fetched or advertised > does not fetch disabled homepage or project sections
+AssertionError: expected "Mock" to not be called at all, but actually been called 1 times
+
+Received:
+
+  1st Mock call:
+
+    Array [
+      3,
+    ]
+
+
+Number of calls: 1
+
+ ❯ tests/integration/public-feature-flags.test.ts:658:30
+    656|     await home.default();
+    657|     await projectPage.default({ params: Promise.resolve({ slug: 'omnil…
+    658|     expect(changelogSpy).not.toHaveBeenCalled();
+       |                              ^
+    659|     expect(roadmapSpy).not.toHaveBeenCalled();
+    660|     expect(docsSpy).not.toHaveBeenCalled();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > disabled content is not fetched or advertised > removes disabled docs links and demo Markdown controls from project records
+AssertionError: expected [ '/', '/projects', …(6) ] to not include '/projects/edge-pulse/docs'
+ ❯ tests/integration/public-feature-flags.test.ts:671:29
+    669|     const copyModule = await import('@/components/ui/copy-button');
+    670|     const tree = await projectPage.default({ params: Promise.resolve({…
+    671|     expect(hrefs(tree)).not.toContain('/projects/edge-pulse/docs');
+       |                             ^
+    672|     expect(elements(tree).some((element) => element.type === copyModul…
+    673|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 1 passed | 24 skipped (28)
+   Start at  23:40:25
+   Duration  6.75s (tests 80%, import 15%, transform 5%)
+

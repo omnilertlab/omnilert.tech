@@ -1,10 +1,10 @@
 import { getPublicChangelog } from "@/lib/content/projects";
-import { estimateTokens } from "@/lib/content/agent-surfaces";
+import { estimateTokens, guardPublicMachineRoute } from "@/lib/content/agent-surfaces";
 
 export const dynamic = "force-dynamic";
 
 async function build(): Promise<string> {
-  const entries = await getPublicChangelog(60);
+  const entries = await getPublicChangelog(60, { excludeDemo: true });
   const lines = ["# Changelog", ""];
   for (const entry of entries) {
     lines.push("## " + entry.projectName + " " + entry.version + " - " + entry.title);
@@ -18,6 +18,8 @@ async function build(): Promise<string> {
 }
 
 export async function GET() {
+  const unavailable = await guardPublicMachineRoute("releasesEnabled");
+  if (unavailable) return unavailable;
   const text = await build();
   return new Response(text, {
     status: 200,

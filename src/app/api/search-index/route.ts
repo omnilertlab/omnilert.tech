@@ -2,6 +2,7 @@ import 'server-only';
 import { apiOk } from '@/lib/api';
 import { route } from '@/lib/api/route';
 import { buildSearchIndex, searchIndexEtag } from '@/lib/search';
+import { guardPublicMachineRoute } from '@/lib/content/agent-surfaces';
 
 /**
  * GET /api/search-index - the document set the search page filters ([SRCH-*]).
@@ -15,6 +16,8 @@ export const dynamic = 'force-dynamic';
 
 export const GET = route(
   async ({ request }) => {
+    const unavailable = await guardPublicMachineRoute();
+    if (unavailable) return unavailable;
     const index = await buildSearchIndex(Date.now());
     const etag = searchIndexEtag(index);
     if (request.headers.get('if-none-match') === etag) {

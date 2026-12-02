@@ -1,0 +1,579 @@
+$ tsx tools/verify-fast.ts
+
+> typecheck
+$ tsc --noEmit
+
+> lint
+$ eslint .
+
+> test
+
+ RUN  v5.0.5 P:/Old Projects/omnilertlab
+      Coverage enabled with v8
+
+ ❯ |integration| tests/integration/agent-surfaces.test.ts (34 tests | 7 failed) 21819ms
+   ❯ [AGT-2] agent.json and the API catalog describe the machine surface (4)
+     × publishes a capability manifest with every entry point 71ms
+   ❯ [AGT-3] llms.txt is a directory and llms-full.txt is the whole bundle (3)
+     × serves a bundle that is strictly larger and carries every public project 84ms
+   ❯ [AGT-5] every markdown surface is text/markdown with a token estimate (7)
+     × serves one project as markdown with its docs and releases 46ms
+     × serves one documentation page as markdown 32ms
+   ❯ [AGT-6] section index and token-budget slicing (2)
+     × lists sections with token estimates on ?sections 26ms
+     × returns one section truncated inside the budget 27ms
+   ❯ [AGT-5] Accept: text/markdown is negotiated over real HTTP (4)
+     × negotiates markdown on a single project page 517ms
+ ❯ |integration| tests/integration/db-schema.test.ts (27 tests | 7 failed) 13644ms
+   ❯ DB-2: idempotent seed (5)
+     × seeds the documented portfolio then reports a no-op re-run 1027ms
+     × bootstraps migrations and seed on first read, then stays a no-op 650ms
+     × keeps private and unlisted seeds out of the public set 913ms
+   ❯ DB-3/DB-4: rows and JSON payloads survive a round trip (4)
+     × exposes every seed collection through the module surface 6ms
+   ❯ DB-5: cascade deletes and transactions (4)
+     × nulls the division reference instead of deleting the project 624ms
+   ❯ DB-3: strict JSON column validation (6)
+     × registers every *_json column declared in the schema 8ms
+   ❯ BRAND requirements ([BRAND-1]–[BRAND-4]) (3)
+     × [BRAND-1]/[BRAND-2] seeds the default white-label studio profile 960ms
+
+ Test Files  2 failed | 45 passed (47)
+      Tests  14 failed | 790 passed (804)
+   Start at  00:23:30
+   Duration  200.55s (tests 94%, import 4%, transform 2%)
+
+$ node --max-old-space-size=4096 node_modules/vitest/vitest.mjs run --coverage
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 14 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |integration| tests/integration/agent-surfaces.test.ts > [AGT-2] agent.json and the API catalog describe the machine surface > publishes a capability manifest with every entry point
+AssertionError: expected 1 to be 8 // Object.is equality
+
+- Expected
++ Received
+
+- 8
++ 1
+
+ ❯ tests/integration/agent-surfaces.test.ts:186:30
+    184|     expect(body['api-catalog']).toBe('/.well-known/api-catalog');
+    185|     const content = body.content as Record<string, number>;
+    186|     expect(content.projects).toBe(seededPublicSlugs().length);
+       |                              ^
+    187|   });
+    188|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/14]⎯
+
+ FAIL  |integration| tests/integration/agent-surfaces.test.ts > [AGT-3] llms.txt is a directory and llms-full.txt is the whole bundle > serves a bundle that is strictly larger and carries every public project
+AssertionError: bundle must include chronicle-db: expected '# Omnilert Lab\n\n> Software by Mehrs…' to contain 'chronicle-db'
+
+- Expected
++ Received
+
+- chronicle-db
++ # Omnilert Lab
++
++ > Software by Mehrshad Hamavandy, built in the open with clear engineering decisions.
++
++ Omnilert Lab is Mehrshad Hamavandy’s engineering workspace for production-minded web platforms, tools and documented source code.
++
++ ## Studio
++
++ - Primary domain: omnilertlab.com
++ - Support: owner@omnilertlab.com
++ - Locale: en-US
++
++ ## Project: Omnilert Lab
++
++ - Slug: omnilert-lab
++ - Status: in_development
++ - Visibility: public
++ - Tagline: A production-minded publishing and engineering platform, built in the open
++ - Summary: The source behind this site: a Next.js platform with a database-backed CMS, reviewed GitHub imports, project documentation, releases, roadmap, search and privacy-conscious public surfaces.
++ - Canonical: /projects/omnilert-lab
++
++ ## The platform
++
++ Omnilert Lab is both the name of this engineering workspace and the software that powers it. This repository contains the public site, the authenticated editing console and the service layer beneath them.
++
++ ## What is implemented
++
++ - **A real content model.** Projects, documentation, releases and roadmap entries are stored in LibSQL through Drizzle. Public reads are separated from private drafts.
++ - **A reviewed source workflow.** GitHub repositories can be discovered and imported as drafts. Publication remains a deliberate human action.
++ - **Accessible public surfaces.** Keyboard navigation, visible focus, semantic landmarks, reduced-motion behavior and automated WCAG checks are part of the delivery pipeline.
++ - **Operational boundaries.** Strict Content Security Policy, validated API input, audit history, rate limits and explicit local drivers keep a fresh installation usable without external credentials.
++
++ ## What is not claimed
++
++ Repository popularity, uptime, customer outcomes and release history are only shown when real evidence has been imported. Empty metrics stay empty rather than becoming marketing copy.
++
++ ## Guides
++
++ ### Getting started with the studio API
++
++ A ten-minute tour of the public API, authentication scopes and rate limits.
++
++ # Getting started with the studio API
++
++ ## Overview
++
++ The studio API exposes projects, releases, roadmap items and documentation as JSON.
++
++ ## Contract
++
++ Public endpoints require no credentials; write endpoints require a scoped bearer token.
++
++ ## Usage
++
++ Every response includes an entity tag so clients can revalidate cheaply.
++
++
++ ### Authentication and scopes
++
++ Session cookies for humans, scoped tokens for machines, CSRF for mutations.
++
++ # Authentication and scopes
++
++ ## Overview
++
++ Browsers authenticate with an HttpOnly session cookie plus a CSRF token on mutating requests.
++
++ ## Contract
++
++ Machines authenticate with scoped bearer tokens; scopes are read, write, publish and admin.
++
++ ## Usage
++
++ Tokens are hashed at rest and shown exactly once at creation time.
++
++
++ ### Rate limits
++
++ Window sizes, headers and structured 429 responses.
++
++ # Rate limits
++
++ ## Overview
++
++ Rate limits are applied per token or per session over a sliding window.
++
++ ## Contract
++
++ Responses include the remaining budget and the reset instant.
++
++ ## Usage
++
++ Exceeding a limit returns a 429 envelope with a retry-after hint; it is never a silent failure.
++
++
++ ### Error envelopes
++
++ One error shape across HTML, JSON and Markdown surfaces.
++
++ # Error envelopes
++
++ ## Overview
++
++ Errors return a stable code, a human message and a request id for correlation.
++
++ ## Contract
++
++ Validation failures list the offending fields with a remediation hint.
++
++ ## Usage
++
++ Stack traces are never included in production responses.
++
++
++ ### Markdown routes
++
++ Fetch token-budgeted Markdown for any public surface.
++
++ # Markdown routes
++
++ ## Overview
++
++ Append a Markdown extension to any public route to receive a token-budgeted document.
++
++ ## Contract
++
++ Pass a section parameter to narrow the response, or a token budget to truncate deterministically.
++
++ ## Usage
++
++ Markdown output mirrors the HTML content exactly; nothing is invented for agents.
++
++
++ ### Webhook delivery
++
++ Signature headers, idempotency keys and retry policy.
++
++ # Webhook delivery
++
++ ## Overview
++
++ Each delivery carries a timestamp and an HMAC-SHA256 signature over the raw body.
++
++ ## Contract
++
++ Receivers should reject timestamps outside a five-minute tolerance and deduplicate by idempotency key.
++
++ ## Usage
++
++ Failures retry with exponential backoff and are recorded with the response status.
++
++
++ ### Data model
++
++ Projects, divisions, releases, roadmap items and documentation.
++
++ # Data model
++
++ ## Overview
++
++ A division groups projects; a project owns releases, roadmap items, documentation and relationships.
++
++ ## Contract
++
++ Public visibility requires a public flag, a publish timestamp and no soft delete.
++
++ ## Usage
++
++ Derived metrics such as health score are computed from stored signals, never stored twice.
++
++
++ ### Health scores
++
++ How the deterministic health score and grade are computed.
++
++ # Health scores
++
++ ## Overview
++
++ The score weights uptime, activity, documentation and release cadence.
++
++ ## Contract
++
++ Scores are integers from 0 to 100 and grades band them from A to F.
++
++ ## Usage
++
++ The computation is pure: identical inputs always produce identical output.
++
++
++ ### Cookieless analytics
++
++ Daily rollups, salt rotation and retention.
++
++ # Cookieless analytics
++
++ ## Overview
++
++ Events are hashed with a daily rotating salt before aggregation.
++
++ ## Contract
++
++ Only daily aggregate rows are stored; raw identifiers never reach disk.
++
++ ## Usage
++
++ Retention defaults to 180 days and is enforced by a scheduled deletion.
++
++
++ ### Backup and restore
++
++ Transactional snapshots with checksum manifests.
++
++ # Backup and restore
++
++ ## Overview
++
++ Backups copy the database inside a transaction so the snapshot is consistent.
++
++ ## Contract
++
++ A manifest records a SHA-256 digest per file and is verified before restore.
++
++ ## Usage
++
++ Restore is refused when a digest does not match, rather than importing partial data.
++
++
++ ### Deployment runbook
++
++ Zero-environment first launch plus live-mode switches.
++
++ # Deployment runbook
++
++ ## Overview
++
++ A fresh clone runs with no environment variables and seeds itself on first read.
++
++ ## Contract
++
++ Live mode is opt-in per subsystem: database, cache, media, email, AI and GitHub.
++
++ ## Usage
++
++ Health endpoints report degraded when live traffic would run on development keys.
++
++
++ ### Accessibility conformance
++
++ WCAG 2.2 AA commitments across every surface.
++
++ # Accessibility conformance
++
++ ## Overview
++
++ Every page is keyboard navigable with a visible focus indicator.
++
++ ## Contract
++
++ Contrast ratios are verified for both themes in automated checks.
++
++ ## Usage
++
++ Motion respects the reduced-motion preference and never blocks content.
++
++
++
++ ---
++
++ Total estimated tokens: 1623
++
+
+ ❯ tests/integration/agent-surfaces.test.ts:238:57
+    236|     expect(full.length).toBeGreaterThan(directory.length * 2);
+    237|     for (const publicSlug of seededPublicSlugs()) {
+    238|       expect(full, 'bundle must include ' + publicSlug).toContain(publ…
+       |                                                         ^
+    239|     }
+    240|     expect(full).toContain('## Studio');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/14]⎯
+
+ FAIL  |integration| tests/integration/agent-surfaces.test.ts > [AGT-5] every markdown surface is text/markdown with a token estimate > serves one project as markdown with its docs and releases
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/integration/agent-surfaces.test.ts:296:29
+    294|   it('serves one project as markdown with its docs and releases', asyn…
+    295|     const response = await projectMarkdown(slug);
+    296|     expect(response.status).toBe(200);
+       |                             ^
+    297|     expect(response.headers.get('content-type')).toBe('text/markdown; …
+    298|     const body = await response.text();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/14]⎯
+
+ FAIL  |integration| tests/integration/agent-surfaces.test.ts > [AGT-5] every markdown surface is text/markdown with a token estimate > serves one documentation page as markdown
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/integration/agent-surfaces.test.ts:307:29
+    305|     expect(docSlug).not.toBe('');
+    306|     const response = await docMarkdown(slug, docSlug);
+    307|     expect(response.status).toBe(200);
+       |                             ^
+    308|     expect(response.headers.get('content-type')).toContain('text/markd…
+    309|     expect(await response.text()).toContain('# ');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/14]⎯
+
+ FAIL  |integration| tests/integration/agent-surfaces.test.ts > [AGT-6] section index and token-budget slicing > lists sections with token estimates on ?sections
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/integration/agent-surfaces.test.ts:327:29
+    325|       params: Promise.resolve({ slug }),
+    326|     });
+    327|     expect(response.status).toBe(200);
+       |                             ^
+    328|     const body = (await response.json()) as { sections: { id: string; …
+    329|     expect(body.sections.length).toBeGreaterThan(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/14]⎯
+
+ FAIL  |integration| tests/integration/agent-surfaces.test.ts > [AGT-6] section index and token-budget slicing > returns one section truncated inside the budget
+SyntaxError: Unexpected token '#', "# Not found
+" is not valid JSON
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/14]⎯
+
+ FAIL  |integration| tests/integration/agent-surfaces.test.ts > [AGT-5] Accept: text/markdown is negotiated over real HTTP > negotiates markdown on a single project page
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/integration/agent-surfaces.test.ts:625:31
+    623|   it('negotiates markdown on a single project page', async () => {
+    624|     const directTwin = await httpGet(server.baseUrl, '/projects/' + sl…
+    625|     expect(directTwin.status).toBe(200);
+       |                               ^
+    626|     expect(String(directTwin.headers['content-type'])).toContain('text…
+    627|     const response = await httpGet(server.baseUrl, '/projects/' + slug…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/14]⎯
+
+ FAIL  |integration| tests/integration/db-schema.test.ts > DB-2: idempotent seed > seeds the documented portfolio then reports a no-op re-run
+AssertionError: expected 10 to be 9 // Object.is equality
+
+- Expected
++ Received
+
+- 9
++ 10
+
+ ❯ tests/integration/db-schema.test.ts:139:28
+    137|     expect(first.siteSettings).toBe(1);
+    138|     expect(first.divisions).toBe(4);
+    139|     expect(first.projects).toBe(9);
+       |                            ^
+    140|     // Project docs plus the twelve studio guides ([PUB-11]).
+    141|     expect(first.docs).toBe(seededDocCount() + SEED_GUIDES.length);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/14]⎯
+
+ FAIL  |integration| tests/integration/db-schema.test.ts > DB-2: idempotent seed > bootstraps migrations and seed on first read, then stays a no-op
+AssertionError: expected 10 to be 9 // Object.is equality
+
+- Expected
++ Received
+
+- 9
++ 10
+
+ ❯ tests/integration/db-schema.test.ts:159:36
+    157|     expect(first.migrations.applied.length).toBeGreaterThanOrEqual(1);
+    158|     expect(first.seeded?.seeded).toBe(true);
+    159|     expect(first.seeded?.projects).toBe(9);
+       |                                    ^
+    160|     const second = await ensureDatabaseReady({ handle: db });
+    161|     expect(second.migrations.applied).toHaveLength(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/14]⎯
+
+ FAIL  |integration| tests/integration/db-schema.test.ts > DB-2: idempotent seed > keeps private and unlisted seeds out of the public set
+AssertionError: expected [ Array(8) ] to have a length of 7 but got 8
+
+- Expected
++ Received
+
+- 7
++ 8
+
+ ❯ tests/integration/db-schema.test.ts:182:25
+    180|     const rows = await db.db.select().from(projects);
+    181|     const publicSlugs = rows.filter((row) => row.visibility === 'publi…
+    182|     expect(publicSlugs).toHaveLength(7);
+       |                         ^
+    183|     for (const slug of PRIVATE_SEED_SLUGS) expect(publicSlugs).not.toC…
+    184|     for (const slug of UNLISTED_SEED_SLUGS) expect(publicSlugs).not.to…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/14]⎯
+
+ FAIL  |integration| tests/integration/db-schema.test.ts > DB-3/DB-4: rows and JSON payloads survive a round trip > exposes every seed collection through the module surface
+AssertionError: expected { divisions: 4, projects: 10, …(4) } to match object { divisions: 4, projects: 9, …(1) }
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "divisions": 4,
+    "guides": 12,
+-   "projects": 9,
++   "projects": 10,
+  }
+
+ ❯ tests/integration/db-schema.test.ts:252:25
+    250|     expect(SEED_RELEASES).toHaveLength(18);
+    251|     expect(SEED_DOCS.length).toBe(24);
+    252|     expect(SEED_COUNTS).toMatchObject({ divisions: 4, projects: 9, gui…
+       |                         ^
+    253|   });
+    254| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/14]⎯
+
+ FAIL  |integration| tests/integration/db-schema.test.ts > DB-5: cascade deletes and transactions > nulls the division reference instead of deleting the project
+AssertionError: expected [ …(10) ] to have a length of 9 but got 10
+
+- Expected
++ Received
+
+- 9
++ 10
+
+ ❯ tests/integration/db-schema.test.ts:279:49
+    277|     await db.db.delete(divisions).where(eq(divisions.id, divisionId));
+    278|     expect(await db.db.select().from(projects).where(eq(projects.divis…
+    279|     expect(await db.db.select().from(projects)).toHaveLength(9);
+       |                                                 ^
+    280|   });
+    281|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/14]⎯
+
+ FAIL  |integration| tests/integration/db-schema.test.ts > DB-3: strict JSON column validation > registers every *_json column declared in the schema
+AssertionError: expected [ 'founder_same_as_json' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "founder_same_as_json",
++ ]
+
+ ❯ tests/integration/db-schema.test.ts:309:49
+    307| describe('DB-3: strict JSON column validation', () => {
+    308|   it('registers every *_json column declared in the schema', () => {
+    309|     expect(findUnregisteredJsonColumns(TABLES)).toEqual([]);
+       |                                                 ^
+    310|   });
+    311|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/14]⎯
+
+ FAIL  |integration| tests/integration/db-schema.test.ts > BRAND requirements ([BRAND-1]–[BRAND-4]) > [BRAND-1]/[BRAND-2] seeds the default white-label studio profile
+AssertionError: expected 'Omnilert Lab' to be 'Atelier Foundry' // Object.is equality
+
+Expected: "Atelier Foundry"
+Received: "Omnilert Lab"
+
+ ❯ tests/integration/db-schema.test.ts:368:29
+    366|     expect(settings).toHaveLength(1);
+    367|     const row = settings[0];
+    368|     expect(row?.studioName).toBe('Atelier Foundry');
+       |                             ^
+    369|     expect(row?.primaryDomain).toBe('foundry.studio');
+    370|     expect(row?.accentHex).toBeTruthy();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/14]⎯
+
+[ELIFECYCLE] Test failed. See above for more details.
+
+verify:fast FAIL - test (log: evidence/verify-fast.log)
+[ELIFECYCLE] Command failed with exit code 1.

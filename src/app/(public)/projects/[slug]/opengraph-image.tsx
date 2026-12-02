@@ -1,20 +1,25 @@
 import { ImageResponse } from "next/og";
+import { notFound } from "next/navigation";
 import { getPublicProject } from "@/lib/content/projects";
 import { getStudioProfile } from "@/lib/content/studio";
 import { OG_THEME } from "@/lib/brand/og-theme";
 
 export const size = OG_THEME.size;
 export const contentType = "image/png";
-export const alt = "Project card";
+export const alt = "Project source record";
 
 interface ImageProps { params: Promise<{ slug: string }>; }
 
 export default async function OpenGraphImage({ params }: ImageProps) {
   const { slug } = await params;
-  const [project, studio] = await Promise.all([getPublicProject(slug), getStudioProfile()]);
-  const name = project?.name ?? studio.studioName;
-  const tagline = project?.tagline ?? studio.tagline;
-  const status = project?.status ?? "studio";
+  const studio = await getStudioProfile();
+  if (studio.featureFlags.publicSiteEnabled === false) notFound();
+  const project = await getPublicProject(slug, { docsEnabled: false, releasesEnabled: false });
+  if (project === null || project.contentOrigin === "demo") notFound();
+  const name = project.name;
+  const tagline = project.tagline;
+  const status = project.status;
+  const statusLabel = status.replaceAll("_", " ").replace(/^./, (character) => character.toUpperCase());
 
   return new ImageResponse(
     (
@@ -31,16 +36,21 @@ export default async function OpenGraphImage({ params }: ImageProps) {
           fontFamily: OG_THEME.fontFamily,
         }}
       >
-        <div style={{ display: "flex", fontSize: 24, letterSpacing: 6, textTransform: "uppercase", color: OG_THEME.muted }}>
-          {studio.studioName}
-        </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-          <div style={{ display: "flex", fontSize: 88, fontWeight: 600, letterSpacing: -2 }}>{name}</div>
-          <div style={{ display: "flex", fontSize: 32, color: OG_THEME.muted, maxWidth: 900 }}>{tagline}</div>
-        </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 24, color: OG_THEME.muted }}>
-          <span>{status}</span>
-          <span>{project ? "health " + project.healthScore : "atelier"}</span>
+          <span>{studio.studioName}</span>
+          <span>{studio.primaryDomain}</span>
+        </div>
+        <div style={{ display: "flex", alignItems: "stretch" }}>
+          <div style={{ display: "flex", width: 10, background: OG_THEME.accent }} />
+          <div style={{ display: "flex", flexDirection: "column", marginLeft: 36 }}>
+            <div style={{ fontSize: 26, color: OG_THEME.muted }}>{studio.founderName} / {studio.founderRole}</div>
+            <div style={{ marginTop: 24, fontSize: 82, fontWeight: 600, letterSpacing: -2, lineHeight: 1.05 }}>{name}</div>
+            <div style={{ marginTop: 20, maxWidth: 900, fontSize: 30, lineHeight: 1.35, color: OG_THEME.muted }}>{tagline}</div>
+          </div>
+        </div>
+        <div style={{ display: "flex", justifyContent: "space-between", borderTop: "1px solid " + OG_THEME.line, paddingTop: 24, fontSize: 24, color: OG_THEME.muted }}>
+          <span>{statusLabel}</span>
+          <span>Source record</span>
         </div>
       </div>
     ),

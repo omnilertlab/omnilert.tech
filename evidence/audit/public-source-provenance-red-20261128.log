@@ -1,0 +1,65 @@
+
+ RUN  v5.0.5 P:/Old Projects/omnilertlab
+
+ ❯ |integration| tests/integration/public-record-surfaces.test.ts (5 tests | 1 failed | 4 skipped) 8678ms
+   ❯ truthful public record surfaces (4)
+     × serves source and publication records without synthetic project scores 8645ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |integration| tests/integration/public-record-surfaces.test.ts > truthful public record surfaces > serves source and publication records without synthetic project scores
+AssertionError: expected '# Omnilert Lab\n\n> A production-mind…' to contain '## Source'
+
+- Expected
++ Received
+
+- ## Source
++ # Omnilert Lab
++
++ > A production-minded publishing and engineering platform, built in the open
++
++ The source behind this site: a Next.js platform with a database-backed CMS, reviewed GitHub imports, project documentation, releases, roadmap, search and privacy-conscious public surfaces.
++
++ ## The platform
++
++ Omnilert Lab is both the name of this engineering workspace and the software that powers it. This repository contains the public site, the authenticated editing console and the service layer beneath them.
++
++ ## What is implemented
++
++ - **A real content model.** Projects, documentation, releases and roadmap entries are stored in LibSQL through Drizzle. Public reads are separated from private drafts.
++ - **A reviewed source workflow.** GitHub repositories can be discovered and imported as drafts. Publication remains a deliberate human action.
++ - **Accessible public surfaces.** Keyboard navigation, visible focus, semantic landmarks, reduced-motion behavior and automated WCAG checks are part of the delivery pipeline.
++ - **Operational boundaries.** Strict Content Security Policy, validated API input, audit history, rate limits and explicit local drivers keep a fresh installation usable without external credentials.
++
++ ## What is not claimed
++
++ Repository popularity, uptime, customer outcomes and release history are only shown when real evidence has been imported. Empty metrics stay empty rather than becoming marketing copy.
++
++ ## Status
++
++ - status: in_development
++ - updated: 2025-10-01
++ - stack: Next.js, React, TypeScript, Tailwind CSS, Drizzle ORM, LibSQL
++
++ ## Documentation
++
++
++ ## Releases
++
+
+ ❯ tests/integration/public-record-surfaces.test.ts:71:18
+     69|     expect(body).toContain('- status: in_development');
+     70|     expect(body).toContain('- stack:');
+     71|     expect(body).toContain('## Source');
+       |                  ^
+     72|     expect(body).toContain('- content origin: github');
+     73|     expect(body).toContain('- repository: ' + repository?.href);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 skipped (5)
+   Start at  17:46:09
+   Duration  100.14s (import 70%, tests 18%, transform 12%)
+

@@ -2,6 +2,7 @@ import 'server-only';
 import { route } from '@/lib/api/route';
 import { buildOpenApiDocument } from '@/lib/openapi';
 import { getStudioProfile } from '@/lib/content/studio';
+import { guardPublicMachineRoute } from '@/lib/content/agent-surfaces';
 
 /**
  * GET /api/openapi.json ([AGT-11]).
@@ -25,6 +26,8 @@ async function studioName(): Promise<string> {
 
 export const GET = route(
   async ({ request }) => {
+    const unavailable = await guardPublicMachineRoute();
+    if (unavailable) return unavailable;
     const url = new URL(request.url);
     const document = buildOpenApiDocument({ baseUrl: url.origin, title: (await studioName()) + ' API' });
     const body = JSON.stringify(document);

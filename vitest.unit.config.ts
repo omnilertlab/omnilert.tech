@@ -38,6 +38,7 @@ export default defineConfig({
     isolate: false,
     pool: "forks",
     maxWorkers: 1,
+    env: { SHOW_DEMO_CONTENT: "true" },
   },
   resolve,
 });

@@ -55,13 +55,26 @@ export interface FallbackLogoOptions {
   readonly accent?: string;
 }
 
+function normalizeAccent(value: string | undefined): string | null {
+  if (!value) return null;
+  const hex = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(value)?.[1];
+  if (hex) {
+    const expanded = hex.length === 3 ? hex.split('').map((digit) => digit + digit).join('') : hex;
+    return '#' + expanded;
+  }
+  const rgb = /^rgb\((\d{1,3}),\s*(\d{1,3}),\s*(\d{1,3})\)$/i.exec(value);
+  const channels = rgb?.slice(1).map(Number);
+  if (channels?.every((channel) => channel >= 0 && channel <= 255)) {
+    return 'rgb(' + channels.join(', ') + ')';
+  }
+  return null;
+}
+
 /** Build a deterministic monogram SVG for `name`. */
 export function fallbackLogo(name: string, options: FallbackLogoOptions = {}): string {
   const size = Math.max(32, Math.min(512, Math.trunc(options.size ?? 96)));
   const monogram = escapeXml(initials(name));
-  const accent = options.accent && /^(?:#[0-9a-fA-F]{6}|rgb\([^)]+\))$/.test(options.accent)
-    ? options.accent
-    : PALETTE[fnv1a(name) % PALETTE.length] ?? PALETTE[0];
+  const accent = normalizeAccent(options.accent) ?? PALETTE[fnv1a(name) % PALETTE.length] ?? PALETTE[0];
   const fontSize = Math.round(size * 0.4);
   return (
     '<svg xmlns="http://www.w3.org/2000/svg" width="' + String(size) + '" height="' + String(size) +

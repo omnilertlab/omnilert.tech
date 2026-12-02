@@ -1,0 +1,122 @@
+$ next build
+   ▲ Next.js 15.5.28
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 3.3min
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/6) ...
+   Generating static pages (1/6) 
+   Generating static pages (2/6) 
+   Generating static pages (4/6) 
+ ✓ Generating static pages (6/6)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                     Size  First Load JS
+┌ ƒ /                                        1.23 kB         128 kB
+├ ƒ /_not-found                                259 B         103 kB
+├ ƒ /.well-known/agent.json                    259 B         103 kB
+├ ƒ /.well-known/AGENTS.md                     259 B         103 kB
+├ ƒ /.well-known/api-catalog                   259 B         103 kB
+├ ƒ /.well-known/llms-full.txt                 259 B         103 kB
+├ ƒ /.well-known/llms.txt                      259 B         103 kB
+├ ƒ /.well-known/mcp                           259 B         103 kB
+├ ƒ /.well-known/sitemap.md                    259 B         103 kB
+├ ƒ /about                                     164 B         106 kB
+├ ƒ /accessibility                           1.24 kB         125 kB
+├ ƒ /admin                                   1.26 kB         128 kB
+├ ƒ /admin/account                           1.88 kB         125 kB
+├ ƒ /admin/activity                          3.16 kB         126 kB
+├ ƒ /admin/analytics                         1.24 kB         125 kB
+├ ƒ /admin/dev-mailbox                       1.24 kB         125 kB
+├ ƒ /admin/divisions                         1.26 kB         128 kB
+├ ƒ /admin/login                             2.27 kB         112 kB
+├ ƒ /admin/media                             1.24 kB         125 kB
+├ ƒ /admin/projects                          5.93 kB         133 kB
+├ ƒ /admin/projects/[id]                     2.68 kB         129 kB
+├ ƒ /admin/projects/[id]/docs                1.91 kB         129 kB
+├ ƒ /admin/projects/[id]/releases            1.91 kB         129 kB
+├ ƒ /admin/projects/[id]/revisions           1.91 kB         129 kB
+├ ƒ /admin/projects/[id]/roadmap             1.91 kB         129 kB
+├ ƒ /admin/projects/import                   1.91 kB         129 kB
+├ ƒ /admin/projects/new                      1.91 kB         129 kB
+├ ƒ /admin/proposals                         2.66 kB         126 kB
+├ ƒ /admin/settings                          1.88 kB         125 kB
+├ ƒ /admin/team                              1.24 kB         125 kB
+├ ƒ /admin/tokens                            1.88 kB         125 kB
+├ ƒ /admin/webhooks                          1.88 kB         125 kB
+├ ƒ /AGENTS.md                                 259 B         103 kB
+├ ƒ /api/auth/dev-login                        259 B         103 kB
+├ ƒ /api/auth/login                            259 B         103 kB
+├ ƒ /api/auth/logout                           259 B         103 kB
+├ ƒ /api/auth/magic-link                       259 B         103 kB
+├ ƒ /api/auth/session                          259 B         103 kB
+├ ƒ /api/auth/totp                             259 B         103 kB
+├ ƒ /api/health                                259 B         103 kB
+├ ƒ /api/mcp                                   259 B         103 kB
+├ ƒ /api/media/[...key]                        259 B         103 kB
+├ ƒ /api/openapi.json                          259 B         103 kB
+├ ƒ /api/projects/[slug]/logo                  259 B         103 kB
+├ ƒ /api/pulse                                 259 B         103 kB
+├ ƒ /api/search-index                          259 B         103 kB
+├ ƒ /api/telemetry                             259 B         103 kB
+├ ƒ /api/v1/admin/ai/copilot                   259 B         103 kB
+├ ƒ /api/v1/admin/github/sync                  259 B         103 kB
+├ ƒ /api/v1/admin/projects                     259 B         103 kB
+├ ƒ /api/v1/admin/projects/[id]                259 B         103 kB
+├ ƒ /api/v1/admin/proposals                    259 B         103 kB
+├ ƒ /api/v1/admin/proposals/[id]/approve       259 B         103 kB
+├ ƒ /api/v1/admin/proposals/[id]/reject        259 B         103 kB
+├ ƒ /api/v1/admin/settings                     259 B         103 kB
+├ ƒ /api/v1/admin/webhooks                     259 B         103 kB
+├ ƒ /api/waitlist                              259 B         103 kB
+├ ƒ /api/waitlist/data                         259 B         103 kB
+├ ƒ /api/webhooks/deploy                       259 B         103 kB
+├ ƒ /api/webhooks/github                       259 B         103 kB
+├ ƒ /changelog                               1.26 kB         128 kB
+├ ƒ /changelog.md                              259 B         103 kB
+├ ƒ /changelog.xml                             259 B         103 kB
+├ ƒ /disclosures                             1.24 kB         125 kB
+├ ƒ /division/[divisionSlug]                 1.23 kB         128 kB
+├ ƒ /docs                                    1.26 kB         128 kB
+├ ƒ /docs/[slug]                             1.73 kB         128 kB
+├ ƒ /docs/api                                1.26 kB         128 kB
+├ ƒ /docs/twin/[...path]                       259 B         103 kB
+├ ƒ /ecosystem                               2.34 kB         129 kB
+├ ƒ /llms-full.txt                             259 B         103 kB
+├ ƒ /llms.txt                                  259 B         103 kB
+├ ƒ /md/project                                259 B         103 kB
+├ ƒ /md/project-doc/[slug]/[doc]               259 B         103 kB
+├ ○ /opengraph-image                           259 B         103 kB
+├ ƒ /privacy                                 1.24 kB         125 kB
+├ ƒ /privacy/my-data                         2.58 kB         126 kB
+├ ƒ /projects                                4.97 kB         132 kB
+├ ƒ /projects.csv                              259 B         103 kB
+├ ƒ /projects.json                             259 B         103 kB
+├ ƒ /projects.md                               259 B         103 kB
+├ ƒ /projects/[slug]                         3.44 kB         130 kB
+├ ƒ /projects/[slug].md                        259 B         103 kB
+├ ƒ /projects/[slug]/changelog               1.26 kB         128 kB
+├ ƒ /projects/[slug]/docs/[docSlug]          1.73 kB         128 kB
+├ ƒ /projects/[slug]/opengraph-image-1le12y    259 B         103 kB
+├ ƒ /roadmap                                 1.26 kB         128 kB
+├ ƒ /roadmap.md                                259 B         103 kB
+├ ƒ /robots.txt                                259 B         103 kB
+├ ƒ /search                                  1.26 kB         128 kB
+├ ƒ /sitemap.md                                259 B         103 kB
+├ ƒ /sitemap.xml                               259 B         103 kB
+├ ƒ /status                                  1.24 kB         125 kB
+├ ƒ /terms                                   1.24 kB         125 kB
+└ ƒ /tools/stack-explorer                     3.6 kB         130 kB
++ First Load JS shared by all                 103 kB
+  ├ chunks/807-5a17f28937e26581.js           46.5 kB
+  ├ chunks/b0fe05dd-44e9cbed30d28cd7.js      54.2 kB
+  └ other shared chunks (total)                 2 kB
+
+
+ƒ Middleware                                 35.1 kB
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

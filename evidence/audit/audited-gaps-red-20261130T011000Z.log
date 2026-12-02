@@ -1,0 +1,248 @@
+
+ RUN  v5.0.5 P:/Old Projects/omnilertlab
+
+ ❯ |integration| tests/integration/public-feature-flags.test.ts (28 tests | 8 failed) 33336ms
+   ❯ MCP feature flags and demo exclusion (5)
+     × does not expose derived health or disabled documentation links as MCP evidence 288ms
+   ❯ disabled content stays out of client projections (1)
+     × omits disabled counts and release data from directory, compare and explorer props 478ms
+   ❯ demo records never enter public machine surfaces (1)
+     × excludes demos from roadmap, changelog, full agent bundles, search and project-doc twins 318ms
+   ❯ public metadata and social images honor access policy (3)
+     × 404s social images when the public site is disabled and rejects demo project images 382ms
+     × does not serialize the public entity graph while the public site is disabled 381ms
+     × guards metadata for disabled sections and the public kill switch 256ms
+   ❯ disabled content is not fetched or advertised (2)
+     × does not fetch disabled homepage or project sections 336ms
+     × removes disabled docs links and demo Markdown controls from project records 222ms
+ ❯ |unit| tests/unit/seo.test.ts (12 tests | 2 failed) 25ms
+   ❯ root SEO metadata (4)
+     × advertises the release feed only while releases are enabled 8ms
+     × returns minimal non-indexable metadata while the public site is disabled 3ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > MCP feature flags and demo exclusion > does not expose derived health or disabled documentation links as MCP evidence
+AssertionError: expected { id: 'prj__3b5a97fb0c', …(37) } to not have property "healthScore"
+
+- Expected:
+undefined
+
++ Received:
+9
+
+ ❯ tests/integration/public-feature-flags.test.ts:508:43
+    506|     const mcp = await load<typeof import('@/lib/mcp')>('@/lib/mcp');
+    507|     const project = await mcp.callMcpTool(harness.db, access, 'get_pro…
+    508|     expect(project.structuredContent).not.toHaveProperty('healthScore'…
+       |                                           ^
+    509|     expect(project.structuredContent).not.toHaveProperty('healthGrade'…
+    510|     const links = (project.structuredContent as { links: Array<{ kind?…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > disabled content stays out of client projections > omits disabled counts and release data from directory, compare and explorer props
+AssertionError: expected { slug: 'omnilert-lab', …(12) } to not have property "docsCount"
+
+- Expected:
+undefined
+
++ Received:
+0
+
+ ❯ tests/integration/public-feature-flags.test.ts:533:25
+    531|       expect(rows.length).toBeGreaterThan(0);
+    532|       for (const row of rows) {
+    533|         expect(row).not.toHaveProperty('docsCount');
+       |                         ^
+    534|         expect(row).not.toHaveProperty('releasesCount');
+    535|         expect(row).not.toHaveProperty('latestRelease');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > demo records never enter public machine surfaces > excludes demos from roadmap, changelog, full agent bundles, search and project-doc twins
+AssertionError: expected '# Roadmap\n\n## Chronicle DB\n\n- [sh…' not to contain 'Chronicle DB'
+
+- Expected
++ Received
+
+- Chronicle DB
++ # Roadmap
++
++ ## Chronicle DB
++
++ - [shipped] Vectorised scans (2025-Q3)
++ - [in_progress] Encrypted pages (2025-Q4)
++ - [planned] WASM build (2026-Q1)
++
++ ## Specter Eval
++
++ - [shipped] Rubric editor (2025-Q3)
++ - [in_progress] Parallel runners (2025-Q4)
++ - [planned] Human review queue (2026-Q1)
++
++ ## Foundry Blueprint
++
++ - [in_progress] Agent contract export (2025-Q4)
++
++ ## Lattice UI
++
++ - [shipped] Density modes (2025-Q3)
++ - [in_progress] Data table primitives (2025-Q4)
++ - [paused] Motion tokens (2026-Q1)
++
++ ## Wireframe MCP
++
++ - [in_progress] Screenshot to layout (2025-Q4)
++ - [planned] Figma bridge (2026-Q1)
++
++ ## Vaulthouse
++
++ - [shipped] Index rotation (2025-Q3)
++
++ ## Edge Pulse
++
++ - [in_progress] Digest email (2025-Q4)
++ - [planned] Goal tracking (2026-Q1)
++
+
+ ❯ tests/integration/public-feature-flags.test.ts:568:26
+    566|       for (const demo of demos) {
+    567|         expect(body).not.toContain(demo.slug);
+    568|         expect(body).not.toContain(demo.name);
+       |                          ^
+    569|       }
+    570|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > public metadata and social images honor access policy > 404s social images when the public site is disabled and rejects demo project images
+AssertionError: promise resolved "Response { status: 200, statusText: '', headers: Headers { 'content-type': 'image/png', 'cache-control': 'public, immutable, no-transform, max-age=31536000' }, body: ReadableStream { locked: false, state: 'readable', supportsBYOB: false }, bodyUsed: false, ok: true, redirected: false, type: 'default', url: '' }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
+- }
++ ImageResponse {}
+
+ ❯ expectNotFound tests/integration/public-feature-flags.test.ts:57:23
+     55|
+     56| async function expectNotFound(promise: Promise<unknown>): Promise<void…
+     57|   await expect(promise).rejects.toMatchObject({ digest: expect.stringC…
+       |                       ^
+     58| }
+     59|
+ ❯ tests/integration/public-feature-flags.test.ts:587:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > public metadata and social images honor access policy > does not serialize the public entity graph while the public site is disabled
+Error: Directory import 'P:\Old Projects\omnilertlab\node_modules\.pnpm\geist@1.8.2_next@15.5.28_@p_bef23afeffd2624a984f0bc0f74dd99f\node_modules\next\font\local' is not supported resolving ES modules imported from P:\Old Projects\omnilertlab\node_modules\.pnpm\geist@1.8.2_next@15.5.28_@p_bef23afeffd2624a984f0bc0f74dd99f\node_modules\geist\dist\mono.js
+Did you mean to import "next/font/local/index.js"?
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > public metadata and social images honor access policy > guards metadata for disabled sections and the public kill switch
+AssertionError: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ tests/integration/public-feature-flags.test.ts:610:37
+    608|     const changelog = await load<{ generateMetadata?: () => Promise<un…
+    609|     for (const page of [docs, api, roadmap, changelog]) {
+    610|       expect(page.generateMetadata).toBeTypeOf('function');
+       |                                     ^
+    611|       await expectNotFound(page.generateMetadata!());
+    612|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > disabled content is not fetched or advertised > does not fetch disabled homepage or project sections
+Error: `headers` was called outside a request scope. Read more: https://nextjs.org/docs/messages/next-dynamic-api-wrong-context
+ ❯ throwForMissingRequestStore node_modules/.pnpm/next@15.5.28_@playwright+te_7cb14b83595861fa7a40775583e04fa5/node_modules/next/src/server/app-render/work-unit-async-storage.external.ts:335:9
+ ❯ headers node_modules/.pnpm/next@15.5.28_@playwright+te_7cb14b83595861fa7a40775583e04fa5/node_modules/next/src/server/request/headers.ts:188:30
+ ❯ Module.ProjectPage src/app/(public)/projects/[slug]/page.tsx:73:24
+     71|   const project = await getPublicProject(slug);
+     72|   if (!project) notFound();
+     73|   const nonce = (await headers()).get(CSP_NONCE_HEADER) ?? undefined;
+       |                        ^
+     74|
+     75|   const [docs, releases, roadmap, relationships, divisions, studio, ba…
+ ❯ tests/integration/public-feature-flags.test.ts:650:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > disabled content is not fetched or advertised > removes disabled docs links and demo Markdown controls from project records
+Error: `headers` was called outside a request scope. Read more: https://nextjs.org/docs/messages/next-dynamic-api-wrong-context
+ ❯ throwForMissingRequestStore node_modules/.pnpm/next@15.5.28_@playwright+te_7cb14b83595861fa7a40775583e04fa5/node_modules/next/src/server/app-render/work-unit-async-storage.external.ts:335:9
+ ❯ headers node_modules/.pnpm/next@15.5.28_@playwright+te_7cb14b83595861fa7a40775583e04fa5/node_modules/next/src/server/request/headers.ts:188:30
+ ❯ Module.ProjectPage src/app/(public)/projects/[slug]/page.tsx:73:24
+     71|   const project = await getPublicProject(slug);
+     72|   if (!project) notFound();
+     73|   const nonce = (await headers()).get(CSP_NONCE_HEADER) ?? undefined;
+       |                        ^
+     74|
+     75|   const [docs, releases, roadmap, relationships, divisions, studio, ba…
+ ❯ tests/integration/public-feature-flags.test.ts:662:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+ FAIL  |unit| tests/unit/seo.test.ts > root SEO metadata > advertises the release feed only while releases are enabled
+AssertionError: expected { Object (application/rss+xml) } to not have property "application/rss+xml"
+
+- Expected:
+undefined
+
++ Received:
+"/changelog.xml"
+
+ ❯ tests/unit/seo.test.ts:97:44
+     95|       featureFlags: { ...studio.featureFlags, releasesEnabled: false },
+     96|     }, BASE_URL);
+     97|     expect(disabled.alternates?.types).not.toHaveProperty('application…
+       |                                            ^
+     98|   });
+     99|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+
+ FAIL  |unit| tests/unit/seo.test.ts > root SEO metadata > returns minimal non-indexable metadata while the public site is disabled
+AssertionError: expected { type: 'website', url: './', …(5) } to be undefined
+
+- Expected:
+undefined
+
++ Received:
+{
+  "description": "A configured description from site settings.",
+  "images": [
+    {
+      "alt": "Configured Studio social card",
+      "url": "/configured-og.png",
+    },
+  ],
+  "locale": "en-US",
+  "siteName": "Configured Studio",
+  "title": "Configured Studio — founder-led software",
+  "type": "website",
+  "url": "./",
+}
+
+ ❯ tests/unit/seo.test.ts:106:32
+    104|     }, BASE_URL);
+    105|     expect(metadata.robots).toMatchObject({ index: false, follow: fals…
+    106|     expect(metadata.openGraph).toBeUndefined();
+       |                                ^
+    107|     expect(metadata.twitter).toBeUndefined();
+    108|     expect(metadata.alternates).toBeUndefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
+
+
+ Test Files  2 failed | 1 passed (3)
+      Tests  10 failed | 32 passed (42)
+   Start at  23:38:48
+   Duration  37.76s (tests 90%, import 8%, transform 2%)
+

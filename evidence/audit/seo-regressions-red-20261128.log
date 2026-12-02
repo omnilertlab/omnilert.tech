@@ -1,0 +1,75 @@
+
+ RUN  v5.0.5 P:/Old Projects/omnilertlab
+
+ ❯ |integration| tests/integration/seo-routes.test.ts (4 tests | 1 failed) 3498ms
+   ❯ SEO public origin fallback (1)
+     × uses the persisted primary domain instead of localhost when APP_BASE_URL is unset 2715ms
+ ❯ |unit| tests/unit/seo.test.ts (9 tests | 3 failed) 40ms
+   ❯ public origin resolution (3)
+     × prefers an explicitly configured deployment origin 5ms
+     × uses the configured primary domain when no deployment origin is set 1ms
+     × keeps a local origin for development and tests 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |integration| tests/integration/seo-routes.test.ts > SEO public origin fallback > uses the persisted primary domain instead of localhost when APP_BASE_URL is unset
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/integration/seo-routes.test.ts:170:108
+    168|
+    169|     const sitemapEntries = await sitemap();
+    170|     expect(sitemapEntries.every((entry) => new URL(entry.url).origin =…
+       |                                                                                                            ^
+    171|     expect(robots().sitemap).toBe('https://fallback.example.test/sitem…
+    172|     const xml = await (await getFeed()).text();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |unit| tests/unit/seo.test.ts > public origin resolution > prefers an explicitly configured deployment origin
+TypeError: resolvePublicBaseUrl is not a function
+ ❯ tests/unit/seo.test.ts:91:12
+     89| describe('public origin resolution', () => {
+     90|   it('prefers an explicitly configured deployment origin', () => {
+     91|     expect(resolvePublicBaseUrl(studio, BASE_URL, 'production')).toBe(…
+       |            ^
+     92|   });
+     93|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |unit| tests/unit/seo.test.ts > public origin resolution > uses the configured primary domain when no deployment origin is set
+TypeError: resolvePublicBaseUrl is not a function
+ ❯ tests/unit/seo.test.ts:95:12
+     93|
+     94|   it('uses the configured primary domain when no deployment origin is …
+     95|     expect(resolvePublicBaseUrl(studio, undefined, 'production')).toBe…
+       |            ^
+     96|   });
+     97|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |unit| tests/unit/seo.test.ts > public origin resolution > keeps a local origin for development and tests
+TypeError: resolvePublicBaseUrl is not a function
+ ❯ tests/unit/seo.test.ts:99:12
+     97|
+     98|   it('keeps a local origin for development and tests', () => {
+     99|     expect(resolvePublicBaseUrl(studio, undefined, 'development')).toB…
+       |            ^
+    100|     expect(resolvePublicBaseUrl(studio, undefined, 'test')).toBe('http…
+    101|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  4 failed | 9 passed (13)
+   Start at  17:08:49
+   Duration  21.68s (import 60%, transform 21%, tests 18%, worker 1%)
+

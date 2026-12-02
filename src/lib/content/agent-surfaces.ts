@@ -1,5 +1,7 @@
 import "server-only";
 
+import { getStudioProfile } from "./studio";
+
 /**
  * Shared plumbing for the agent-facing surfaces ([AGT-2]-[AGT-5]).
  *
@@ -11,6 +13,28 @@ import "server-only";
  */
 export const AGENT_MARKDOWN_TYPE = "text/markdown; charset=utf-8";
 export const AGENT_JSON_TYPE = "application/json; charset=utf-8";
+
+/** A data-free refusal shared by every public machine-readable route. */
+export function publicSiteNotFound(): Response {
+  return new Response("Not found\n", {
+    status: 404,
+    headers: {
+      "Content-Type": "text/plain; charset=utf-8",
+      "X-Content-Type-Options": "nosniff",
+      "Cache-Control": "no-store",
+    },
+  });
+}
+
+export type PublicMachineFlag = "docsEnabled" | "roadmapEnabled" | "releasesEnabled";
+
+/** Check the kill switch and an optional surface flag before reading public content. */
+export async function guardPublicMachineRoute(flag?: PublicMachineFlag): Promise<Response | null> {
+  const studio = await getStudioProfile();
+  return studio.featureFlags.publicSiteEnabled === false || (flag !== undefined && studio.featureFlags[flag] === false)
+    ? publicSiteNotFound()
+    : null;
+}
 
 /** Rough token estimate: 4 characters per token, rounded up, never below 1. */
 export function estimateTokens(text: string): number {

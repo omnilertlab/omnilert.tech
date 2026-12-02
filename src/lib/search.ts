@@ -1,5 +1,5 @@
 import 'server-only';
-import { listPublicProjects, type PublicProject } from '@/lib/content/projects';
+import { listPublicProjects, type ProjectFilters, type PublicProject } from '@/lib/content/projects';
 
 /**
  * Search index ([SRCH-*]).
@@ -63,8 +63,8 @@ export function toSearchDocument(project: PublicProject): SearchDocument {
 }
 
 /** Builds the index from the public project list. */
-export async function buildSearchIndex(now: number): Promise<SearchIndex> {
-  const projects = await listPublicProjects();
+export async function buildSearchIndex(now: number, filters: ProjectFilters = {}): Promise<SearchIndex> {
+  const projects = await listPublicProjects({ ...filters, excludeDemo: true, docsEnabled: false, releasesEnabled: false });
   const documents = projects.map(toSearchDocument);
   return { version: SEARCH_INDEX_VERSION, generatedAt: now, count: documents.length, documents };
 }

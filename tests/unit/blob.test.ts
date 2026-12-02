@@ -1,8 +1,11 @@
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import fc from 'fast-check';
+import React, { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { ProjectLedger, type LedgerProject } from '@/components/project-ledger';
 import { LocalBlobStore, MemoryBlobStore, S3BlobStore, assertSafeBlobKey, blobEtag, createBlob } from '@/lib/blob';
 import { fallbackLogo, fallbackLogoDataUrl, fnv1a, initials } from '@/lib/brand/fallback-logo';
 import { sanitizeSvg } from '@/lib/security/sanitize-svg';
@@ -135,6 +138,66 @@ describe('createBlob resolution ([CFG-3.3])', () => {
   });
 });
 
+describe('ProjectLedger source-first presentation contract', () => {
+  beforeEach(() => {
+    (globalThis as unknown as { React?: unknown }).React = React;
+  });
+
+  function project(overrides: Partial<LedgerProject> = {}): LedgerProject {
+    return {
+      slug: 'atlas',
+      name: 'Atlas',
+      tagline: 'A resilient project',
+      status: 'in_development',
+      stack: ['TypeScript'],
+      contentOrigin: 'github',
+      githubSyncedAt: null,
+      links: [{ label: 'Repository', href: 'https://github.com/example/atlas', kind: 'repo' }],
+      ...overrides,
+    };
+  }
+
+  it('distinguishes a linked repository from a successful source sync', () => {
+    const linked = renderToStaticMarkup(createElement(ProjectLedger, { projects: [project()] }));
+    expect(linked).toContain('Source available');
+    expect(linked).not.toMatch(/GitHub source synced|Stars|Commits \/ 30d|Health|Uptime|Velocity|Percentile/i);
+
+    const synced = renderToStaticMarkup(createElement(ProjectLedger, {
+      projects: [project({ githubSyncedAt: new Date('2026-11-27T12:00:00.000Z') })],
+    }));
+    expect(synced).toContain('GitHub source synced 27 Nov 2026');
+  });
+
+  it('opens external sources safely and uses a Markdown fallback without a repository', () => {
+    const linked = renderToStaticMarkup(createElement(ProjectLedger, { projects: [project()] }));
+    expect(linked).toContain('href="https://github.com/example/atlas"');
+    expect(linked).toContain('target="_blank"');
+    expect(linked).toContain('rel="noreferrer noopener"');
+    expect(linked).toContain('min-h-11');
+    expect(linked).not.toContain('href="/projects/atlas.md"');
+
+    const maintained = renderToStaticMarkup(createElement(ProjectLedger, {
+      projects: [project({ contentOrigin: 'manual', links: [] })],
+    }));
+    expect(maintained).toContain('Published project');
+    expect(maintained).toContain('href="/projects/atlas.md"');
+    expect(maintained).not.toContain('View source');
+  });
+
+  it('escapes source-record text and states an empty ledger honestly', () => {
+    const unsafe = renderToStaticMarkup(createElement(ProjectLedger, {
+      projects: [project({ name: '<script>alert(1)</script>', tagline: '<img src=x onerror=alert(1)>' })],
+    }));
+    expect(unsafe).not.toContain('<script>');
+    expect(unsafe).not.toContain('<img src=x');
+    expect(unsafe).toContain('&lt;script&gt;');
+
+    const empty = renderToStaticMarkup(createElement(ProjectLedger, { projects: [] }));
+    expect(empty).toContain('No public work is published yet.');
+    expect(empty).not.toContain('<article');
+  });
+});
+
 describe('fallback logo ([BRAND-2])', () => {
   it('produces deterministic, sanitizable SVG', () => {
     const svg = fallbackLogo('Atelier Foundry', { size: 128 });
@@ -144,6 +207,13 @@ describe('fallback logo ([BRAND-2])', () => {
     expect(fallbackLogo('x', { accent: 'not-a-color' })).not.toContain('not-a-color');
     expect(fallbackLogo('x', { size: 1000 })).toContain('width="512"');
     expect(fallbackLogo('x', { size: 4 })).toContain('width="32"');
+  });
+
+  it('expands three-digit hex accents and rejects unsafe color syntax', () => {
+    expect(fallbackLogo('x', { accent: '#abc' })).toContain('fill="#aabbcc"');
+    const unsafe = fallbackLogo('x', { accent: 'rgb("><script>)' });
+    expect(unsafe).not.toContain('<script>');
+    expect(sanitizeSvg(unsafe).ok).toBe(true);
   });
 
   it('escapes markup in initials and keeps output XML-safe', () => {

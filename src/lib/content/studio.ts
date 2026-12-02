@@ -3,9 +3,11 @@ import "server-only";
 import { cache } from "react";
 import { asc, eq } from "drizzle-orm";
 import { getDb, schema } from "@/lib/db";
+import { getConfig } from "@/lib/config";
+import { resolvePublicBaseUrl } from "@/lib/seo";
 import { ensureDatabaseReady } from "@/lib/db/migrate";
 import { parseJsonColumn } from "./json";
-import { featureFlagsSchema, seoDefaultsSchema, socialLinksSchema } from "./schemas";
+import { featureFlagsSchema, seoDefaultsSchema, socialLinksSchema, stringArraySchema } from "./schemas";
 
 export interface StudioProfile {
   id: string;
@@ -19,9 +21,16 @@ export interface StudioProfile {
   supportEmail: string;
   accentHex: string;
   locale: string;
-  socialLinks: Record<string, string>;
+  policyVersion: string;
+  policyEffectiveDate: string;
+  socialLinks: Array<{ label: string; url: string; kind?: string | undefined }>;
   featureFlags: Record<string, boolean>;
   seoDefaults: Record<string, unknown>;
+  founderName: string;
+  founderRole: string;
+  founderBio: string;
+  founderProfileUrl: string;
+  founderSameAs: string[];
 }
 
 export interface Division {
@@ -54,10 +63,23 @@ export const getStudioProfile = cache(async (): Promise<StudioProfile> => {
     supportEmail: row.supportEmail,
     accentHex: row.accentHex,
     locale: row.locale,
-    socialLinks: parseJsonColumn(socialLinksSchema, row.socialLinksJson, {}),
+    policyVersion: row.policyVersion,
+    policyEffectiveDate: row.policyEffectiveDate,
+    socialLinks: parseJsonColumn(socialLinksSchema, row.socialLinksJson, []),
     featureFlags: parseJsonColumn(featureFlagsSchema, row.featureFlagsJson, {}),
     seoDefaults: parseJsonColumn(seoDefaultsSchema, row.seoDefaultsJson, {}),
+    founderName: row.founderName,
+    founderRole: row.founderRole,
+    founderBio: row.founderBio,
+    founderProfileUrl: row.founderProfileUrl,
+    founderSameAs: parseJsonColumn(stringArraySchema, row.founderSameAsJson, []),
   };
+});
+
+export const getPublicBaseUrl = cache(async (): Promise<string> => {
+  const studio = await getStudioProfile();
+  const config = getConfig();
+  return resolvePublicBaseUrl(studio, config.raw.APP_BASE_URL, config.raw.NODE_ENV);
 });
 
 export const getPublicDivisions = cache(async (): Promise<Division[]> => {

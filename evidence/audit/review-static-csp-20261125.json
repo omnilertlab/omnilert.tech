@@ -1,0 +1,53 @@
+[
+  {
+    "route": "/admin/login",
+    "status": 200,
+    "cacheControl": "s-maxage=31536000",
+    "headerNonce": "ca3e3de4-dcdd-4487-8fb8-7b26a74cb69e",
+    "scriptCount": 12,
+    "allScriptsHaveHeaderNonce": false,
+    "cspErrorCount": 19,
+    "firstCspErrors": [
+      "Loading the script 'http://127.0.0.1:3212/_next/static/chunks/webpack-52069ab4af7273d7.js' violates the following Content Security Policy directive: \"script-src 'self' 'nonce-ca3e3de4-dcdd-4487-8fb8-7b26a74cb69e' 'strict-dynamic'\". Note that 'strict-dynamic' is present, so host-based allowlisting is disabled. Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked.",
+      "Loading the script 'http://127.0.0.1:3212/_next/static/chunks/b0fe05dd-44e9cbed30d28cd7.js' violates the following Content Security Policy directive: \"script-src 'self' 'nonce-ca3e3de4-dcdd-4487-8fb8-7b26a74cb69e' 'strict-dynamic'\". Note that 'strict-dynamic' is present, so host-based allowlisting is disabled. Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    ],
+    "chunkResponses": 0,
+    "hydrated": false,
+    "interaction": {
+      "control": "Continue",
+      "changed": false
+    }
+  },
+  {
+    "route": "/docs/api",
+    "status": 200,
+    "cacheControl": "s-maxage=31536000",
+    "headerNonce": "3d003bb3-0ba2-4cb2-964e-7c134f67ebfd",
+    "scriptCount": 13,
+    "allScriptsHaveHeaderNonce": false,
+    "cspErrorCount": 29,
+    "firstCspErrors": [
+      "Loading the script 'http://127.0.0.1:3212/_next/static/chunks/webpack-52069ab4af7273d7.js' violates the following Content Security Policy directive: \"script-src 'self' 'nonce-3d003bb3-0ba2-4cb2-964e-7c134f67ebfd' 'strict-dynamic'\". Note that 'strict-dynamic' is present, so host-based allowlisting is disabled. Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked.",
+      "Loading the script 'http://127.0.0.1:3212/_next/static/chunks/b0fe05dd-44e9cbed30d28cd7.js' violates the following Content Security Policy directive: \"script-src 'self' 'nonce-3d003bb3-0ba2-4cb2-964e-7c134f67ebfd' 'strict-dynamic'\". Note that 'strict-dynamic' is present, so host-based allowlisting is disabled. Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    ],
+    "chunkResponses": 0,
+    "hydrated": false,
+    "interaction": null
+  },
+  {
+    "route": "/",
+    "status": 200,
+    "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+    "headerNonce": "40fd6bd1-b1e0-4cc2-9712-686e88eacfc4",
+    "scriptCount": 13,
+    "allScriptsHaveHeaderNonce": false,
+    "cspErrorCount": 3,
+    "firstCspErrors": [
+      "Executing inline script violates the following Content Security Policy directive 'script-src 'self' 'nonce-40fd6bd1-b1e0-4cc2-9712-686e88eacfc4' 'strict-dynamic''. Either the 'unsafe-inline' keyword, a hash ('sha256-n46vPwSWuMC0W703pBofImv82Z26xo4LXymv0E9caPk='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+      "Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-skqujXORqzxt1aE0NNXxujEanPTX6raoqSscTV/Ww/Y='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
+    ],
+    "chunkResponses": 12,
+    "hydrated": true,
+    "interaction": null
+  }
+]

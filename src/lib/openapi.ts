@@ -43,6 +43,7 @@ export const API_ROUTES: readonly RouteSpec[] = [
   { path: '/api/search-index', method: 'get', file: 'src/app/api/search-index/route.ts', summary: 'Search document index', tags: ['search'], auth: 'public' },
   { path: '/api/telemetry', method: 'post', file: 'src/app/api/telemetry/route.ts', summary: 'Cookieless pageview counter', tags: ['analytics'], auth: 'public', requestSchema: 'TelemetryInput', successStatus: 204, successDescription: 'Counted' },
   { path: '/api/media/{key}', method: 'get', file: 'src/app/api/media/[...key]/route.ts', summary: 'Serve a stored media asset', tags: ['media'], auth: 'public', params: ['key'], failures: [304, 400, 404, 416] },
+  { path: '/api/projects/{slug}/logo', method: 'get', file: 'src/app/api/projects/[slug]/logo/route.ts', summary: 'Serve a public project logo', tags: ['media'], auth: 'public', params: ['slug'], failures: [304, 404, 416] },
   { path: '/api/openapi.json', method: 'get', file: 'src/app/api/openapi.json/route.ts', summary: 'This document', tags: ['ops'], auth: 'public' },
 
   // --- waitlist and data rights ---
@@ -50,7 +51,7 @@ export const API_ROUTES: readonly RouteSpec[] = [
   { path: '/api/waitlist', method: 'get', file: 'src/app/api/waitlist/route.ts', summary: 'Confirm a waitlist signup', tags: ['privacy'], auth: 'public', failures: [422] },
   { path: '/api/waitlist/data', method: 'post', file: 'src/app/api/waitlist/data/route.ts', summary: 'Request an export or erasure', tags: ['privacy'], auth: 'public', requestSchema: 'DataRequestInput', successStatus: 202, failures: [429] },
   { path: '/api/waitlist/data', method: 'get', file: 'src/app/api/waitlist/data/route.ts', summary: 'Download a data export', tags: ['privacy'], auth: 'public', failures: [404] },
-  { path: '/api/waitlist/data', method: 'delete', file: 'src/app/api/waitlist/data/route.ts', summary: 'Erase waitlist data', tags: ['privacy'], auth: 'public', failures: [404] },
+  { path: '/api/waitlist/data', method: 'delete', file: 'src/app/api/waitlist/data/route.ts', summary: 'Erase waitlist data', tags: ['privacy'], auth: 'public', failures: [404, 409] },
 
   // --- agent surface ---
   { path: '/api/mcp', method: 'get', file: 'src/app/api/mcp/route.ts', summary: 'MCP discovery document', tags: ['agents'], auth: 'public' },

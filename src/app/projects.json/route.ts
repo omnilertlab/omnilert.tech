@@ -1,5 +1,6 @@
 import { listPublicProjects } from "@/lib/content/projects";
-import { jsonHeaders } from "@/lib/content/agent-surfaces";
+import { guardPublicMachineRoute, jsonHeaders } from "@/lib/content/agent-surfaces";
+import { getStudioProfile } from "@/lib/content/studio";
 
 export const dynamic = "force-dynamic";
 
@@ -9,7 +10,12 @@ export const dynamic = "force-dynamic";
  * markdown surfaces already publish.
  */
 export async function GET() {
-  const projects = await listPublicProjects();
+  const unavailable = await guardPublicMachineRoute();
+  if (unavailable) return unavailable;
+  const studio = await getStudioProfile();
+  const docsEnabled = studio.featureFlags.docsEnabled !== false;
+  const releasesEnabled = studio.featureFlags.releasesEnabled !== false;
+  const projects = await listPublicProjects({ excludeDemo: true, docsEnabled, releasesEnabled });
   const body = {
     generatedAt: new Date().toISOString(),
     count: projects.length,
@@ -20,11 +26,13 @@ export async function GET() {
       summary: project.summary,
       status: project.status,
       featured: project.featured,
+      ...(docsEnabled ? { docsCount: project.docsCount } : {}),
+      ...(releasesEnabled ? { releasesCount: project.releasesCount } : {}),
+      contentOrigin: project.contentOrigin,
+      repository: project.repository,
+      githubSyncedAt: project.githubSyncedAt?.toISOString() ?? null,
       stack: project.stack,
       tags: project.tags,
-      stars: project.stars,
-      forks: project.forks,
-      openIssues: project.openIssues,
       canonical: "/projects/" + project.slug,
       markdown: "/projects/" + project.slug + ".md",
     })),

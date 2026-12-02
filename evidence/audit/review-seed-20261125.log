@@ -1,0 +1,3 @@
+$ tsx --conditions=react-server tools/db-seed.ts --force
+db:seed OK - migrations applied: 6, already present: 0
+db:seed OK - seeded divisions=4 projects=9 docs=36 releases=18 roadmap=20 relationships=11

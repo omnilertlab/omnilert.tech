@@ -1,7 +1,7 @@
 import { listPublicProjects } from "@/lib/content/projects";
 import { getPublicDivisions, getStudioProfile } from "@/lib/content/studio";
 import { listPublicGuides } from "@/lib/content/guides";
-import { jsonHeaders } from "@/lib/content/agent-surfaces";
+import { guardPublicMachineRoute, jsonHeaders } from "@/lib/content/agent-surfaces";
 
 export const dynamic = "force-dynamic";
 
@@ -13,11 +13,12 @@ export const dynamic = "force-dynamic";
  * surface that answers its question instead of scraping HTML.
  */
 async function build() {
-  const [studio, divisions, projects, guides] = await Promise.all([
-    getStudioProfile(),
+  const studio = await getStudioProfile();
+  const flags = studio.featureFlags;
+  const [divisions, projects, guides] = await Promise.all([
     getPublicDivisions(),
-    listPublicProjects(),
-    listPublicGuides(),
+    listPublicProjects({ excludeDemo: true }),
+    flags.docsEnabled === false ? Promise.resolve([]) : listPublicGuides(),
   ]);
   return {
     name: studio.studioName,
@@ -35,7 +36,11 @@ async function build() {
       sitemap: "/sitemap.md",
       negotiation: "Send Accept: text/markdown on any public HTML page to receive the markdown rendering.",
     },
-    feeds: { changelog: "/changelog.xml", sitemap: "/sitemap.xml", robots: "/robots.txt" },
+    feeds: {
+      ...(flags.releasesEnabled === false ? {} : { changelog: "/changelog.xml" }),
+      sitemap: "/sitemap.xml",
+      robots: "/robots.txt",
+    },
     rateLimits: { anonymous: "60 requests/minute per hashed client key", authenticated: "600 requests/minute" },
     content: {
       projects: projects.length,
@@ -48,6 +53,8 @@ async function build() {
 }
 
 export async function GET() {
+  const unavailable = await guardPublicMachineRoute();
+  if (unavailable) return unavailable;
   const body = await build();
   return new Response(JSON.stringify(body, null, 2), { status: 200, headers: jsonHeaders(body) });
 }

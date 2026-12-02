@@ -3,6 +3,7 @@ import { eq } from 'drizzle-orm';
 import type { DbClient } from '@/lib/db';
 import { mediaAssets } from '@/lib/db/schema';
 import { assertSafeBlobKey, blobEtag, resolveBlob } from '@/lib/blob';
+import { sanitizeSvg } from '@/lib/security/sanitize-svg';
 import type { BlobStore } from '@/lib/types';
 
 /**
@@ -46,8 +47,8 @@ export interface RangeRequest {
   readonly end: number;
 }
 
-/** Parses `bytes=start-end`; returns null for an unsatisfiable or multi-range header. */
-export function parseRangeHeader(header: string | null, size: number): RangeRequest | null {
+/** Parses one byte range; malformed or multi-range headers are ignored. */
+export function parseRangeHeader(header: string | null, size: number): RangeRequest | "unsatisfiable" | null {
   if (!header) return null;
   const match = /^bytes=(\d*)-(\d*)$/.exec(header.trim());
   if (!match) return null;
@@ -55,23 +56,37 @@ export function parseRangeHeader(header: string | null, size: number): RangeRequ
   const hasStart = rawStart !== undefined && rawStart !== '';
   const hasEnd = rawEnd !== undefined && rawEnd !== '';
   if (!hasStart && !hasEnd) return null;
-  let start = hasStart ? Number(rawStart) : 0;
-  let end = hasEnd ? Number(rawEnd) : size - 1;
   if (!hasStart) {
-    // Suffix range: the last N bytes.
     const suffix = Number(rawEnd);
     if (!Number.isFinite(suffix) || suffix <= 0) return null;
-    start = Math.max(size - suffix, 0);
-    end = size - 1;
+    if (size === 0) return "unsatisfiable";
+    const start = Math.max(size - suffix, 0);
+    return { start, end: size - 1 };
   }
-  if (!Number.isFinite(start) || !Number.isFinite(end)) return null;
-  if (start > end || start >= size) return null;
+  const start = Number(rawStart);
+  if (!Number.isFinite(start)) return null;
+  if (hasEnd) {
+    const end = Number(rawEnd);
+    if (!Number.isFinite(end) || start > end) return null;
+  }
+  if (size === 0 || start >= size) return "unsatisfiable";
+  const end = hasEnd ? Number(rawEnd) : size - 1;
   return { start, end: Math.min(end, size - 1) };
+}
+
+function matchesIfNoneMatch(header: string | null, etag: string): boolean {
+  if (header === null) return false;
+  return header.split(',').some((candidate) => {
+    const value = candidate.trim();
+    return value === '*' || value.replace(/^W\//, '') === etag;
+  });
 }
 
 export interface MediaResponse {
   readonly response: Response;
 }
+
+const MEDIA_CSP = "default-src 'none'; sandbox";
 
 function baseHeaders(contentType: string, etag: string): Record<string, string> {
   return {
@@ -79,9 +94,23 @@ function baseHeaders(contentType: string, etag: string): Record<string, string> 
     etag,
     'cache-control': 'public, max-age=60, s-maxage=31536000, immutable',
     'x-content-type-options': 'nosniff',
-    'content-security-policy': "default-src 'none'; sandbox",
+    'content-security-policy': MEDIA_CSP,
     'access-control-allow-origin': '*',
   };
+}
+
+function unsafeSvgResponse(): Response {
+  return new Response(JSON.stringify({
+    error: { code: 'unsafe_svg', message: 'SVG media failed security validation' },
+  }), {
+    status: 422,
+    headers: {
+      'content-type': 'application/problem+json',
+      'cache-control': 'no-store',
+      'x-content-type-options': 'nosniff',
+      'content-security-policy': MEDIA_CSP,
+    },
+  });
 }
 
 /** 400s for a hostile key; the store is never touched. */
@@ -122,7 +151,6 @@ export async function serveMedia(options: ServeMediaOptions): Promise<Response> 
       headers: { 'content-type': 'application/problem+json' },
     });
   }
-  const etag = blobEtag(stored.bytes);
   const declared = options.db
     ? (
         await options.db
@@ -133,25 +161,43 @@ export async function serveMedia(options: ServeMediaOptions): Promise<Response> 
       )[0]?.contentType ?? null
     : null;
   const contentType = contentTypeFor(key, declared ?? stored.meta.contentType);
+  let bytes = stored.bytes;
+  if (contentType.split(';')[0]?.trim().toLowerCase() === 'image/svg+xml') {
+    try {
+      const decoded = new TextDecoder('utf-8', { fatal: true }).decode(stored.bytes);
+      const sanitized = sanitizeSvg(decoded);
+      if (!sanitized.ok || sanitized.svg === null) return unsafeSvgResponse();
+      bytes = new TextEncoder().encode(sanitized.svg);
+    } catch {
+      return unsafeSvgResponse();
+    }
+  }
+  const etag = '"' + blobEtag(bytes) + '"';
   const headers = baseHeaders(contentType, etag);
-  if (options.request.headers.get('if-none-match') === etag) {
+  if (matchesIfNoneMatch(options.request.headers.get('if-none-match'), etag)) {
     return new Response(null, { status: 304, headers });
   }
-  const range = parseRangeHeader(options.request.headers.get('range'), stored.bytes.byteLength);
+  const range = parseRangeHeader(options.request.headers.get('range'), bytes.byteLength);
+  if (range === "unsatisfiable") {
+    return new Response(null, {
+      status: 416,
+      headers: { ...headers, 'accept-ranges': 'bytes', 'content-range': 'bytes */' + String(bytes.byteLength) },
+    });
+  }
   if (range) {
-    const slice = stored.bytes.subarray(range.start, range.end + 1);
+    const slice = bytes.subarray(range.start, range.end + 1);
     return new Response(slice.slice().buffer as ArrayBuffer, {
       status: 206,
       headers: {
         ...headers,
-        'content-range': 'bytes ' + String(range.start) + '-' + String(range.end) + '/' + String(stored.bytes.byteLength),
+        'content-range': 'bytes ' + String(range.start) + '-' + String(range.end) + '/' + String(bytes.byteLength),
         'accept-ranges': 'bytes',
         'content-length': String(slice.byteLength),
       },
     });
   }
-  return new Response(stored.bytes.slice().buffer as ArrayBuffer, {
+  return new Response(bytes.slice().buffer as ArrayBuffer, {
     status: 200,
-    headers: { ...headers, 'accept-ranges': 'bytes', 'content-length': String(stored.bytes.byteLength) },
+    headers: { ...headers, 'accept-ranges': 'bytes', 'content-length': String(bytes.byteLength) },
   });
 }

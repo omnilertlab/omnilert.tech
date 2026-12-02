@@ -1,0 +1,59 @@
+[WebServer]    ▲ Next.js 15.5.28
+[WebServer]    - Local:        http://localhost:3210
+[WebServer]    - Network:      http://10.180.150.89:3210
+[WebServer] 
+[WebServer]  ✓ Starting...
+[WebServer]  ✓ Ready in 1696ms
+
+Running 6 tests using 1 worker
+
+  ok 1 [desktop-1440] › tests\e2e\public-redesign.spec.ts:192:3 › editorial motion system › uses one opacity-only editorial entrance without decorative travel (1.0s)
+  ok 2 [desktop-1440] › tests\e2e\public-redesign.spec.ts:206:3 › editorial motion system › draws the project source rule without shifting the ledger (1.4s)
+  x  3 [desktop-1440] › tests\e2e\public-redesign.spec.ts:229:3 › editorial motion system › aligns the project section indicator with the selected tab (11.2s)
+  ok 4 [desktop-1440] › tests\e2e\public-redesign.spec.ts:244:3 › editorial motion system › cross-fades directory views and removes the animation for reduced motion (1.6s)
+  ok 5 [desktop-1440] › tests\e2e\public-redesign.spec.ts:259:3 › editorial motion system › fades the mobile dialog without translating the panel (1.2s)
+  ok 6 [desktop-1440] › tests\e2e\public-redesign.spec.ts:272:3 › editorial motion system › keeps release and roadmap surfaces flat instead of card-like (879ms)
+
+
+  1) [desktop-1440] › tests\e2e\public-redesign.spec.ts:229:3 › editorial motion system › aligns the project section indicator with the selected tab 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  getByRole('tablist', { name: 'Project sections' }).getByRole('tab', { name: 'Releases' })
+    Expected: "true"
+    Received: "false"
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveAttribute" getByRole('tablist', { name: 'Project sections' }).getByRole('tab', { name: 'Releases' }) with timeout 10000ms
+      - waiting for getByRole('tablist', { name: 'Project sections' }).getByRole('tab', { name: 'Releases' })
+        23 × locator resolved to <a role="tab" tabindex="0" href="#releases" aria-selected="false" data-section-id="releases" class="inline-flex min-h-11 items-center whitespace-nowrap text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring text-muted hover:text-ink">Releases</a>
+           - unexpected value "false"
+
+
+      233 |     const releases = tabs.getByRole("tab", { name: "Releases" });
+      234 |     await releases.click();
+    > 235 |     await expect(releases).toHaveAttribute("aria-selected", "true");
+          |                            ^
+      236 |     const indicator = await page.getByTestId("project-section-indicator").boundingBox();
+      237 |     const selected = await releases.boundingBox();
+      238 |     expect(indicator).not.toBeNull();
+        at P:\Old Projects\omnilertlab\tests\e2e\public-redesign.spec.ts:235:28
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\public-redesign-editorial--c6021-cator-with-the-selected-tab-desktop-1440\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\public-redesign-editorial--c6021-cator-with-the-selected-tab-desktop-1440\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\public-redesign-editorial--c6021-cator-with-the-selected-tab-desktop-1440\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\public-redesign-editorial--c6021-cator-with-the-selected-tab-desktop-1440\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [desktop-1440] › tests\e2e\public-redesign.spec.ts:229:3 › editorial motion system › aligns the project section indicator with the selected tab 
+  5 passed (25.6s)

@@ -1,16 +1,21 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { Section, SectionHeading } from "@/components/ui";
 import { listPublicProjects } from "@/lib/content/projects";
-import { getPublicDivisions } from "@/lib/content/studio";
+import { getPublicDivisions, getStudioProfile } from "@/lib/content/studio";
 import type { ExplorerProject, ExplorerSelection } from "@/lib/tools/stack-explorer";
 import { StackExplorer } from "./explorer";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Stack explorer",
-  description: "Compute live portfolio sub-aggregates, health breakdowns and percentile rankings from the studio database.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const studio = await getStudioProfile();
+  if (studio.featureFlags.publicSiteEnabled === false) notFound();
+  return {
+    title: "Stack explorer",
+    description: "Explore technologies, divisions and architecture records across published projects.",
+  };
+}
 
 interface PageProps {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -22,15 +27,19 @@ function asList(value: string | string[] | undefined): string[] {
 }
 
 /**
- * The previous version of this page did nothing the brief asked for: it ranked
- * three raw metrics client-side and ignored languages, categories and divisions
- * ([PUB-12], [AUD-DAT-11]). It now reads the same content layer as `/projects`,
- * computes sub-aggregates from it, and accepts the filters through the query
- * string so the no-JS form submission renders the identical calculation.
+ * Filters are encoded in the query string so the server-rendered, no-JS form
+ * and the interactive client view calculate the same selection.
  */
 export default async function StackExplorerPage({ searchParams }: PageProps) {
   const params = await searchParams;
-  const [projects, divisions] = await Promise.all([listPublicProjects(), getPublicDivisions()]);
+  const studio = await getStudioProfile();
+  if (studio.featureFlags.publicSiteEnabled === false) notFound();
+  const docsEnabled = studio.featureFlags.docsEnabled !== false;
+  const releasesEnabled = studio.featureFlags.releasesEnabled !== false;
+  const [projects, divisions] = await Promise.all([
+    listPublicProjects({ docsEnabled, releasesEnabled }),
+    getPublicDivisions(),
+  ]);
   const divisionNameById = new Map(divisions.map((division) => [division.id, division]));
   const divisionSlugById = new Map(divisions.map((division) => [division.id, division.slug]));
 
@@ -44,16 +53,9 @@ export default async function StackExplorerPage({ searchParams }: PageProps) {
     stack: project.stack,
     languages: project.languages.map((language) => ({ name: language.name, percentage: language.percentage })),
     tags: project.tags,
-    stars: project.stars,
-    forks: project.forks,
-    openIssues: project.openIssues,
-    commits30d: project.commits30d,
-    uptime90dPct: project.uptime90dPct,
-    docsCount: project.docsCount,
-    releasesCount: project.releasesCount,
+    ...(docsEnabled ? { docsCount: project.docsCount } : {}),
+    ...(releasesEnabled ? { releasesCount: project.releasesCount } : {}),
     hasArchitecture: project.architecture.nodes.length > 0,
-    healthScore: project.healthScore,
-    healthGrade: project.healthGrade,
   }));
 
   const initialSelection: ExplorerSelection = {
@@ -69,7 +71,7 @@ export default async function StackExplorerPage({ searchParams }: PageProps) {
         level={1}
         eyebrow="Tools"
         title="Stack explorer."
-        description="Select languages, divisions and statuses to compute live sub-aggregates, health score breakdowns and percentile rankings from the studio database."
+        description="Filter published projects by language, division and status, then inspect their stack and recorded architecture."
       />
       <StackExplorer projects={rows} initialSelection={initialSelection} />
     </Section>

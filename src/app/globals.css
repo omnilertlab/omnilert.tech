@@ -1,68 +1,96 @@
-/* [DSN-8] [DSN-5] [DSN-6] [DSN-7] [DSN-12] [DSN-14] Swiss-grid design system and accessible focus visibility */
+/* [DSN-2] [DSN-5] [DSN-6] [DSN-7] [DSN-8] [DSN-9] [DSN-12] source-first engineering workbench */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --canvas: 40 20% 98%;
+    --background: 210 20% 96%;
     --surface: 0 0% 100%;
-    --ink: 30 8% 12%;
-    --muted: 30 5% 38%;
-    --line: 30 10% 84%;
-    --accent: 18 72% 42%;
+    --surface-subtle: 210 24% 92%;
+    --foreground: 215 24% 16%;
+    --muted-foreground: 214 12% 39%;
+    --border: 212 18% 85%;
+    --border-strong: 213 14% 66%;
+    --accent: 226 72% 51%;
     --accent-ink: 0 0% 100%;
-    --font-sans: ui-sans-serif, system-ui, sans-serif;
-    --font-mono: ui-monospace, SFMono-Regular, monospace;
+    --ring: 226 72% 51%;
+    --status-ok: 151 61% 28%;
+    --status-warn: 32 88% 29%;
+    --status-danger: 354 68% 41%;
+    --status-info: 217 82% 40%;
+    --canvas: var(--background);
+    --ink: var(--foreground);
+    --muted: var(--muted-foreground);
+    --line: var(--border);
+    --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+    --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
     color-scheme: light;
   }
 
   .dark {
-    --canvas: 30 6% 8%;
-    --surface: 30 5% 11%;
-    --ink: 40 15% 94%;
-    --muted: 35 6% 62%;
-    --line: 30 6% 22%;
-    --accent: 18 78% 55%;
-    --accent-ink: 30 8% 8%;
+    --background: 216 24% 9%;
+    --surface: 216 20% 13%;
+    --surface-subtle: 216 16% 19%;
+    --foreground: 210 20% 96%;
+    --muted-foreground: 212 10% 72%;
+    --border: 215 14% 25%;
+    --border-strong: 213 12% 42%;
+    --accent: 224 100% 76%;
+    --accent-ink: 222 40% 12%;
+    --ring: 224 100% 76%;
+    --status-ok: 151 58% 65%;
+    --status-warn: 38 94% 67%;
+    --status-danger: 354 84% 72%;
+    --status-info: 213 94% 74%;
     color-scheme: dark;
   }
 
   * {
     @apply border-line;
+    scrollbar-color: hsl(var(--border-strong)) hsl(var(--background));
+    scrollbar-width: thin;
   }
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 8rem;
   }
 
   body {
-    font-family: var(--font-sans);
+    @apply bg-background font-sans text-foreground antialiased;
+    min-width: 0;
     text-rendering: optimizeLegibility;
   }
 
+  button,
+  a,
+  summary,
+  input,
+  textarea,
+  select {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  input,
+  textarea,
+  select {
+    caret-color: hsl(var(--accent));
+  }
+
   ::selection {
-    @apply bg-accent text-accent-ink;
+    background: hsl(var(--accent));
+    color: hsl(var(--accent-ink));
   }
 
   :focus-visible {
-    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-canvas;
-  }
-
-
-  /*
-   * A horizontal scroller is only usable if it can be reached and scrolled from the
-   * keyboard: axe reports `scrollable-region-focusable` otherwise, and a table that
-   * overflows on a phone becomes unreachable content ([DSN-1], [PUB-1]). One rule,
-   * applied where the overflow actually is, instead of a tabindex sprinkled on every
-   * table that happens to be wide. The focus ring is the standard one above.
-   */
-  .scroll-region {
-    scrollbar-width: thin;
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
   }
 
   .scroll-region:focus-visible {
-    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-canvas;
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -73,9 +101,125 @@
     *,
     *::before,
     *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
+      animation: none !important;
       transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+
+    [data-editorial-hero-item],
+    .editorial-view,
+    .project-ledger-row::before {
+      animation: none !important;
+      transition: none !important;
     }
   }
 }
+
+@keyframes editorial-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes editorial-view-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes editorial-dialog-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes editorial-dialog-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+[data-editorial-hero-item] {
+  animation: editorial-fade-in 240ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+[data-editorial-hero-item]:nth-child(2) {
+  animation-delay: 40ms;
+}
+
+.editorial-view {
+  animation: editorial-view-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.editorial-dialog-overlay[data-state="open"],
+.editorial-dialog-panel[data-state="open"] {
+  animation: editorial-dialog-in 160ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.editorial-dialog-overlay[data-state="closed"],
+.editorial-dialog-panel[data-state="closed"] {
+  animation: editorial-dialog-out 160ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.project-ledger-row {
+  position: relative;
+}
+
+.project-ledger-row::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  background: hsl(var(--accent));
+  content: "";
+  pointer-events: none;
+  transform: scaleY(0);
+  transition: transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.project-ledger-row:hover::before,
+.project-ledger-row:focus-within::before {
+  transform: scaleY(1);
+}
+
+.project-section-indicator {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: hsl(var(--accent));
+  pointer-events: none;
+  transform-origin: left center;
+  transition: transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-section-indicator {
+    transition: none !important;
+  }
+}
+
+@layer components {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .project-card {
+    container-type: inline-size;
+  }
+}
+
+@container (min-width: 28rem) {
+  .project-card-telemetry {
+    flex-wrap: nowrap;
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .surface-blur {
+    background-color: hsl(var(--background));
+  }
+}
+
+.skip-link:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+

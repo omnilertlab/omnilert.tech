@@ -1,28 +1,22 @@
 {
-  "phase": "P11",
-  "currentTask": "Phase P11 Complete - all 178 requirements PASS, verify:full green, creating DONE_CODE.flag",
+  "phase": "Founder-led production redesign",
+  "currentTask": "AD-74 direction recorded; implementing the founder and content-provenance truth layer before replacing the public visual system",
   "nextActions": [
-    "Commit P11 completion and DONE_CODE.flag",
-    "Initialize clean-room audit mode (A0)",
-    "Execute post-build audit phases A0 through A13 per AUDIT.md"
+    "Add tested founder settings and demo-content provenance controls",
+    "Implement reviewed GitHub repository import and source evidence",
+    "Rebuild the public homepage, about page, project surfaces, SEO, and performance boundaries",
+    "Run fresh browser, accessibility, SEO, performance, security, and full verification gates"
   ],
-  "lastVerifyTier": "verify:full",
+  "lastVerifyTier": "verify:fast",
   "lastVerifyStatus": "PASS",
-  "lastVerifyTimestamp": "2026-10-27T00:43:34.447Z",
-  "commitHash": "90ab7c9",
+  "lastVerifyTimestamp": "2026-11-28T09:42:03.167Z",
+  "lastVerifyAppliesTo": "superseded precision-observatory tree; not evidence for the founder-led redesign",
+  "commitHash": "10a146a",
   "counts": {
     "pass": 178,
     "fail": 0,
     "todo": 0,
     "blockedOwner": 0
   },
-  "blockers": [
-    "AD-29: root src/app/loading.tsx removed - it committed HTTP 200 before notFound() resolved, so private/missing projects returned 200 with not-found HTML; removal restored real 404s (verified /projects/quantum-ledger 404, unknown slug 404, public 200)",
-    "AD-30: design-lint exempts src/lib/brand/og-theme.ts and opengraph-image routes because Satori/next/og only accepts inline styles; exemption is path-scoped and reviewed",
-    "AD-31: 13 stale verifier paths repaired and req-check hardened with an unconditional verifier-existence pass; ARC-1/ARC-6 still point at a non-existent tests/unit/security-primitives.test.ts",
-    "AD-41: middleware was at the repository root, where Next.js silently ignores it in a src/ project; it now lives at src/middleware.ts with an HTTP-level regression test (tests/integration/middleware-in-path.test.ts) that boots the real server",
-    "AD-59: Next.js App Router dynamic segment collision between (public)/projects/[slug] and [slug].md resolved via Edge Middleware rewrite to /md/project",
-    "AD-62: content-layer JSON schemas (architecture, demo_spec, languages) were parallel copies that had drifted from the seed contract; they are now re-exported from src/lib/schemas/json.ts so drift is impossible, with languages as the one deliberate union normalisation",
-    "P7 note: unlisted projects (e.g. aether-queue) are reachable only through admin surfaces, not /projects/[slug]; the public demo runner is therefore exercised against an api demo (chronicle-db) and a config demo (specter-eval)"
-  ]
+  "blockers": []
 }

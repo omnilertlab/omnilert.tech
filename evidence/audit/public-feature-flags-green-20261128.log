@@ -1,0 +1,973 @@
+
+ RUN  v5.0.5 P:/Old Projects/omnilertlab
+
+stderr | tests/integration/public-feature-flags.test.ts > disabled documentation and roadmap surfaces > 404s project documentation readers and Markdown twins when docs are disabled
+li: `key` is not a prop. Trying to access it will result in `undefined` being returned. If you need to access the same value within the child component, you should pass it as a different prop. (https://react.dev/link/special-props)
+
+ ❯ |integration| tests/integration/public-feature-flags.test.ts (15 tests | 6 failed) 210603ms
+   ❯ public feature-flag defaults and navigation (3)
+     × seeds Tier A flags on and treats only explicit false as disabled 101065ms
+   ❯ disabled documentation and roadmap surfaces (5)
+     × 404s every studio documentation reader and its metadata when docs are disabled 61657ms
+     × 404s project documentation readers and Markdown twins when docs are disabled 23134ms
+     × 404s the roadmap reader and Markdown twin when roadmap is disabled 757ms
+   ❯ public-site kill switch on machine-readable surfaces (1)
+     × returns 404 without project data from exports, feeds and agent resources 14891ms
+   ❯ agent directories honour disabled content flags (1)
+     × omits disabled docs, releases, roadmap and demo records from agent bundles 494ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > public feature-flag defaults and navigation > seeds Tier A flags on and treats only explicit false as disabled
+Error: Test timed out in 60000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/integration/public-feature-flags.test.ts:92:3
+     90|
+     91| describe('public feature-flag defaults and navigation', () => {
+     92|   it('seeds Tier A flags on and treats only explicit false as disabled…
+       |   ^
+     93|     const rows = await harness.db.select().from(siteSettings).limit(1);
+     94|     expect(JSON.parse(rows[0]?.featureFlagsJson ?? '{}')).toMatchObjec…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > disabled documentation and roadmap surfaces > 404s every studio documentation reader and its metadata when docs are disabled
+Error: Test timed out in 60000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/integration/public-feature-flags.test.ts:143:3
+    141|
+    142| describe('disabled documentation and roadmap surfaces', () => {
+    143|   it('404s every studio documentation reader and its metadata when doc…
+       |   ^
+    144|     await setFlags({ docsEnabled: false });
+    145|     const docs = await load<{ default: () => Promise<ReactNode> }>('@/…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > disabled documentation and roadmap surfaces > 404s project documentation readers and Markdown twins when docs are disabled
+AssertionError: promise resolved "{ …(8) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
+- }
++ <Section
++   className="pt-12"
++ >
++   <nav
++     aria-label="Breadcrumb"
++     className="text-xs text-muted"
++   >
++     <ol
++       className="flex flex-wrap gap-2"
++     >
++       <li>
++         <ForwardRef(LinkComponent)
++           className="hover:text-ink"
++           href="/projects"
++         >
++           Projects
++         </ForwardRef(LinkComponent)>
++       </li>
++       <li
++         aria-hidden="true"
++       >
++         /
++       </li>
++       <li>
++         <ForwardRef(LinkComponent)
++           className="hover:text-ink"
++           href="/projects/edge-pulse"
++         >
++           Edge Pulse
++         </ForwardRef(LinkComponent)>
++       </li>
++       <li
++         aria-hidden="true"
++       >
++         /
++       </li>
++       <li
++         aria-current="page"
++         className="text-ink"
++       >
++         Installation
++       </li>
++     </ol>
++   </nav>
++   <div
++     className="mt-8 grid gap-12 md:grid-cols-12"
++   >
++     <aside
++       className="md:col-span-3"
++     >
++       <p
++         className="text-xs font-medium uppercase tracking-widest text-muted"
++       >
++         guide
++       </p>
++       <nav
++         aria-label="Project documentation"
++         className="mt-4"
++       >
++         <ul
++           className="space-y-2 border-l border-line"
++         >
++           <li>
++             <ForwardRef(LinkComponent)
++               className="block border-l-2 border-ink pl-3 text-sm font-medium text-ink"
++               href="/projects/edge-pulse/docs/installation"
++             >
++               Installation
++             </ForwardRef(LinkComponent)>
++           </li>
++           <li>
++             <ForwardRef(LinkComponent)
++               className="block pl-3 text-sm text-muted hover:text-ink"
++               href="/projects/edge-pulse/docs/privacy-model"
++             >
++               Privacy model
++             </ForwardRef(LinkComponent)>
++           </li>
++           <li>
++             <ForwardRef(LinkComponent)
++               className="block pl-3 text-sm text-muted hover:text-ink"
++               href="/projects/edge-pulse/docs/rollup-api"
++             >
++               Rollup API
++             </ForwardRef(LinkComponent)>
++           </li>
++         </ul>
++       </nav>
++     </aside>
++     <article
++       className="md:col-span-8 md:col-start-4"
++     >
++       <div
++         className="flex flex-wrap items-center justify-between gap-3"
++       >
++         <p
++           className="text-xs font-medium uppercase tracking-widest text-muted"
++         >
++           72
++            tokens
++         </p>
++         <CopyButton
++           value="/projects/edge-pulse/docs/installation.md"
++         />
++       </div>
++       <h1
++         className="mt-4 text-3xl font-semibold tracking-tight text-ink"
++       >
++         Installation
++       </h1>
++       <p
++         className="mt-3 text-lg text-muted"
++       >
++         Deploy Edge Pulse next to your app and start collecting daily rollups.
++       </p>
++       <div
++         className="mt-8 border-t border-line pt-8"
++       >
++         <Markdown>
++           # Installation
++
++ ## Overview
++
++ Deploy the collector as a single process backed by a SQLite file or LibSQL database.
++
++ ## Setup
++
++ Add the tracking snippet once; it sends no cookies and no identifiers.
++
++ ## Usage
++
++ Rollups are written once per day and the dashboard reads only aggregate rows.
++
++         </Markdown>
++       </div>
++       <nav
++         aria-label="Documentation pagination"
++         className="mt-16 flex items-center justify-between gap-4 border-t border-line pt-6"
++       >
++         <span />
++         <ForwardRef(LinkComponent)
++           className="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors duration-fast ease-out disabled:pointer-events-none disabled:opacity-50 h-11 px-3 text-xs lg:h-9 border border-border bg-surface text-foreground hover:border-foreground"
++           href="/projects/edge-pulse/docs/privacy-model"
++         >
++           Privacy model
++         </ForwardRef(LinkComponent)>
++       </nav>
++     </article>
++   </div>
++ </Section>
+
+ ❯ expectNotFound tests/integration/public-feature-flags.test.ts:58:23
+     56|
+     57| async function expectNotFound(promise: Promise<unknown>): Promise<void…
+     58|   await expect(promise).rejects.toMatchObject({ digest: expect.stringC…
+       |                       ^
+     59| }
+     60|
+ ❯ tests/integration/public-feature-flags.test.ts:165:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > disabled documentation and roadmap surfaces > 404s the roadmap reader and Markdown twin when roadmap is disabled
+AssertionError: promise resolved "{ …(8) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
+- }
++ <Section
++   className="pt-16"
++ >
++   <SectionHeading
++     description="Public milestones across the portfolio. Shipped items link back to their project changelog."
++     eyebrow="Roadmap"
++     level={1}
++     title="What ships next."
++   />
++   <ol
++     className="mt-12 divide-y divide-line border-y border-line"
++   >
++     <li
++       className="grid gap-3 py-6 md:grid-cols-12"
++     >
++       <div
++         className="md:col-span-2"
++       >
++         <RoadmapStatusBadge
++           status="in_progress"
++         />
++       </div>
++       <div
++         className="md:col-span-7"
++       >
++         <p
++           className="text-base font-medium text-ink"
++         >
++           Encrypted pages
++         </p>
++         <p
++           className="mt-1 text-base leading-7 text-muted"
++         >
++           Per-page AES-256-GCM with envelope key rotation.
++         </p>
++       </div>
++       <div
++         className="md:col-span-3 md:text-right"
++       >
++         <ForwardRef(LinkComponent)
++           className="text-sm text-ink hover:underline"
++           href="/projects/chronicle-db"
++         >
++           Chronicle DB
++         </ForwardRef(LinkComponent)>
++         <p
++           className="mt-1 text-xs text-muted"
++         >
++           2025-Q4
++         </p>
++       </div>
++     </li>
++     <li
++       className="grid gap-3 py-6 md:grid-cols-12"
++     >
++       <div
++         className="md:col-span-2"
++       >
++         <RoadmapStatusBadge
++           status="in_progress"
++         />
++       </div>
++       <div
++         className="md:col-span-7"
++       >
++         <p
++           className="text-base font-medium text-ink"
++         >
++           Parallel runners
++         </p>
++         <p
++           className="mt-1 text-base leading-7 text-muted"
++         >
++           Shard large datasets across runners with cost ceilings.
++         </p>
++       </div>
++       <div
++         className="md:col-span-3 md:text-right"
++       >
++         <ForwardRef(LinkComponent)
++           className="text-sm text-ink hover:underline"
++           href="/projects/specter-eval"
++         >
++           Specter Eval
++         </ForwardRef(LinkComponent)>
++         <p
++           className="mt-1 text-xs text-muted"
++         >
++           2025-Q4
++         </p>
++       </div>
++     </li>
++     <li
++       className="grid gap-3 py-6 md:grid-cols-12"
++     >
++       <div
++         className="md:col-span-2"
++       >
++         <RoadmapStatusBadge
++           status="in_progress"
++         />
++       </div>
++       <div
++         className="md:col-span-7"
++       >
++         <p
++           className="text-base font-medium text-ink"
++         >
++           Agent contract export
++         </p>
++         <p
++           className="mt-1 text-base leading-7 text-muted"
++         >
++           Publish a compact contract summary sized for a fixed token budget.
++         </p>
++       </div>
++       <div
++         className="md:col-span-3 md:text-right"
++       >
++         <ForwardRef(LinkComponent)
++           className="text-sm text-ink hover:underline"
++           href="/projects/foundry-blueprint"
++         >
++           Foundry Blueprint
++         </ForwardRef(LinkComponent)>
++         <p
++           className="mt-1 text-xs text-muted"
++         >
++           2025-Q4
++         </p>
++       </div>
++     </li>
++     <li
++       className="grid gap-3 py-6 md:grid-cols-12"
++     >
++       <div
++         className="md:col-span-2"
++       >
++         <RoadmapStatusBadge
++           status="in_progress"
++         />
++       </div>
++       <div
++         className="md:col-span-7"
++       >
++         <p
++           className="text-base font-medium text-ink"
++         >
++           Data table primitives
++         </p>
++         <p
++           className="mt-1 text-base leading-7 text-muted"
++         >
++           Virtualised table with keyboard selection.
++         </p>
++       </div>
++       <div
++         className="md:col-span-3 md:text-right"
++       >
++         <ForwardRef(LinkComponent)
++           className="text-sm text-ink hover:underline"
++           href="/projects/lattice-ui"
++         >
++           Lattice UI
++         </ForwardRef(LinkComponent)>
++         <p
++           className="mt-1 text-xs text-muted"
++         >
++           2025-Q4
++         </p>
++       </div>
++     </li>
++     <li
++       className="grid gap-3 py-6 md:grid-cols-12"
++     >
++       <div
++         className="md:col-span-2"
++       >
++         <RoadmapStatusBadge
++           status="in_progress"
++         />
++       </div>
++       <div
++         className="md:col-span-7"
++       >
++         <p
++           className="text-base font-medium text-ink"
++         >
++           Screenshot to layout
++         </p>
++         <p
++           className="mt-1 text-base leading-7 text-muted"
++         >
++           Accept a screenshot and return a validated layout proposal.
++         </p>
++       </div>
++       <div
++         className="md:col-span-3 md:text-right"
++       >
++         <ForwardRef(LinkComponent)
++           className="text-sm text-ink hover:underline"
++           href="/projects/wireframe-mcp"
++         >
++           Wireframe MCP
++         </ForwardRef(LinkComponent)>
++         <p
++           className="mt-1 text-xs text-muted"
++         >
++           2025-Q4
++         </p>
++       </div>
++     </li>
++     <li
++       className="grid gap-3 py-6 md:grid-cols-12"
++     >
++       <div
++         className="md:col-span-2"
++       >
++         <RoadmapStatusBadge
++           status="in_progress"
++         />
++       </div>
++       <div
++         className="md:col-span-7"
++       >
++         <p
++           className="text-base font-medium text-ink"
++         >
++           Digest email
++         </p>
++         <p
++           className="mt-1 text-base leading-7 text-muted"
++         >
++           Weekly digest generated from rollups only.
++         </p>
++       </div>
++       <div
++         className="md:col-span-3 md:text-right"
++       >
++         <ForwardRef(LinkComponent)
++           className="text-sm text-ink hover:underline"
++           href="/projects/edge-pulse"
++         >
++           Edge Pulse
++         </ForwardRef(LinkComponent)>
++         <p
++           className="mt-1 text-xs text-muted"
++         >
++           2025-Q4
++         </p>
++       </div>
++     </li>
++     <li
++       className="grid gap-3 py-6 md:grid-cols-12"
++     >
++       <div
++         className="md:col-span-2"
++       >
++         <RoadmapStatusBadge
++           status="planned"
++         />
++       </div>
++       <div
++         className="md:col-span-7"
++       >
++         <p
++           className="text-base font-medium text-ink"
++         >
++           WASM build
++         </p>
++         <p
++           className="mt-1 text-base leading-7 text-muted"
++         >
++           Run Chronicle in the browser for local-first apps.
++         </p>
++       </div>
++       <div
++         className="md:col-span-3 md:text-right"
++       >
++         <ForwardRef(LinkComponent)
++           className="text-sm text-ink hover:underline"
++           href="/projects/chronicle-db"
++         >
++           Chronicle DB
++         </ForwardRef(LinkComponent)>
++         <p
++           className="mt-1 text-xs text-muted"
++         >
++           2026-Q1
++         </p>
++       </div>
++     </li>
++     <li
++       className="grid gap-3 py-6 md:grid-cols-12"
++     >
++       <div
++         className="md:col-span-2"
++       >
++         <RoadmapStatusBadge
++           status="planned"
++         />
++       </div>
++       <div
++         className="md:col-span-7"
++       >
++         <p
++           className="text-base font-medium text-ink"
++         >
++           Human review queue
++         </p>
++         <p
++           className="mt-1 text-base leading-7 text-muted"
++         >
++           Sample low-confidence cases for human labelling.
++         </p>
++       </div>
++       <div
++         className="md:col-span-3 md:text-right"
++       >
++         <ForwardRef(LinkComponent)
++           className="text-sm text-ink hover:underline"
++           href="/projects/specter-eval"
++         >
++           Specter Eval
++         </ForwardRef(LinkComponent)>
++         <p
++           className="mt-1 text-xs text-muted"
++         >
++           2026-Q1
++         </p>
++       </div>
++     </li>
++     <li
++       className="grid gap-3 py-6 md:grid-cols-12"
++     >
++       <div
++         className="md:col-span-2"
++       >
++         <RoadmapStatusBadge
++           status="planned"
++         />
++       </div>
++       <div
++         className="md:col-span-7"
++       >
++         <p
++           className="text-base font-medium text-ink"
++         >
++           Figma bridge
++         </p>
++         <p
++           className="mt-1 text-base leading-7 text-muted"
++         >
++           Read a Figma frame and emit matching wireframe regions.
++         </p>
++       </div>
++       <div
++         className="md:col-span-3 md:text-right"
++       >
++         <ForwardRef(LinkComponent)
++           className="text-sm text-ink hover:underline"
++           href="/projects/wireframe-mcp"
++         >
++           Wireframe MCP
++         </ForwardRef(LinkComponent)>
++         <p
++           className="mt-1 text-xs text-muted"
++         >
++           2026-Q1
++         </p>
++       </div>
++     </li>
++     <li
++       className="grid gap-3 py-6 md:grid-cols-12"
++     >
++       <div
++         className="md:col-span-2"
++       >
++         <RoadmapStatusBadge
++           status="planned"
++         />
++       </div>
++       <div
++         className="md:col-span-7"
++       >
++         <p
++           className="text-base font-medium text-ink"
++         >
++           Goal tracking
++         </p>
++         <p
++           className="mt-1 text-base leading-7 text-muted"
++         >
++           Declare goals and track daily progress on rollups.
++         </p>
++       </div>
++       <div
++         className="md:col-span-3 md:text-right"
++       >
++         <ForwardRef(LinkComponent)
++           className="text-sm text-ink hover:underline"
++           href="/projects/edge-pulse"
++         >
++           Edge Pulse
++         </ForwardRef(LinkComponent)>
++         <p
++           className="mt-1 text-xs text-muted"
++         >
++           2026-Q1
++         </p>
++       </div>
++     </li>
++     <li
++       className="grid gap-3 py-6 md:grid-cols-12"
++     >
++       <div
++         className="md:col-span-2"
++       >
++         <RoadmapStatusBadge
++           status="shipped"
++         />
++       </div>
++       <div
++         className="md:col-span-7"
++       >
++         <p
++           className="text-base font-medium text-ink"
++         >
++           Vectorised scans
++         </p>
++         <p
++           className="mt-1 text-base leading-7 text-muted"
++         >
++           Columnar decode path for analytical queries.
++         </p>
++       </div>
++       <div
++         className="md:col-span-3 md:text-right"
++       >
++         <ForwardRef(LinkComponent)
++           className="text-sm text-ink hover:underline"
++           href="/projects/chronicle-db"
++         >
++           Chronicle DB
++         </ForwardRef(LinkComponent)>
++         <p
++           className="mt-1 text-xs text-muted"
++         >
++           2025-Q3
++         </p>
++       </div>
++     </li>
++     <li
++       className="grid gap-3 py-6 md:grid-cols-12"
++     >
++       <div
++         className="md:col-span-2"
++       >
++         <RoadmapStatusBadge
++           status="shipped"
++         />
++       </div>
++       <div
++         className="md:col-span-7"
++       >
++         <p
++           className="text-base font-medium text-ink"
++         >
++           Rubric editor
++         </p>
++         <p
++           className="mt-1 text-base leading-7 text-muted"
++         >
++           Visual editor that compiles to a deterministic scorer.
++         </p>
++       </div>
++       <div
++         className="md:col-span-3 md:text-right"
++       >
++         <ForwardRef(LinkComponent)
++           className="text-sm text-ink hover:underline"
++           href="/projects/specter-eval"
++         >
++           Specter Eval
++         </ForwardRef(LinkComponent)>
++         <p
++           className="mt-1 text-xs text-muted"
++         >
++           2025-Q3
++         </p>
++       </div>
++     </li>
++     <li
++       className="grid gap-3 py-6 md:grid-cols-12"
++     >
++       <div
++         className="md:col-span-2"
++       >
++         <RoadmapStatusBadge
++           status="shipped"
++         />
++       </div>
++       <div
++         className="md:col-span-7"
++       >
++         <p
++           className="text-base font-medium text-ink"
++         >
++           Density modes
++         </p>
++         <p
++           className="mt-1 text-base leading-7 text-muted"
++         >
++           Compact and comfortable spacing tokens.
++         </p>
++       </div>
++       <div
++         className="md:col-span-3 md:text-right"
++       >
++         <ForwardRef(LinkComponent)
++           className="text-sm text-ink hover:underline"
++           href="/projects/lattice-ui"
++         >
++           Lattice UI
++         </ForwardRef(LinkComponent)>
++         <p
++           className="mt-1 text-xs text-muted"
++         >
++           2025-Q3
++         </p>
++       </div>
++     </li>
++     <li
++       className="grid gap-3 py-6 md:grid-cols-12"
++     >
++       <div
++         className="md:col-span-2"
++       >
++         <RoadmapStatusBadge
++           status="shipped"
++         />
++       </div>
++       <div
++         className="md:col-span-7"
++       >
++         <p
++           className="text-base font-medium text-ink"
++         >
++           Index rotation
++         </p>
++         <p
++           className="mt-1 text-base leading-7 text-muted"
++         >
++           Rotate blind-index keys without downtime.
++         </p>
++       </div>
++       <div
++         className="md:col-span-3 md:text-right"
++       >
++         <ForwardRef(LinkComponent)
++           className="text-sm text-ink hover:underline"
++           href="/projects/vaulthouse"
++         >
++           Vaulthouse
++         </ForwardRef(LinkComponent)>
++         <p
++           className="mt-1 text-xs text-muted"
++         >
++           2025-Q3
++         </p>
++       </div>
++     </li>
++     <li
++       className="grid gap-3 py-6 md:grid-cols-12"
++     >
++       <div
++         className="md:col-span-2"
++       >
++         <RoadmapStatusBadge
++           status="paused"
++         />
++       </div>
++       <div
++         className="md:col-span-7"
++       >
++         <p
++           className="text-base font-medium text-ink"
++         >
++           Motion tokens
++         </p>
++         <p
++           className="mt-1 text-base leading-7 text-muted"
++         >
++           Standardised easing and duration tokens.
++         </p>
++       </div>
++       <div
++         className="md:col-span-3 md:text-right"
++       >
++         <ForwardRef(LinkComponent)
++           className="text-sm text-ink hover:underline"
++           href="/projects/lattice-ui"
++         >
++           Lattice UI
++         </ForwardRef(LinkComponent)>
++         <p
++           className="mt-1 text-xs text-muted"
++         >
++           2026-Q1
++         </p>
++       </div>
++     </li>
++   </ol>
++ </Section>
+
+ ❯ expectNotFound tests/integration/public-feature-flags.test.ts:58:23
+     56|
+     57| async function expectNotFound(promise: Promise<unknown>): Promise<void…
+     58|   await expect(promise).rejects.toMatchObject({ digest: expect.stringC…
+       |                       ^
+     59| }
+     60|
+ ❯ tests/integration/public-feature-flags.test.ts:187:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > public-site kill switch on machine-readable surfaces > returns 404 without project data from exports, feeds and agent resources
+AssertionError: agent.json: expected 200 to be 404 // Object.is equality
+
+- Expected
++ Received
+
+- 404
++ 200
+
+ ❯ tests/integration/public-feature-flags.test.ts:258:48
+    256|     for (const entry of cases) {
+    257|       const response = await entry.run();
+    258|       expect.soft(response.status, entry.name).toBe(404);
+       |                                                ^
+    259|       const body = await response.text();
+    260|       expect.soft(body, entry.name).not.toContain('omnilert-lab');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > public-site kill switch on machine-readable surfaces > returns 404 without project data from exports, feeds and agent resources
+AssertionError: api-catalog: expected 200 to be 404 // Object.is equality
+
+- Expected
++ Received
+
+- 404
++ 200
+
+ ❯ tests/integration/public-feature-flags.test.ts:258:48
+    256|     for (const entry of cases) {
+    257|       const response = await entry.run();
+    258|       expect.soft(response.status, entry.name).toBe(404);
+       |                                                ^
+    259|       const body = await response.text();
+    260|       expect.soft(body, entry.name).not.toContain('omnilert-lab');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > public-site kill switch on machine-readable surfaces > returns 404 without project data from exports, feeds and agent resources
+AssertionError: mcp manifest: expected 200 to be 404 // Object.is equality
+
+- Expected
++ Received
+
+- 404
++ 200
+
+ ❯ tests/integration/public-feature-flags.test.ts:258:48
+    256|     for (const entry of cases) {
+    257|       const response = await entry.run();
+    258|       expect.soft(response.status, entry.name).toBe(404);
+       |                                                ^
+    259|       const body = await response.text();
+    260|       expect.soft(body, entry.name).not.toContain('omnilert-lab');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > agent directories honour disabled content flags > omits disabled docs, releases, roadmap and demo records from agent bundles
+AssertionError: expected '{\n  "linkset": [\n    {\n      "anch…' not to contain '/docs/api'
+
+- Expected
++ Received
+
+- /docs/api
++ {
++   "linkset": [
++     {
++       "anchor": "/api/openapi.json",
++       "service-desc": [
++         {
++           "href": "/api/openapi.json",
++           "type": "application/vnd.oai.openapi+json;version=3.1"
++         }
++       ],
++       "service-doc": [
++         {
++           "href": "/docs/api",
++           "type": "text/html"
++         }
++       ],
++       "service-meta": [
++         {
++           "href": "/.well-known/agent.json",
++           "type": "application/json"
++         }
++       ]
++     },
++     {
++       "anchor": "/api/mcp",
++       "service-desc": [
++         {
++           "href": "/.well-known/mcp",
++           "type": "application/json"
++         }
++       ],
++       "service-meta": [
++         {
++           "href": "/api/mcp",
++           "type": "application/json"
++         }
++       ]
++     }
++   ]
++ }
+
+ ❯ tests/integration/public-feature-flags.test.ts:302:29
+    300|     expect(manifestBody.content.guides).toBe(0);
+    301|     expect(manifestBody.feeds.changelog).toBeUndefined();
+    302|     expect(catalogBody).not.toContain('/docs/api');
+       |                             ^
+    303|     expect(mcpBody.documentation).toBeUndefined();
+    304|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 9 passed (15)
+   Start at  18:31:40
+   Duration  258.22s (tests 86%, import 8%, transform 5%)
+

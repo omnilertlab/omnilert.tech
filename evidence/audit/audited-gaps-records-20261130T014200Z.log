@@ -1,0 +1,49 @@
+
+ RUN  v5.0.5 P:/Old Projects/omnilertlab
+
+ ❯ |integration| tests/integration/projects-crud.test.ts (35 tests | 2 failed) 10677ms
+   ❯ public project logo projection (7)
+     × projects an opaque same-origin logo URL without private metadata 241ms
+   ❯ PRJ-17: CSV export of the public portfolio (1)
+     × exports only public rows and neutralises spreadsheet formulas 299ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |integration| tests/integration/projects-crud.test.ts > public project logo projection > projects an opaque same-origin logo URL without private metadata
+AssertionError: expected '{"id":"01kf0e44m0bp8aj338a7vn9qmn","s…' not to contain 'private/repository'
+
+Expected: "private/repository"
+Received: "{"id":"01kf0e44m0bp8aj338a7vn9qmn","slug":"logo-project","name":"Logo Project","tagline":"A project used by the service tests","summary":"Summary","descriptionMarkdown":"","status":"live","visibility":"public","contentOrigin":"manual","githubSyncedAt":null,"repository":"https://github.com/private/repository","featured":false,"divisionId":null,"brandColorHex":"#5b6cff","logo":{"src":"/api/projects/logo-project/logo","alt":"Custom mark"},"stack":[],"tags":[],"links":[],"languages":[],"weeklyCommits":[0,0,0,0,0,0,0,0,0,0,0,0],"velocityDeltaPct":0,"stars":0,"forks":0,"openIssues":0,"commits30d":0,"uptime90dPct":100,"pricingModel":"internal","pricingTiers":[],"features":[],"architecture":{"nodes":[],"edges":[],"summary":""},"customMetrics":[],"demoSpec":{"kind":"none"},"publishedAt":"2026-01-15T09:00:00.000Z","updatedAt":"2026-01-15T09:00:00.000Z","healthScore":39,"healthGrade":"F","docsCount":0,"releasesCount":0,"latestRelease":null}"
+
+ ❯ tests/integration/projects-crud.test.ts:348:30
+    346|       'checksumSha256', 'uploadedBy', 'data:image/',
+    347|     ]) {
+    348|       expect(serialized).not.toContain(privateValue);
+       |                              ^
+    349|     }
+    350|     expect(project).not.toHaveProperty('logoAssetId');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |integration| tests/integration/projects-crud.test.ts > PRJ-17: CSV export of the public portfolio > exports only public rows and neutralises spreadsheet formulas
+AssertionError: expected 'slug,name,status,featured,docs,releas…' to be 'slug,name,status,featured,stars,forks…' // Object.is equality
+
+Expected: "slug,name,status,featured,stars,forks,open_issues,stack,tags,canonical"
+Received: "slug,name,status,featured,docs,releases,content_origin,repository,source_synced,stack,tags,canonical"
+
+ ❯ tests/integration/projects-crud.test.ts:942:22
+    940|
+    941|     const lines = csv.trimEnd().split(RFC);
+    942|     expect(lines[0]).toBe('slug,name,status,featured,stars,forks,open_…
+       |                      ^
+    943|     expect(csv).toContain('/projects/csv-public');
+    944|     expect(csv).not.toContain('quantum-ledger');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  2 failed | 75 passed (77)
+   Start at  00:21:26
+   Duration  19.61s (tests 76%, import 20%, transform 5%)
+

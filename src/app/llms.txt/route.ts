@@ -1,16 +1,17 @@
 import { listPublicProjects } from "@/lib/content/projects";
 import { getPublicDivisions, getStudioProfile } from "@/lib/content/studio";
 import { listPublicGuides } from "@/lib/content/guides";
-import { estimateTokens } from "@/lib/content/agent-surfaces";
+import { estimateTokens, guardPublicMachineRoute } from "@/lib/content/agent-surfaces";
 
 export const dynamic = "force-dynamic";
 
 async function build(): Promise<string> {
-  const [studio, divisions, projects, guides] = await Promise.all([
-    getStudioProfile(),
+  const studio = await getStudioProfile();
+  const flags = studio.featureFlags;
+  const [divisions, projects, guides] = await Promise.all([
     getPublicDivisions(),
-    listPublicProjects(),
-    listPublicGuides(),
+    listPublicProjects({ excludeDemo: true }),
+    flags.docsEnabled === false ? Promise.resolve([]) : listPublicGuides(),
   ]);
   const lines = [
     "# " + studio.studioName,
@@ -23,9 +24,9 @@ async function build(): Promise<string> {
     "",
     "- /projects.md - every public project as markdown",
     "- /projects/[slug].md - one project as markdown",
-    "- /projects/[slug]/docs/[docSlug].md - one documentation page as markdown",
-    "- /changelog.md - studio-wide release stream",
-    "- /roadmap.md - cross-project roadmap",
+    ...(flags.docsEnabled === false ? [] : ["- /projects/[slug]/docs/[docSlug].md - one documentation page as markdown"]),
+    ...(flags.releasesEnabled === false ? [] : ["- /changelog.md - studio-wide release stream"]),
+    ...(flags.roadmapEnabled === false ? [] : ["- /roadmap.md - cross-project roadmap"]),
     "- /sitemap.xml, /robots.txt",
     "",
     "## Divisions",
@@ -35,15 +36,19 @@ async function build(): Promise<string> {
     "## Projects",
     "",
     ...projects.map((project) => "- " + project.name + " (/projects/" + project.slug + "): " + project.tagline),
-    "",
-    "## Guides",
-    "",
-    ...guides.map((guide) => "- " + guide.title + " (/docs/" + guide.slug + "): " + guide.summary),
+    ...(flags.docsEnabled === false ? [] : [
+      "",
+      "## Guides",
+      "",
+      ...guides.map((guide) => "- " + guide.title + " (/docs/" + guide.slug + "): " + guide.summary),
+    ]),
   ];
   return lines.join("\n");
 }
 
 export async function GET() {
+  const unavailable = await guardPublicMachineRoute();
+  if (unavailable) return unavailable;
   const body = await build();
   return new Response(body, {
     status: 200,

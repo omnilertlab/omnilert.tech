@@ -7,10 +7,11 @@
  * tools/design-lint.ts exempts this file deliberately (AD-30).
  */
 export const OG_THEME = {
-  background: "#0b0b0c",
-  foreground: "#f4f4f2",
-  muted: "#a1a1a0",
-  accent: "#d9ff4b",
+  background: "#f7f8fa",
+  foreground: "#171a21",
+  muted: "#5d6675",
+  accent: "#2854d9",
+  line: "#d8dee8",
   fontFamily: "sans-serif",
   size: { width: 1200, height: 630 },
 } as const;

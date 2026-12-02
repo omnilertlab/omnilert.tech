@@ -5,6 +5,8 @@ import { route } from '@/lib/api/route';
 import { getDb } from '@/lib/db';
 import { parseJsonColumn } from '@/lib/db/json';
 import { apiTokens } from '@/lib/db/schema';
+import { guardPublicMachineRoute } from '@/lib/content/agent-surfaces';
+import { getFeatureFlags } from '@/lib/services/settings';
 import { requireAuth } from '@/lib/auth/current';
 import {
   handleJsonRpc,
@@ -47,7 +49,12 @@ async function accessFor(request: Request): Promise<McpAccess> {
 }
 
 export const GET = route(
-  async ({ requestId }) => apiOk({ ...mcpDiscovery() }, { requestId, headers: { 'Access-Control-Allow-Origin': '*' } }),
+  async ({ requestId }) => {
+    const unavailable = await guardPublicMachineRoute();
+    if (unavailable) return unavailable;
+    const flags = await getFeatureFlags(getDb().db);
+    return apiOk({ ...mcpDiscovery(flags) }, { requestId, headers: { 'Access-Control-Allow-Origin': '*' } });
+  },
   { methods: ['GET'], skipBootstrap: true },
 );
 

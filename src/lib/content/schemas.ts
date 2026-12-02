@@ -2,7 +2,11 @@ import { z } from "zod";
 
 /** Zod contracts for every *_json column read by the public read model (DB-3). */
 
-export const socialLinksSchema = z.record(z.string(), z.string().url());
+export const socialLinksSchema = z.array(z.object({
+  label: z.string(),
+  url: z.string().url(),
+  kind: z.string().optional(),
+}));
 export type SocialLinks = z.infer<typeof socialLinksSchema>;
 
 export const featureFlagsSchema = z.record(z.string(), z.boolean());
@@ -10,8 +14,14 @@ export type FeatureFlags = z.infer<typeof featureFlagsSchema>;
 
 export const seoDefaultsSchema = z.object({
   title: z.string().optional(),
+  titleTemplate: z.string().optional(),
   description: z.string().optional(),
+  defaultDescription: z.string().optional(),
   ogImage: z.string().optional(),
+  ogImageAlt: z.string().optional(),
+  twitterCard: z.string().optional(),
+  twitterHandle: z.string().optional(),
+  noindex: z.boolean().optional(),
   keywords: z.array(z.string()).optional(),
 });
 export type SeoDefaults = z.infer<typeof seoDefaultsSchema>;
@@ -29,9 +39,14 @@ export type PricingTier = z.infer<typeof pricingTierSchema>;
 
 export const linkSchema = z.object({
   label: z.string(),
-  href: z.string(),
+  href: z.string().optional(),
+  url: z.string().optional(),
   kind: z.string().optional(),
-});
+}).refine((link) => Boolean(link.href || link.url)).transform((link) => ({
+  label: link.label,
+  href: (link.href ?? link.url) as string,
+  ...(link.kind ? { kind: link.kind } : {}),
+}));
 export const linksSchema = z.array(linkSchema);
 export type LinkItem = z.infer<typeof linkSchema>;
 
@@ -68,6 +83,7 @@ export const languagesSchema = z.union([languageRecordSchema, z.array(languageSc
  * architecture bonus. One definition, imported, cannot drift again (AD-60).
  */
 export { architectureSchema, type Architecture } from "@/lib/schemas/json";
+export { stackSchema, type StackEntry } from "@/lib/schemas/json";
 /**
  * Custom KPI tiles ([PRJ-10]).
  *

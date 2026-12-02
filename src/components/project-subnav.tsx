@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
 /**
@@ -21,25 +21,63 @@ export interface SubnavItem {
 export function ProjectSubnav({ items }: { items: SubnavItem[] }) {
   const [active, setActive] = useState(items[0]?.id ?? "");
   const [focusIndex, setFocusIndex] = useState(0);
+  const [indicator, setIndicator] = useState({ x: 0, scale: 0, ready: false });
   const listRef = useRef<HTMLUListElement | null>(null);
+
+  useLayoutEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    const links = Array.from(list.querySelectorAll<HTMLAnchorElement>("a"));
+    const selected = links.find((link) => link.dataset.sectionId === active);
+    if (!selected) return;
+
+    const measure = () => {
+      const width = list.clientWidth;
+      if (width === 0) return;
+      setIndicator({ x: selected.offsetLeft, scale: selected.offsetWidth / width, ready: true });
+    };
+
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(list);
+    for (const link of links) observer.observe(link);
+    return () => observer.disconnect();
+  }, [active, items]);
 
   useEffect(() => {
     const sections = items
       .map((item) => document.getElementById(item.id))
       .filter((element): element is HTMLElement => element !== null);
-    if (sections.length === 0) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        const first = visible[0];
-        if (first) setActive(first.target.id);
-      },
-      { rootMargin: "-30% 0px -60% 0px", threshold: [0, 1] },
-    );
-    for (const section of sections) observer.observe(section);
-    return () => observer.disconnect();
+    const first = sections[0];
+    if (!first) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const rootStyle = getComputedStyle(document.documentElement);
+      const sectionStyle = getComputedStyle(first);
+      const activationLine = Number.parseFloat(rootStyle.scrollPaddingTop) + Number.parseFloat(sectionStyle.scrollMarginTop);
+      let current = first;
+      let currentTop = Number.NEGATIVE_INFINITY;
+      for (const section of sections) {
+        const top = section.getBoundingClientRect().top;
+        if (top <= activationLine + 1 && top >= currentTop) {
+          current = section;
+          currentTop = top;
+        }
+      }
+      setActive(current.id);
+    };
+    const schedule = () => {
+      if (frame === 0) frame = window.requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      if (frame !== 0) window.cancelAnimationFrame(frame);
+    };
   }, [items]);
 
   const focusAt = (index: number): void => {
@@ -52,7 +90,7 @@ export function ProjectSubnav({ items }: { items: SubnavItem[] }) {
   if (items.length === 0) return null;
 
   return (
-    <nav aria-label="Project sections" className="sticky top-16 z-30 border-b border-line bg-canvas/95 backdrop-blur">
+    <nav aria-label="Project sections" className="surface-blur sticky top-32 z-30 border-b border-line bg-canvas/95 backdrop-blur">
       <ul
         ref={listRef}
         role="tablist"
@@ -72,19 +110,31 @@ export function ProjectSubnav({ items }: { items: SubnavItem[] }) {
             focusAt(items.length - 1);
           }
         }}
-        className="scroll-region mx-auto flex w-full max-w-6xl gap-6 overflow-x-auto px-6 py-3" tabIndex={0}
+        className="scroll-region relative mx-auto flex w-full max-w-6xl gap-6 overflow-x-auto px-6 py-3" tabIndex={0}
       >
+        <li
+          role="presentation"
+          aria-hidden="true"
+          data-testid="project-section-indicator"
+          className="project-section-indicator"
+          style={{
+            transform: `translate3d(${indicator.x}px, 0, 0) scaleX(${indicator.scale})`,
+            visibility: indicator.ready ? "visible" : "hidden",
+          }}
+        />
         {items.map((item, index) => (
           <li key={item.id} role="presentation">
             <a
               href={"#" + item.id}
+              data-section-id={item.id}
               role="tab"
               aria-selected={active === item.id}
               aria-current={active === item.id ? "location" : undefined}
               tabIndex={index === focusIndex ? 0 : -1}
               onFocus={() => setFocusIndex(index)}
+              onClick={() => setActive(item.id)}
               className={cn(
-                "whitespace-nowrap text-xs font-medium uppercase tracking-widest transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                "inline-flex min-h-11 items-center whitespace-nowrap text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
                 active === item.id ? "text-ink" : "text-muted hover:text-ink",
               )}
             >

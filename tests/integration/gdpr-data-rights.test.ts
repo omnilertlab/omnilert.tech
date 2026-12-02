@@ -22,6 +22,8 @@ import { buildOpenApiDocument } from '@/lib/openapi';
 import { checkHealth } from '@/lib/health';
 import { pulseCounters, recordPageview, dayKey } from '@/lib/pulse';
 import { serveMedia } from '@/lib/media';
+import { sha256 } from '@/lib/security/crypto';
+import { blobEtag } from '@/lib/blob';
 import type { BlobMetadata, BlobStore } from '@/lib/types';
 import { createHarness, type Harness } from './service-harness';
 import { pointRuntimeAt } from './auth-route-harness';
@@ -29,6 +31,7 @@ import { pointRuntimeAt } from './auth-route-harness';
 const HOOK_TIMEOUT_MS = 120_000;
 const MASTER_KEY = '3c'.repeat(32);
 const KEYS: WaitlistKeys = { encryptionKeyHex: MASTER_KEY, blindIndexSecret: 'blind-index-secret-for-tests' };
+const ROUTE_KEYS: WaitlistKeys = { encryptionKeyHex: MASTER_KEY, blindIndexSecret: sha256('waitlist-blind-index:' + MASTER_KEY) };
 const EMAIL = 'reader@example.test';
 
 let harness: Harness;
@@ -176,6 +179,80 @@ describe('PRIV-4: export and erasure need the holder of the address', () => {
     await expect(submitWaitlistEntry(deps, { email: 'not-an-email', consent: true, source: 'web' })).rejects.toThrow();
     expect(await harness.db.select().from(waitlistEntries)).toHaveLength(0);
   });
+
+  it('emails an erasure confirmation page and deletes only after explicit confirmation', async () => {
+    const deps = { db: harness.db, keys: ROUTE_KEYS, now: harness.context.clock().getTime(), sendMail: async () => undefined };
+    await submitWaitlistEntry(deps, { email: EMAIL, consent: true, source: 'web' });
+    const { POST, GET, DELETE } = await loadRoute<{
+      POST: (request: Request) => Promise<Response>;
+      GET: (request: Request) => Promise<Response>;
+      DELETE: (request: Request) => Promise<Response>;
+    }>('@/app/api/waitlist/data/route');
+    const { setMailer } = await import('@/lib/email');
+    const messages: Array<{ to: string; text: string }> = [];
+    setMailer({
+      mode: 'local-mailbox',
+      send: async (message) => {
+        messages.push({ to: message.to, text: message.text });
+        return { id: 'privacy-test-message', mode: 'local-mailbox', subject: message.subject };
+      },
+    });
+
+    const requestResponse = await POST(new Request('http://localhost:3000/api/waitlist/data', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ email: EMAIL, action: 'erase' }),
+    }));
+    expect(requestResponse.status).toBe(202);
+    expect(messages).toHaveLength(1);
+    const confirmationUrl = messages[0]?.text.match(/https?:\/\/\S+/)?.[0] ?? '';
+    expect(confirmationUrl).toContain('/privacy/my-data?confirm=erase&token=');
+    const token = new URL(confirmationUrl).searchParams.get('token') ?? '';
+    expect(token.length).toBeGreaterThanOrEqual(16);
+
+    const unsafeGet = await GET(new Request('http://localhost:3000/api/waitlist/data?token=' + token));
+    expect(unsafeGet.status).toBe(303);
+    expect(unsafeGet.headers.get('location')).toBe(confirmationUrl);
+    expect(await harness.db.select().from(waitlistEntries)).toHaveLength(1);
+
+    const confirmed = await DELETE(new Request('http://localhost:3000/api/waitlist/data?token=' + token, { method: 'DELETE' }));
+    expect(confirmed.status).toBe(200);
+    expect(await confirmed.json()).toMatchObject({ ok: true, erased: 1 });
+    expect(await harness.db.select().from(waitlistEntries)).toHaveLength(0);
+
+    const replay = await DELETE(new Request('http://localhost:3000/api/waitlist/data?token=' + token, { method: 'DELETE' }));
+    expect(replay.status).toBe(404);
+  });
+
+  it('never allows an export token to erase records', async () => {
+    const deps = { db: harness.db, keys: ROUTE_KEYS, now: harness.context.clock().getTime(), sendMail: async () => undefined };
+    await submitWaitlistEntry(deps, { email: EMAIL, consent: true, source: 'web' });
+    const { POST, DELETE } = await loadRoute<{
+      POST: (request: Request) => Promise<Response>;
+      DELETE: (request: Request) => Promise<Response>;
+    }>('@/app/api/waitlist/data/route');
+    const { setMailer } = await import('@/lib/email');
+    let exportUrl = '';
+    setMailer({
+      mode: 'local-mailbox',
+      send: async (message) => {
+        exportUrl = message.text.match(/https?:\/\/\S+/)?.[0] ?? '';
+        return { id: 'privacy-test-message', mode: 'local-mailbox', subject: message.subject };
+      },
+    });
+
+    await POST(new Request('http://localhost:3000/api/waitlist/data', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ email: EMAIL, action: 'export' }),
+    }));
+    const token = new URL(exportUrl).searchParams.get('token') ?? '';
+    expect(token.length).toBeGreaterThanOrEqual(16);
+    const rejected = await DELETE(new Request('http://localhost:3000/api/waitlist/data?token=' + token, { method: 'DELETE' }));
+    expect(rejected.status).toBe(409);
+    expect(await rejected.json()).toMatchObject({ error: { code: 'wrong_action' } });
+    expect(await harness.db.select().from(waitlistEntries)).toHaveLength(1);
+  });
 });
 
 describe('PRIV-3 route: signup, rate limit and no echo', () => {
@@ -240,15 +317,16 @@ describe('MED: media serving', () => {
     expect(response.status).toBe(200);
     expect(response.headers.get('content-type')).toBe('image/webp');
     expect(response.headers.get('x-content-type-options')).toBe('nosniff');
-    expect(response.headers.get('etag')).toBeTruthy();
+    expect(response.headers.get('etag')).toMatch(/^"[a-f0-9]+"$/);
     expect(response.headers.get('cache-control')).toContain('immutable');
     expect(new Uint8Array(await response.arrayBuffer()).byteLength).toBe(bytes.byteLength);
   });
 
-  it('answers 304 when the ETag matches', async () => {
+  it.each(['exact', 'weak', 'list', 'wildcard'])('answers 304 for an %s If-None-Match validator', async (kind) => {
     const first = await serveMedia({ key: 'projects/atlas/cover.webp', request: request(), blob: memoryBlob(objects) });
     const etag = first.headers.get('etag') ?? '';
-    const second = await serveMedia({ key: 'projects/atlas/cover.webp', request: request({ headers: { 'if-none-match': etag } }), blob: memoryBlob(objects) });
+    const validator = kind === 'weak' ? 'W/' + etag : kind === 'list' ? '"stale", ' + etag : kind === 'wildcard' ? '*' : etag;
+    const second = await serveMedia({ key: 'projects/atlas/cover.webp', request: request({ headers: { 'if-none-match': validator } }), blob: memoryBlob(objects) });
     expect(second.status).toBe(304);
   });
 
@@ -263,6 +341,35 @@ describe('MED: media serving', () => {
     expect(new Uint8Array(await response.arrayBuffer()).byteLength).toBe(4);
   });
 
+  it('returns 416 for an unsatisfiable range and ignores unsupported multi-ranges', async () => {
+    const unsatisfiable = await serveMedia({
+      key: 'projects/atlas/cover.webp',
+      request: request({ headers: { range: 'bytes=' + bytes.byteLength + '-' } }),
+      blob: memoryBlob(objects),
+    });
+    expect(unsatisfiable.status).toBe(416);
+    expect(unsatisfiable.headers.get('content-range')).toBe('bytes */' + String(bytes.byteLength));
+
+    const multiRange = await serveMedia({
+      key: 'projects/atlas/cover.webp',
+      request: request({ headers: { range: 'bytes=0-1,3-4' } }),
+      blob: memoryBlob(objects),
+    });
+    expect(multiRange.status).toBe(200);
+    expect(new Uint8Array(await multiRange.arrayBuffer()).byteLength).toBe(bytes.byteLength);
+  });
+
+  it('clamps ranges beyond the stored representation', async () => {
+    const response = await serveMedia({
+      key: 'projects/atlas/cover.webp',
+      request: request({ headers: { range: 'bytes=-' + String(bytes.byteLength + 10) } }),
+      blob: memoryBlob(objects),
+    });
+    expect(response.status).toBe(206);
+    expect(response.headers.get('content-range')).toBe('bytes 0-' + String(bytes.byteLength - 1) + '/' + String(bytes.byteLength));
+    expect(new Uint8Array(await response.arrayBuffer())).toEqual(bytes);
+  });
+
   it('refuses traversal and unknown keys', async () => {
     const traversal = await serveMedia({ key: '../../etc/passwd', request: request(), blob: memoryBlob(objects) });
     expect(traversal.status).toBe(400);
@@ -271,6 +378,87 @@ describe('MED: media serving', () => {
     expect(missing.status).toBe(404);
     const absolute = await serveMedia({ key: 'C:/Windows/win.ini', request: request(), blob: memoryBlob(objects) });
     expect(absolute.status).toBe(400);
+  });
+
+  it('sanitizes SVG bytes before delivery, ETag calculation and conditional requests', async () => {
+    const key = 'projects/atlas/logo.svg';
+    const sanitized = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#123456"/></svg>';
+    const stored = ' \n' + sanitized + '\n ';
+    const blob = memoryBlob(objects);
+    await blob.put(key, new TextEncoder().encode(stored), 'image/svg+xml');
+
+    const first = await serveMedia({ key, request: new Request('http://localhost:3000/api/media/' + key), blob });
+    expect(first.status).toBe(200);
+    expect(first.headers.get('content-type')).toBe('image/svg+xml');
+    expect(first.headers.get('x-content-type-options')).toBe('nosniff');
+    expect(first.headers.get('content-security-policy')).toBe("default-src 'none'; sandbox");
+    expect(first.headers.get('etag')).toBe('"' + blobEtag(new TextEncoder().encode(sanitized)) + '"');
+    expect(first.headers.get('content-length')).toBe(String(new TextEncoder().encode(sanitized).byteLength));
+    expect(await first.text()).toBe(sanitized);
+
+    const etag = '"' + blobEtag(new TextEncoder().encode(sanitized)) + '"';
+    const conditional = await serveMedia({
+      key,
+      request: new Request('http://localhost:3000/api/media/' + key, { headers: { 'if-none-match': etag } }),
+      blob,
+    });
+    expect(conditional.status).toBe(304);
+    expect(conditional.headers.get('content-length')).toBeNull();
+
+    const stale = await serveMedia({
+      key,
+      request: new Request('http://localhost:3000/api/media/' + key, { headers: { 'if-none-match': blobEtag(new TextEncoder().encode(stored)) } }),
+      blob,
+    });
+    expect(stale.status).toBe(200);
+  });
+
+  it('calculates SVG ranges from the sanitized representation', async () => {
+    const key = 'projects/atlas/range.svg';
+    const sanitized = '<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0h64v64H0z"/></svg>';
+    const blob = memoryBlob(objects);
+    await blob.put(key, new TextEncoder().encode('\n' + sanitized + '\n'), 'image/svg+xml');
+
+    const response = await serveMedia({
+      key,
+      request: new Request('http://localhost:3000/api/media/' + key, { headers: { range: 'bytes=0-14' } }),
+      blob,
+    });
+    expect(response.status).toBe(206);
+    expect(response.headers.get('content-range')).toBe('bytes 0-14/' + String(new TextEncoder().encode(sanitized).byteLength));
+    expect(response.headers.get('content-length')).toBe('15');
+    expect(await response.text()).toBe(sanitized.slice(0, 15));
+  });
+
+  it.each([
+    '<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>',
+    '<svg xmlns="http://www.w3.org/2000/svg" onload="alert(1)"/>',
+    '<svg xmlns="http://www.w3.org/2000/svg"><image href="https://evil.example/logo.png"/></svg>',
+    '<html><body>not an SVG</body></html>',
+  ])('rejects hostile SVG bytes with a problem response: %s', async (svg) => {
+    const key = 'projects/atlas/hostile.svg';
+    const blob = memoryBlob(objects);
+    await blob.put(key, new TextEncoder().encode(svg), 'image/svg+xml');
+
+    const response = await serveMedia({ key, request: new Request('http://localhost:3000/api/media/' + key), blob });
+    expect(response.status).toBe(422);
+    expect(response.headers.get('content-type')).toBe('application/problem+json');
+    expect(response.headers.get('x-content-type-options')).toBe('nosniff');
+    expect(response.headers.get('content-security-policy')).toBe("default-src 'none'; sandbox");
+    const body = await response.text();
+    expect(body).not.toContain('alert(1)');
+    expect((JSON.parse(body) as { error: { code: string } }).error.code).toBe('unsafe_svg');
+  });
+
+  it('rejects invalid UTF-8 SVG bytes', async () => {
+    const key = 'projects/atlas/invalid.svg';
+    const blob = memoryBlob(objects);
+    await blob.put(key, new Uint8Array([0xff, 0xfe, 0x80]), 'image/svg+xml');
+
+    const response = await serveMedia({ key, request: new Request('http://localhost:3000/api/media/' + key), blob });
+    expect(response.status).toBe(422);
+    expect(response.headers.get('content-type')).toBe('application/problem+json');
+    expect(((await response.json()) as { error: { code: string } }).error.code).toBe('unsafe_svg');
   });
 });
 
@@ -384,10 +572,12 @@ describe('OPS-1 and PRIV-2: health and anonymous counters', () => {
     const rollups = await harness.db.select().from(analyticsRollups);
     expect(rollups).toHaveLength(1);
     expect(rollups[0]?.pageviews).toBe(2);
+    expect(rollups[0]?.uniqueVisitors).toBe(0);
     expect(rollups[0]?.referrersJson).toBe('{}');
     expect(rollups[0]?.countriesJson).toBe('{}');
     const counters = await pulseCounters(harness.db, now);
     expect(counters.pageviews7d).toBe(2);
+    expect(counters.visitors7d).toBe(0);
     expect(Object.keys(counters).sort()).toEqual([
       'ctaClicks7d',
       'days',
@@ -397,6 +587,55 @@ describe('OPS-1 and PRIV-2: health and anonymous counters', () => {
       'visitors7d',
       'waitlistConfirmed',
     ]);
+  });
+
+  it('counts only published projects and releases in the public pulse', async () => {
+    const { projects, projectReleases } = await import('@/lib/db/schema');
+    const now = harness.context.clock().getTime();
+    const baseline = await pulseCounters(harness.db, now);
+    const rows = [
+      { id: 'pulse-public', visibility: 'public', publishedAt: now, deletedAt: null },
+      { id: 'pulse-private', visibility: 'private', publishedAt: now, deletedAt: null },
+      { id: 'pulse-unpublished', visibility: 'public', publishedAt: null, deletedAt: null },
+      { id: 'pulse-deleted', visibility: 'public', publishedAt: now, deletedAt: now },
+    ] as const;
+    for (const row of rows) {
+      await harness.db.insert(projects).values({
+        id: row.id,
+        slug: row.id,
+        name: row.id,
+        tagline: row.id,
+        summary: row.id,
+        visibility: row.visibility,
+        publishedAt: row.publishedAt,
+        deletedAt: row.deletedAt,
+        createdAt: now,
+        updatedAt: now,
+      });
+    }
+    const releases = [
+      { id: 'pulse-release-public', projectId: 'pulse-public', isPublished: true },
+      { id: 'pulse-release-draft', projectId: 'pulse-public', isPublished: false },
+      { id: 'pulse-release-private', projectId: 'pulse-private', isPublished: true },
+      { id: 'pulse-release-unpublished', projectId: 'pulse-unpublished', isPublished: true },
+      { id: 'pulse-release-deleted', projectId: 'pulse-deleted', isPublished: true },
+    ] as const;
+    for (const release of releases) {
+      await harness.db.insert(projectReleases).values({
+        id: release.id,
+        projectId: release.projectId,
+        version: release.id,
+        title: release.id,
+        isPublished: release.isPublished,
+        releasedAt: now,
+        createdAt: now,
+        updatedAt: now,
+      });
+    }
+
+    const counters = await pulseCounters(harness.db, now);
+    expect(counters.projectsPublished - baseline.projectsPublished).toBe(1);
+    expect(counters.releasesPublished - baseline.releasesPublished).toBe(1);
   });
 
   it('serves pulse and search-index without leaking private fields', async () => {

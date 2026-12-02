@@ -40,13 +40,19 @@ export function EcosystemGraph({ nodes, edges }: { nodes: GraphNode[]; edges: Gr
 
   return (
     <div className="grid gap-8 md:grid-cols-12">
-      <div className="md:col-span-7">
-        <svg
-          viewBox={"0 0 " + WIDTH + " " + HEIGHT}
-          role="img"
-          aria-label="Project dependency graph"
-          className="w-full rounded border border-line bg-surface"
+      <div className="min-w-0 md:col-span-7">
+        <div
+          className="scroll-region overflow-x-auto"
+          role="region"
+          aria-label="Scrollable project dependency graph"
+          tabIndex={0}
         >
+          <svg
+            viewBox={"0 0 " + WIDTH + " " + HEIGHT}
+            role="img"
+            aria-label="Project dependency graph"
+            className="w-full min-w-graph rounded border border-line bg-surface lg:min-w-0"
+          >
           <defs>
             <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
               <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor" />
@@ -82,16 +88,17 @@ export function EcosystemGraph({ nodes, edges }: { nodes: GraphNode[]; edges: Gr
                   y={-12}
                   textAnchor="middle"
                   className="fill-current text-ink"
-                  fontSize={10}
+                  fontSize={16}
                 >
                   {node.name}
                 </text>
               </g>
             );
           })}
-        </svg>
-        <p className="mt-3 text-xs text-muted">
-          Select a project in the table to highlight its edges. The graph is a visual companion to the accessible table.
+          </svg>
+        </div>
+        <p className="mt-3 text-base leading-7 text-muted">
+          Scroll the graph horizontally on small screens. Select a project in the table to highlight its edges.
         </p>
       </div>
 
@@ -119,7 +126,7 @@ export function EcosystemGraph({ nodes, edges }: { nodes: GraphNode[]; edges: Gr
                     onClick={() => setActive(active === edge.fromSlug ? null : edge.fromSlug)}
                     onFocus={() => setActive(edge.fromSlug)}
                     onBlur={() => setActive(null)}
-                    className="text-ink underline-offset-4 hover:underline"
+                    className="inline-flex min-h-11 items-center text-ink underline-offset-4 hover:underline"
                   >
                     {edge.fromName}
                   </button>

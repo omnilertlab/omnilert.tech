@@ -1,0 +1,76 @@
+
+ RUN  v5.0.5 P:/Old Projects/omnilertlab
+
+ ❯ |unit| tests/unit/stack-explorer-records.test.ts (3 tests | 2 failed) 25ms
+   ❯ truthful stack explorer records (3)
+     × aggregates only published documentation, release and architecture records 20ms
+     × does not expose popularity, uptime, commit or derived health aggregates 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/unit/stack-explorer-records.test.ts > truthful stack explorer records > aggregates only published documentation, release and architecture records
+AssertionError: expected { projectCount: 2, …(11) } to deeply equal { projectCount: 2, …(5) }
+
+- Expected
++ Received
+
+  {
+-   "architectureCount": 1,
+-   "documentedProjects": 2,
++   "gradeHistogram": {
++     "A": 0,
++     "B": 0,
++     "C": 0,
++     "D": 0,
++     "F": 0,
++     "undefined": NaN,
++   },
++   "meanCommits": NaN,
++   "meanHealth": NaN,
++   "meanUptime": NaN,
++   "medianStars": 0,
+    "projectCount": 2,
+-   "releasedProjects": 1,
++   "totalCommits30d": NaN,
+    "totalDocs": 3,
++   "totalForks": NaN,
++   "totalOpenIssues": NaN,
+    "totalReleases": 3,
++   "totalStars": NaN,
+  }
+
+ ❯ tests/unit/stack-explorer-records.test.ts:27:9
+     25|       project(),
+     26|       project({ slug: 'beta', name: 'Beta', docsCount: 1, releasesCoun…
+     27|     ])).toEqual({
+       |         ^
+     28|       projectCount: 2,
+     29|       documentedProjects: 2,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |unit| tests/unit/stack-explorer-records.test.ts > truthful stack explorer records > does not expose popularity, uptime, commit or derived health aggregates
+AssertionError: expected { projectCount: 1, …(11) } to not have property "totalStars"
+
+- Expected:
+undefined
+
++ Received:
+NaN
+
+ ❯ tests/unit/stack-explorer-records.test.ts:40:26
+     38|     const totals = aggregate([project()]);
+     39|     for (const unsupported of ['totalStars', 'totalForks', 'totalOpenI…
+     40|       expect(totals).not.toHaveProperty(unsupported);
+       |                          ^
+     41|     }
+     42|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  17:14:52
+   Duration  2.66s (transform 44%, import 29%, worker 23%, tests 4%)
+

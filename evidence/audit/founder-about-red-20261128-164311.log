@@ -1,0 +1,45 @@
+
+Running 1 test using 1 worker
+
+  x  1 [desktop-1440] › tests\e2e\public-redesign.spec.ts:190:3 › founder page › attributes the work to Mehrshad Hamavandy without invented history or divisions (17.4s)
+
+
+  1) [desktop-1440] › tests\e2e\public-redesign.spec.ts:190:3 › founder page › attributes the work to Mehrshad Hamavandy without invented history or divisions 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: 'Mehrshad Hamavandy', level: 1 })
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: 'Mehrshad Hamavandy', level: 1 }) with timeout 10000ms
+      - waiting for getByRole('heading', { name: 'Mehrshad Hamavandy', level: 1 })
+
+
+      190 |   test("attributes the work to Mehrshad Hamavandy without invented history or divisions", async ({ page }) => {
+      191 |     await page.goto("/about");
+    > 192 |     await expect(page.getByRole("heading", { level: 1, name: "Mehrshad Hamavandy" })).toBeVisible();
+          |                                                                                       ^
+      193 |     await expect(page.getByText(/founded Omnilert Lab/i)).toBeVisible();
+      194 |     await expect(page.getByText(/Founded/i)).toHaveCount(0);
+      195 |     await expect(page.getByRole("heading", { name: /practices, one operating standard/i })).toHaveCount(0);
+        at P:\Old Projects\omnilertlab\tests\e2e\public-redesign.spec.ts:192:87
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\public-redesign-founder-pa-079b6-vented-history-or-divisions-desktop-1440\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\public-redesign-founder-pa-079b6-vented-history-or-divisions-desktop-1440\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\public-redesign-founder-pa-079b6-vented-history-or-divisions-desktop-1440\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\public-redesign-founder-pa-079b6-vented-history-or-divisions-desktop-1440\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [desktop-1440] › tests\e2e\public-redesign.spec.ts:190:3 › founder page › attributes the work to Mehrshad Hamavandy without invented history or divisions 

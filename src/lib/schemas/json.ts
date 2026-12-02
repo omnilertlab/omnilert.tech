@@ -23,10 +23,15 @@ export type FeatureFlags = z.infer<typeof featureFlagsSchema>;
 /** `site_settings.seo_defaults_json`. */
 export const seoDefaultsSchema = z.object({
   titleTemplate: z.string().max(120).optional(),
+  title: z.string().max(160).optional(),
   description: z.string().max(400).optional(),
+  defaultDescription: z.string().max(400).optional(),
   ogImage: z.string().max(2048).optional(),
+  ogImageAlt: z.string().max(240).optional(),
+  twitterCard: z.string().max(40).optional(),
   twitterHandle: z.string().max(40).optional(),
   noindex: z.boolean().optional(),
+  keywords: z.array(z.string().max(80)).max(20).optional(),
 });
 export type SeoDefaults = z.infer<typeof seoDefaultsSchema>;
 
@@ -96,6 +101,7 @@ export const stackEntrySchema = z.object({
   role: z.string().max(80),
 });
 export const stackSchema = z.array(stackEntrySchema).max(30);
+export type StackEntry = z.infer<typeof stackEntrySchema>;
 
 /** `projects.tags_json`. */
 export const tagsSchema = z.array(z.string().min(1).max(40)).max(24);

@@ -16,7 +16,7 @@ import process from 'node:process';
 import type { Client } from '@libsql/client';
 import { envFromProcess } from '@/lib/config';
 import { applyPragmas, getDb, type DbHandle } from '@/lib/db/index';
-import { seedStudioDatabase, type SeedSummary } from '@/lib/seed';
+import { repairFounderProductionContent, seedStudioDatabase, type SeedSummary } from '@/lib/seed';
 import { applySqlTolerantly, IDEMPOTENT_COLUMNS_DIRECTIVE, splitStatements } from '@/lib/db/sql-split';
 
 export { IDEMPOTENT_COLUMNS_DIRECTIVE, splitStatements };
@@ -119,6 +119,9 @@ export function ensureDatabaseReady(
     const migrations = await runMigrations(handle.client, options.baseDir);
     const shouldSeed = options.forceSeed === true || (await needsSeed(handle));
     const seeded = shouldSeed ? await seedStudioDatabase(handle.db) : null;
+    if (migrations.applied.includes('0006_founder_and_content_origin.sql')) {
+      await repairFounderProductionContent(handle.db);
+    }
     return { migrations, seeded };
   })().finally(() => {
     inFlight.delete(handle.client);

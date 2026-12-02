@@ -13,7 +13,7 @@ import { CSRF_COOKIE, SESSION_COOKIE, SESSION_TTL_SECONDS, sessionCookieAttribut
  */
 
 /** True when the deployed base URL is https, so cookies can be Secure. */
-export function isSecureContext(baseUrl: string = getConfig().raw.APP_BASE_URL): boolean {
+export function isSecureContext(baseUrl: string = getConfig().raw.APP_BASE_URL ?? (getConfig().isProduction ? 'https://configured.invalid' : 'http://localhost:3000')): boolean {
   return baseUrl.startsWith('https://');
 }
 

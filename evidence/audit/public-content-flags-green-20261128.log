@@ -1,0 +1,42 @@
+
+ RUN  v5.0.5 P:/Old Projects/omnilertlab
+
+ ❯ |integration| tests/integration/public-feature-flags.test.ts (14 tests | 2 failed | 10 skipped) 130483ms
+   ❯ public feature-flag defaults and navigation (3)
+     × seeds Tier A flags on and treats only explicit false as disabled 123339ms
+   ❯ disabled documentation and roadmap surfaces (4)
+     × filters disabled links from the API reference and homepage/about calls to action 1971ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > public feature-flag defaults and navigation > seeds Tier A flags on and treats only explicit false as disabled
+Error: Test timed out in 60000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/integration/public-feature-flags.test.ts:92:3
+     90|
+     91| describe('public feature-flag defaults and navigation', () => {
+     92|   it('seeds Tier A flags on and treats only explicit false as disabled…
+       |   ^
+     93|     const rows = await harness.db.select().from(siteSettings).limit(1);
+     94|     expect(JSON.parse(rows[0]?.featureFlagsJson ?? '{}')).toMatchObjec…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > disabled documentation and roadmap surfaces > filters disabled links from the API reference and homepage/about calls to action
+AssertionError: expected [ …(3) ] to not include '/docs'
+ ❯ tests/integration/public-feature-flags.test.ts:204:46
+    202|     expect(hrefs(homeTree)).not.toEqual(expect.arrayContaining(['/docs…
+    203|     expect(elements(homeTree).some((element) => element.type === relea…
+    204|     expect(hrefs(await about.default())).not.toContain('/docs');
+       |                                              ^
+    205|   });
+    206| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed | 10 skipped (14)
+   Start at  18:22:29
+   Duration  163.62s (tests 80%, import 14%, transform 5%)
+

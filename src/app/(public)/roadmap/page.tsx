@@ -1,28 +1,31 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Badge, Section, SectionHeading } from "@/components/ui";
-import { getPublicRoadmap, listPublicProjects } from "@/lib/content/projects";
+import { notFound } from "next/navigation";
+import { Section, SectionHeading } from "@/components/ui";
+import { RoadmapStatusBadge } from "@/components/ui/roadmap-status-badge";
+import { getPublicRoadmapForProjects, listPublicProjects } from "@/lib/content/projects";
+import { getStudioProfile } from "@/lib/content/studio";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Roadmap",
-  description: "What the studio is building next, aggregated across every public project.",
-  alternates: { canonical: "/roadmap", types: { "text/markdown": "/roadmap.md" } },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const studio = await getStudioProfile();
+  if (studio.featureFlags.publicSiteEnabled === false || studio.featureFlags.roadmapEnabled === false) notFound();
+  return {
+    title: "Roadmap",
+    description: "What the studio is building next, aggregated across every public project.",
+    alternates: { canonical: "/roadmap", types: { "text/markdown": "/roadmap.md" } },
+  };
+}
 
 const ORDER = ["in_progress", "planned", "shipped", "paused", "cancelled"];
 
 export default async function RoadmapPage() {
+  const studio = await getStudioProfile();
+  if (studio.featureFlags.publicSiteEnabled === false || studio.featureFlags.roadmapEnabled === false) notFound();
   const projects = await listPublicProjects();
-  const items = (
-    await Promise.all(
-      projects.map(async (project) => {
-        const roadmap = await getPublicRoadmap(project.id);
-        return roadmap.map((item) => ({ ...item, project }));
-      }),
-    )
-  ).flat();
+  const roadmapByProject = await getPublicRoadmapForProjects(projects.map((project) => project.id));
+  const items = projects.flatMap((project) => (roadmapByProject.get(project.id) ?? []).map((item) => ({ ...item, project })));
   items.sort((a, b) => {
     const byStatus = ORDER.indexOf(a.status) - ORDER.indexOf(b.status);
     if (byStatus !== 0) return byStatus;
@@ -41,13 +44,11 @@ export default async function RoadmapPage() {
         {items.map((item) => (
           <li key={item.id} className="grid gap-3 py-6 md:grid-cols-12">
             <div className="md:col-span-2">
-              <Badge tone={item.status === "shipped" ? "success" : item.status === "in_progress" ? "accent" : "neutral"}>
-                {item.status.replace("_", " ")}
-              </Badge>
+              <RoadmapStatusBadge status={item.status} />
             </div>
             <div className="md:col-span-7">
               <p className="text-base font-medium text-ink">{item.title}</p>
-              <p className="mt-1 text-sm leading-6 text-muted">{item.description}</p>
+              <p className="mt-1 text-base leading-7 text-muted">{item.description}</p>
             </div>
             <div className="md:col-span-3 md:text-right">
               <Link href={"/projects/" + item.project.slug} className="text-sm text-ink hover:underline">

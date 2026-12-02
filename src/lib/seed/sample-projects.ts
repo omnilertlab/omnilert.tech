@@ -6,7 +6,7 @@
  * values are deterministic so health scores, percentiles and velocity deltas
  * are reproducible across seeds, tests and independent re-derivation.
  */
-import type { NewProjectRow, PricingModel, ProjectStatus, ProjectVisibility } from '@/lib/db/schema';
+import type { NewProjectRow, PricingModel, ProjectStatus, ProjectVisibility, ProjectContentOrigin } from '@/lib/db/schema';
 
 export interface SeedProject {
   readonly slug: string;
@@ -16,6 +16,7 @@ export interface SeedProject {
   readonly divisionSlug: string;
   readonly status: ProjectStatus;
   readonly visibility: ProjectVisibility;
+  readonly contentOrigin?: ProjectContentOrigin;
   readonly featured: boolean;
   readonly sortOrder: number;
   readonly brandColorHex: string;
@@ -598,6 +599,72 @@ export const SEED_PROJECTS: readonly SeedProject[] = [
     publishedDaysAgo: null,
     descriptionMarkdown: 'Private draft. Never shown in public directories, aggregates, sitemaps or agent manifests.',
   },
+  {
+    slug: 'omnilert-lab',
+    name: 'Omnilert Lab',
+    tagline: 'A production-minded publishing and engineering platform, built in the open',
+    summary:
+      'The source behind this site: a Next.js platform with a database-backed CMS, reviewed GitHub imports, project documentation, releases, roadmap, search and privacy-conscious public surfaces.',
+    divisionSlug: 'product',
+    status: 'in_development',
+    visibility: 'public',
+    contentOrigin: 'github',
+    featured: true,
+    sortOrder: 0,
+    brandColorHex: '#2854d9',
+    demoKind: 'none',
+    demoSpec: {},
+    pricingModel: 'internal',
+    pricingTiers: [],
+    stack: techStack([
+      ['Next.js', '15', 'App Router'],
+      ['React', '19', 'interface runtime'],
+      ['TypeScript', '5', 'application language'],
+      ['Tailwind CSS', '3', 'design tokens'],
+      ['Drizzle ORM', '0.45', 'data access'],
+      ['LibSQL', 'SQLite', 'database'],
+    ]),
+    tags: ['nextjs', 'typescript', 'cms', 'accessibility', 'open-source'],
+    links: [
+      { label: 'Repository', url: 'https://github.com/omnilertlab/omnilertlab', kind: 'repo' as const },
+      { label: 'Read the case study', url: '/projects/omnilert-lab', kind: 'site' as const },
+    ],
+    architecture: {
+      nodes: ['public-site', 'admin-console', 'services', 'libsql', 'github-sync'],
+      edges: [
+        { from: 'public-site', to: 'services', label: 'server reads' },
+        { from: 'admin-console', to: 'services', label: 'validated writes' },
+        { from: 'services', to: 'libsql', label: 'revisioned data' },
+        { from: 'github-sync', to: 'services', label: 'reviewed drafts' },
+      ],
+      summary: 'Server-rendered public reads, validated service writes and a reviewed GitHub import boundary.',
+    },
+    featureFlags: { publicSite: true, githubSync: true, demo: false },
+    customMetrics: [],
+    githubRepo: 'omnilertlab/omnilertlab',
+    stars: 0,
+    forks: 0,
+    openIssues: 0,
+    commits30d: 0,
+    weeklyCommits12w: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    languages: {},
+    uptime90dPct: 0,
+    publishedDaysAgo: 0,
+    descriptionMarkdown: `## The platform
+
+Omnilert Lab is both the name of this engineering workspace and the software that powers it. This repository contains the public site, the authenticated editing console and the service layer beneath them.
+
+## What is implemented
+
+- **A real content model.** Projects, documentation, releases and roadmap entries are stored in LibSQL through Drizzle. Public reads are separated from private drafts.
+- **A reviewed source workflow.** GitHub repositories can be discovered and imported as drafts. Publication remains a deliberate human action.
+- **Accessible public surfaces.** Keyboard navigation, visible focus, semantic landmarks, reduced-motion behavior and automated WCAG checks are part of the delivery pipeline.
+- **Operational boundaries.** Strict Content Security Policy, validated API input, audit history, rate limits and explicit local drivers keep a fresh installation usable without external credentials.
+
+## What is not claimed
+
+Repository popularity, uptime, customer outcomes and release history are only shown when real evidence has been imported. Empty metrics stay empty rather than becoming marketing copy.`,
+  },
 ];
 
 /** Slugs that are private drafts and must never appear publicly ([AUD-DAT-2]). */
@@ -618,6 +685,7 @@ export function buildProjectRow(id: string, project: SeedProject, divisionId: st
     divisionId,
     status: project.status,
     visibility: project.visibility,
+    contentOrigin: project.contentOrigin ?? 'demo',
     featured: project.featured,
     sortOrder: project.sortOrder,
     brandColorHex: project.brandColorHex,
@@ -634,7 +702,7 @@ export function buildProjectRow(id: string, project: SeedProject, divisionId: st
     githubRepo: project.githubRepo,
     githubDefaultBranch: 'main',
     githubSyncLockFieldsJson: '[]',
-    githubSyncedAt: now,
+    githubSyncedAt: project.contentOrigin === 'github' ? null : now,
     stars: project.stars,
     forks: project.forks,
     openIssues: project.openIssues,

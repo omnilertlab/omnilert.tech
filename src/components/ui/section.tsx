@@ -7,12 +7,12 @@ export interface SectionProps {
 }
 
 export function Container({ className, children }: SectionProps) {
-  return <div className={cn("mx-auto w-full max-w-6xl px-6", className)}>{children}</div>;
+  return <div className={cn("mx-auto w-full max-w-public px-6 md:px-8", className)}>{children}</div>;
 }
 
 export function Section({ id, className, children }: SectionProps) {
   return (
-    <section id={id} className={cn("py-24", className)}>
+    <section id={id} className={cn("py-14 md:py-20 xl:py-24", className)}>
       <Container>{children}</Container>
     </section>
   );
@@ -28,12 +28,14 @@ export interface SectionHeadingProps {
 
 export function SectionHeading({ eyebrow, title, description, className, level = 2 }: SectionHeadingProps) {
   const Heading = level === 1 ? "h1" : "h2";
-  const size = level === 1 ? "text-5xl" : "text-3xl";
+  const size = level === 1 ? "text-display-sm" : "text-3xl md:text-4xl";
   return (
     <div className={cn("max-w-3xl", className)}>
-      {eyebrow ? <p className="text-xs font-medium uppercase tracking-widest text-muted">{eyebrow}</p> : null}
-      <Heading className={cn("mt-3 font-semibold tracking-tight text-ink", size)}>{title}</Heading>
-      {description ? <p className="mt-4 max-w-prose text-base leading-7 text-muted">{description}</p> : null}
+      {eyebrow ? <p className="text-sm font-medium text-muted-foreground">{eyebrow}</p> : null}
+      <Heading className={cn("text-balance font-semibold tracking-tight text-foreground", eyebrow ? "mt-3" : "", size)}>
+        {title}
+      </Heading>
+      {description ? <p className="mt-4 max-w-prose text-base leading-7 text-muted-foreground">{description}</p> : null}
     </div>
   );
 }

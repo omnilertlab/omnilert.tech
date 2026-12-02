@@ -5,6 +5,7 @@ import { Section, buttonStyles } from "@/components/ui";
 import { CopyButton } from "@/components/ui/copy-button";
 import { Markdown } from "@/components/markdown";
 import { getPublicDoc, getPublicDocs, getPublicProject } from "@/lib/content/projects";
+import { getStudioProfile } from "@/lib/content/studio";
 
 export const dynamic = "force-dynamic";
 
@@ -13,6 +14,8 @@ interface PageProps {
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const studio = await getStudioProfile();
+  if (studio.featureFlags.publicSiteEnabled === false || studio.featureFlags.docsEnabled === false) notFound();
   const { slug, docSlug } = await params;
   const project = await getPublicProject(slug);
   if (!project) return { title: "Document not found" };
@@ -26,6 +29,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 export default async function ProjectDocPage({ params }: PageProps) {
+  const studio = await getStudioProfile();
+  if (studio.featureFlags.publicSiteEnabled === false || studio.featureFlags.docsEnabled === false) notFound();
   const { slug, docSlug } = await params;
   const project = await getPublicProject(slug);
   if (!project) notFound();

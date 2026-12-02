@@ -1,0 +1,144 @@
+
+ RUN  v5.0.5 P:/Old Projects/omnilertlab
+
+ ❯ |integration| tests/integration/public-feature-flags.test.ts (20 tests | 5 failed) 25309ms
+   ❯ disabled content in project exports and discovery (5)
+     × omits disabled documentation and release projections from project machine surfaces 304ms
+     × does not read disabled guides or project docs when building the sitemap 281ms
+     × returns an empty sitemap before reading content when the public site is disabled 215ms
+     × blocks search-engine crawling when the public site is disabled 216ms
+     × omits disabled release and demo-project counts from the public pulse 233ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > disabled content in project exports and discovery > omits disabled documentation and release projections from project machine surfaces
+AssertionError: expected '# Projects\n\n## Omnilert Lab\n\n- sl…' not to contain '- docs:'
+
+- Expected
++ Received
+
+- - docs:
++ # Projects
++
++ ## Omnilert Lab
++
++ - slug: omnilert-lab
++ - status: in_development
++ - tagline: A production-minded publishing and engineering platform, built in the open
++ - summary: The source behind this site: a Next.js platform with a database-backed CMS, reviewed GitHub imports, project documentation, releases, roadmap, search and privacy-conscious public surfaces.
++ - docs: 0, releases: 0
++
+
+ ❯ tests/integration/public-feature-flags.test.ts:318:26
+    316|
+    317|     const markdown = await (await markdownRoute.GET(request())).text();
+    318|     expect(markdown).not.toContain('- docs:');
+       |                          ^
+    319|     expect(markdown).not.toContain(', releases:');
+    320|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > disabled content in project exports and discovery > does not read disabled guides or project docs when building the sitemap
+AssertionError: expected "Mock" to not be called at all, but actually been called 1 times
+
+Received:
+
+  1st Mock call:
+
+    Array [
+      "prj__3b5a97fb0c",
+    ]
+
+
+Number of calls: 1
+
+ ❯ tests/integration/public-feature-flags.test.ts:365:25
+    363|     expect(entries.some((entry) => entry.url.includes('/docs'))).toBe(…
+    364|     expect(entries.some((entry) => entry.url.includes('/changelog'))).…
+    365|     expect(docsSpy).not.toHaveBeenCalled();
+       |                         ^
+    366|     expect(guidesSpy).not.toHaveBeenCalled();
+    367|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > disabled content in project exports and discovery > returns an empty sitemap before reading content when the public site is disabled
+AssertionError: expected "Mock" to not be called at all, but actually been called 1 times
+
+Received:
+
+  1st Mock call:
+
+    Array []
+
+
+Number of calls: 1
+
+ ❯ tests/integration/public-feature-flags.test.ts:379:29
+    377|
+    378|     expect(await sitemap()).toEqual([]);
+    379|     expect(projectsSpy).not.toHaveBeenCalled();
+       |                             ^
+    380|     expect(docsSpy).not.toHaveBeenCalled();
+    381|     expect(guidesSpy).not.toHaveBeenCalled();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > disabled content in project exports and discovery > blocks search-engine crawling when the public site is disabled
+AssertionError: expected [ Array(1) ] to deeply equal [ { userAgent: '*', disallow: '/' } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "disallow": "/",
++     "allow": "/",
++     "disallow": [
++       "/admin",
++       "/api/",
++       "/login",
++       "/preview",
++       "/privacy/my-data",
++       "/search",
++     ],
+      "userAgent": "*",
+    },
+  ]
+
+ ❯ tests/integration/public-feature-flags.test.ts:388:26
+    386|     const { default: robots } = await import('@/app/robots');
+    387|     const result = await robots();
+    388|     expect(result.rules).toEqual([{ userAgent: '*', disallow: '/' }]);
+       |                          ^
+    389|     expect(result.sitemap).toBeUndefined();
+    390|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > disabled content in project exports and discovery > omits disabled release and demo-project counts from the public pulse
+AssertionError: expected { ok: true, pageviews7d: +0, …(6) } to not have property "releasesPublished"
+
+- Expected:
+undefined
+
++ Received:
+15
+
+ ❯ tests/integration/public-feature-flags.test.ts:398:22
+    396|     expect(response.status).toBe(200);
+    397|     const body = await response.json() as Record<string, unknown>;
+    398|     expect(body).not.toHaveProperty('releasesPublished');
+       |                      ^
+    399|     expect(body.projectsPublished).toBe(1);
+    400|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 15 passed (20)
+   Start at  21:27:16
+   Duration  28.60s (tests 89%, import 8%, transform 3%)
+

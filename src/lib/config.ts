@@ -29,7 +29,8 @@ const booleanish = z
 export const ConfigSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   FORCE_MOCK: booleanish.default('false'),
-  APP_BASE_URL: z.string().url().default('http://localhost:3000'),
+  SHOW_DEMO_CONTENT: booleanish.default('false'),
+  APP_BASE_URL: z.string().url().optional(),
   DATA_DIR: z.string().min(1).default('.data'),
   TURSO_DATABASE_URL: z.string().min(1).optional(),
   TURSO_AUTH_TOKEN: z.string().min(1).optional(),

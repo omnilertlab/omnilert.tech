@@ -815,3 +815,131 @@ vitest fork-worker 0xC0000005 startup race that surfaced during this phase was f
 root-level `maxWorkers: 1` (two forks loading the native libsql module simultaneously was
 the trigger; the crash string never appears in committed evidence before the vitest 5
 migration).
+
+## AD-72: Replace the public visual world with a Refero-informed precision observatory
+
+The owner rejected the incumbent public design as insufficiently modern, expressive and
+interactive, and explicitly asked for an intelligent fit from the Refero gallery rather
+than a literal copy. The selected direction is a precision observatory: Refero Vercel's
+"typeset terminal on white paper" as the primary visual system, Raycast's keyboard-first
+density as the interaction model, and Intercom's editorial pacing as the secondary reading
+rhythm. Product truth stays in the existing database; no project, release, roadmap or
+telemetry claim is invented.
+
+The replacement uses a 1280px Swiss grid, 1px hairlines, high-contrast monochrome surfaces,
+the existing studio accent, Geist Sans/Mono, tabular telemetry, 0/6/12/9999px radii, exact
+2px focus outlines with 2px offset, 44px mobile controls, and one authored CSS motion
+moment. Public interaction includes a real modal command palette with ⌘K/Ctrl+K and `/`,
+an accessible mobile navigation dialog, a roving-focus ecosystem switcher, a mounted theme
+toggle, division filtering, and database-backed release/roadmap content.
+
+The strict production CSP from AD-71 remains unchanged. Motion and project accents use
+CSS classes, SVG geometry or the Web Animations API; React style attributes and new
+nonced inline scripts are not introduced. Reduced-motion users receive static equivalents.
+This decision applies to the public shell and public content surfaces; authenticated
+operator screens keep their denser existing interaction model unless a later decision
+explicitly changes them.
+
+## AD-73: Close the redesign review gaps without weakening privacy or evidence rules
+
+Independent review found two source-confirmed defects. Erasure links opened the export
+endpoint, so a GET could expose data and the explicit DELETE had no user-facing caller;
+and the homepage labelled `visitors7d` as readers even though no unique-visitor writer
+exists. The privacy flow now sends erasure requests to a public confirmation page, moves
+an erase token reaching GET to that page with a 303, permits deletion only through DELETE
+with an erase token, consumes the token after success, and removes it from the address
+bar. Export tokens are rejected by DELETE with 409. The browser proof checks that no
+request fires before confirmation, that DELETE fires exactly once, and that the page has
+no serious/critical WCAG A/AA violation. The homepage now reports published projects in
+place of the false readership tile; `unique_visitors` remains in the database/API contract
+at zero and is not presented as readership.
+
+The visual and interaction review also produced product-level repairs: one shared modal
+contract for command palette, mobile navigation and comparison drawer (focus entry,
+containment, Escape and restoration); sticky project sub-navigation with explicit
+header/section offsets; 44px compact targets and exact 2px focus outlines through 768px;
+roving-focus ecosystem and project-section controls; database-backed public counts;
+shared roadmap status semantics; batched public roadmap/relationship reads; opaque logo
+delivery with SVG sanitization and strict fallback accents; and a tokenized mobile
+ecosystem graph contained inside its grid instead of overflowing the page. No production
+CSP relaxation or banned animation dependency was introduced.
+
+Two verification limits are accepted rather than disguised. The current admin tree has
+no upload, attachment or file-input flow, so an uploaded-logo browser journey cannot be
+exercised; integration tests cover safe/custom-alt SVG projection, hostile-SVG refusal
+and delivery. The real LibSQL driver cannot represent malformed Unicode because its
+UTF-8 decoder panics, so that hostile-input guard remains unit/static-reviewed instead
+of being claimed as database-tested.
+
+Final gate evidence is recorded in `evidence/verify-fast.log`,
+`evidence/verify-browser.log`, `evidence/verify-full.log`, `evidence/audit/a11y.log` and
+`evidence/audit/a5-uix.log`; the requirement registry is refreshed from those runs and
+`pnpm report` regenerates `VERIFICATION_REPORT.md`.
+
+## AD-74: Replace the observatory with a source-first founder portfolio
+
+The owner rejected the precision-observatory direction as generic, AI-looking and populated
+by dummy projects. The public site is therefore rebuilt around founder Mehrshad Hamavandy,
+not a fictional studio persona. The visual world is an editorial engineering workbench:
+warm paper and ink, compact Geist typography, numbered sections, hairline grids, source
+excerpts, repository evidence and restrained interaction. It replaces the orbit, telemetry
+theater, vanity health grades and continuous polling rather than polishing them.
+
+Content truth is mandatory. The seeded eight-project portfolio remains available to exercise
+admin, visibility and test contracts, but demo-origin records are excluded from production
+public reads unless demo display is explicitly enabled. The substantive public flagship is
+the Omnilert Lab platform itself, whose source repository and implementation are verifiable.
+Other public repositories without documentation or language evidence are not presented as
+finished products. No clients, testimonials, outcomes, uptime history, readership, employer
+history or performance result may be inferred or invented.
+
+Founder identity is stored in `site_settings` and edited through the existing settings
+workflow. Public metadata, JSON-LD, Open Graph cards, sitemap entries, footer attribution and
+machine-readable surfaces consume those fields. The founder profile uses `Person` and
+`ProfilePage`; the organization references the founder. No portrait is fabricated; a typographic
+monogram is decorative only.
+
+Useful public features are source-first: repository import into reviewed drafts, provenance
+and last-sync metadata, source-linked project case studies, commit/release evidence when it
+exists, project comparison, Markdown copy/export, engineering notes, search and the command
+palette. Status reports current observed checks, not seeded historical uptime. GitHub import
+never publishes automatically; the existing revision, audit, visibility and human-review
+contracts remain intact.
+
+Performance work removes homepage polling and nonessential client islands, stops serializing
+the full portfolio into every public page, uses tag-invalidated cached public reads where
+safe, and keeps the homepage server-rendered. Existing hard budgets remain unchanged:
+first-load JavaScript at most 165 KB gzipped, p95 below 400 ms, LCP below 2.0 s, CLS below
+0.05 and INP below 200 ms. SEO adds founder-aware unique metadata, canonicals, complete
+sitemap coverage, real structured data and feeds without keyword stuffing or fabricated FAQ
+content.
+
+The strict production CSP, WCAG 2.2 AA target, 44px mobile controls, exact focus treatment,
+reduced-motion behavior, privacy confirmation flow and all anti-cheating rules remain in
+force. AD-72 and AD-73 remain historical records; their privacy and accessibility repairs are
+preserved even though their public visual direction is superseded. Final claims require fresh
+fast, browser, accessibility, SEO, performance, security and full-gate evidence on the new tree.
+
+## AD-75: Cool source-first workbench replaces the observatory visual world
+
+AD-74's truth, privacy, reviewed-import, founder identity, accessibility, CSP and performance
+rules remain binding. Its warm-paper visual description is superseded because the owner
+rejected both the observatory and the generic editorial-studio treatment. The public visual
+world is now a cool engineering workbench: porcelain (`#f1f4f7`), graphite (`#202c38`),
+cobalt (`#2854d9`), white surfaces and blue-grey rules. Geist Sans carries headlines and
+body copy; Geist Mono is reserved for code, repository paths and tabular evidence.
+
+The homepage uses an asymmetric founder statement and a source ledger, not bento divisions,
+orbit graphics, fake aggregate telemetry or a wall of repeated cards. Project entries are
+flat, source-linked rows with status, stack and provenance. The memorable element is the
+ledger itself: repository identity and verifiable evidence are the visual subject. Motion is
+limited to direct interaction feedback; there is no polling, scanning or decorative reveal.
+All labels use sentence case, controls retain 44px mobile targets, and reduced motion is
+respected.
+
+Unsupported stars, commit velocity, uptime, readership and health grades are not displayed as
+product outcomes. GitHub-backed metrics appear only when a successful source sync exists.
+The public shell no longer serializes the portfolio into every route; search remains a
+server-rendered destination and nonessential client islands are removed. Default database
+content is repaired only when it exactly matches the retired observatory defaults, preserving
+owner-edited settings.

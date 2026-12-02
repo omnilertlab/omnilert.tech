@@ -3,7 +3,7 @@
   "specVersion": "1.5",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-10-26T22:57:11.160Z",
+    "timestamp": "2026-11-28T23:30:02.282Z",
     "tools": [
       {
         "vendor": "Atelier Foundry",
@@ -18,7 +18,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "ce4b5de19f2f370dbeec02a8a02d0e01969773b2273a40d9a0369987b175bca2"
+          "content": "99fdb0bcdc68915f53f4483e19c2d05cd7fc6e03e88969f8ae2b6d75d529ac7a"
         }
       ]
     }
@@ -29,12 +29,6 @@
       "name": "@alloc/quick-lru",
       "version": "5.3.0",
       "purl": "pkg:npm/@alloc%2Fquick-lru@5.3.0"
-    },
-    {
-      "type": "library",
-      "name": "@ampproject/remapping",
-      "version": "2.3.0",
-      "purl": "pkg:npm/@ampproject%2Fremapping@2.3.0"
     },
     {
       "type": "library",
@@ -525,14 +519,14 @@
     {
       "type": "library",
       "name": "@cyclonedx/cyclonedx-library",
-      "version": "7.1.0",
-      "purl": "pkg:npm/@cyclonedx%2Fcyclonedx-library@7.1.0"
+      "version": "10.3.0",
+      "purl": "pkg:npm/@cyclonedx%2Fcyclonedx-library@10.3.0"
     },
     {
       "type": "library",
       "name": "@cyclonedx/cyclonedx-npm",
-      "version": "2.1.0",
-      "purl": "pkg:npm/@cyclonedx%2Fcyclonedx-npm@2.1.0"
+      "version": "6.0.1",
+      "purl": "pkg:npm/@cyclonedx%2Fcyclonedx-npm@6.0.1"
     },
     {
       "type": "library",
@@ -633,8 +627,8 @@
     {
       "type": "library",
       "name": "@esbuild/aix-ppc64",
-      "version": "0.19.12",
-      "purl": "pkg:npm/@esbuild%2Faix-ppc64@0.19.12"
+      "version": "0.25.12",
+      "purl": "pkg:npm/@esbuild%2Faix-ppc64@0.25.12"
     },
     {
       "type": "library",
@@ -651,8 +645,8 @@
     {
       "type": "library",
       "name": "@esbuild/android-arm",
-      "version": "0.19.12",
-      "purl": "pkg:npm/@esbuild%2Fandroid-arm@0.19.12"
+      "version": "0.25.12",
+      "purl": "pkg:npm/@esbuild%2Fandroid-arm@0.25.12"
     },
     {
       "type": "library",
@@ -669,8 +663,8 @@
     {
       "type": "library",
       "name": "@esbuild/android-arm64",
-      "version": "0.19.12",
-      "purl": "pkg:npm/@esbuild%2Fandroid-arm64@0.19.12"
+      "version": "0.25.12",
+      "purl": "pkg:npm/@esbuild%2Fandroid-arm64@0.25.12"
     },
     {
       "type": "library",
@@ -687,8 +681,8 @@
     {
       "type": "library",
       "name": "@esbuild/android-x64",
-      "version": "0.19.12",
-      "purl": "pkg:npm/@esbuild%2Fandroid-x64@0.19.12"
+      "version": "0.25.12",
+      "purl": "pkg:npm/@esbuild%2Fandroid-x64@0.25.12"
     },
     {
       "type": "library",
@@ -705,8 +699,8 @@
     {
       "type": "library",
       "name": "@esbuild/darwin-arm64",
-      "version": "0.19.12",
-      "purl": "pkg:npm/@esbuild%2Fdarwin-arm64@0.19.12"
+      "version": "0.25.12",
+      "purl": "pkg:npm/@esbuild%2Fdarwin-arm64@0.25.12"
     },
     {
       "type": "library",
@@ -723,8 +717,8 @@
     {
       "type": "library",
       "name": "@esbuild/darwin-x64",
-      "version": "0.19.12",
-      "purl": "pkg:npm/@esbuild%2Fdarwin-x64@0.19.12"
+      "version": "0.25.12",
+      "purl": "pkg:npm/@esbuild%2Fdarwin-x64@0.25.12"
     },
     {
       "type": "library",
@@ -741,8 +735,8 @@
     {
       "type": "library",
       "name": "@esbuild/freebsd-arm64",
-      "version": "0.19.12",
-      "purl": "pkg:npm/@esbuild%2Ffreebsd-arm64@0.19.12"
+      "version": "0.25.12",
+      "purl": "pkg:npm/@esbuild%2Ffreebsd-arm64@0.25.12"
     },
     {
       "type": "library",
@@ -759,8 +753,8 @@
     {
       "type": "library",
       "name": "@esbuild/freebsd-x64",
-      "version": "0.19.12",
-      "purl": "pkg:npm/@esbuild%2Ffreebsd-x64@0.19.12"
+      "version": "0.25.12",
+      "purl": "pkg:npm/@esbuild%2Ffreebsd-x64@0.25.12"
     },
     {
       "type": "library",
@@ -777,8 +771,8 @@
     {
       "type": "library",
       "name": "@esbuild/linux-arm",
-      "version": "0.19.12",
-      "purl": "pkg:npm/@esbuild%2Flinux-arm@0.19.12"
+      "version": "0.25.12",
+      "purl": "pkg:npm/@esbuild%2Flinux-arm@0.25.12"
     },
     {
       "type": "library",
@@ -795,8 +789,8 @@
     {
       "type": "library",
       "name": "@esbuild/linux-arm64",
-      "version": "0.19.12",
-      "purl": "pkg:npm/@esbuild%2Flinux-arm64@0.19.12"
+      "version": "0.25.12",
+      "purl": "pkg:npm/@esbuild%2Flinux-arm64@0.25.12"
     },
     {
       "type": "library",
@@ -813,8 +807,8 @@
     {
       "type": "library",
       "name": "@esbuild/linux-ia32",
-      "version": "0.19.12",
-      "purl": "pkg:npm/@esbuild%2Flinux-ia32@0.19.12"
+      "version": "0.25.12",
+      "purl": "pkg:npm/@esbuild%2Flinux-ia32@0.25.12"
     },
     {
       "type": "library",
@@ -831,8 +825,8 @@
     {
       "type": "library",
       "name": "@esbuild/linux-loong64",
-      "version": "0.19.12",
-      "purl": "pkg:npm/@esbuild%2Flinux-loong64@0.19.12"
+      "version": "0.25.12",
+      "purl": "pkg:npm/@esbuild%2Flinux-loong64@0.25.12"
     },
     {
       "type": "library",
@@ -849,8 +843,8 @@
     {
       "type": "library",
       "name": "@esbuild/linux-mips64el",
-      "version": "0.19.12",
-      "purl": "pkg:npm/@esbuild%2Flinux-mips64el@0.19.12"
+      "version": "0.25.12",
+      "purl": "pkg:npm/@esbuild%2Flinux-mips64el@0.25.12"
     },
     {
       "type": "library",
@@ -867,8 +861,8 @@
     {
       "type": "library",
       "name": "@esbuild/linux-ppc64",
-      "version": "0.19.12",
-      "purl": "pkg:npm/@esbuild%2Flinux-ppc64@0.19.12"
+      "version": "0.25.12",
+      "purl": "pkg:npm/@esbuild%2Flinux-ppc64@0.25.12"
     },
     {
       "type": "library",
@@ -885,8 +879,8 @@
     {
       "type": "library",
       "name": "@esbuild/linux-riscv64",
-      "version": "0.19.12",
-      "purl": "pkg:npm/@esbuild%2Flinux-riscv64@0.19.12"
+      "version": "0.25.12",
+      "purl": "pkg:npm/@esbuild%2Flinux-riscv64@0.25.12"
     },
     {
       "type": "library",
@@ -903,8 +897,8 @@
     {
       "type": "library",
       "name": "@esbuild/linux-s390x",
-      "version": "0.19.12",
-      "purl": "pkg:npm/@esbuild%2Flinux-s390x@0.19.12"
+      "version": "0.25.12",
+      "purl": "pkg:npm/@esbuild%2Flinux-s390x@0.25.12"
     },
     {
       "type": "library",
@@ -921,14 +915,20 @@
     {
       "type": "library",
       "name": "@esbuild/linux-x64",
-      "version": "0.19.12",
-      "purl": "pkg:npm/@esbuild%2Flinux-x64@0.19.12"
+      "version": "0.25.12",
+      "purl": "pkg:npm/@esbuild%2Flinux-x64@0.25.12"
     },
     {
       "type": "library",
       "name": "@esbuild/linux-x64",
       "version": "0.28.2",
       "purl": "pkg:npm/@esbuild%2Flinux-x64@0.28.2"
+    },
+    {
+      "type": "library",
+      "name": "@esbuild/netbsd-arm64",
+      "version": "0.25.12",
+      "purl": "pkg:npm/@esbuild%2Fnetbsd-arm64@0.25.12"
     },
     {
       "type": "library",
@@ -945,14 +945,20 @@
     {
       "type": "library",
       "name": "@esbuild/netbsd-x64",
-      "version": "0.19.12",
-      "purl": "pkg:npm/@esbuild%2Fnetbsd-x64@0.19.12"
+      "version": "0.25.12",
+      "purl": "pkg:npm/@esbuild%2Fnetbsd-x64@0.25.12"
     },
     {
       "type": "library",
       "name": "@esbuild/netbsd-x64",
       "version": "0.28.2",
       "purl": "pkg:npm/@esbuild%2Fnetbsd-x64@0.28.2"
+    },
+    {
+      "type": "library",
+      "name": "@esbuild/openbsd-arm64",
+      "version": "0.25.12",
+      "purl": "pkg:npm/@esbuild%2Fopenbsd-arm64@0.25.12"
     },
     {
       "type": "library",
@@ -969,14 +975,20 @@
     {
       "type": "library",
       "name": "@esbuild/openbsd-x64",
-      "version": "0.19.12",
-      "purl": "pkg:npm/@esbuild%2Fopenbsd-x64@0.19.12"
+      "version": "0.25.12",
+      "purl": "pkg:npm/@esbuild%2Fopenbsd-x64@0.25.12"
     },
     {
       "type": "library",
       "name": "@esbuild/openbsd-x64",
       "version": "0.28.2",
       "purl": "pkg:npm/@esbuild%2Fopenbsd-x64@0.28.2"
+    },
+    {
+      "type": "library",
+      "name": "@esbuild/openharmony-arm64",
+      "version": "0.25.12",
+      "purl": "pkg:npm/@esbuild%2Fopenharmony-arm64@0.25.12"
     },
     {
       "type": "library",
@@ -993,8 +1005,8 @@
     {
       "type": "library",
       "name": "@esbuild/sunos-x64",
-      "version": "0.19.12",
-      "purl": "pkg:npm/@esbuild%2Fsunos-x64@0.19.12"
+      "version": "0.25.12",
+      "purl": "pkg:npm/@esbuild%2Fsunos-x64@0.25.12"
     },
     {
       "type": "library",
@@ -1011,8 +1023,8 @@
     {
       "type": "library",
       "name": "@esbuild/win32-arm64",
-      "version": "0.19.12",
-      "purl": "pkg:npm/@esbuild%2Fwin32-arm64@0.19.12"
+      "version": "0.25.12",
+      "purl": "pkg:npm/@esbuild%2Fwin32-arm64@0.25.12"
     },
     {
       "type": "library",
@@ -1029,8 +1041,8 @@
     {
       "type": "library",
       "name": "@esbuild/win32-ia32",
-      "version": "0.19.12",
-      "purl": "pkg:npm/@esbuild%2Fwin32-ia32@0.19.12"
+      "version": "0.25.12",
+      "purl": "pkg:npm/@esbuild%2Fwin32-ia32@0.25.12"
     },
     {
       "type": "library",
@@ -1047,8 +1059,8 @@
     {
       "type": "library",
       "name": "@esbuild/win32-x64",
-      "version": "0.19.12",
-      "purl": "pkg:npm/@esbuild%2Fwin32-x64@0.19.12"
+      "version": "0.25.12",
+      "purl": "pkg:npm/@esbuild%2Fwin32-x64@0.25.12"
     },
     {
       "type": "library",
@@ -1334,9 +1346,9 @@
     },
     {
       "type": "library",
-      "name": "@istanbuljs/schema",
-      "version": "0.1.6",
-      "purl": "pkg:npm/@istanbuljs%2Fschema@0.1.6"
+      "name": "@isaacs/fs-minipass",
+      "version": "4.0.1",
+      "purl": "pkg:npm/@isaacs%2Ffs-minipass@4.0.1"
     },
     {
       "type": "library",
@@ -1365,38 +1377,32 @@
     {
       "type": "library",
       "name": "@libsql/client",
-      "version": "0.14.0",
-      "purl": "pkg:npm/@libsql%2Fclient@0.14.0"
+      "version": "0.17.4",
+      "purl": "pkg:npm/@libsql%2Fclient@0.17.4"
     },
     {
       "type": "library",
       "name": "@libsql/core",
-      "version": "0.14.0",
-      "purl": "pkg:npm/@libsql%2Fcore@0.14.0"
+      "version": "0.17.4",
+      "purl": "pkg:npm/@libsql%2Fcore@0.17.4"
     },
     {
       "type": "library",
       "name": "@libsql/darwin-arm64",
-      "version": "0.4.7",
-      "purl": "pkg:npm/@libsql%2Fdarwin-arm64@0.4.7"
+      "version": "0.5.29",
+      "purl": "pkg:npm/@libsql%2Fdarwin-arm64@0.5.29"
     },
     {
       "type": "library",
       "name": "@libsql/darwin-x64",
-      "version": "0.4.7",
-      "purl": "pkg:npm/@libsql%2Fdarwin-x64@0.4.7"
+      "version": "0.5.29",
+      "purl": "pkg:npm/@libsql%2Fdarwin-x64@0.5.29"
     },
     {
       "type": "library",
       "name": "@libsql/hrana-client",
-      "version": "0.7.0",
-      "purl": "pkg:npm/@libsql%2Fhrana-client@0.7.0"
-    },
-    {
-      "type": "library",
-      "name": "@libsql/isomorphic-fetch",
-      "version": "0.3.1",
-      "purl": "pkg:npm/@libsql%2Fisomorphic-fetch@0.3.1"
+      "version": "0.10.0",
+      "purl": "pkg:npm/@libsql%2Fhrana-client@0.10.0"
     },
     {
       "type": "library",
@@ -1406,33 +1412,45 @@
     },
     {
       "type": "library",
+      "name": "@libsql/linux-arm-gnueabihf",
+      "version": "0.5.29",
+      "purl": "pkg:npm/@libsql%2Flinux-arm-gnueabihf@0.5.29"
+    },
+    {
+      "type": "library",
+      "name": "@libsql/linux-arm-musleabihf",
+      "version": "0.5.29",
+      "purl": "pkg:npm/@libsql%2Flinux-arm-musleabihf@0.5.29"
+    },
+    {
+      "type": "library",
       "name": "@libsql/linux-arm64-gnu",
-      "version": "0.4.7",
-      "purl": "pkg:npm/@libsql%2Flinux-arm64-gnu@0.4.7"
+      "version": "0.5.29",
+      "purl": "pkg:npm/@libsql%2Flinux-arm64-gnu@0.5.29"
     },
     {
       "type": "library",
       "name": "@libsql/linux-arm64-musl",
-      "version": "0.4.7",
-      "purl": "pkg:npm/@libsql%2Flinux-arm64-musl@0.4.7"
+      "version": "0.5.29",
+      "purl": "pkg:npm/@libsql%2Flinux-arm64-musl@0.5.29"
     },
     {
       "type": "library",
       "name": "@libsql/linux-x64-gnu",
-      "version": "0.4.7",
-      "purl": "pkg:npm/@libsql%2Flinux-x64-gnu@0.4.7"
+      "version": "0.5.29",
+      "purl": "pkg:npm/@libsql%2Flinux-x64-gnu@0.5.29"
     },
     {
       "type": "library",
       "name": "@libsql/linux-x64-musl",
-      "version": "0.4.7",
-      "purl": "pkg:npm/@libsql%2Flinux-x64-musl@0.4.7"
+      "version": "0.5.29",
+      "purl": "pkg:npm/@libsql%2Flinux-x64-musl@0.5.29"
     },
     {
       "type": "library",
       "name": "@libsql/win32-x64-msvc",
-      "version": "0.4.7",
-      "purl": "pkg:npm/@libsql%2Fwin32-x64-msvc@0.4.7"
+      "version": "0.5.29",
+      "purl": "pkg:npm/@libsql%2Fwin32-x64-msvc@0.5.29"
     },
     {
       "type": "library",
@@ -1539,14 +1557,14 @@
     {
       "type": "library",
       "name": "@npmcli/agent",
-      "version": "2.2.2",
-      "purl": "pkg:npm/@npmcli%2Fagent@2.2.2"
+      "version": "3.0.0",
+      "purl": "pkg:npm/@npmcli%2Fagent@3.0.0"
     },
     {
       "type": "library",
       "name": "@npmcli/fs",
-      "version": "3.1.1",
-      "purl": "pkg:npm/@npmcli%2Ffs@3.1.1"
+      "version": "4.0.0",
+      "purl": "pkg:npm/@npmcli%2Ffs@4.0.0"
     },
     {
       "type": "library",
@@ -2414,12 +2432,6 @@
     },
     {
       "type": "library",
-      "name": "@types/node",
-      "version": "26.6.5",
-      "purl": "pkg:npm/@types%2Fnode@26.6.5"
-    },
-    {
-      "type": "library",
       "name": "@types/react-dom",
       "version": "19.3.0",
       "purl": "pkg:npm/@types%2Freact-dom@19.3.0"
@@ -2649,50 +2661,32 @@
     {
       "type": "library",
       "name": "@vitest/coverage-v8",
-      "version": "3.2.7",
-      "purl": "pkg:npm/@vitest%2Fcoverage-v8@3.2.7"
+      "version": "5.0.5",
+      "purl": "pkg:npm/@vitest%2Fcoverage-v8@5.0.5"
     },
     {
       "type": "library",
-      "name": "@vitest/expect",
-      "version": "3.2.7",
-      "purl": "pkg:npm/@vitest%2Fexpect@3.2.7"
+      "name": "@vitest/istanbul-lib-coverage",
+      "version": "1.0.2",
+      "purl": "pkg:npm/@vitest%2Fistanbul-lib-coverage@1.0.2"
+    },
+    {
+      "type": "library",
+      "name": "@vitest/istanbul-lib-report",
+      "version": "1.0.2",
+      "purl": "pkg:npm/@vitest%2Fistanbul-lib-report@1.0.2"
     },
     {
       "type": "library",
       "name": "@vitest/mocker",
-      "version": "3.2.7",
-      "purl": "pkg:npm/@vitest%2Fmocker@3.2.7"
-    },
-    {
-      "type": "library",
-      "name": "@vitest/pretty-format",
-      "version": "3.2.7",
-      "purl": "pkg:npm/@vitest%2Fpretty-format@3.2.7"
-    },
-    {
-      "type": "library",
-      "name": "@vitest/runner",
-      "version": "3.2.7",
-      "purl": "pkg:npm/@vitest%2Frunner@3.2.7"
-    },
-    {
-      "type": "library",
-      "name": "@vitest/snapshot",
-      "version": "3.2.7",
-      "purl": "pkg:npm/@vitest%2Fsnapshot@3.2.7"
+      "version": "5.0.5",
+      "purl": "pkg:npm/@vitest%2Fmocker@5.0.5"
     },
     {
       "type": "library",
       "name": "@vitest/spy",
-      "version": "3.2.7",
-      "purl": "pkg:npm/@vitest%2Fspy@3.2.7"
-    },
-    {
-      "type": "library",
-      "name": "@vitest/utils",
-      "version": "3.2.7",
-      "purl": "pkg:npm/@vitest%2Futils@3.2.7"
+      "version": "5.0.5",
+      "purl": "pkg:npm/@vitest%2Fspy@5.0.5"
     },
     {
       "type": "library",
@@ -2727,8 +2721,8 @@
     {
       "type": "library",
       "name": "abbrev",
-      "version": "2.0.0",
-      "purl": "pkg:npm/abbrev@2.0.0"
+      "version": "3.0.1",
+      "purl": "pkg:npm/abbrev@3.0.1"
     },
     {
       "type": "library",
@@ -2759,12 +2753,6 @@
       "name": "agentkeepalive",
       "version": "4.6.0",
       "purl": "pkg:npm/agentkeepalive@4.6.0"
-    },
-    {
-      "type": "library",
-      "name": "aggregate-error",
-      "version": "3.1.0",
-      "purl": "pkg:npm/aggregate-error@3.1.0"
     },
     {
       "type": "library",
@@ -2837,12 +2825,6 @@
       "name": "arg",
       "version": "5.0.2",
       "purl": "pkg:npm/arg@5.0.2"
-    },
-    {
-      "type": "library",
-      "name": "argparse",
-      "version": "1.0.10",
-      "purl": "pkg:npm/argparse@1.0.10"
     },
     {
       "type": "library",
@@ -2937,8 +2919,8 @@
     {
       "type": "library",
       "name": "ast-v8-to-istanbul",
-      "version": "0.3.12",
-      "purl": "pkg:npm/ast-v8-to-istanbul@0.3.12"
+      "version": "1.0.7",
+      "purl": "pkg:npm/ast-v8-to-istanbul@1.0.7"
     },
     {
       "type": "library",
@@ -2955,8 +2937,8 @@
     {
       "type": "library",
       "name": "autoprefixer",
-      "version": "10.6.1",
-      "purl": "pkg:npm/autoprefixer@10.6.1"
+      "version": "10.6.2",
+      "purl": "pkg:npm/autoprefixer@10.6.2"
     },
     {
       "type": "library",
@@ -3080,15 +3062,9 @@
     },
     {
       "type": "library",
-      "name": "cac",
-      "version": "6.7.14",
-      "purl": "pkg:npm/cac@6.7.14"
-    },
-    {
-      "type": "library",
       "name": "cacache",
-      "version": "18.0.4",
-      "purl": "pkg:npm/cacache@18.0.4"
+      "version": "19.0.1",
+      "purl": "pkg:npm/cacache@19.0.1"
     },
     {
       "type": "library",
@@ -3135,8 +3111,8 @@
     {
       "type": "library",
       "name": "chai",
-      "version": "5.3.3",
-      "purl": "pkg:npm/chai@5.3.3"
+      "version": "6.3.0",
+      "purl": "pkg:npm/chai@6.3.0"
     },
     {
       "type": "library",
@@ -3182,12 +3158,6 @@
     },
     {
       "type": "library",
-      "name": "check-error",
-      "version": "2.1.3",
-      "purl": "pkg:npm/check-error@2.1.3"
-    },
-    {
-      "type": "library",
       "name": "chokidar",
       "version": "3.6.0",
       "purl": "pkg:npm/chokidar@3.6.0"
@@ -3201,20 +3171,14 @@
     {
       "type": "library",
       "name": "chownr",
-      "version": "2.0.0",
-      "purl": "pkg:npm/chownr@2.0.0"
+      "version": "3.0.0",
+      "purl": "pkg:npm/chownr@3.0.0"
     },
     {
       "type": "library",
       "name": "class-variance-authority",
       "version": "0.7.1",
       "purl": "pkg:npm/class-variance-authority@0.7.1"
-    },
-    {
-      "type": "library",
-      "name": "clean-stack",
-      "version": "2.2.0",
-      "purl": "pkg:npm/clean-stack@2.2.0"
     },
     {
       "type": "library",
@@ -3285,12 +3249,6 @@
     {
       "type": "library",
       "name": "commander",
-      "version": "10.0.1",
-      "purl": "pkg:npm/commander@10.0.1"
-    },
-    {
-      "type": "library",
-      "name": "commander",
       "version": "12.1.0",
       "purl": "pkg:npm/commander@12.1.0"
     },
@@ -3299,6 +3257,12 @@
       "name": "commander",
       "version": "13.1.0",
       "purl": "pkg:npm/commander@13.1.0"
+    },
+    {
+      "type": "library",
+      "name": "commander",
+      "version": "14.0.3",
+      "purl": "pkg:npm/commander@14.0.3"
     },
     {
       "type": "library",
@@ -3335,6 +3299,12 @@
       "name": "concat-map",
       "version": "0.0.1",
       "purl": "pkg:npm/concat-map@0.0.1"
+    },
+    {
+      "type": "library",
+      "name": "content-type",
+      "version": "2.1.0",
+      "purl": "pkg:npm/content-type@2.1.0"
     },
     {
       "type": "library",
@@ -3422,12 +3392,6 @@
     },
     {
       "type": "library",
-      "name": "data-uri-to-buffer",
-      "version": "4.0.1",
-      "purl": "pkg:npm/data-uri-to-buffer@4.0.1"
-    },
-    {
-      "type": "library",
       "name": "data-urls",
       "version": "5.0.0",
       "purl": "pkg:npm/data-urls@5.0.0"
@@ -3479,12 +3443,6 @@
       "name": "decompress-response",
       "version": "6.0.0",
       "purl": "pkg:npm/decompress-response@6.0.0"
-    },
-    {
-      "type": "library",
-      "name": "deep-eql",
-      "version": "5.0.2",
-      "purl": "pkg:npm/deep-eql@5.0.2"
     },
     {
       "type": "library",
@@ -3663,14 +3621,14 @@
     {
       "type": "library",
       "name": "drizzle-kit",
-      "version": "0.30.6",
-      "purl": "pkg:npm/drizzle-kit@0.30.6"
+      "version": "0.31.11",
+      "purl": "pkg:npm/drizzle-kit@0.31.11"
     },
     {
       "type": "library",
       "name": "drizzle-orm",
-      "version": "0.39.3",
-      "purl": "pkg:npm/drizzle-orm@0.39.3"
+      "version": "0.45.4",
+      "purl": "pkg:npm/drizzle-orm@0.45.4"
     },
     {
       "type": "library",
@@ -3795,8 +3753,8 @@
     {
       "type": "library",
       "name": "es-module-lexer",
-      "version": "1.7.0",
-      "purl": "pkg:npm/es-module-lexer@1.7.0"
+      "version": "2.3.2",
+      "purl": "pkg:npm/es-module-lexer@2.3.2"
     },
     {
       "type": "library",
@@ -3824,12 +3782,6 @@
     },
     {
       "type": "library",
-      "name": "esbuild-register",
-      "version": "3.6.0",
-      "purl": "pkg:npm/esbuild-register@3.6.0"
-    },
-    {
-      "type": "library",
       "name": "esbuild",
       "version": "0.18.20",
       "purl": "pkg:npm/esbuild@0.18.20"
@@ -3837,8 +3789,8 @@
     {
       "type": "library",
       "name": "esbuild",
-      "version": "0.19.12",
-      "purl": "pkg:npm/esbuild@0.19.12"
+      "version": "0.25.12",
+      "purl": "pkg:npm/esbuild@0.25.12"
     },
     {
       "type": "library",
@@ -4106,12 +4058,6 @@
     },
     {
       "type": "library",
-      "name": "fetch-blob",
-      "version": "3.2.0",
-      "purl": "pkg:npm/fetch-blob@3.2.0"
-    },
-    {
-      "type": "library",
       "name": "file-entry-cache",
       "version": "8.0.0",
       "purl": "pkg:npm/file-entry-cache@8.0.0"
@@ -4202,33 +4148,15 @@
     },
     {
       "type": "library",
-      "name": "formdata-polyfill",
-      "version": "4.0.10",
-      "purl": "pkg:npm/formdata-polyfill@4.0.10"
-    },
-    {
-      "type": "library",
       "name": "fraction.js",
       "version": "5.3.4",
       "purl": "pkg:npm/fraction.js@5.3.4"
     },
     {
       "type": "library",
-      "name": "framer-motion",
-      "version": "11.18.2",
-      "purl": "pkg:npm/framer-motion@11.18.2"
-    },
-    {
-      "type": "library",
       "name": "fs-constants",
       "version": "1.0.0",
       "purl": "pkg:npm/fs-constants@1.0.0"
-    },
-    {
-      "type": "library",
-      "name": "fs-minipass",
-      "version": "2.1.0",
-      "purl": "pkg:npm/fs-minipass@2.1.0"
     },
     {
       "type": "library",
@@ -4485,20 +4413,14 @@
     {
       "type": "library",
       "name": "hosted-git-info",
-      "version": "7.0.2",
-      "purl": "pkg:npm/hosted-git-info@7.0.2"
+      "version": "9.0.3",
+      "purl": "pkg:npm/hosted-git-info@9.0.3"
     },
     {
       "type": "library",
       "name": "html-encoding-sniffer",
       "version": "4.0.0",
       "purl": "pkg:npm/html-encoding-sniffer@4.0.0"
-    },
-    {
-      "type": "library",
-      "name": "html-escaper",
-      "version": "2.0.2",
-      "purl": "pkg:npm/html-escaper@2.0.2"
     },
     {
       "type": "library",
@@ -4589,12 +4511,6 @@
       "name": "imurmurhash",
       "version": "0.1.4",
       "purl": "pkg:npm/imurmurhash@0.1.4"
-    },
-    {
-      "type": "library",
-      "name": "indent-string",
-      "version": "4.0.0",
-      "purl": "pkg:npm/indent-string@4.0.0"
     },
     {
       "type": "library",
@@ -4760,12 +4676,6 @@
     },
     {
       "type": "library",
-      "name": "is-lambda",
-      "version": "1.0.1",
-      "purl": "pkg:npm/is-lambda@1.0.1"
-    },
-    {
-      "type": "library",
       "name": "is-map",
       "version": "2.0.3",
       "purl": "pkg:npm/is-map@2.0.3"
@@ -4898,30 +4808,6 @@
     },
     {
       "type": "library",
-      "name": "istanbul-lib-coverage",
-      "version": "3.2.2",
-      "purl": "pkg:npm/istanbul-lib-coverage@3.2.2"
-    },
-    {
-      "type": "library",
-      "name": "istanbul-lib-report",
-      "version": "3.0.1",
-      "purl": "pkg:npm/istanbul-lib-report@3.0.1"
-    },
-    {
-      "type": "library",
-      "name": "istanbul-lib-source-maps",
-      "version": "5.0.6",
-      "purl": "pkg:npm/istanbul-lib-source-maps@5.0.6"
-    },
-    {
-      "type": "library",
-      "name": "istanbul-reports",
-      "version": "3.2.0",
-      "purl": "pkg:npm/istanbul-reports@3.2.0"
-    },
-    {
-      "type": "library",
       "name": "iterator.prototype",
       "version": "1.1.5",
       "purl": "pkg:npm/iterator.prototype@1.1.5"
@@ -4961,18 +4847,6 @@
       "name": "js-tokens",
       "version": "4.0.0",
       "purl": "pkg:npm/js-tokens@4.0.0"
-    },
-    {
-      "type": "library",
-      "name": "js-tokens",
-      "version": "9.0.1",
-      "purl": "pkg:npm/js-tokens@9.0.1"
-    },
-    {
-      "type": "library",
-      "name": "js-yaml",
-      "version": "3.14.1",
-      "purl": "pkg:npm/js-yaml@3.14.1"
     },
     {
       "type": "library",
@@ -5061,14 +4935,14 @@
     {
       "type": "library",
       "name": "libsql",
-      "version": "0.4.7",
-      "purl": "pkg:npm/libsql@0.4.7"
+      "version": "0.5.29",
+      "purl": "pkg:npm/libsql@0.5.29"
     },
     {
       "type": "library",
       "name": "libxmljs2",
-      "version": "0.35.0",
-      "purl": "pkg:npm/libxmljs2@0.35.0"
+      "version": "0.37.0",
+      "purl": "pkg:npm/libxmljs2@0.37.0"
     },
     {
       "type": "library",
@@ -5114,15 +4988,15 @@
     },
     {
       "type": "library",
-      "name": "loupe",
-      "version": "3.2.1",
-      "purl": "pkg:npm/loupe@3.2.1"
+      "name": "lru-cache",
+      "version": "10.4.3",
+      "purl": "pkg:npm/lru-cache@10.4.3"
     },
     {
       "type": "library",
       "name": "lru-cache",
-      "version": "10.4.3",
-      "purl": "pkg:npm/lru-cache@10.4.3"
+      "version": "11.5.3",
+      "purl": "pkg:npm/lru-cache@11.5.3"
     },
     {
       "type": "library",
@@ -5144,21 +5018,21 @@
     },
     {
       "type": "library",
-      "name": "magicast",
-      "version": "0.3.5",
-      "purl": "pkg:npm/magicast@0.3.5"
+      "name": "magic-string",
+      "version": "1.4.5",
+      "purl": "pkg:npm/magic-string@1.4.5"
     },
     {
       "type": "library",
-      "name": "make-dir",
-      "version": "4.0.0",
-      "purl": "pkg:npm/make-dir@4.0.0"
+      "name": "magicast",
+      "version": "0.5.5",
+      "purl": "pkg:npm/magicast@0.5.5"
     },
     {
       "type": "library",
       "name": "make-fetch-happen",
-      "version": "13.0.1",
-      "purl": "pkg:npm/make-fetch-happen@13.0.1"
+      "version": "14.0.3",
+      "purl": "pkg:npm/make-fetch-happen@14.0.3"
     },
     {
       "type": "library",
@@ -5505,8 +5379,8 @@
     {
       "type": "library",
       "name": "minipass-fetch",
-      "version": "3.0.5",
-      "purl": "pkg:npm/minipass-fetch@3.0.5"
+      "version": "4.0.1",
+      "purl": "pkg:npm/minipass-fetch@4.0.1"
     },
     {
       "type": "library",
@@ -5535,32 +5409,20 @@
     {
       "type": "library",
       "name": "minipass",
-      "version": "5.0.0",
-      "purl": "pkg:npm/minipass@5.0.0"
-    },
-    {
-      "type": "library",
-      "name": "minipass",
       "version": "7.1.3",
       "purl": "pkg:npm/minipass@7.1.3"
     },
     {
       "type": "library",
       "name": "minizlib",
-      "version": "2.1.2",
-      "purl": "pkg:npm/minizlib@2.1.2"
+      "version": "3.1.0",
+      "purl": "pkg:npm/minizlib@3.1.0"
     },
     {
       "type": "library",
       "name": "mkdirp-classic",
       "version": "0.5.3",
       "purl": "pkg:npm/mkdirp-classic@0.5.3"
-    },
-    {
-      "type": "library",
-      "name": "mkdirp",
-      "version": "1.0.4",
-      "purl": "pkg:npm/mkdirp@1.0.4"
     },
     {
       "type": "library",
@@ -5582,18 +5444,6 @@
     },
     {
       "type": "library",
-      "name": "motion-dom",
-      "version": "11.18.1",
-      "purl": "pkg:npm/motion-dom@11.18.1"
-    },
-    {
-      "type": "library",
-      "name": "motion-utils",
-      "version": "11.18.1",
-      "purl": "pkg:npm/motion-utils@11.18.1"
-    },
-    {
-      "type": "library",
       "name": "ms",
       "version": "2.1.3",
       "purl": "pkg:npm/ms@2.1.3"
@@ -5607,8 +5457,8 @@
     {
       "type": "library",
       "name": "nan",
-      "version": "2.20.0",
-      "purl": "pkg:npm/nan@2.20.0"
+      "version": "2.22.2",
+      "purl": "pkg:npm/nan@2.22.2"
     },
     {
       "type": "library",
@@ -5643,8 +5493,8 @@
     {
       "type": "library",
       "name": "negotiator",
-      "version": "0.6.4",
-      "purl": "pkg:npm/negotiator@0.6.4"
+      "version": "1.1.0",
+      "purl": "pkg:npm/negotiator@1.1.0"
     },
     {
       "type": "library",
@@ -5684,15 +5534,9 @@
     },
     {
       "type": "library",
-      "name": "node-fetch",
-      "version": "3.3.2",
-      "purl": "pkg:npm/node-fetch@3.3.2"
-    },
-    {
-      "type": "library",
       "name": "node-gyp",
-      "version": "10.3.1",
-      "purl": "pkg:npm/node-gyp@10.3.1"
+      "version": "11.5.0",
+      "purl": "pkg:npm/node-gyp@11.5.0"
     },
     {
       "type": "library",
@@ -5709,14 +5553,14 @@
     {
       "type": "library",
       "name": "nopt",
-      "version": "7.2.1",
-      "purl": "pkg:npm/nopt@7.2.1"
+      "version": "8.1.0",
+      "purl": "pkg:npm/nopt@8.1.0"
     },
     {
       "type": "library",
       "name": "normalize-package-data",
-      "version": "6.0.2",
-      "purl": "pkg:npm/normalize-package-data@6.0.2"
+      "version": "8.0.0",
+      "purl": "pkg:npm/normalize-package-data@8.0.0"
     },
     {
       "type": "library",
@@ -5783,6 +5627,12 @@
       "name": "object.values",
       "version": "1.2.1",
       "purl": "pkg:npm/object.values@1.2.1"
+    },
+    {
+      "type": "library",
+      "name": "obug",
+      "version": "3.0.0",
+      "purl": "pkg:npm/obug@3.0.0"
     },
     {
       "type": "library",
@@ -5853,8 +5703,8 @@
     {
       "type": "library",
       "name": "p-map",
-      "version": "4.0.0",
-      "purl": "pkg:npm/p-map@4.0.0"
+      "version": "7.1.1",
+      "purl": "pkg:npm/p-map@7.1.1"
     },
     {
       "type": "library",
@@ -5921,18 +5771,6 @@
       "name": "path-scurry",
       "version": "1.11.1",
       "purl": "pkg:npm/path-scurry@1.11.1"
-    },
-    {
-      "type": "library",
-      "name": "pathe",
-      "version": "2.0.3",
-      "purl": "pkg:npm/pathe@2.0.3"
-    },
-    {
-      "type": "library",
-      "name": "pathval",
-      "version": "2.0.1",
-      "purl": "pkg:npm/pathval@2.0.1"
     },
     {
       "type": "library",
@@ -6033,14 +5871,8 @@
     {
       "type": "library",
       "name": "postcss",
-      "version": "8.4.31",
-      "purl": "pkg:npm/postcss@8.4.31"
-    },
-    {
-      "type": "library",
-      "name": "postcss",
-      "version": "8.5.31",
-      "purl": "pkg:npm/postcss@8.5.31"
+      "version": "8.5.32",
+      "purl": "pkg:npm/postcss@8.5.32"
     },
     {
       "type": "library",
@@ -6069,8 +5901,8 @@
     {
       "type": "library",
       "name": "proc-log",
-      "version": "4.2.0",
-      "purl": "pkg:npm/proc-log@4.2.0"
+      "version": "5.0.0",
+      "purl": "pkg:npm/proc-log@5.0.0"
     },
     {
       "type": "library",
@@ -6518,12 +6350,6 @@
     },
     {
       "type": "library",
-      "name": "siginfo",
-      "version": "2.0.0",
-      "purl": "pkg:npm/siginfo@2.0.0"
-    },
-    {
-      "type": "library",
       "name": "signal-exit",
       "version": "3.0.7",
       "purl": "pkg:npm/signal-exit@3.0.7"
@@ -6638,15 +6464,9 @@
     },
     {
       "type": "library",
-      "name": "sprintf-js",
-      "version": "1.0.3",
-      "purl": "pkg:npm/sprintf-js@1.0.3"
-    },
-    {
-      "type": "library",
       "name": "ssri",
-      "version": "10.0.6",
-      "purl": "pkg:npm/ssri@10.0.6"
+      "version": "12.0.0",
+      "purl": "pkg:npm/ssri@12.0.0"
     },
     {
       "type": "library",
@@ -6656,15 +6476,9 @@
     },
     {
       "type": "library",
-      "name": "stackback",
-      "version": "0.0.2",
-      "purl": "pkg:npm/stackback@0.0.2"
-    },
-    {
-      "type": "library",
       "name": "std-env",
-      "version": "3.10.0",
-      "purl": "pkg:npm/std-env@3.10.0"
+      "version": "4.3.0",
+      "purl": "pkg:npm/std-env@4.3.0"
     },
     {
       "type": "library",
@@ -6782,12 +6596,6 @@
     },
     {
       "type": "library",
-      "name": "strip-literal",
-      "version": "3.1.0",
-      "purl": "pkg:npm/strip-literal@3.1.0"
-    },
-    {
-      "type": "library",
       "name": "style-to-js",
       "version": "1.1.21",
       "purl": "pkg:npm/style-to-js@1.1.21"
@@ -6873,14 +6681,8 @@
     {
       "type": "library",
       "name": "tar",
-      "version": "6.2.1",
-      "purl": "pkg:npm/tar@6.2.1"
-    },
-    {
-      "type": "library",
-      "name": "test-exclude",
-      "version": "7.0.2",
-      "purl": "pkg:npm/test-exclude@7.0.2"
+      "version": "7.5.22",
+      "purl": "pkg:npm/tar@7.5.22"
     },
     {
       "type": "library",
@@ -6897,14 +6699,14 @@
     {
       "type": "library",
       "name": "tinybench",
-      "version": "2.9.0",
-      "purl": "pkg:npm/tinybench@2.9.0"
+      "version": "6.2.2",
+      "purl": "pkg:npm/tinybench@6.2.2"
     },
     {
       "type": "library",
       "name": "tinyexec",
-      "version": "0.3.2",
-      "purl": "pkg:npm/tinyexec@0.3.2"
+      "version": "1.3.1",
+      "purl": "pkg:npm/tinyexec@1.3.1"
     },
     {
       "type": "library",
@@ -6914,21 +6716,9 @@
     },
     {
       "type": "library",
-      "name": "tinypool",
-      "version": "1.1.1",
-      "purl": "pkg:npm/tinypool@1.1.1"
-    },
-    {
-      "type": "library",
       "name": "tinyrainbow",
-      "version": "2.0.0",
-      "purl": "pkg:npm/tinyrainbow@2.0.0"
-    },
-    {
-      "type": "library",
-      "name": "tinyspy",
-      "version": "4.0.6",
-      "purl": "pkg:npm/tinyspy@4.0.6"
+      "version": "3.2.0",
+      "purl": "pkg:npm/tinyrainbow@3.2.0"
     },
     {
       "type": "library",
@@ -7088,12 +6878,6 @@
     },
     {
       "type": "library",
-      "name": "undici-types",
-      "version": "8.9.0",
-      "purl": "pkg:npm/undici-types@8.9.0"
-    },
-    {
-      "type": "library",
       "name": "unified",
       "version": "11.0.5",
       "purl": "pkg:npm/unified@11.0.5"
@@ -7101,14 +6885,14 @@
     {
       "type": "library",
       "name": "unique-filename",
-      "version": "3.0.0",
-      "purl": "pkg:npm/unique-filename@3.0.0"
+      "version": "4.0.0",
+      "purl": "pkg:npm/unique-filename@4.0.0"
     },
     {
       "type": "library",
       "name": "unique-slug",
-      "version": "4.0.0",
-      "purl": "pkg:npm/unique-slug@4.0.0"
+      "version": "5.0.0",
+      "purl": "pkg:npm/unique-slug@5.0.0"
     },
     {
       "type": "library",
@@ -7202,12 +6986,6 @@
     },
     {
       "type": "library",
-      "name": "vite-node",
-      "version": "3.2.4",
-      "purl": "pkg:npm/vite-node@3.2.4"
-    },
-    {
-      "type": "library",
       "name": "vite",
       "version": "7.3.7",
       "purl": "pkg:npm/vite@7.3.7"
@@ -7215,8 +6993,8 @@
     {
       "type": "library",
       "name": "vitest",
-      "version": "3.2.7",
-      "purl": "pkg:npm/vitest@3.2.7"
+      "version": "5.0.5",
+      "purl": "pkg:npm/vitest@5.0.5"
     },
     {
       "type": "library",
@@ -7253,12 +7031,6 @@
       "name": "wcwidth",
       "version": "1.0.1",
       "purl": "pkg:npm/wcwidth@1.0.1"
-    },
-    {
-      "type": "library",
-      "name": "web-streams-polyfill",
-      "version": "3.3.3",
-      "purl": "pkg:npm/web-streams-polyfill@3.3.3"
     },
     {
       "type": "library",
@@ -7340,9 +7112,15 @@
     },
     {
       "type": "library",
+      "name": "which",
+      "version": "5.0.0",
+      "purl": "pkg:npm/which@5.0.0"
+    },
+    {
+      "type": "library",
       "name": "why-is-node-running",
-      "version": "2.3.0",
-      "purl": "pkg:npm/why-is-node-running@2.3.0"
+      "version": "3.2.1",
+      "purl": "pkg:npm/why-is-node-running@3.2.1"
     },
     {
       "type": "library",
@@ -7406,6 +7184,12 @@
     },
     {
       "type": "library",
+      "name": "yallist",
+      "version": "5.0.0",
+      "purl": "pkg:npm/yallist@5.0.0"
+    },
+    {
+      "type": "library",
       "name": "yaml",
       "version": "2.9.1",
       "purl": "pkg:npm/yaml@2.9.1"
@@ -7421,12 +7205,6 @@
       "name": "yocto-queue",
       "version": "1.2.2",
       "purl": "pkg:npm/yocto-queue@1.2.2"
-    },
-    {
-      "type": "library",
-      "name": "zod",
-      "version": "3.25.76",
-      "purl": "pkg:npm/zod@3.25.76"
     },
     {
       "type": "library",

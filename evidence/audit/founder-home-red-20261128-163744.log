@@ -1,0 +1,45 @@
+
+Running 1 test using 1 worker
+
+  x  1 [desktop-1440] › tests\e2e\public-redesign.spec.ts:190:3 › founder-led homepage › identifies Mehrshad Hamavandy and presents the public work as a source ledger (38.1s)
+
+
+  1) [desktop-1440] › tests\e2e\public-redesign.spec.ts:190:3 › founder-led homepage › identifies Mehrshad Hamavandy and presents the public work as a source ledger 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('Mehrshad Hamavandy', { exact: true }).first()
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText('Mehrshad Hamavandy', { exact: true }).first() with timeout 10000ms
+      - waiting for getByText('Mehrshad Hamavandy', { exact: true }).first()
+
+
+      191 |     await page.goto("/");
+      192 |     await expect(page.getByRole("heading", { level: 1 })).toContainText(/build useful software/i);
+    > 193 |     await expect(page.getByText("Mehrshad Hamavandy", { exact: true }).first()).toBeVisible();
+          |                                                                                 ^
+      194 |     await expect(page.getByText(/Founder/i).first()).toBeVisible();
+      195 |     const ledger = page.getByTestId("project-ledger");
+      196 |     await expect(ledger.locator("article")).not.toHaveCount(0);
+        at P:\Old Projects\omnilertlab\tests\e2e\public-redesign.spec.ts:193:81
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\public-redesign-founder-le-c27fa-lic-work-as-a-source-ledger-desktop-1440\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\public-redesign-founder-le-c27fa-lic-work-as-a-source-ledger-desktop-1440\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\public-redesign-founder-le-c27fa-lic-work-as-a-source-ledger-desktop-1440\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\public-redesign-founder-le-c27fa-lic-work-as-a-source-ledger-desktop-1440\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [desktop-1440] › tests\e2e\public-redesign.spec.ts:190:3 › founder-led homepage › identifies Mehrshad Hamavandy and presents the public work as a source ledger 

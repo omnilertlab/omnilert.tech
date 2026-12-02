@@ -1,4 +1,6 @@
 import { listPublicProjects } from "@/lib/content/projects";
+import { guardPublicMachineRoute } from "@/lib/content/agent-surfaces";
+import { getStudioProfile } from "@/lib/content/studio";
 
 export const dynamic = "force-dynamic";
 
@@ -18,16 +20,23 @@ function field(value: string | number | boolean): string {
  * spreadsheet formula written against it keeps working across releases.
  */
 export async function GET() {
-  const projects = await listPublicProjects();
-  const header = ["slug", "name", "status", "featured", "stars", "forks", "open_issues", "stack", "tags", "canonical"];
+  const unavailable = await guardPublicMachineRoute();
+  if (unavailable) return unavailable;
+  const studio = await getStudioProfile();
+  const docsEnabled = studio.featureFlags.docsEnabled !== false;
+  const releasesEnabled = studio.featureFlags.releasesEnabled !== false;
+  const projects = await listPublicProjects({ excludeDemo: true, docsEnabled, releasesEnabled });
+  const header = ["slug", "name", "status", "featured", "docs", "releases", "content_origin", "repository", "source_synced", "stack", "tags", "canonical"];
   const rows = projects.map((project) => [
     project.slug,
     project.name,
     project.status,
     project.featured,
-    project.stars,
-    project.forks,
-    project.openIssues,
+    docsEnabled ? project.docsCount : "",
+    releasesEnabled ? project.releasesCount : "",
+    project.contentOrigin,
+    project.repository ?? "",
+    project.githubSyncedAt?.toISOString() ?? "",
     project.stack.join(" "),
     project.tags.join(" "),
     "/projects/" + project.slug,

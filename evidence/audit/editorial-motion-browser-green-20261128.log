@@ -1,0 +1,98 @@
+
+Running 6 tests using 1 worker
+
+  ok 1 [desktop-1440] › tests\e2e\public-redesign.spec.ts:192:3 › editorial motion system › uses one opacity-only editorial entrance without decorative travel (37.0s)
+  x  2 [desktop-1440] › tests\e2e\public-redesign.spec.ts:206:3 › editorial motion system › draws the project source rule without shifting the ledger (10.4s)
+  x  3 [desktop-1440] › tests\e2e\public-redesign.spec.ts:220:3 › editorial motion system › aligns the project section indicator with the selected tab (25.1s)
+  ok 4 [desktop-1440] › tests\e2e\public-redesign.spec.ts:235:3 › editorial motion system › cross-fades directory views and removes the animation for reduced motion (25.7s)
+  ok 5 [desktop-1440] › tests\e2e\public-redesign.spec.ts:250:3 › editorial motion system › fades the mobile dialog without translating the panel (7.3s)
+  ok 6 [desktop-1440] › tests\e2e\public-redesign.spec.ts:263:3 › editorial motion system › keeps release and roadmap surfaces flat instead of card-like (8.8s)
+
+
+  1) [desktop-1440] › tests\e2e\public-redesign.spec.ts:206:3 › editorial motion system › draws the project source rule without shifting the ledger 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 3
+    + Received  + 3
+
+      Object {
+    -   "bottom": 994,
+    +   "bottom": 900,
+        "height": 177,
+        "left": 112,
+        "right": 1328,
+    -   "top": 817,
+    +   "top": 723,
+        "width": 1216,
+        "x": 112,
+    -   "y": 817,
+    +   "y": 723,
+      }
+
+      215 |     await expect.poll(() => row.evaluate((element) => getComputedStyle(element, "::before").transform)).not.toBe(before.transform);
+      216 |     const after = await row.evaluate((element) => element.getBoundingClientRect().toJSON());
+    > 217 |     expect(after).toEqual(before.box);
+          |                   ^
+      218 |   });
+      219 |
+      220 |   test("aligns the project section indicator with the selected tab", async ({ page }) => {
+        at P:\Old Projects\omnilertlab\tests\e2e\public-redesign.spec.ts:217:19
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\public-redesign-editorial--7295e-without-shifting-the-ledger-desktop-1440\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\public-redesign-editorial--7295e-without-shifting-the-ledger-desktop-1440\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\public-redesign-editorial--7295e-without-shifting-the-ledger-desktop-1440\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\public-redesign-editorial--7295e-without-shifting-the-ledger-desktop-1440\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [desktop-1440] › tests\e2e\public-redesign.spec.ts:220:3 › editorial motion system › aligns the project section indicator with the selected tab 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  getByRole('tablist', { name: 'Project sections' }).getByRole('tab', { name: 'Releases' })
+    Expected: "true"
+    Received: "false"
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveAttribute" getByRole('tablist', { name: 'Project sections' }).getByRole('tab', { name: 'Releases' }) with timeout 10000ms
+      - waiting for getByRole('tablist', { name: 'Project sections' }).getByRole('tab', { name: 'Releases' })
+        22 × locator resolved to <a role="tab" tabindex="0" href="#releases" aria-selected="false" data-section-id="releases" class="inline-flex min-h-11 items-center whitespace-nowrap text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring text-muted hover:text-ink">Releases</a>
+           - unexpected value "false"
+
+
+      224 |     const releases = tabs.getByRole("tab", { name: "Releases" });
+      225 |     await releases.click();
+    > 226 |     await expect(releases).toHaveAttribute("aria-selected", "true");
+          |                            ^
+      227 |     const indicator = await page.getByTestId("project-section-indicator").boundingBox();
+      228 |     const selected = await releases.boundingBox();
+      229 |     expect(indicator).not.toBeNull();
+        at P:\Old Projects\omnilertlab\tests\e2e\public-redesign.spec.ts:226:28
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\public-redesign-editorial--c6021-cator-with-the-selected-tab-desktop-1440\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\public-redesign-editorial--c6021-cator-with-the-selected-tab-desktop-1440\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\public-redesign-editorial--c6021-cator-with-the-selected-tab-desktop-1440\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\public-redesign-editorial--c6021-cator-with-the-selected-tab-desktop-1440\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [desktop-1440] › tests\e2e\public-redesign.spec.ts:206:3 › editorial motion system › draws the project source rule without shifting the ledger 
+    [desktop-1440] › tests\e2e\public-redesign.spec.ts:220:3 › editorial motion system › aligns the project section indicator with the selected tab 
+  4 passed (2.8m)

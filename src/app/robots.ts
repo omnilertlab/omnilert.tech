@@ -1,16 +1,13 @@
 import type { MetadataRoute } from "next";
-import { getConfig } from "@/lib/config";
+import { buildRobots } from "@/lib/seo";
+import { getPublicBaseUrl, getStudioProfile } from "@/lib/content/studio";
 
 export const dynamic = "force-dynamic";
 
-export default function robots(): MetadataRoute.Robots {
-  const config = getConfig();
-  const base = config.raw.APP_BASE_URL;
-  return {
-    rules: [
-      { userAgent: "*", allow: "/", disallow: ["/admin", "/api/", "/login", "/preview"] },
-    ],
-    sitemap: base + "/sitemap.xml",
-    host: base,
-  };
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  const studio = await getStudioProfile();
+  if (studio.featureFlags.publicSiteEnabled === false) {
+    return { rules: [{ userAgent: '*', disallow: '/' }] };
+  }
+  return buildRobots(await getPublicBaseUrl());
 }

@@ -2,6 +2,7 @@ import 'server-only';
 import type { DbClient } from '@/lib/db';
 import { listPublicProjects, getPublicProject, getPublicReleases } from '@/lib/content/projects';
 import { buildSearchIndex, searchDocuments } from '@/lib/search';
+import { getFeatureFlags } from '@/lib/services/settings';
 import { z } from 'zod';
 
 /**
@@ -94,6 +95,19 @@ export const listProjectsArgs = z.object({ limit: z.number().int().min(1).max(10
 export const slugArgs = z.object({ slug: z.string().min(1).max(120) }).strict();
 export const searchArgs = z.object({ query: z.string().min(1).max(200) }).strict();
 
+/** Tool discovery follows the same release flag as direct tool execution. */
+export function availableMcpTools(flags: Readonly<Record<string, boolean>> = {}): readonly McpToolDefinition[] {
+  return flags.releasesEnabled === false
+    ? MCP_TOOLS.filter((tool) => tool.name !== 'get_changelog')
+    : MCP_TOOLS;
+}
+
+function assertPublicSite(flags: Readonly<Record<string, boolean>>): void {
+  if (flags.publicSiteEnabled === false) {
+    throw new McpToolError(JSONRPC_ERRORS.forbidden, 'public site is disabled');
+  }
+}
+
 export function rpcResult(id: JsonRpcId, result: unknown): JsonRpcResponse {
   return { jsonrpc: JSONRPC_VERSION, id, result };
 }
@@ -103,12 +117,12 @@ export function rpcError(id: JsonRpcId, code: number, message: string, data?: un
 }
 
 /** Capability document for `GET /api/mcp` discovery ([AGT-7]). */
-export function mcpDiscovery() {
+export function mcpDiscovery(flags: Readonly<Record<string, boolean>> = {}) {
   return {
     server: { name: MCP_SERVER_NAME, version: MCP_SERVER_VERSION },
     protocolVersion: MCP_PROTOCOL_VERSION,
     transport: 'http-jsonrpc',
-    tools: MCP_TOOLS.map((tool) => ({ name: tool.name, description: tool.description, requiredScope: tool.requiredScope })),
+    tools: availableMcpTools(flags).map((tool) => ({ name: tool.name, description: tool.description, requiredScope: tool.requiredScope })),
     resources: [{ uri: 'foundry://projects', name: 'Published projects', mimeType: 'application/json' }],
   };
 }
@@ -148,6 +162,11 @@ export async function callMcpTool(
 ): Promise<McpToolResult> {
   const definition = MCP_TOOLS.find((tool) => tool.name === name);
   if (!definition) throw new McpToolError(JSONRPC_ERRORS.method_not_found, 'unknown tool: ' + name);
+  const flags = await getFeatureFlags(db);
+  assertPublicSite(flags);
+  if (name === 'get_changelog' && flags.releasesEnabled === false) {
+    throw new McpToolError(JSONRPC_ERRORS.forbidden, 'releases are disabled');
+  }
   requireScope(access, definition.requiredScope);
   const reject = (message: string): never => {
     throw new McpToolError(JSONRPC_ERRORS.invalid_params, message);
@@ -157,7 +176,11 @@ export async function callMcpTool(
       const parsed = listProjectsArgs.safeParse(args ?? {});
       if (!parsed.success) reject('limit must be an integer between 1 and 100');
       const limit = (parsed as z.ZodSafeParseSuccess<{ limit: number }>).data.limit;
-      const projects = visibleProjects(await listPublicProjects(), access).slice(0, limit);
+      const projects = visibleProjects(await listPublicProjects({
+        excludeDemo: true,
+        docsEnabled: flags.docsEnabled !== false,
+        releasesEnabled: flags.releasesEnabled !== false,
+      }), access).slice(0, limit);
       const structured = projects.map((project) => ({
         id: project.id,
         slug: project.slug,
@@ -171,18 +194,28 @@ export async function callMcpTool(
       const parsed = slugArgs.safeParse(args ?? {});
       if (!parsed.success) reject('slug is required');
       const slug = (parsed as z.ZodSafeParseSuccess<{ slug: string }>).data.slug;
-      const project = await getPublicProject(slug);
-      if (!project) throw new McpToolError(JSONRPC_ERRORS.invalid_params, 'no public project with slug ' + slug);
+      const project = await getPublicProject(slug, {
+        docsEnabled: flags.docsEnabled !== false,
+        releasesEnabled: flags.releasesEnabled !== false,
+      });
+      if (!project || project.contentOrigin === 'demo') throw new McpToolError(JSONRPC_ERRORS.invalid_params, 'no public project with slug ' + slug);
       if (access.allowedProjectIds && !access.allowedProjectIds.includes(project.id)) {
         throw new McpToolError(JSONRPC_ERRORS.forbidden, 'token is not allowed to read this project');
       }
-      return { content: [{ type: 'text', text: JSON.stringify(project) }], structuredContent: project, isError: false };
+      const { latestRelease, releasesCount, docsCount, healthScore: _healthScore, healthGrade: _healthGrade, ...base } = project;
+      const structured = {
+        ...base,
+        links: base.links.filter((link) => flags.docsEnabled !== false || link.kind !== 'docs'),
+        ...(flags.releasesEnabled === false ? {} : { latestRelease, releasesCount }),
+        ...(flags.docsEnabled === false ? {} : { docsCount }),
+      };
+      return { content: [{ type: 'text', text: JSON.stringify(structured) }], structuredContent: structured, isError: false };
     }
     case 'search': {
       const parsed = searchArgs.safeParse(args ?? {});
       if (!parsed.success) reject('query is required');
       const query = (parsed as z.ZodSafeParseSuccess<{ query: string }>).data.query;
-      const index = await buildSearchIndex(Date.now());
+      const index = await buildSearchIndex(Date.now(), { excludeDemo: true });
       const results = searchDocuments(index, query)
         .filter((document) => !access.allowedProjectIds || access.allowedProjectIds.includes(document.id))
         .slice(0, 25);
@@ -192,8 +225,8 @@ export async function callMcpTool(
       const parsed = slugArgs.safeParse(args ?? {});
       if (!parsed.success) reject('slug is required');
       const slug = (parsed as z.ZodSafeParseSuccess<{ slug: string }>).data.slug;
-      const project = await getPublicProject(slug);
-      if (!project) throw new McpToolError(JSONRPC_ERRORS.invalid_params, 'no public project with slug ' + slug);
+      const project = await getPublicProject(slug, { docsEnabled: false, releasesEnabled: false });
+      if (!project || project.contentOrigin === 'demo') throw new McpToolError(JSONRPC_ERRORS.invalid_params, 'no public project with slug ' + slug);
       if (access.allowedProjectIds && !access.allowedProjectIds.includes(project.id)) {
         throw new McpToolError(JSONRPC_ERRORS.forbidden, 'token is not allowed to read this project');
       }
@@ -229,8 +262,13 @@ export async function handleJsonRpc(db: DbClient, access: McpAccess, request: Js
         serverInfo: { name: MCP_SERVER_NAME, version: MCP_SERVER_VERSION },
         capabilities: { tools: { listChanged: false }, resources: { subscribe: false, listChanged: false } },
       }));
-    case 'tools/list':
-      return respond(rpcResult(id, { tools: MCP_TOOLS.map((tool) => ({ name: tool.name, description: tool.description, inputSchema: tool.inputSchema })) }));
+    case 'tools/list': {
+      const flags = await getFeatureFlags(db);
+      if (flags.publicSiteEnabled === false) {
+        return respond(rpcError(id, JSONRPC_ERRORS.forbidden, 'public site is disabled'));
+      }
+      return respond(rpcResult(id, { tools: availableMcpTools(flags).map((tool) => ({ name: tool.name, description: tool.description, inputSchema: tool.inputSchema })) }));
+    }
     case 'tools/call': {
       const params = request.params;
       if (typeof params !== 'object' || params === null || typeof (params as { name?: unknown }).name !== 'string') {
@@ -246,17 +284,35 @@ export async function handleJsonRpc(db: DbClient, access: McpAccess, request: Js
         return respond(rpcError(id, JSONRPC_ERRORS.internal_error, message));
       }
     }
-    case 'resources/list':
+    case 'resources/list': {
+      const flags = await getFeatureFlags(db);
+      if (flags.publicSiteEnabled === false) {
+        return respond(rpcError(id, JSONRPC_ERRORS.forbidden, 'public site is disabled'));
+      }
       return respond(rpcResult(id, { resources: [{ uri: 'foundry://projects', name: 'Published projects', mimeType: 'application/json' }] }));
+    }
     case 'resources/read': {
       const params = request.params;
       const uri = typeof params === 'object' && params !== null ? String((params as { uri?: unknown }).uri ?? '') : '';
       if (uri !== 'foundry://projects') return respond(rpcError(id, JSONRPC_ERRORS.invalid_params, 'unknown resource: ' + uri));
-      requireScope(access, 'read:projects');
-      const projects = visibleProjects(await listPublicProjects(), access);
-      return respond(rpcResult(id, {
-        contents: [{ uri, mimeType: 'application/json', text: JSON.stringify(projects.map((project) => ({ id: project.id, slug: project.slug, name: project.name }))) }],
-      }));
+      const flags = await getFeatureFlags(db);
+      if (flags.publicSiteEnabled === false) {
+        return respond(rpcError(id, JSONRPC_ERRORS.forbidden, 'public site is disabled'));
+      }
+      try {
+        requireScope(access, 'read:projects');
+        const projects = visibleProjects(await listPublicProjects({
+          excludeDemo: true,
+          docsEnabled: false,
+          releasesEnabled: false,
+        }), access);
+        return respond(rpcResult(id, {
+          contents: [{ uri, mimeType: 'application/json', text: JSON.stringify(projects.map((project) => ({ id: project.id, slug: project.slug, name: project.name }))) }],
+        }));
+      } catch (error) {
+        if (error instanceof McpToolError) return respond(rpcError(id, error.code, error.message));
+        throw error;
+      }
     }
     case 'ping':
       return respond(rpcResult(id, {}));

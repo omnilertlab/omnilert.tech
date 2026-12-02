@@ -1,47 +1,47 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
-
-/**
- * Side-by-side comparison drawer ([PUB-6]).
- *
- * The brief asks for a *drawer* over a maximum of three projects. The previous
- * version was an inline table with no dialog semantics: the cap was enforced in
- * a click handler only, Escape did nothing, focus never moved, and a keyboard
- * user could tab straight out of it.
- *
- * This version is a real dialog: three-project cap enforced in the state
- * reducer, focus moves in on open and returns to the trigger on close, Escape
- * closes, and the backdrop is a real button so a pointer user can dismiss it.
- */
+import { Modal } from "@/components/ui/dialog";
 
 export interface CompareProject {
   slug: string;
   name: string;
   status: string;
-  stars: number;
-  commits30d: number;
-  healthScore: number;
-  docsCount: number;
-  releasesCount: number;
+  contentOrigin: "manual" | "github" | "demo";
+  githubSyncedAt: Date | null;
+  repositoryHref: string | null;
+  docsCount?: number;
+  releasesCount?: number;
+  stack: string[];
   languages: string[];
 }
 
 export const MAX_COMPARE = 3;
 
+const syncDateFormat = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+function sourceLabel(project: CompareProject): string {
+  if (project.contentOrigin === "github" && project.githubSyncedAt) {
+    return "GitHub, synced " + syncDateFormat.format(project.githubSyncedAt);
+  }
+  if (project.repositoryHref) return "Repository linked";
+  return project.contentOrigin === "demo" ? "Demonstration record" : "Founder-maintained record";
+}
+
 const ROWS: Array<[string, (project: CompareProject) => string]> = [
   ["Status", (project) => project.status.replace(/_/g, " ")],
-  ["Health score", (project) => String(project.healthScore)],
-  ["Stars", (project) => project.stars.toLocaleString("en-US")],
-  ["Commits / 30d", (project) => String(project.commits30d)],
-  ["Docs", (project) => String(project.docsCount)],
-  ["Releases", (project) => String(project.releasesCount)],
-  ["Languages", (project) => project.languages.join(", ")],
+  ["Source", sourceLabel],
+  ["Stack", (project) => project.stack.join(", ") || "Not recorded"],
+  ["Languages", (project) => project.languages.join(", ") || "Not recorded"],
 ];
 
-/** Adding a fourth slug is a no-op: the cap lives here, not in the button. */
 export function toggleSelection(current: readonly string[], slug: string): string[] {
   if (current.includes(slug)) return current.filter((entry) => entry !== slug);
   if (current.length >= MAX_COMPARE) return [...current];
@@ -54,41 +54,33 @@ export function CompareMatrix({ projects }: { projects: CompareProject[] }) {
   const uid = useId();
   const panelRef = useRef<HTMLDivElement | null>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
-
   const chosen = projects.filter((project) => selected.includes(project.slug));
-
-  useEffect(() => {
-    if (!open) return;
-    panelRef.current?.focus();
-    const onKeyDown = (event: KeyboardEvent): void => {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        setOpen(false);
-        triggerRef.current?.focus();
-      }
-    };
-    document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
-  }, [open]);
-
-  const close = (): void => {
-    setOpen(false);
-    triggerRef.current?.focus();
-  };
+  const rows: Array<[string, (project: CompareProject) => string]> = [
+    ...ROWS.slice(0, 2),
+    ...(projects.some((project) => project.docsCount !== undefined)
+      ? [["Docs", (project: CompareProject) => String(project.docsCount)] as [string, (project: CompareProject) => string]]
+      : []),
+    ...(projects.some((project) => project.releasesCount !== undefined)
+      ? [["Releases", (project: CompareProject) => String(project.releasesCount)] as [string, (project: CompareProject) => string]]
+      : []),
+    ...ROWS.slice(2),
+  ];
 
   return (
     <section aria-labelledby={uid + "-heading"} className="mt-16">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 id={uid + "-heading"} className="text-2xl font-semibold tracking-tight text-ink">Compare projects</h2>
-          <p className="mt-2 text-sm text-muted">Select up to {MAX_COMPARE} projects to compare engineering metrics side by side.</p>
+          <h2 id={uid + "-heading"} className="text-2xl font-semibold tracking-tight text-foreground">Compare projects</h2>
+          <p className="mt-2 max-w-prose text-base leading-7 text-muted-foreground">
+            Select up to {MAX_COMPARE} projects to compare their source, status and published records.
+          </p>
         </div>
-        <p className="text-xs font-medium uppercase tracking-widest text-muted" aria-live="polite">
+        <p className="text-sm font-medium text-muted-foreground" aria-live="polite">
           {selected.length} / {MAX_COMPARE} selected
         </p>
       </div>
 
-      <div className="mt-4 flex flex-wrap gap-2">
+      <div className="mt-5 flex flex-wrap gap-2">
         {projects.map((project) => {
           const isSelected = selected.includes(project.slug);
           const disabled = !isSelected && selected.length >= MAX_COMPARE;
@@ -101,8 +93,8 @@ export function CompareMatrix({ projects }: { projects: CompareProject[] }) {
               aria-pressed={isSelected}
               aria-describedby={disabled ? uid + "-cap" : undefined}
               className={cn(
-                "rounded border px-3 py-1.5 text-xs font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
-                isSelected ? "border-ink bg-ink text-canvas" : "border-line text-muted hover:text-ink",
+                "min-h-11 rounded-md border px-4 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+                isSelected ? "border-foreground bg-foreground text-background" : "border-border text-muted-foreground hover:text-foreground",
                 disabled && "opacity-40",
               )}
             >
@@ -123,7 +115,7 @@ export function CompareMatrix({ projects }: { projects: CompareProject[] }) {
           aria-haspopup="dialog"
           aria-expanded={open}
           onClick={() => setOpen(true)}
-          className="rounded border border-ink bg-ink px-3 py-1.5 text-xs font-medium text-canvas focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="min-h-11 rounded-md border border-foreground bg-foreground px-4 text-sm font-medium text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
           Open compare drawer
         </button>
@@ -131,81 +123,59 @@ export function CompareMatrix({ projects }: { projects: CompareProject[] }) {
           <button
             type="button"
             onClick={() => setSelected([])}
-            className="rounded border border-line px-3 py-1.5 text-xs font-medium text-muted hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="min-h-11 rounded-md border border-border px-4 text-sm font-medium text-muted-foreground hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             Clear selection
           </button>
         ) : (
-          <p className="text-sm text-muted">No projects selected yet.</p>
+          <p id={uid + "-empty"} className="text-base text-muted-foreground">No projects selected yet.</p>
         )}
       </div>
 
-      {open ? (
-        <div className="fixed inset-0 z-50 flex justify-end">
-          <button
-            type="button"
-            aria-label="Close comparison drawer"
-            onClick={close}
-            className="absolute inset-0 bg-ink/40"
-          />
-          <div
-            ref={panelRef}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby={uid + "-dialog"}
-            tabIndex={-1}
-            data-testid="compare-drawer"
-            className="relative flex h-full w-full max-w-2xl flex-col overflow-y-auto border-l border-line bg-canvas p-6 shadow-xl focus:outline-none"
-          >
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <h2 id={uid + "-dialog"} className="text-lg font-semibold tracking-tight text-ink">
-                  Comparison ({chosen.length} of {MAX_COMPARE})
-                </h2>
-                <p className="mt-1 text-xs text-muted">Press Escape or use the close button to dismiss.</p>
-              </div>
-              <button
-                type="button"
-                onClick={close}
-                className="rounded border border-line px-3 py-1.5 text-xs font-medium text-muted hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-              >
-                Close
-              </button>
-            </div>
+      <Modal
+        open={open}
+        onOpenChange={setOpen}
+        title={"Comparison (" + chosen.length + " of " + MAX_COMPARE + ")"}
+        description="Compare selected projects' source and publication records. Press Escape or use the close button to dismiss."
+        closeLabel="Close"
+        className="inset-x-auto bottom-0 right-0 top-0 m-0 h-full w-full max-w-2xl rounded-none border-0 p-0"
+        initialFocusRef={panelRef}
+        returnFocusRef={triggerRef}
+        contentRef={panelRef}
+        contentTestId="compare-drawer"
+      >
+        <div className="min-h-0 flex-1 overflow-y-auto p-6">
+          {chosen.length === 0 ? (
+            <p className="text-base leading-7 text-muted-foreground">
+              No projects selected yet. Choose up to {MAX_COMPARE} projects above to compare their source and publication records.
+            </p>
+          ) : null}
 
-            {chosen.length === 0 ? (
-              <p className="mt-6 text-sm text-muted">
-                No projects selected yet. Choose up to {MAX_COMPARE} projects above to compare their
-                engineering metrics side by side.
-              </p>
-            ) : null}
-
-            <table className="mt-6 w-full border-collapse text-sm">
-              <caption className="sr-only">Selected project comparison</caption>
-              <thead className="text-left">
-                <tr>
-                  <th scope="col" className="border-b border-line py-2 pr-4 font-medium text-ink">Metric</th>
+          <table className={cn("w-full border-collapse text-base", chosen.length === 0 && "mt-6")}>
+            <caption className="sr-only">Selected project comparison</caption>
+            <thead className="text-left">
+              <tr>
+                <th scope="col" className="border-b border-border py-3 pr-4 font-medium text-foreground">Record</th>
+                {chosen.map((project) => (
+                  <th key={project.slug} scope="col" className="border-b border-border px-4 py-3 font-medium text-foreground">
+                    <Link href={"/projects/" + project.slug} className="underline-offset-4 hover:underline">{project.name}</Link>
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map(([label, read]) => (
+                <tr key={label}>
+                  <th scope="row" className="border-b border-border py-3 pr-4 text-left font-normal text-muted-foreground">{label}</th>
                   {chosen.map((project) => (
-                    <th key={project.slug} scope="col" className="border-b border-line px-4 py-2 font-medium text-ink">
-                      <Link href={"/projects/" + project.slug} className="hover:underline">{project.name}</Link>
-                    </th>
+                    <td key={project.slug + label} className="border-b border-border px-4 py-3 text-foreground">{read(project)}</td>
                   ))}
                 </tr>
-              </thead>
-              <tbody>
-                {ROWS.map(([label, read]) => (
-                  <tr key={label}>
-                    <th scope="row" className="border-b border-line py-2 pr-4 text-left font-normal text-muted">{label}</th>
-                    {chosen.map((project) => (
-                      <td key={project.slug + label} className="border-b border-line px-4 py-2 text-ink">{read(project)}</td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+              ))}
+            </tbody>
+          </table>
         </div>
-      ) : null}
+      </Modal>
     </section>
   );
 }

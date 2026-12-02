@@ -1,4 +1,4 @@
-# Atelier Foundry - Application Threat Model ([AUD-DLV-2], [AUD-SEC-1])
+# Omnilert - Application Threat Model ([AUD-DLV-2], [AUD-SEC-1])
 
 ## System Overview & Trust Boundaries
 - **Untrusted Visitors**: Anonymous public Internet traffic accessing `/`, `/projects/*`, `/docs/*`, etc.

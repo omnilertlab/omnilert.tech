@@ -1,4 +1,4 @@
-# Atelier Foundry - Feature Inventory ([AUD-DLV-2], [AUD-PRE-3])
+# Omnilert - Feature Inventory ([AUD-DLV-2], [AUD-PRE-3])
 
 Comprehensive inventory of all implemented studio features across the three core surfaces.
 

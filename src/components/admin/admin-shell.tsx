@@ -112,7 +112,7 @@ export function AdminShell({
         </aside>
 
         <div className="flex min-w-0 flex-1 flex-col">
-          <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-line bg-canvas/90 px-6 backdrop-blur">
+          <header className="surface-blur sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-line bg-canvas/90 px-6 backdrop-blur">
             <CommandPalette label="Search console" items={nav.map((item) => ({ label: item.label, href: item.href, group: "Console", hint: item.shortcut }))} />
             <nav aria-label="Breadcrumb" className="truncate text-sm text-muted">
               {pathname.split("/").filter(Boolean).map((segment, index, all) => (

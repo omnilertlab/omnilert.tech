@@ -1,0 +1,42 @@
+
+ RUN  v5.0.5 P:/Old Projects/omnilertlab
+
+ ❯ |integration| tests/integration/public-feature-flags.test.ts (28 tests | 1 failed) 12707ms
+   ❯ disabled content is not fetched or advertised (2)
+     × removes disabled docs links and demo Markdown controls from project records 206ms
+ ❯ |unit| tests/unit/seo.test.ts (12 tests | 1 failed) 20ms
+   ❯ root SEO metadata (4)
+     × advertises the release feed only while releases are enabled 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > disabled content is not fetched or advertised > removes disabled docs links and demo Markdown controls from project records
+AssertionError: expected [ '/', '/projects', …(6) ] to not include '/projects/edge-pulse/docs'
+ ❯ tests/integration/public-feature-flags.test.ts:671:29
+    669|     const copyModule = await import('@/components/ui/copy-button');
+    670|     const tree = await projectPage.default({ params: Promise.resolve({…
+    671|     expect(hrefs(tree)).not.toContain('/projects/edge-pulse/docs');
+       |                             ^
+    672|     expect(elements(tree).some((element) => element.type === copyModul…
+    673|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |unit| tests/unit/seo.test.ts > root SEO metadata > advertises the release feed only while releases are enabled
+TypeError: .toHaveProperty() expects to receive a valid object, but got undefined
+ ❯ tests/unit/seo.test.ts:97:44
+     95|       featureFlags: { ...studio.featureFlags, releasesEnabled: false },
+     96|     }, BASE_URL);
+     97|     expect(disabled.alternates?.types).not.toHaveProperty('application…
+       |                                            ^
+     98|   });
+     99|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 1 passed (3)
+      Tests  2 failed | 40 passed (42)
+   Start at  00:19:18
+   Duration  14.68s (tests 90%, import 9%, transform 1%)
+

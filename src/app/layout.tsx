@@ -1,22 +1,32 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
+import { GeistMono } from "geist/font/mono";
+import { GeistSans } from "geist/font/sans";
 import { Providers } from "@/components/providers";
 import { SkipLink } from "@/components/ui";
-import { getConfig } from "@/lib/config";
+import { getStudioProfile, getPublicBaseUrl } from "@/lib/content/studio";
+import { buildRootMetadata, buildSiteGraph, serializeJsonLd } from "@/lib/seo";
+import { CSP_NONCE_HEADER } from "@/lib/security/headers";
 import "./globals.css";
 
-export const metadata: Metadata = {
-  title: {
-    default: "Independent Software Studio",
-    template: "%s - Independent Software Studio",
-  },
-  description: "Engineering resilient developer infrastructure, applied AI systems, and autonomous web products.",
-  metadataBase: new URL(getConfig().raw.APP_BASE_URL),
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const studio = await getStudioProfile();
+  return buildRootMetadata(studio, await getPublicBaseUrl());
+}
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const [studio, requestHeaders] = await Promise.all([getStudioProfile(), headers()]);
+  const nonce = requestHeaders.get(CSP_NONCE_HEADER) ?? undefined;
+  const structuredData = studio.featureFlags.publicSiteEnabled === false
+    ? null
+    : serializeJsonLd(buildSiteGraph(studio, await getPublicBaseUrl()));
+
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className="bg-canvas text-ink antialiased">
+    <html lang={studio.locale} className={`${GeistSans.variable} ${GeistMono.variable}`} suppressHydrationWarning>
+      <body className="bg-background font-sans text-foreground antialiased">
+        {structuredData === null ? null : (
+          <script type="application/ld+json" nonce={nonce} dangerouslySetInnerHTML={{ __html: structuredData }} />
+        )}
         <Providers>
           <SkipLink />
           {children}

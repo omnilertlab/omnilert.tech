@@ -1,0 +1,409 @@
+
+Running 51 tests using 1 worker
+
+  ok  1 [mobile-360] › tests\e2e\public-redesign.spec.ts:21:3 › founder-led public shell › exposes the semantic design system, Geist type and visible keyboard focus (3.0s)
+  ok  2 [mobile-360] › tests\e2e\public-redesign.spec.ts:45:3 › founder-led public shell › switches theme without a flash and remembers the choice (4.9s)
+  ok  3 [mobile-360] › tests\e2e\public-redesign.spec.ts:56:3 › founder-led public shell › uses a lightweight search route instead of a global command palette (3.6s)
+  ok  4 [mobile-360] › tests\e2e\public-redesign.spec.ts:67:3 › founder-led public shell › opens mobile navigation as a dismissible dialog with full-size controls (2.9s)
+  x   5 [mobile-360] › tests\e2e\public-redesign.spec.ts:85:3 › founder-led public shell › keeps public controls at least 44px through the tablet boundary (4.0s)
+  x   6 [mobile-360] › tests\e2e\public-redesign.spec.ts:124:3 › founder-led public shell › copies a project Markdown URL without navigating away (1.0m)
+  x   7 [mobile-360] › tests\e2e\public-redesign.spec.ts:134:3 › founder-led public shell › keeps substantive public paragraphs at 16px or larger (3.2s)
+  ok  8 [mobile-360] › tests\e2e\public-redesign.spec.ts:162:3 › founder-led public shell › declares a solid fallback for approved blurred surfaces (2.6s)
+  ok  9 [mobile-360] › tests\e2e\public-redesign.spec.ts:177:3 › founder-led public shell › keeps every core viewport free of horizontal overflow (8.7s)
+  ok 10 [mobile-360] › tests\e2e\public-redesign.spec.ts:191:3 › truthful project records › does not present unsynced popularity, uptime or derived health as project evidence (5.7s)
+  ok 11 [mobile-360] › tests\e2e\public-redesign.spec.ts:207:3 › founder page › attributes the work to Mehrshad Hamavandy without invented history or divisions (3.4s)
+  ok 12 [mobile-360] › tests\e2e\public-redesign.spec.ts:217:3 › founder-led homepage › identifies Mehrshad Hamavandy and presents the public work as a source ledger (5.5s)
+  ok 13 [mobile-360] › tests\e2e\public-redesign.spec.ts:228:3 › founder-led homepage › does not invent popularity, uptime, health or aggregate activity (2.8s)
+  ok 14 [mobile-360] › tests\e2e\public-redesign.spec.ts:238:3 › founder-led homepage › does not poll public activity in the background (3.8s)
+  ok 15 [mobile-360] › tests\e2e\public-redesign.spec.ts:250:3 › founder-led homepage › exposes verified repository links with safe external behavior (4.6s)
+  ok 16 [mobile-360] › tests\e2e\public-redesign.spec.ts:259:3 › founder-led homepage › meets automated WCAG A/AA checks in both themes (11.5s)
+  ok 17 [mobile-360] › tests\e2e\public-redesign.spec.ts:275:3 › founder-led homepage › respects reduced motion without decorative homepage animation (3.6s)
+  ok 18 [tablet-768] › tests\e2e\public-redesign.spec.ts:21:3 › founder-led public shell › exposes the semantic design system, Geist type and visible keyboard focus (3.2s)
+  ok 19 [tablet-768] › tests\e2e\public-redesign.spec.ts:45:3 › founder-led public shell › switches theme without a flash and remembers the choice (5.0s)
+  x  20 [tablet-768] › tests\e2e\public-redesign.spec.ts:56:3 › founder-led public shell › uses a lightweight search route instead of a global command palette (5.2s)
+  ok 21 [tablet-768] › tests\e2e\public-redesign.spec.ts:67:3 › founder-led public shell › opens mobile navigation as a dismissible dialog with full-size controls (3.9s)
+  x  22 [tablet-768] › tests\e2e\public-redesign.spec.ts:85:3 › founder-led public shell › keeps public controls at least 44px through the tablet boundary (4.9s)
+  x  23 [tablet-768] › tests\e2e\public-redesign.spec.ts:124:3 › founder-led public shell › copies a project Markdown URL without navigating away (1.0m)
+  x  24 [tablet-768] › tests\e2e\public-redesign.spec.ts:134:3 › founder-led public shell › keeps substantive public paragraphs at 16px or larger (4.2s)
+  ok 25 [tablet-768] › tests\e2e\public-redesign.spec.ts:162:3 › founder-led public shell › declares a solid fallback for approved blurred surfaces (5.8s)
+  ok 26 [tablet-768] › tests\e2e\public-redesign.spec.ts:177:3 › founder-led public shell › keeps every core viewport free of horizontal overflow (11.9s)
+  ok 27 [tablet-768] › tests\e2e\public-redesign.spec.ts:191:3 › truthful project records › does not present unsynced popularity, uptime or derived health as project evidence (11.2s)
+  ok 28 [tablet-768] › tests\e2e\public-redesign.spec.ts:207:3 › founder page › attributes the work to Mehrshad Hamavandy without invented history or divisions (6.1s)
+  ok 29 [tablet-768] › tests\e2e\public-redesign.spec.ts:217:3 › founder-led homepage › identifies Mehrshad Hamavandy and presents the public work as a source ledger (6.0s)
+  ok 30 [tablet-768] › tests\e2e\public-redesign.spec.ts:228:3 › founder-led homepage › does not invent popularity, uptime, health or aggregate activity (2.8s)
+  ok 31 [tablet-768] › tests\e2e\public-redesign.spec.ts:238:3 › founder-led homepage › does not poll public activity in the background (3.2s)
+  ok 32 [tablet-768] › tests\e2e\public-redesign.spec.ts:250:3 › founder-led homepage › exposes verified repository links with safe external behavior (2.7s)
+  ok 33 [tablet-768] › tests\e2e\public-redesign.spec.ts:259:3 › founder-led homepage › meets automated WCAG A/AA checks in both themes (17.9s)
+  ok 34 [tablet-768] › tests\e2e\public-redesign.spec.ts:275:3 › founder-led homepage › respects reduced motion without decorative homepage animation (3.7s)
+  ok 35 [desktop-1440] › tests\e2e\public-redesign.spec.ts:21:3 › founder-led public shell › exposes the semantic design system, Geist type and visible keyboard focus (5.7s)
+  ok 36 [desktop-1440] › tests\e2e\public-redesign.spec.ts:45:3 › founder-led public shell › switches theme without a flash and remembers the choice (3.6s)
+  ok 37 [desktop-1440] › tests\e2e\public-redesign.spec.ts:56:3 › founder-led public shell › uses a lightweight search route instead of a global command palette (4.1s)
+  ok 38 [desktop-1440] › tests\e2e\public-redesign.spec.ts:67:3 › founder-led public shell › opens mobile navigation as a dismissible dialog with full-size controls (4.0s)
+  x  39 [desktop-1440] › tests\e2e\public-redesign.spec.ts:85:3 › founder-led public shell › keeps public controls at least 44px through the tablet boundary (5.5s)
+  x  40 [desktop-1440] › tests\e2e\public-redesign.spec.ts:124:3 › founder-led public shell › copies a project Markdown URL without navigating away (1.0m)
+  x  41 [desktop-1440] › tests\e2e\public-redesign.spec.ts:134:3 › founder-led public shell › keeps substantive public paragraphs at 16px or larger (3.2s)
+  ok 42 [desktop-1440] › tests\e2e\public-redesign.spec.ts:162:3 › founder-led public shell › declares a solid fallback for approved blurred surfaces (3.4s)
+  ok 43 [desktop-1440] › tests\e2e\public-redesign.spec.ts:177:3 › founder-led public shell › keeps every core viewport free of horizontal overflow (6.8s)
+  ok 44 [desktop-1440] › tests\e2e\public-redesign.spec.ts:191:3 › truthful project records › does not present unsynced popularity, uptime or derived health as project evidence (5.9s)
+  ok 45 [desktop-1440] › tests\e2e\public-redesign.spec.ts:207:3 › founder page › attributes the work to Mehrshad Hamavandy without invented history or divisions (3.9s)
+  ok 46 [desktop-1440] › tests\e2e\public-redesign.spec.ts:217:3 › founder-led homepage › identifies Mehrshad Hamavandy and presents the public work as a source ledger (3.7s)
+  ok 47 [desktop-1440] › tests\e2e\public-redesign.spec.ts:228:3 › founder-led homepage › does not invent popularity, uptime, health or aggregate activity (5.2s)
+  ok 48 [desktop-1440] › tests\e2e\public-redesign.spec.ts:238:3 › founder-led homepage › does not poll public activity in the background (4.4s)
+  ok 49 [desktop-1440] › tests\e2e\public-redesign.spec.ts:250:3 › founder-led homepage › exposes verified repository links with safe external behavior (2.7s)
+  ok 50 [desktop-1440] › tests\e2e\public-redesign.spec.ts:259:3 › founder-led homepage › meets automated WCAG A/AA checks in both themes (9.1s)
+  ok 51 [desktop-1440] › tests\e2e\public-redesign.spec.ts:275:3 › founder-led homepage › respects reduced motion without decorative homepage animation (2.5s)
+
+
+  1) [mobile-360] › tests\e2e\public-redesign.spec.ts:85:3 › founder-led public shell › keeps public controls at least 44px through the tablet boundary 
+
+    Error: locator.boundingBox: Error: strict mode violation: getByRole('link', { name: 'Search', exact: true }) resolved to 2 elements:
+        1) <a href="/search" class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors duration-fast ease-out disabled:pointer-events-none disabled:opacity-50 h-11 text-xs lg:h-9 text-foreground hover:bg-surface-subtle px-2 md:px-3">Search</a> aka getByRole('banner').getByRole('link', { name: 'Search' })
+        2) <a href="/search" class="inline-flex min-h-11 items-center text-sm text-muted-foreground transition-colors hover:text-foreground">Search</a> aka getByRole('navigation', { name: 'Engineering' }).getByRole('link', { name: 'Search' })
+
+    Call log:
+      - waiting for getByRole('link', { name: 'Search', exact: true })
+
+
+      93 |     ];
+      94 |     for (const control of controls) {
+    > 95 |       const box = await control.boundingBox();
+         |                                 ^
+      96 |       expect(box?.width ?? 0, await control.innerText()).toBeGreaterThanOrEqual(44);
+      97 |       expect(box?.height ?? 0, await control.innerText()).toBeGreaterThanOrEqual(44);
+      98 |     }
+        at P:\Old Projects\omnilertlab\tests\e2e\public-redesign.spec.ts:95:33
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\public-redesign-founder-le-ff229-through-the-tablet-boundary-mobile-360\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\public-redesign-founder-le-ff229-through-the-tablet-boundary-mobile-360\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\public-redesign-founder-le-ff229-through-the-tablet-boundary-mobile-360\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\public-redesign-founder-le-ff229-through-the-tablet-boundary-mobile-360\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [mobile-360] › tests\e2e\public-redesign.spec.ts:124:3 › founder-led public shell › copies a project Markdown URL without navigating away 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.click: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: /^Copy \.md URL/ })
+
+
+      126 |     await page.goto("/projects/omnilert-lab");
+      127 |     const copy = page.getByRole("button", { name: /^Copy \.md URL/ });
+    > 128 |     await copy.click();
+          |                ^
+      129 |     await expect(copy).toHaveText("Copied");
+      130 |     await expect(page).toHaveURL(/\/projects\/omnilert-lab$/);
+      131 |     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("/projects/omnilert-lab.md");
+        at P:\Old Projects\omnilertlab\tests\e2e\public-redesign.spec.ts:128:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\public-redesign-founder-le-c6db4-URL-without-navigating-away-mobile-360\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\public-redesign-founder-le-c6db4-URL-without-navigating-away-mobile-360\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\public-redesign-founder-le-c6db4-URL-without-navigating-away-mobile-360\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\public-redesign-founder-le-c6db4-URL-without-navigating-away-mobile-360\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [mobile-360] › tests\e2e\public-redesign.spec.ts:134:3 › founder-led public shell › keeps substantive public paragraphs at 16px or larger 
+
+    Error: /
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 10
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "size": "14px",
+    +     "text": "Mehrshad Hamavandy / Founder & software developer",
+    +   },
+    +   Object {
+    +     "size": "14px",
+    +     "text": "Next.js / React / TypeScript / Tailwind CSS / Drizzle ORM",
+    +   },
+    + ]
+
+      156 |           .map((paragraph) => ({ text: paragraph.textContent?.trim(), size: getComputedStyle(paragraph).fontSize })),
+      157 |       );
+    > 158 |       expect(undersized, route).toEqual([]);
+          |                                 ^
+      159 |     }
+      160 |   });
+      161 |
+        at P:\Old Projects\omnilertlab\tests\e2e\public-redesign.spec.ts:158:33
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\public-redesign-founder-le-2082b-aragraphs-at-16px-or-larger-mobile-360\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\public-redesign-founder-le-2082b-aragraphs-at-16px-or-larger-mobile-360\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\public-redesign-founder-le-2082b-aragraphs-at-16px-or-larger-mobile-360\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\public-redesign-founder-le-2082b-aragraphs-at-16px-or-larger-mobile-360\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [tablet-768] › tests\e2e\public-redesign.spec.ts:56:3 › founder-led public shell › uses a lightweight search route instead of a global command palette 
+
+    Error: browserContext.close: ENOENT: no such file or directory, open 'P:\Old Projects\omnilertlab\test-results\.playwright-artifacts-4\traces\5e36e93c2215d570eccd-89efbba2b6d31e37a2b7-recording4.network'
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\public-redesign-founder-le-bc49d-of-a-global-command-palette-tablet-768\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\public-redesign-founder-le-bc49d-of-a-global-command-palette-tablet-768\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\public-redesign-founder-le-bc49d-of-a-global-command-palette-tablet-768\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\public-redesign-founder-le-bc49d-of-a-global-command-palette-tablet-768\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [tablet-768] › tests\e2e\public-redesign.spec.ts:85:3 › founder-led public shell › keeps public controls at least 44px through the tablet boundary 
+
+    Error: locator.boundingBox: Error: strict mode violation: getByRole('link', { name: 'Search', exact: true }) resolved to 2 elements:
+        1) <a href="/search" class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors duration-fast ease-out disabled:pointer-events-none disabled:opacity-50 h-11 text-xs lg:h-9 text-foreground hover:bg-surface-subtle px-2 md:px-3">Search</a> aka getByRole('banner').getByRole('link', { name: 'Search' })
+        2) <a href="/search" class="inline-flex min-h-11 items-center text-sm text-muted-foreground transition-colors hover:text-foreground">Search</a> aka getByRole('navigation', { name: 'Engineering' }).getByRole('link', { name: 'Search' })
+
+    Call log:
+      - waiting for getByRole('link', { name: 'Search', exact: true })
+
+
+      93 |     ];
+      94 |     for (const control of controls) {
+    > 95 |       const box = await control.boundingBox();
+         |                                 ^
+      96 |       expect(box?.width ?? 0, await control.innerText()).toBeGreaterThanOrEqual(44);
+      97 |       expect(box?.height ?? 0, await control.innerText()).toBeGreaterThanOrEqual(44);
+      98 |     }
+        at P:\Old Projects\omnilertlab\tests\e2e\public-redesign.spec.ts:95:33
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\public-redesign-founder-le-ff229-through-the-tablet-boundary-tablet-768\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\public-redesign-founder-le-ff229-through-the-tablet-boundary-tablet-768\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\public-redesign-founder-le-ff229-through-the-tablet-boundary-tablet-768\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\public-redesign-founder-le-ff229-through-the-tablet-boundary-tablet-768\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [tablet-768] › tests\e2e\public-redesign.spec.ts:124:3 › founder-led public shell › copies a project Markdown URL without navigating away 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.click: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: /^Copy \.md URL/ })
+
+
+      126 |     await page.goto("/projects/omnilert-lab");
+      127 |     const copy = page.getByRole("button", { name: /^Copy \.md URL/ });
+    > 128 |     await copy.click();
+          |                ^
+      129 |     await expect(copy).toHaveText("Copied");
+      130 |     await expect(page).toHaveURL(/\/projects\/omnilert-lab$/);
+      131 |     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("/projects/omnilert-lab.md");
+        at P:\Old Projects\omnilertlab\tests\e2e\public-redesign.spec.ts:128:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\public-redesign-founder-le-c6db4-URL-without-navigating-away-tablet-768\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\public-redesign-founder-le-c6db4-URL-without-navigating-away-tablet-768\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\public-redesign-founder-le-c6db4-URL-without-navigating-away-tablet-768\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\public-redesign-founder-le-c6db4-URL-without-navigating-away-tablet-768\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [tablet-768] › tests\e2e\public-redesign.spec.ts:134:3 › founder-led public shell › keeps substantive public paragraphs at 16px or larger 
+
+    Error: /
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 10
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "size": "14px",
+    +     "text": "Mehrshad Hamavandy / Founder & software developer",
+    +   },
+    +   Object {
+    +     "size": "14px",
+    +     "text": "Next.js / React / TypeScript / Tailwind CSS / Drizzle ORM",
+    +   },
+    + ]
+
+      156 |           .map((paragraph) => ({ text: paragraph.textContent?.trim(), size: getComputedStyle(paragraph).fontSize })),
+      157 |       );
+    > 158 |       expect(undersized, route).toEqual([]);
+          |                                 ^
+      159 |     }
+      160 |   });
+      161 |
+        at P:\Old Projects\omnilertlab\tests\e2e\public-redesign.spec.ts:158:33
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\public-redesign-founder-le-2082b-aragraphs-at-16px-or-larger-tablet-768\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\public-redesign-founder-le-2082b-aragraphs-at-16px-or-larger-tablet-768\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\public-redesign-founder-le-2082b-aragraphs-at-16px-or-larger-tablet-768\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\public-redesign-founder-le-2082b-aragraphs-at-16px-or-larger-tablet-768\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [desktop-1440] › tests\e2e\public-redesign.spec.ts:85:3 › founder-led public shell › keeps public controls at least 44px through the tablet boundary 
+
+    Error: locator.boundingBox: Error: strict mode violation: getByRole('link', { name: 'Search', exact: true }) resolved to 2 elements:
+        1) <a href="/search" class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors duration-fast ease-out disabled:pointer-events-none disabled:opacity-50 h-11 text-xs lg:h-9 text-foreground hover:bg-surface-subtle px-2 md:px-3">Search</a> aka getByRole('banner').getByRole('link', { name: 'Search' })
+        2) <a href="/search" class="inline-flex min-h-11 items-center text-sm text-muted-foreground transition-colors hover:text-foreground">Search</a> aka getByRole('navigation', { name: 'Engineering' }).getByRole('link', { name: 'Search' })
+
+    Call log:
+      - waiting for getByRole('link', { name: 'Search', exact: true })
+
+
+      93 |     ];
+      94 |     for (const control of controls) {
+    > 95 |       const box = await control.boundingBox();
+         |                                 ^
+      96 |       expect(box?.width ?? 0, await control.innerText()).toBeGreaterThanOrEqual(44);
+      97 |       expect(box?.height ?? 0, await control.innerText()).toBeGreaterThanOrEqual(44);
+      98 |     }
+        at P:\Old Projects\omnilertlab\tests\e2e\public-redesign.spec.ts:95:33
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\public-redesign-founder-le-ff229-through-the-tablet-boundary-desktop-1440\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\public-redesign-founder-le-ff229-through-the-tablet-boundary-desktop-1440\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\public-redesign-founder-le-ff229-through-the-tablet-boundary-desktop-1440\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\public-redesign-founder-le-ff229-through-the-tablet-boundary-desktop-1440\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) [desktop-1440] › tests\e2e\public-redesign.spec.ts:124:3 › founder-led public shell › copies a project Markdown URL without navigating away 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: apiRequestContext._wrapApiCall: ENOENT: no such file or directory, copyfile 'P:\Old Projects\omnilertlab\test-results\.playwright-artifacts-10\traces\5e36e93c2215d570eccd-90679fda37d121286b7f-recording1.network' -> 'P:\Old Projects\omnilertlab\test-results\.playwright-artifacts-10\traces\5e36e93c2215d570eccd-90679fda37d121286b7f-recording1-pwnetcopy-1.network'
+
+    Error: browserContext._wrapApiCall: ENOENT: no such file or directory, open 'P:\Old Projects\omnilertlab\test-results\.playwright-artifacts-10\traces\5e36e93c2215d570eccd-90679fda37d121286b7f.trace'
+
+    Error: locator.click: Test ended.
+    Call log:
+      - waiting for getByRole('button', { name: /^Copy \.md URL/ })
+
+
+      126 |     await page.goto("/projects/omnilert-lab");
+      127 |     const copy = page.getByRole("button", { name: /^Copy \.md URL/ });
+    > 128 |     await copy.click();
+          |                ^
+      129 |     await expect(copy).toHaveText("Copied");
+      130 |     await expect(page).toHaveURL(/\/projects\/omnilert-lab$/);
+      131 |     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("/projects/omnilert-lab.md");
+        at P:\Old Projects\omnilertlab\tests\e2e\public-redesign.spec.ts:128:16
+
+    Error: ENOENT: no such file or directory, open 'P:\Old Projects\omnilertlab\test-results\.playwright-artifacts-10\2735b5f869505d7eeea3ceceec2fcf16.zip'
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\public-redesign-founder-le-c6db4-URL-without-navigating-away-desktop-1440\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) [desktop-1440] › tests\e2e\public-redesign.spec.ts:134:3 › founder-led public shell › keeps substantive public paragraphs at 16px or larger 
+
+    Error: /
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 10
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "size": "14px",
+    +     "text": "Mehrshad Hamavandy / Founder & software developer",
+    +   },
+    +   Object {
+    +     "size": "14px",
+    +     "text": "Next.js / React / TypeScript / Tailwind CSS / Drizzle ORM",
+    +   },
+    + ]
+
+      156 |           .map((paragraph) => ({ text: paragraph.textContent?.trim(), size: getComputedStyle(paragraph).fontSize })),
+      157 |       );
+    > 158 |       expect(undersized, route).toEqual([]);
+          |                                 ^
+      159 |     }
+      160 |   });
+      161 |
+        at P:\Old Projects\omnilertlab\tests\e2e\public-redesign.spec.ts:158:33
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\public-redesign-founder-le-2082b-aragraphs-at-16px-or-larger-desktop-1440\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\public-redesign-founder-le-2082b-aragraphs-at-16px-or-larger-desktop-1440\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\public-redesign-founder-le-2082b-aragraphs-at-16px-or-larger-desktop-1440\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\public-redesign-founder-le-2082b-aragraphs-at-16px-or-larger-desktop-1440\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10 failed
+    [mobile-360] › tests\e2e\public-redesign.spec.ts:85:3 › founder-led public shell › keeps public controls at least 44px through the tablet boundary 
+    [mobile-360] › tests\e2e\public-redesign.spec.ts:124:3 › founder-led public shell › copies a project Markdown URL without navigating away 
+    [mobile-360] › tests\e2e\public-redesign.spec.ts:134:3 › founder-led public shell › keeps substantive public paragraphs at 16px or larger 
+    [tablet-768] › tests\e2e\public-redesign.spec.ts:56:3 › founder-led public shell › uses a lightweight search route instead of a global command palette 
+    [tablet-768] › tests\e2e\public-redesign.spec.ts:85:3 › founder-led public shell › keeps public controls at least 44px through the tablet boundary 
+    [tablet-768] › tests\e2e\public-redesign.spec.ts:124:3 › founder-led public shell › copies a project Markdown URL without navigating away 
+    [tablet-768] › tests\e2e\public-redesign.spec.ts:134:3 › founder-led public shell › keeps substantive public paragraphs at 16px or larger 
+    [desktop-1440] › tests\e2e\public-redesign.spec.ts:85:3 › founder-led public shell › keeps public controls at least 44px through the tablet boundary 
+    [desktop-1440] › tests\e2e\public-redesign.spec.ts:124:3 › founder-led public shell › copies a project Markdown URL without navigating away 
+    [desktop-1440] › tests\e2e\public-redesign.spec.ts:134:3 › founder-led public shell › keeps substantive public paragraphs at 16px or larger 
+  41 passed (7.7m)

@@ -29,6 +29,24 @@ export interface GithubRepo {
   readonly language: string | null;
   readonly languages: Readonly<Record<string, number>>;
   readonly pushedAt: string | null;
+  readonly isPrivate?: boolean;
+}
+
+export interface GithubRepoSummary {
+  readonly id: number;
+  readonly fullName: string;
+  readonly name: string;
+  readonly description: string;
+  readonly stars: number;
+  readonly forks: number;
+  readonly openIssues: number;
+  readonly htmlUrl: string;
+  readonly language: string | null;
+  readonly topics: readonly string[];
+  readonly pushedAt: string | null;
+  readonly isPrivate: boolean;
+  readonly isFork: boolean;
+  readonly isArchived: boolean;
 }
 
 export interface GithubRelease {
@@ -48,6 +66,7 @@ export interface GithubClient {
   getRepo(repo: string): Promise<GithubRepo>;
   getLatestRelease(repo: string): Promise<GithubRelease | null>;
   listCommits(repo: string, sinceIso: string): Promise<GithubCommit[]>;
+  listRepos(owner: string): Promise<GithubRepoSummary[]>;
 }
 
 export class GithubError extends Error {
@@ -87,6 +106,14 @@ export function parseRepoSlug(value: string): { owner: string; name: string } {
     throw new GithubError(400, 'invalid repository slug: ' + value);
   }
   return { owner: match[1], name: match[2] };
+}
+
+export function parseGithubOwner(value: string): string {
+  const owner = value.trim();
+  if (!/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/.test(owner)) {
+    throw new GithubError(400, 'invalid GitHub owner: ' + value);
+  }
+  return owner;
 }
 
 export function createGithubClient(options: GithubClientOptions = {}): GithubClient {
@@ -136,7 +163,34 @@ export function createGithubClient(options: GithubClientOptions = {}): GithubCli
         language: typeof body.language === 'string' ? body.language : null,
         languages,
         pushedAt: typeof body.pushed_at === 'string' ? body.pushed_at : null,
+        isPrivate: body.private === true,
       };
+    },
+
+    async listRepos(owner: string): Promise<GithubRepoSummary[]> {
+      const parsedOwner = parseGithubOwner(owner);
+      const body = await request('/users/' + parsedOwner + '/repos?per_page=100&sort=pushed&type=public');
+      if (!Array.isArray(body)) return [];
+      return body.map((entry) => {
+        const record = asRecord(entry);
+        const topics = Array.isArray(record.topics) ? record.topics.map((topic) => String(topic)) : [];
+        return {
+          id: asNumber(record.id),
+          fullName: asString(record.full_name),
+          name: asString(record.name),
+          description: asString(record.description),
+          stars: asNumber(record.stargazers_count),
+          forks: asNumber(record.forks_count),
+          openIssues: asNumber(record.open_issues_count),
+          htmlUrl: asString(record.html_url),
+          language: typeof record.language === 'string' ? record.language : null,
+          topics,
+          pushedAt: typeof record.pushed_at === 'string' ? record.pushed_at : null,
+          isPrivate: record.private === true,
+          isFork: record.fork === true,
+          isArchived: record.archived === true,
+        };
+      }).filter((repository) => !repository.isPrivate && repository.fullName.length > 0);
     },
 
     async getLatestRelease(repo: string): Promise<GithubRelease | null> {

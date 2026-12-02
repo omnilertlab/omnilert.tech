@@ -1,0 +1,10 @@
+$ tsx --conditions=react-server tools/db-migrate.ts
+applied  0007_source_first_visual_defaults.sql
+up-to-date 0000_init.sql
+up-to-date 0001_ai_and_schema_repair.sql
+up-to-date 0002_schema_delta.sql
+up-to-date 0003_schema_delta.sql
+up-to-date 0004_project_docs_nullable_project.sql
+up-to-date 0005_media_assets_focal_points.sql
+up-to-date 0006_founder_and_content_origin.sql
+db:migrate OK - 1 applied, 7 already present

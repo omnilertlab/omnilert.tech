@@ -8,7 +8,7 @@ import { attachSessionCookies, jsonError, jsonOk } from '@/lib/auth/http';
 import { getAuthLimits, limitKey } from '@/lib/auth/rate-limits';
 import { checkCsrf } from '@/lib/auth/csrf';
 import { getMailer } from '@/lib/email';
-import { STUDIO_PROFILE } from '@/lib/seed/studio-profile';
+import { getPublicBaseUrl, getStudioProfile } from '@/lib/content/studio';
 import { ensureBootstrap } from '@/lib/db/bootstrap';
 
 /**
@@ -50,7 +50,8 @@ export async function POST(request: Request): Promise<Response> {
   // Only deliver when the address belongs to an enabled account. The response is
   // identical either way, so nothing is revealed here.
   if (link.userId) {
-    const body = magicLinkEmail(magicLinkUrl(config.raw.APP_BASE_URL, link.token), STUDIO_PROFILE.studioName);
+    const [studio, baseUrl] = await Promise.all([getStudioProfile(), getPublicBaseUrl()]);
+    const body = magicLinkEmail(magicLinkUrl(baseUrl, link.token), studio.studioName);
     await getMailer().send({ to: email, subject: body.subject, text: body.text, html: body.html, tag: 'magic-link' });
   }
   return jsonOk({ sent: true, expiresInSeconds: MAGIC_LINK_TTL_SECONDS }, 202);

@@ -1,7 +1,7 @@
 import { getPublicChangelog, getPublicDocs, getPublicReleases, getPublicRoadmap, listPublicProjects } from "@/lib/content/projects";
 import { listPublicGuides } from "@/lib/content/guides";
 import { getStudioProfile } from "@/lib/content/studio";
-import { estimateTokens, markdownHeaders } from "@/lib/content/agent-surfaces";
+import { estimateTokens, guardPublicMachineRoute, markdownHeaders } from "@/lib/content/agent-surfaces";
 
 export const dynamic = "force-dynamic";
 
@@ -20,11 +20,12 @@ function iso(value: Date | number | null | undefined): string {
 }
 
 async function build(): Promise<string> {
-  const [studio, projects, guides, changelog] = await Promise.all([
-    getStudioProfile(),
-    listPublicProjects(),
-    listPublicGuides(),
-    getPublicChangelog(50),
+  const studio = await getStudioProfile();
+  const flags = studio.featureFlags;
+  const [projects, guides, changelog] = await Promise.all([
+    listPublicProjects({ excludeDemo: true, docsEnabled: false, releasesEnabled: false }),
+    flags.docsEnabled === false ? Promise.resolve([]) : listPublicGuides(),
+    flags.releasesEnabled === false ? Promise.resolve([]) : getPublicChangelog(50, { excludeDemo: true }),
   ]);
 
   const out: string[] = [];
@@ -33,9 +34,9 @@ async function build(): Promise<string> {
 
   for (const project of projects) {
     const [docs, releases, roadmap] = await Promise.all([
-      getPublicDocs(project.id),
-      getPublicReleases(project.id),
-      getPublicRoadmap(project.id),
+      flags.docsEnabled === false ? [] : getPublicDocs(project.id),
+      flags.releasesEnabled === false ? [] : getPublicReleases(project.id),
+      flags.roadmapEnabled === false ? [] : getPublicRoadmap(project.id),
     ]);
     out.push("## Project: " + project.name, "");
     out.push("- Slug: " + project.slug, "- Status: " + project.status, "- Visibility: " + project.visibility);
@@ -64,15 +65,19 @@ async function build(): Promise<string> {
     }
   }
 
-  out.push("## Guides", "");
-  for (const guide of guides) {
-    out.push("### " + guide.title, "", guide.summary ?? "", "");
-    if (guide.bodyMarkdown) out.push(guide.bodyMarkdown, "");
+  if (flags.docsEnabled !== false && guides.length > 0) {
+    out.push("## Guides", "");
+    for (const guide of guides) {
+      out.push("### " + guide.title, "", guide.summary ?? "", "");
+      if (guide.bodyMarkdown) out.push(guide.bodyMarkdown, "");
+    }
   }
 
-  out.push("## Changelog", "");
-  for (const entry of changelog) {
-    out.push("- " + iso(entry.releasedAt) + " " + entry.projectName + " " + entry.version + ": " + entry.title);
+  if (flags.releasesEnabled !== false && changelog.length > 0) {
+    out.push("## Changelog", "");
+    for (const entry of changelog) {
+      out.push("- " + iso(entry.releasedAt) + " " + entry.projectName + " " + entry.version + ": " + entry.title);
+    }
   }
   const body = out.join("\n");
   out.push("", "---", "", "Total estimated tokens: " + estimateTokens(body), "");
@@ -80,6 +85,8 @@ async function build(): Promise<string> {
 }
 
 export async function GET() {
+  const unavailable = await guardPublicMachineRoute();
+  if (unavailable) return unavailable;
   const text = await build();
   return new Response(text, { status: 200, headers: markdownHeaders(text, 300) });
 }

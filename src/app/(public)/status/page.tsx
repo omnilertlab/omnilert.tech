@@ -32,7 +32,7 @@ export default async function StatusPage() {
         description="Every block below reads a real source: a live probe, the delivery ledger, or the AI run ledger. Blocks with no instrumented source say so instead of showing a green light."
       />
 
-      <p className="mt-6 text-sm text-muted">
+      <p className="mt-6 text-base leading-7 text-muted">
         {studio.studioName} · checked {summary.generatedAt} · platform health{" "}
         <span className="font-mono text-ink">{summary.health.status}</span> · migrations{" "}
         <span className="font-mono text-ink">{summary.health.migrationsApplied}</span> applied,{" "}
@@ -48,7 +48,7 @@ export default async function StatusPage() {
             <li key={component.key} className="flex flex-wrap items-start justify-between gap-3 py-4">
               <div className="min-w-0">
                 <p className="text-sm text-ink">{component.label}</p>
-                <p className="mt-1 text-xs text-muted">{component.detail}</p>
+                <p className="mt-1 text-base leading-7 text-muted">{component.detail}</p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
                 {component.latencyMs !== null ? (
@@ -60,7 +60,7 @@ export default async function StatusPage() {
             </li>
           ))}
         </ul>
-        <p className="mt-3 text-xs text-muted">
+        <p className="mt-3 text-base leading-7 text-muted">
           GitHub sync reports a configuration mode only: this build never polls GitHub, so no live state is claimed for it.
         </p>
       </section>
@@ -70,12 +70,12 @@ export default async function StatusPage() {
           90-day activity
         </h2>
         {summary.uptime.source === "unavailable" ? (
-          <p data-testid="uptime-unavailable" className="mt-3 text-sm text-muted">
+          <p data-testid="uptime-unavailable" className="mt-3 text-base leading-7 text-muted">
             Not instrumented: {summary.uptime.reason}. This build records no per-day availability, so no uptime bars are drawn.
           </p>
         ) : (
           <>
-            <p className="mt-3 text-sm text-muted">
+            <p className="mt-3 text-base leading-7 text-muted">
               {recordedDays} of {summary.uptime.days.length} days carry an analytics rollup. Empty days are gaps in the record, not
               perfect days.
             </p>
@@ -112,11 +112,11 @@ export default async function StatusPage() {
         <h2 id="sync-heading" className="text-xs font-medium uppercase tracking-widest text-muted">
           Background runs
         </h2>
-        <p className="mt-2 text-xs text-muted">
+        <p className="mt-2 text-base leading-7 text-muted">
           Sourced from the AI run ledger, the only table in this build that records a background job with timings.
         </p>
         {summary.syncRuns.runs.length === 0 ? (
-          <p data-testid="sync-empty" className="mt-3 text-sm text-muted">
+          <p data-testid="sync-empty" className="mt-3 text-base leading-7 text-muted">
             {summary.syncRuns.reason}
           </p>
         ) : (
@@ -148,7 +148,7 @@ export default async function StatusPage() {
           </table>
         </div>
         )}
-        <p className="mt-3 text-xs text-muted">
+        <p className="mt-3 text-base leading-7 text-muted">
           Total recorded runs: <span className="font-mono text-ink">{numberFormat.format(summary.syncRuns.totalRuns)}</span>
         </p>
       </section>
@@ -158,7 +158,7 @@ export default async function StatusPage() {
           Webhook deliveries
         </h2>
         {summary.webhooks.deliveries.length === 0 ? (
-          <p data-testid="deliveries-empty" className="mt-3 text-sm text-muted">
+          <p data-testid="deliveries-empty" className="mt-3 text-base leading-7 text-muted">
             {summary.webhooks.reason}
           </p>
         ) : (
@@ -191,7 +191,7 @@ export default async function StatusPage() {
           </table>
         </div>
         )}
-        <p className="mt-3 text-xs text-muted">
+        <p className="mt-3 text-base leading-7 text-muted">
           Success rate:{" "}
           <span className="font-mono text-ink">
             {summary.webhooks.successRatePct === null ? "undefined" : summary.webhooks.successRatePct + "%"}
@@ -204,7 +204,7 @@ export default async function StatusPage() {
         <h2 id="cache-heading" className="text-xs font-medium uppercase tracking-widest text-muted">
           AI cache hit rate
         </h2>
-        <p data-testid="ai-cache" className="mt-3 text-sm text-muted">
+        <p data-testid="ai-cache" className="mt-3 text-base leading-7 text-muted">
           {summary.aiCache.reason !== null ? (
             summary.aiCache.reason
           ) : (

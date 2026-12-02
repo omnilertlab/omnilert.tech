@@ -1,0 +1,46 @@
+
+Running 1 test using 1 worker
+
+  x  1 [desktop-1440] › tests\e2e\p7-surfaces.spec.ts:278:3 › PUB-4: project landing page sections › the sub-nav offers seven sections that all exist (32.5s)
+
+
+  1) [desktop-1440] › tests\e2e\p7-surfaces.spec.ts:278:3 › PUB-4: project landing page sections › the sub-nav offers seven sections that all exist 
+
+    Error: every advertised section must exist
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "docs",
+    +   "releases",
+    + ]
+
+      296 |       if (await page.locator("#" + id).count() !== 1) missingSections.push(id);
+      297 |     }
+    > 298 |     expect(missingSections, "every advertised section must exist").toEqual([]);
+          |                                                                    ^
+      299 |   });
+      300 |
+      301 |   test("the sub-nav moves with the arrow keys", async ({ page }) => {
+        at P:\Old Projects\omnilertlab\tests\e2e\p7-surfaces.spec.ts:298:68
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    evidence\audit\project-subnav-red-20261128\p7-surfaces-PUB-4-project--3a4d9-ven-sections-that-all-exist-desktop-1440\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: evidence\audit\project-subnav-red-20261128\p7-surfaces-PUB-4-project--3a4d9-ven-sections-that-all-exist-desktop-1440\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    evidence\audit\project-subnav-red-20261128\p7-surfaces-PUB-4-project--3a4d9-ven-sections-that-all-exist-desktop-1440\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace evidence\audit\project-subnav-red-20261128\p7-surfaces-PUB-4-project--3a4d9-ven-sections-that-all-exist-desktop-1440\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [desktop-1440] › tests\e2e\p7-surfaces.spec.ts:278:3 › PUB-4: project landing page sections › the sub-nav offers seven sections that all exist 

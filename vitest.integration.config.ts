@@ -14,6 +14,7 @@ const dirname = path.dirname(fileURLToPath(import.meta.url));
  * contention - not the code - was what timed hooks out under a loaded box.
  */
 export default defineConfig({
+  esbuild: { jsx: "automatic" },
   test: {
     name: "integration",
     globals: true,
@@ -27,6 +28,7 @@ export default defineConfig({
     pool: "forks",
     // vitest 4+ removed test.poolOptions; `singleFork` is now `maxWorkers: 1`.
     maxWorkers: 1,
+    env: { SHOW_DEMO_CONTENT: "true" },
   },
   resolve: {
     alias: {

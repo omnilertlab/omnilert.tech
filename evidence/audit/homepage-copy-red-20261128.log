@@ -1,0 +1,36 @@
+
+Running 1 test using 1 worker
+
+  x  1 [desktop-1440] › tests\e2e\public-redesign.spec.ts:270:3 › founder-led homepage › does not invent popularity, uptime, health or aggregate activity (1.2m)
+
+
+  1) [desktop-1440] › tests\e2e\public-redesign.spec.ts:270:3 › founder-led homepage › does not invent popularity, uptime, health or aggregate activity 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: page.goto: Test timeout of 60000ms exceeded.
+    Call log:
+      - navigating to "http://127.0.0.1:3001/", waiting until "load"
+
+
+      269 |
+      270 |   test("does not invent popularity, uptime, health or aggregate activity", async ({ page }) => {
+    > 271 |     await page.goto("/");
+          |                ^
+      272 |     const ledger = page.getByTestId("project-ledger");
+      273 |     await expect(ledger).not.toContainText(/Stars|Uptime|Health grade|Commits \/ 30d/i);
+      274 |     await expect(page.getByRole("main")).not.toContainText(/inflated|simulated|fictional/i);
+        at P:\Old Projects\omnilertlab\tests\e2e\public-redesign.spec.ts:271:16
+
+    Error Context: evidence\audit\homepage-copy-red-20261128\public-redesign-founder-le-61ac8-ealth-or-aggregate-activity-desktop-1440\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    evidence\audit\homepage-copy-red-20261128\public-redesign-founder-le-61ac8-ealth-or-aggregate-activity-desktop-1440\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace evidence\audit\homepage-copy-red-20261128\public-redesign-founder-le-61ac8-ealth-or-aggregate-activity-desktop-1440\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [desktop-1440] › tests\e2e\public-redesign.spec.ts:270:3 › founder-led homepage › does not invent popularity, uptime, health or aggregate activity 

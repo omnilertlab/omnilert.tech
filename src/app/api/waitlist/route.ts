@@ -1,6 +1,7 @@
 import 'server-only';
 import { apiOk, problem, readJsonBody } from '@/lib/api';
 import { route } from '@/lib/api/route';
+import { getPublicBaseUrl } from '@/lib/content/studio';
 import { getConfig } from '@/lib/config';
 import { getDb } from '@/lib/db';
 import { sha256 } from '@/lib/security/crypto';
@@ -27,7 +28,8 @@ export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 function keys(): WaitlistKeys {
-  const masterKeyHex = getConfig().security.masterKeyHex;
+  const config = getConfig();
+  const masterKeyHex = config.security.masterKeyHex;
   return {
     encryptionKeyHex: masterKeyHex,
     // Domain-separated from the encryption key so the blind index and the
@@ -44,7 +46,7 @@ export const POST = route(
     if (!limit.allowed) return problem(429, 'rate_limited', 'Too many signups from this address', { requestId });
     const body = await readJsonBody(request, waitlistInputSchema, { requestId });
     const result = await submitWaitlistEntry(
-      { db: getDb().db, keys: keys(), now: Date.now(), confirmUrlBase: getConfig().raw.APP_BASE_URL + '/privacy/waitlist' },
+      { db: getDb().db, keys: keys(), now: Date.now(), confirmUrlBase: (await getPublicBaseUrl()).replace(/\/$/, '') + '/privacy/waitlist' },
       {
         email: body.email,
         consent: true,

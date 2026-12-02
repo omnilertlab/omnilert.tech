@@ -155,6 +155,27 @@ export async function seedStudioDatabase(
 }
 
 /** Returns the seeded project id for a slug, or null when it was never seeded. */
+/** Adds the verified flagship to databases populated before migration 0006. */
+export async function repairFounderProductionContent(
+  db: DbClient,
+  options: { now?: number } = {},
+): Promise<boolean> {
+  const flagship = SEED_PROJECTS.find((project) => project.slug === 'omnilert-lab');
+  if (!flagship) throw new Error('Founder flagship seed is missing');
+  const existing = await db.select({ id: projects.id }).from(projects).where(eq(projects.slug, flagship.slug)).limit(1);
+  if (existing.length > 0) return false;
+  const now = options.now ?? Date.now();
+  const division = SEED_DIVISIONS.find((entry) => entry.slug === flagship.divisionSlug);
+  const divisionId = division ? SEED_IDS.division(division.slug) : null;
+  await db.transaction(async (tx) => {
+    if (division && divisionId) {
+      await tx.insert(divisions).values(buildDivisionRow(divisionId, division, now)).onConflictDoNothing();
+    }
+    await tx.insert(projects).values(buildProjectRow(SEED_IDS.project(flagship.slug), flagship, divisionId, now)).onConflictDoNothing();
+  });
+  return true;
+}
+
 export async function findSeededProjectId(db: DbClient, slug: string): Promise<string | null> {
   const rows = await db.select({ id: projects.id }).from(projects).where(eq(projects.slug, slug)).limit(1);
   return rows[0]?.id ?? null;

@@ -1,10 +1,10 @@
 import { getPublicRoadmap, listPublicProjects } from "@/lib/content/projects";
-import { estimateTokens } from "@/lib/content/agent-surfaces";
+import { estimateTokens, guardPublicMachineRoute } from "@/lib/content/agent-surfaces";
 
 export const dynamic = "force-dynamic";
 
 async function build(): Promise<string> {
-  const projects = await listPublicProjects();
+  const projects = await listPublicProjects({ excludeDemo: true, docsEnabled: false, releasesEnabled: false });
   const lines = ["# Roadmap", ""];
   for (const project of projects) {
     const items = await getPublicRoadmap(project.id);
@@ -19,6 +19,8 @@ async function build(): Promise<string> {
 }
 
 export async function GET() {
+  const unavailable = await guardPublicMachineRoute("roadmapEnabled");
+  if (unavailable) return unavailable;
   const text = await build();
   return new Response(text, {
     status: 200,

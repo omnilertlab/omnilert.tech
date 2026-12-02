@@ -36,7 +36,10 @@ export default async function AdminProjectsPage() {
           title="Portfolio"
           description="Every project record, including drafts, private rows and archived entries. Select rows to act on them in bulk."
         />
-        <Link href="/admin/projects/new" className={buttonStyles("primary", "sm")}>New project</Link>
+        <div className="flex flex-wrap gap-2">
+          <Link href="/admin/projects/import" className={buttonStyles("secondary", "sm")}>Import from GitHub</Link>
+          <Link href="/admin/projects/new" className={buttonStyles("primary", "sm")}>New project</Link>
+        </div>
       </div>
 
       <ProjectsWorkspace projects={projectsData} />

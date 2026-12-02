@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Badge, Section, buttonStyles } from "@/components/ui";
 import { getPublicProject, getPublicReleases } from "@/lib/content/projects";
+import { getStudioProfile } from "@/lib/content/studio";
 
 export const dynamic = "force-dynamic";
 
@@ -10,8 +11,18 @@ interface PageProps { params: Promise<{ slug: string }>; }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const project = await getPublicProject(slug);
-  return { title: project ? "Releases - " + project.name : "Project not found" };
+  const studio = await getStudioProfile();
+  if (studio.featureFlags.publicSiteEnabled === false || studio.featureFlags.releasesEnabled === false) notFound();
+  const project = await getPublicProject(slug, {
+    docsEnabled: false,
+    releasesEnabled: false,
+  });
+  if (!project) return { title: "Project not found" };
+  return {
+    title: "Releases - " + project.name,
+    alternates: { canonical: "/projects/" + project.slug + "/changelog" },
+    ...(project.contentOrigin === "demo" ? { robots: { index: false, follow: false } } : {}),
+  };
 }
 
 function ReleaseGroup({ title, items }: { title: string; items: string[] }) {
@@ -28,7 +39,12 @@ function ReleaseGroup({ title, items }: { title: string; items: string[] }) {
 
 export default async function ReleasesPage({ params }: PageProps) {
   const { slug } = await params;
-  const project = await getPublicProject(slug);
+  const studio = await getStudioProfile();
+  if (studio.featureFlags.publicSiteEnabled === false || studio.featureFlags.releasesEnabled === false) notFound();
+  const project = await getPublicProject(slug, {
+    docsEnabled: false,
+    releasesEnabled: false,
+  });
   if (!project) notFound();
   const releases = await getPublicReleases(project.id);
 

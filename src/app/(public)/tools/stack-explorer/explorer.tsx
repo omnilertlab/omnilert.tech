@@ -6,10 +6,8 @@ import {
   aggregate,
   divisionFacets,
   filterProjects,
-  healthBreakdown,
   languageFacets,
   languageShare,
-  rankProjects,
   statusFacets,
   type ExplorerProject,
   type ExplorerSelection,
@@ -23,7 +21,6 @@ function toggle(values: readonly string[], value: string): string[] {
 
 export interface StackExplorerProps {
   projects: ExplorerProject[];
-  /** Server-rendered state so the no-JS form can drive the same calculation. */
   initialSelection: ExplorerSelection;
 }
 
@@ -35,14 +32,25 @@ export function StackExplorer({ projects, initialSelection }: StackExplorerProps
   const languages = useMemo(() => languageFacets(projects), [projects]);
   const divisions = useMemo(() => divisionFacets(projects), [projects]);
   const statuses = useMemo(() => statusFacets(projects), [projects]);
-
   const members = useMemo(() => filterProjects(projects, selection), [projects, selection]);
   const totals = useMemo(() => aggregate(members), [members]);
-  const ranked = useMemo(() => rankProjects(members), [members]);
   const share = useMemo(() => languageShare(members), [members]);
+  const sorted = useMemo(() => [...members].sort((a, b) => a.name.localeCompare(b.name)), [members]);
+  const showDocs = projects.some((project) => project.docsCount !== undefined);
+  const showReleases = projects.some((project) => project.releasesCount !== undefined);
+  const summaries: Array<[string, string]> = [
+    ["Projects", String(totals.projectCount)],
+    ...(showDocs ? [
+      ["Documented projects", String(totals.documentedProjects)],
+      ["Published docs", String(totals.totalDocs)],
+    ] as Array<[string, string]> : []),
+    ...(showReleases ? [
+      ["Projects with releases", String(totals.releasedProjects)],
+      ["Published releases", String(totals.totalReleases)],
+    ] as Array<[string, string]> : []),
+    ["Architecture diagrams", String(totals.architectureCount)],
+  ];
 
-  // The selection is reproducible from a URL: the shareable link encodes exactly the
-  // facets the panel is currently using, so a filtered view survives a copy ([PUB-12]).
   const shareHref = useMemo(() => {
     const params = new URLSearchParams();
     for (const language of selection.languages) params.append("language", language);
@@ -72,37 +80,33 @@ export function StackExplorer({ projects, initialSelection }: StackExplorerProps
         onSubmit={applyQuery}
         aria-labelledby={uid + "-filters"}
       >
-        <p id={uid + "-filters"} className="text-xs font-medium uppercase tracking-widest text-muted">
-          Filters
-        </p>
+        <h2 id={uid + "-filters"} className="text-lg font-semibold text-foreground">Filters</h2>
 
         <div className="mt-4">
-          <label htmlFor={uid + "-query"} className="block text-xs font-medium text-muted">
-            Search projects
-          </label>
+          <label htmlFor={uid + "-query"} className="block text-sm font-medium text-muted-foreground">Search projects</label>
           <input
             id={uid + "-query"}
             name="q"
             type="search"
             value={queryDraft}
             onChange={(event) => setQueryDraft(event.target.value)}
-            placeholder="name, tagline or tag"
-            className="mt-2 w-full rounded border border-line bg-canvas px-3 py-2 text-sm text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            placeholder="Name, tagline or tag"
+            className="mt-2 h-12 w-full rounded border border-border bg-background px-3 text-base text-foreground placeholder:text-muted-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           />
         </div>
 
         <fieldset className="mt-6">
-          <legend className="text-xs font-medium uppercase tracking-widest text-muted">Languages</legend>
+          <legend className="text-sm font-medium text-foreground">Languages</legend>
           <div className="mt-3 flex flex-wrap gap-2">
-            {languages.length === 0 ? <p className="text-xs text-muted">No language data.</p> : null}
+            {languages.length === 0 ? <p className="text-base text-muted-foreground">No language data is published.</p> : null}
             {languages.map((facet) => {
               const pressed = selection.languages.includes(facet.value);
               return (
                 <label
                   key={facet.value}
                   className={
-                    "cursor-pointer rounded border px-2 py-1 text-xs " +
-                    (pressed ? "border-ink bg-ink text-canvas" : "border-line text-muted hover:text-ink")
+                    "inline-flex min-h-11 cursor-pointer items-center rounded border px-3 text-sm focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring " +
+                    (pressed ? "border-foreground bg-foreground text-background" : "border-border text-muted-foreground hover:text-foreground")
                   }
                 >
                   <input
@@ -113,7 +117,7 @@ export function StackExplorer({ projects, initialSelection }: StackExplorerProps
                     onChange={() => setSelection((current) => ({ ...current, languages: toggle(current.languages, facet.value) }))}
                     className="sr-only"
                   />
-                  {facet.label} <span className={pressed ? "text-canvas/70" : "text-muted"}>({facet.count})</span>
+                  {facet.label} <span className={pressed ? "text-background/70" : "text-muted-foreground"}>({facet.count})</span>
                 </label>
               );
             })}
@@ -121,7 +125,7 @@ export function StackExplorer({ projects, initialSelection }: StackExplorerProps
         </fieldset>
 
         <fieldset className="mt-6">
-          <legend className="text-xs font-medium uppercase tracking-widest text-muted">Divisions</legend>
+          <legend className="text-sm font-medium text-foreground">Divisions</legend>
           <div className="mt-3 flex flex-wrap gap-2">
             {divisions.map((facet) => {
               const pressed = selection.divisions.includes(facet.value);
@@ -129,8 +133,8 @@ export function StackExplorer({ projects, initialSelection }: StackExplorerProps
                 <label
                   key={facet.value}
                   className={
-                    "cursor-pointer rounded border px-2 py-1 text-xs " +
-                    (pressed ? "border-ink bg-ink text-canvas" : "border-line text-muted hover:text-ink")
+                    "inline-flex min-h-11 cursor-pointer items-center rounded border px-3 text-sm focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring " +
+                    (pressed ? "border-foreground bg-foreground text-background" : "border-border text-muted-foreground hover:text-foreground")
                   }
                 >
                   <input
@@ -141,7 +145,7 @@ export function StackExplorer({ projects, initialSelection }: StackExplorerProps
                     onChange={() => setSelection((current) => ({ ...current, divisions: toggle(current.divisions, facet.value) }))}
                     className="sr-only"
                   />
-                  {facet.label} <span className={pressed ? "text-canvas/70" : "text-muted"}>({facet.count})</span>
+                  {facet.label} <span className={pressed ? "text-background/70" : "text-muted-foreground"}>({facet.count})</span>
                 </label>
               );
             })}
@@ -149,7 +153,7 @@ export function StackExplorer({ projects, initialSelection }: StackExplorerProps
         </fieldset>
 
         <fieldset className="mt-6">
-          <legend className="text-xs font-medium uppercase tracking-widest text-muted">Status</legend>
+          <legend className="text-sm font-medium text-foreground">Status</legend>
           <div className="mt-3 flex flex-wrap gap-2">
             {statuses.map((facet) => {
               const pressed = selection.statuses.includes(facet.value);
@@ -157,8 +161,8 @@ export function StackExplorer({ projects, initialSelection }: StackExplorerProps
                 <label
                   key={facet.value}
                   className={
-                    "cursor-pointer rounded border px-2 py-1 text-xs " +
-                    (pressed ? "border-ink bg-ink text-canvas" : "border-line text-muted hover:text-ink")
+                    "inline-flex min-h-11 cursor-pointer items-center rounded border px-3 text-sm focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring " +
+                    (pressed ? "border-foreground bg-foreground text-background" : "border-border text-muted-foreground hover:text-foreground")
                   }
                 >
                   <input
@@ -169,7 +173,7 @@ export function StackExplorer({ projects, initialSelection }: StackExplorerProps
                     onChange={() => setSelection((current) => ({ ...current, statuses: toggle(current.statuses, facet.value) }))}
                     className="sr-only"
                   />
-                  {facet.label} <span className={pressed ? "text-canvas/70" : "text-muted"}>({facet.count})</span>
+                  {facet.label} <span className={pressed ? "text-background/70" : "text-muted-foreground"}>({facet.count})</span>
                 </label>
               );
             })}
@@ -179,138 +183,85 @@ export function StackExplorer({ projects, initialSelection }: StackExplorerProps
         <div className="mt-6 flex flex-wrap gap-2">
           <button
             type="submit"
-            className="rounded border border-ink bg-ink px-3 py-1.5 text-xs font-medium text-canvas focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="inline-flex min-h-11 items-center rounded border border-foreground bg-foreground px-3 text-sm font-medium text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             Apply filters
           </button>
           <button
             type="button"
             onClick={reset}
-            className="rounded border border-line px-3 py-1.5 text-xs font-medium text-muted hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="inline-flex min-h-11 items-center rounded border border-border px-3 text-sm font-medium text-muted-foreground hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             Reset
           </button>
           <a
             href={shareHref}
             data-testid="explorer-share-link"
-            className="rounded border border-line px-3 py-1.5 text-xs font-medium text-muted hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="inline-flex min-h-11 items-center rounded border border-border px-3 text-sm font-medium text-muted-foreground hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             Shareable link
           </a>
         </div>
       </form>
 
-      <div className="md:col-span-8">
+      <div className="min-w-0 md:col-span-8">
         <section aria-labelledby={uid + "-totals"}>
-          <h2 id={uid + "-totals"} className="text-xs font-medium uppercase tracking-widest text-muted">
-            Live sub-aggregates
-          </h2>
-          <dl data-testid="explorer-aggregates" className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3">
-            {[
-              ["Projects", String(totals.projectCount)],
-              ["Total stars", totals.totalStars.toLocaleString("en-US")],
-              ["Commits / 30d", totals.totalCommits30d.toLocaleString("en-US")],
-              ["Mean health", totals.meanHealth.toFixed(1)],
-              ["Mean uptime", totals.meanUptime.toFixed(1) + "%"],
-              ["Median stars", totals.medianStars.toLocaleString("en-US")],
-              ["Docs", String(totals.totalDocs)],
-              ["Releases", String(totals.totalReleases)],
-              ["Mean commits", totals.meanCommits.toFixed(1)],
-            ].map(([label, value]) => (
-              <div key={label} className="rounded border border-line p-3">
-                <dt className="text-xs text-muted">{label}</dt>
-                <dd className="mt-1 font-mono text-lg text-ink">{value}</dd>
+          <h2 id={uid + "-totals"} className="text-lg font-semibold text-foreground">Published record summary</h2>
+          <dl data-testid="explorer-aggregates" className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+            {summaries.map(([label, value]) => (
+              <div key={label} className="rounded border border-border bg-surface p-4">
+                <dt className="text-sm text-muted-foreground">{label}</dt>
+                <dd className="mt-1 font-mono text-xl text-foreground">{value}</dd>
               </div>
             ))}
           </dl>
         </section>
 
-        <section aria-labelledby={uid + "-grades"} className="mt-8">
-          <h2 id={uid + "-grades"} className="text-xs font-medium uppercase tracking-widest text-muted">
-            Grade distribution
-          </h2>
-          <ul className="mt-3 flex flex-wrap gap-2 text-xs">
-            {(["A", "B", "C", "D", "F"] as const).map((grade) => (
-              <li key={grade} className="rounded border border-line px-2 py-1 text-muted">
-                <span className="font-mono text-ink">{grade}</span> {totals.gradeHistogram[grade]}
-              </li>
-            ))}
-          </ul>
-        </section>
-
         {share.length > 0 ? (
           <section aria-labelledby={uid + "-langs"} className="mt-8">
-            <h2 id={uid + "-langs"} className="text-xs font-medium uppercase tracking-widest text-muted">
-              Language share of the selection
-            </h2>
+            <h2 id={uid + "-langs"} className="text-lg font-semibold text-foreground">Language share of the selection</h2>
             <ul className="mt-3 space-y-2">
               {share.slice(0, 8).map((facet) => (
-                <li key={facet.value} className="flex items-center gap-3 text-xs">
-                  <span className="w-24 shrink-0 text-ink">{facet.label}</span>
-                  <span className="h-1.5 flex-1 overflow-hidden rounded bg-line">
-                    {/* SVG geometry instead of an inline style: the document CSP
-                        ([AUD-SEC-2]) forbids style attributes; the track's rounded
-                        clipping keeps the visual identical. */}
+                <li key={facet.value} className="flex items-center gap-3 text-sm">
+                  <span className="w-24 shrink-0 text-foreground">{facet.label}</span>
+                  <span className="h-1.5 flex-1 overflow-hidden rounded bg-border">
                     <svg aria-hidden="true" className="block h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
-                      <rect width={Math.min(100, facet.count) + "%"} height="100%" className="fill-ink" />
+                      <rect width={Math.min(100, facet.count) + "%"} height="100%" className="fill-foreground" />
                     </svg>
                   </span>
-                  <span className="w-10 shrink-0 text-right font-mono text-muted">{facet.count}%</span>
+                  <span className="w-10 shrink-0 text-right font-mono text-muted-foreground">{facet.count}%</span>
                 </li>
               ))}
             </ul>
           </section>
         ) : null}
 
-        <section aria-labelledby={uid + "-ranking"} className="mt-8">
-          <h2 id={uid + "-ranking"} className="text-xs font-medium uppercase tracking-widest text-muted">Ranked by health</h2>
-          {ranked.length === 0 ? (
-            <p className="mt-3 text-sm text-muted">No project matches those filters.</p>
+        <section aria-labelledby={uid + "-projects"} className="mt-8">
+          <h2 id={uid + "-projects"} className="text-lg font-semibold text-foreground">Matching projects</h2>
+          {sorted.length === 0 ? (
+            <p className="mt-3 text-base text-muted-foreground">No public project matches those filters.</p>
           ) : (
-            <ol className="mt-4 space-y-3">
-              {ranked.map(({ project, healthPercentile, starsPercentile }) => {
-                const breakdown = healthBreakdown(project);
-                return (
-                  <li key={project.slug} className="rounded border border-line p-4">
-                    <div className="flex flex-wrap items-baseline justify-between gap-3">
-                      <Link href={"/projects/" + project.slug} className="text-sm font-medium text-ink hover:underline">
-                        {project.name}
-                      </Link>
-                      <span className="font-mono text-sm text-ink">
-                        {project.healthScore} <span className="text-muted">({project.healthGrade})</span>
-                      </span>
-                    </div>
-                    <div className="mt-2 h-1.5 overflow-hidden rounded bg-line">
-                      <svg aria-hidden="true" className="block h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
-                        <rect width={Math.min(100, project.healthScore) + "%"} height="100%" className="fill-accent" />
-                      </svg>
-                    </div>
-                    <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1 text-xs text-muted sm:grid-cols-4">
-                      <div className="flex justify-between gap-2">
-                        <dt>Uptime</dt>
-                        <dd className="font-mono text-ink">{breakdown.uptime}</dd>
-                      </div>
-                      <div className="flex justify-between gap-2">
-                        <dt>Activity</dt>
-                        <dd className="font-mono text-ink">{breakdown.activity}</dd>
-                      </div>
-                      <div className="flex justify-between gap-2">
-                        <dt>Docs</dt>
-                        <dd className="font-mono text-ink">{breakdown.docs}</dd>
-                      </div>
-                      <div className="flex justify-between gap-2">
-                        <dt>Releases</dt>
-                        <dd className="font-mono text-ink">{breakdown.releases}</dd>
-                      </div>
-                    </dl>
-                    <p className="mt-2 text-xs text-muted">
-                      Health percentile <span className="font-mono text-ink">{healthPercentile}</span> · Stars percentile{" "}
-                      <span className="font-mono text-ink">{starsPercentile}</span> · {project.stars.toLocaleString("en-US")} stars
-                    </p>
-                  </li>
-                );
-              })}
-            </ol>
+            <ul className="mt-4 space-y-3">
+              {sorted.map((project) => (
+                <li key={project.slug} className="rounded border border-border bg-surface p-4">
+                  <div className="flex flex-wrap items-baseline justify-between gap-3">
+                    <Link href={"/projects/" + project.slug} className="text-base font-medium text-foreground hover:underline hover:underline-offset-4">
+                      {project.name}
+                    </Link>
+                    <span className="text-sm capitalize text-muted-foreground">{project.status.replace(/_/g, " ")}</span>
+                  </div>
+                  <p className="mt-2 max-w-prose text-base leading-7 text-muted-foreground">{project.tagline}</p>
+                  {project.stack.length > 0 ? (
+                    <p className="mt-2 text-base leading-7 text-muted-foreground">{project.stack.slice(0, 6).join(" / ")}</p>
+                  ) : null}
+                  <dl className="mt-3 grid grid-cols-2 gap-3 text-sm text-muted-foreground sm:grid-cols-3">
+                    {showDocs ? <div><dt>Docs</dt><dd className="font-mono text-foreground">{project.docsCount}</dd></div> : null}
+                    {showReleases ? <div><dt>Releases</dt><dd className="font-mono text-foreground">{project.releasesCount}</dd></div> : null}
+                    <div><dt>Architecture</dt><dd className="font-mono text-foreground">{project.hasArchitecture ? "Published" : "None"}</dd></div>
+                  </dl>
+                </li>
+              ))}
+            </ul>
           )}
         </section>
       </div>

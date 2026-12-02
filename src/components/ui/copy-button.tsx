@@ -6,11 +6,13 @@ import { Button } from "./button";
 export interface CopyButtonProps {
   value: string;
   label?: string;
+  ariaLabel?: string;
+  copiedAriaLabel?: string;
   copiedLabel?: string;
   className?: string;
 }
 
-export function CopyButton({ value, label = "Copy .md", copiedLabel = "Copied", className }: CopyButtonProps) {
+export function CopyButton({ value, label = "Copy .md", ariaLabel, copiedAriaLabel, copiedLabel = "Copied", className }: CopyButtonProps) {
   const [copied, setCopied] = useState(false);
 
   async function copy() {
@@ -24,7 +26,7 @@ export function CopyButton({ value, label = "Copy .md", copiedLabel = "Copied", 
   }
 
   return (
-    <Button variant="ghost" size="sm" onClick={copy} className={className} aria-live="polite">
+    <Button variant="ghost" size="sm" onClick={copy} className={className} aria-label={copied ? copiedAriaLabel : ariaLabel} aria-live="polite">
       {copied ? copiedLabel : label}
     </Button>
   );

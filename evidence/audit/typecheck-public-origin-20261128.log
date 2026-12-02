@@ -1,0 +1,6 @@
+$ tsc --noEmit
+tests/integration/seo-routes.test.ts(156,50): error TS2704: The operand of a 'delete' operator cannot be a read-only property.
+tests/integration/seo-routes.test.ts(157,20): error TS2540: Cannot assign to 'NODE_ENV' because it is a read-only property.
+tests/integration/seo-routes.test.ts(166,17): error TS2540: Cannot assign to 'NODE_ENV' because it is a read-only property.
+tests/integration/seo-routes.test.ts(222,20): error TS1308: 'await' expressions are only allowed within async functions and at the top levels of modules.
+[ELIFECYCLE] Command failed with exit code 2.

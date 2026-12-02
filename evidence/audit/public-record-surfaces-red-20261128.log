@@ -1,0 +1,259 @@
+
+ RUN  v5.0.5 P:/Old Projects/omnilertlab
+
+ ❯ |integration| tests/integration/public-record-surfaces.test.ts (5 tests | 5 failed) 18212ms
+   ❯ truthful public record surfaces (4)
+     × keeps unpublished projects out of addressable agent records 1872ms
+     × omits demo fixtures and derived health from the project index 968ms
+     × serves source and publication records without synthetic project scores 1290ms
+     × never serves demo project records to agents even when demo display is enabled 218ms
+   ❯ release feature flag (1)
+     × disables the studio feed, changelog and project release pages 13861ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |integration| tests/integration/public-record-surfaces.test.ts > truthful public record surfaces > keeps unpublished projects out of addressable agent records
+AssertionError: expected [ Array(9) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "slug": "aether-queue",
++     "updatedAt": 2025-10-01T09:00:00.000Z,
++   },
++   {
++     "slug": "chronicle-db",
++     "updatedAt": 2025-10-01T09:00:00.000Z,
++   },
++   {
++     "slug": "edge-pulse",
++     "updatedAt": 2025-10-01T09:00:00.000Z,
++   },
++   {
++     "slug": "foundry-blueprint",
++     "updatedAt": 2025-10-01T09:00:00.000Z,
++   },
++   {
++     "slug": "lattice-ui",
++     "updatedAt": 2025-10-01T09:00:00.000Z,
++   },
++   {
++     "slug": "omnilert-lab",
++     "updatedAt": 2025-10-01T09:00:00.000Z,
++   },
++   {
++     "slug": "specter-eval",
++     "updatedAt": 2025-10-01T09:00:00.000Z,
++   },
++   {
++     "slug": "vaulthouse",
++     "updatedAt": 2025-10-01T09:00:00.000Z,
++   },
++   {
++     "slug": "wireframe-mcp",
++     "updatedAt": 2025-10-01T09:00:00.000Z,
++   },
++ ]
+
+ ❯ tests/integration/public-record-surfaces.test.ts:45:45
+     43|     await harness.db.update(projects).set({ publishedAt: null }).where…
+     44|     const { listAddressableProjects } = await import('@/lib/content/pr…
+     45|     expect(await listAddressableProjects()).toEqual([]);
+       |                                             ^
+     46|   });
+     47|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |integration| tests/integration/public-record-surfaces.test.ts > truthful public record surfaces > omits demo fixtures and derived health from the project index
+AssertionError: expected '# Projects\n\n## Omnilert Lab\n\n- sl…' not to contain 'Edge Pulse'
+
+- Expected
++ Received
+
+- Edge Pulse
++ # Projects
++
++ ## Omnilert Lab
++
++ - slug: omnilert-lab
++ - status: in_development
++ - tagline: A production-minded publishing and engineering platform, built in the open
++ - summary: The source behind this site: a Next.js platform with a database-backed CMS, reviewed GitHub imports, project documentation, releases, roadmap, search and privacy-conscious public surfaces.
++ - health: 9
++ - docs: 0, releases: 0
++
++ ## Chronicle DB
++
++ - slug: chronicle-db
++ - status: live
++ - tagline: An append-only embedded database with time-travel queries
++ - summary: Embedded storage engine with branchable history: query any commit, diff two snapshots, and export a consistent slice for analytics.
++ - health: 99
++ - docs: 3, releases: 3
++
++ ## Specter Eval
++
++ - slug: specter-eval
++ - status: beta
++ - tagline: Regression testing for LLM prompts with golden datasets
++ - summary: Snapshot, diff and gate model outputs in CI: deterministic scorers, budget guards and a diff view built for prompt review.
++ - health: 81
++ - docs: 3, releases: 3
++
++ ## Foundry Blueprint
++
++ - slug: foundry-blueprint
++ - status: live
++ - tagline: A design contract your code cannot drift from
++ - summary: Turns a design system into machine-checkable constraints: tokens, spacing, type scale and contrast, enforced in CI and consumable by agents.
++ - health: 84
++ - docs: 3, releases: 0
++
++ ## Lattice UI
++
++ - slug: lattice-ui
++ - status: live
++ - tagline: A Swiss-grid React component system with token-only styling
++ - summary: Accessible primitives on a 4px baseline grid: every colour, radius and type step resolves from a token, and every component ships a keyboard path.
++ - health: 99
++ - docs: 3, releases: 3
++
++ ## Wireframe MCP
++
++ - slug: wireframe-mcp
++ - status: beta
++ - tagline: Model Context Protocol tools for sketching interfaces
++ - summary: An MCP server that gives agents wireframe primitives, a token palette and a layout linter, so generated interfaces stay on-grid and on-brand.
++ - health: 81
++ - docs: 3, releases: 3
++
++ ## Vaulthouse
++
++ - slug: vaulthouse
++ - status: maintenance
++ - tagline: Field-level encryption for Postgres with envelope rotation
++ - summary: Envelope encryption with AES-256-GCM, blind indexes for lookups, and key rotation that never rewrites application code.
++ - health: 66
++ - docs: 3, releases: 2
++
++ ## Edge Pulse
++
++ - slug: edge-pulse
++ - status: alpha
++ - tagline: Privacy-respecting product analytics in one SQLite file
++ - summary: Cookieless daily rollups, no raw IPs, and a digest email that summarises the week without collecting personal data.
++ - health: 75
++ - docs: 3, releases: 1
++
+
+ ❯ tests/integration/public-record-surfaces.test.ts:54:22
+     52|     expect(response.status).toBe(200);
+     53|     expect(body).toContain('Omnilert Lab');
+     54|     expect(body).not.toContain('Edge Pulse');
+       |                      ^
+     55|     expect(body).not.toMatch(/health|stars|commits \(30d\)|velocity/i);
+     56|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |integration| tests/integration/public-record-surfaces.test.ts > truthful public record surfaces > serves source and publication records without synthetic project scores
+AssertionError: expected '# Omnilert Lab\n\n> A production-mind…' not to match /health score|stars:|commits \(30d\)|…/i
+
+- Expected:
+/health score|stars:|commits \(30d\)|velocity/i
+
++ Received:
+"# Omnilert Lab
+
+> A production-minded publishing and engineering platform, built in the open
+
+The source behind this site: a Next.js platform with a database-backed CMS, reviewed GitHub imports, project documentation, releases, roadmap, search and privacy-conscious public surfaces.
+
+## The platform
+
+Omnilert Lab is both the name of this engineering workspace and the software that powers it. This repository contains the public site, the authenticated editing console and the service layer beneath them.
+
+## What is implemented
+
+- **A real content model.** Projects, documentation, releases and roadmap entries are stored in LibSQL through Drizzle. Public reads are separated from private drafts.
+- **A reviewed source workflow.** GitHub repositories can be discovered and imported as drafts. Publication remains a deliberate human action.
+- **Accessible public surfaces.** Keyboard navigation, visible focus, semantic landmarks, reduced-motion behavior and automated WCAG checks are part of the delivery pipeline.
+- **Operational boundaries.** Strict Content Security Policy, validated API input, audit history, rate limits and explicit local drivers keep a fresh installation usable without external credentials.
+
+## What is not claimed
+
+Repository popularity, uptime, customer outcomes and release history are only shown when real evidence has been imported. Empty metrics stay empty rather than becoming marketing copy.
+
+## Status
+
+- status: in_development
+- health score: 9
+- stars: 0
+- commits (30d): 0
+- velocity (4w): 0%
+- stack: Next.js, React, TypeScript, Tailwind CSS, Drizzle ORM, LibSQL
+
+## Documentation
+
+
+## Releases
+"
+
+ ❯ tests/integration/public-record-surfaces.test.ts:69:22
+     67|     expect(body).toContain('- stack:');
+     68|     expect(body).toContain('## Documentation');
+     69|     expect(body).not.toMatch(/health score|stars:|commits \(30d\)|velo…
+       |                      ^
+     70|   });
+     71|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |integration| tests/integration/public-record-surfaces.test.ts > truthful public record surfaces > never serves demo project records to agents even when demo display is enabled
+AssertionError: expected 200 to be 404 // Object.is equality
+
+- Expected
++ Received
+
+- 404
++ 200
+
+ ❯ tests/integration/public-record-surfaces.test.ts:77:29
+     75|       params: Promise.resolve({ slug: 'edge-pulse' }),
+     76|     });
+     77|     expect(response.status).toBe(404);
+       |                             ^
+     78|   });
+     79| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |integration| tests/integration/public-record-surfaces.test.ts > release feature flag > disables the studio feed, changelog and project release pages
+AssertionError: expected 200 to be 404 // Object.is equality
+
+- Expected
++ Received
+
+- 404
++ 200
+
+ ❯ tests/integration/public-record-surfaces.test.ts:92:38
+     90|     const { default: ReleasesPage } = await import('@/app/(public)/pro…
+     91|
+     92|     expect((await getFeed()).status).toBe(404);
+       |                                      ^
+     93|     await expect(ChangelogPage()).rejects.toMatchObject({ digest: expe…
+     94|     await expect(ReleasesPage({ params: Promise.resolve({ slug: 'omnil…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed (5)
+   Start at  17:32:56
+   Duration  53.37s (tests 57%, import 31%, transform 12%, worker 1%)
+

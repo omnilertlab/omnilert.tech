@@ -1,0 +1,940 @@
+
+ RUN  v5.0.5 P:/Old Projects/omnilertlab
+
+ ❯ |integration| tests/integration/policy-truth.test.ts (19 tests | 17 failed) 2471ms
+   ❯ policy version and effective date are persisted settings (9)
+     × seeds the fixed policy defaults rather than deriving them from the seed clock 18ms
+     × accepts an explicit policy version and ISO calendar date 15ms
+     × maps both persisted columns into the public studio profile 11ms
+     × validates, persists and audits policy metadata edits 1123ms
+     × backfills existing rows with migration 0008 without reusing updated_at 1247ms
+     × records migrations 0007 and 0008 in the Drizzle journal 7ms
+     × exposes both editable fields in the admin settings form and action 9ms
+   ❯ public policy pages use persisted policy metadata (5)
+     × renders the stored effective date and version on src/app/(public)/privacy/page.tsx 4ms
+     × renders the stored effective date and version on src/app/(public)/terms/page.tsx 7ms
+     × renders the stored effective date and version on src/app/(public)/accessibility/page.tsx 4ms
+     × renders the stored effective date and version on src/app/(public)/disclosures/page.tsx 3ms
+     × renders the stored effective date and version on src/app/(public)/privacy/my-data/page.tsx 3ms
+   ❯ policy copy matches the verified implementation (5)
+     × describes privacy collection, processors, retention and rights without unsupported guarantees 2ms
+     × keeps terms tied to the legal entity and configured automated-access limits 3ms
+     × states the measured accessibility scope and unverified areas 4ms
+     × describes AI review, copilot controls, monetisation and evidence limits truthfully 2ms
+     × limits my-data self-service to matching waitlist rows and explains exclusions 2ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 17 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |integration| tests/integration/policy-truth.test.ts > policy version and effective date are persisted settings > seeds the fixed policy defaults rather than deriving them from the seed clock
+AssertionError: expected undefined to be '1.0' // Object.is equality
+
+- Expected:
+"1.0"
+
++ Received:
+undefined
+
+ ❯ tests/integration/policy-truth.test.ts:38:42
+     36| describe('policy version and effective date are persisted settings', (…
+     37|   it('seeds the fixed policy defaults rather than deriving them from t…
+     38|     expect(STUDIO_PROFILE.policyVersion).toBe('1.0');
+       |                                          ^
+     39|     expect(STUDIO_PROFILE.policyEffectiveDate).toBe('2026-11-28');
+     40|     expect(buildSiteSettingsRow('settings-early', 0)).toMatchObject({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/17]⎯
+
+ FAIL  |integration| tests/integration/policy-truth.test.ts > policy version and effective date are persisted settings > accepts an explicit policy version and ISO calendar date
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/integration/policy-truth.test.ts:55:28
+     53|       policyEffectiveDate: '2027-02-01',
+     54|     });
+     55|     expect(parsed.success).toBe(true);
+       |                            ^
+     56|     if (parsed.success) {
+     57|       expect(parsed.data).toEqual({ policyVersion: '2.1', policyEffect…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/17]⎯
+
+ FAIL  |integration| tests/integration/policy-truth.test.ts > policy version and effective date are persisted settings > maps both persisted columns into the public studio profile
+AssertionError: expected 'import "server-only";\n\nimport { cac…' to contain 'policyVersion: row.policyVersion'
+
+- Expected
++ Received
+
+- policyVersion: row.policyVersion
++ import "server-only";
++
++ import { cache } from "react";
++ import { asc, eq } from "drizzle-orm";
++ import { getDb, schema } from "@/lib/db";
++ import { getConfig } from "@/lib/config";
++ import { resolvePublicBaseUrl } from "@/lib/seo";
++ import { ensureDatabaseReady } from "@/lib/db/migrate";
++ import { parseJsonColumn } from "./json";
++ import { featureFlagsSchema, seoDefaultsSchema, socialLinksSchema, stringArraySchema } from "./schemas";
++
++ export interface StudioProfile {
++   id: string;
++   studioName: string;
++   studioShortName: string;
++   legalEntityName: string | null;
++   tagline: string;
++   heroHeadline: string;
++   heroSubheadline: string;
++   primaryDomain: string;
++   supportEmail: string;
++   accentHex: string;
++   locale: string;
++   socialLinks: Array<{ label: string; url: string; kind?: string | undefined }>;
++   featureFlags: Record<string, boolean>;
++   seoDefaults: Record<string, unknown>;
++   founderName: string;
++   founderRole: string;
++   founderBio: string;
++   founderProfileUrl: string;
++   founderSameAs: string[];
++ }
++
++ export interface Division {
++   id: string;
++   slug: string;
++   name: string;
++   shortName: string;
++   tagline: string;
++   description: string;
++   accentHex: string;
++   icon: string | null;
++   isPublic: boolean;
++ }
++
++ export const getStudioProfile = cache(async (): Promise<StudioProfile> => {
++   await ensureDatabaseReady();
++   const { db } = getDb();
++   const rows = await db.select().from(schema.siteSettings).limit(1);
++   const row = rows[0];
++   if (!row) throw new Error("Studio profile is missing: database seed did not run (DB-2).");
++   return {
++     id: row.id,
++     studioName: row.studioName,
++     studioShortName: row.studioShortName,
++     legalEntityName: row.legalEntityName,
++     tagline: row.tagline,
++     heroHeadline: row.heroHeadline,
++     heroSubheadline: row.heroSubheadline,
++     primaryDomain: row.primaryDomain,
++     supportEmail: row.supportEmail,
++     accentHex: row.accentHex,
++     locale: row.locale,
++     socialLinks: parseJsonColumn(socialLinksSchema, row.socialLinksJson, []),
++     featureFlags: parseJsonColumn(featureFlagsSchema, row.featureFlagsJson, {}),
++     seoDefaults: parseJsonColumn(seoDefaultsSchema, row.seoDefaultsJson, {}),
++     founderName: row.founderName,
++     founderRole: row.founderRole,
++     founderBio: row.founderBio,
++     founderProfileUrl: row.founderProfileUrl,
++     founderSameAs: parseJsonColumn(stringArraySchema, row.founderSameAsJson, []),
++   };
++ });
++
++ export const getPublicBaseUrl = cache(async (): Promise<string> => {
++   const studio = await getStudioProfile();
++   const config = getConfig();
++   return resolvePublicBaseUrl(studio, config.raw.APP_BASE_URL, config.raw.NODE_ENV);
++ });
++
++ export const getPublicDivisions = cache(async (): Promise<Division[]> => {
++   await ensureDatabaseReady();
++   const { db } = getDb();
++   const rows = await db
++     .select()
++     .from(schema.divisions)
++     .where(eq(schema.divisions.isPublic, true))
++     .orderBy(asc(schema.divisions.sortOrder));
++   return rows.map((row) => ({
++     id: row.id,
++     slug: row.slug,
++     name: row.name,
++     shortName: row.shortName,
++     tagline: row.tagline,
++     description: row.description,
++     accentHex: row.accentHex,
++     icon: row.icon,
++     isPublic: row.isPublic,
++   }));
++ });
++
+
+ ❯ tests/integration/policy-truth.test.ts:71:20
+     69|   it('maps both persisted columns into the public studio profile', () …
+     70|     const source = readSource('src/lib/content/studio.ts');
+     71|     expect(source).toContain('policyVersion: row.policyVersion');
+       |                    ^
+     72|     expect(source).toContain('policyEffectiveDate: row.policyEffective…
+     73|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/17]⎯
+
+ FAIL  |integration| tests/integration/policy-truth.test.ts > policy version and effective date are persisted settings > validates, persists and audits policy metadata edits
+ServiceError: : no fields supplied
+ ❯ validationError src/lib/services/errors.ts:34:10
+     32|
+     33| export function validationError(message: string, details: Readonly<Rec…
+     34|   return new ServiceError('validation', message, details);
+       |          ^
+     35| }
+     36|
+ ❯ parseInput src/lib/services/settings.ts:88:11
+ ❯ updateSiteSettings src/lib/services/settings.ts:95:16
+ ❯ tests/integration/policy-truth.test.ts:79:29
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/17]⎯
+
+ FAIL  |integration| tests/integration/policy-truth.test.ts > policy version and effective date are persisted settings > backfills existing rows with migration 0008 without reusing updated_at
+AssertionError: expected [] to include '0008_policy_version_effective_date.sql'
+ ❯ tests/integration/policy-truth.test.ts:111:32
+    109|         VALUES ('legacy-settings', 'Operator Studio', 'Operator', 'Ope…
+    110|       const upgraded = await runMigrations(handle.client, shippingDir);
+    111|       expect(upgraded.applied).toContain(POLICY_MIGRATION);
+       |                                ^
+    112|       const rows = await handle.client.execute('SELECT policy_version,…
+    113|       expect(rows.rows[0]).toMatchObject({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/17]⎯
+
+ FAIL  |integration| tests/integration/policy-truth.test.ts > policy version and effective date are persisted settings > records migrations 0007 and 0008 in the Drizzle journal
+AssertionError: expected [ '0000_init', …(6) ] to deeply equal ArrayContaining{…}
+
+- Expected
++ Received
+
+- ArrayContaining [
+-   "0007_source_first_visual_defaults",
+-   "0008_policy_version_effective_date",
++ [
++   "0000_init",
++   "0001_ai_and_schema_repair",
++   "0002_schema_delta",
++   "0003_schema_delta",
++   "0004_project_docs_nullable_project",
++   "0005_media_assets_focal_points",
++   "0006_founder_and_content_origin",
+  ]
+
+ ❯ tests/integration/policy-truth.test.ts:130:55
+    128|   it('records migrations 0007 and 0008 in the Drizzle journal', () => {
+    129|     const journal = JSON.parse(readSource('drizzle/meta/_journal.json'…
+    130|     expect(journal.entries.map((entry) => entry.tag)).toEqual(expect.a…
+       |                                                       ^
+    131|       '0007_source_first_visual_defaults',
+    132|       '0008_policy_version_effective_date',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/17]⎯
+
+ FAIL  |integration| tests/integration/policy-truth.test.ts > policy version and effective date are persisted settings > exposes both editable fields in the admin settings form and action
+AssertionError: expected 'import type { Metadata } from "next";…' to contain 'name="policyVersion"'
+
+- Expected
++ Received
+
+- name="policyVersion"
++ import type { Metadata } from "next";
++ import { getDb } from "@/lib/db";
++ import { ensureDatabaseReady } from "@/lib/db/migrate";
++ import { getFeatureFlags, requireSiteSettings } from "@/lib/services/settings";
++ import { requireAuth } from "@/lib/auth/current";
++ import { SectionHeading } from "@/components/ui";
++ import { Badge } from "@/components/ui/badge";
++ import { Field, TextArea } from "@/components/admin/fields";
++ import { ActionForm } from "@/components/admin/action-form";
++ import { updateSettingsAction } from "@/app/(admin)/_actions/admin-actions";
++ import { parseJsonColumn } from "@/lib/content/json";
++ import { stringArraySchema } from "@/lib/content/schemas";
++ 
++ export const dynamic = "force-dynamic";
++ 
++ export const metadata: Metadata = { title: "Settings" };
++ 
++ export default async function SettingsPage() {
++   await requireAuth({ capability: "settings.write" });
++   await ensureDatabaseReady();
++   const db = getDb().db;
++   const [settings, flags] = await Promise.all([requireSiteSettings(db), getFeatureFlags(db)]);
++ 
++   return (
++     <div className="max-w-3xl">
++       <SectionHeading level={1} eyebrow="Configuration" title="Settings" description="Studio identity and feature flags. Every change is revisioned and audited." />
++ 
++       <ActionForm action={updateSettingsAction} submitLabel="Save settings" className="mt-8 space-y-5">
++         <Field label="Studio name" name="studioName" required defaultValue={settings.studioName} />
++         <Field label="Tagline" name="tagline" defaultValue={settings.tagline} />
++         <TextArea label="Hero headline" name="heroHeadline" rows={2} defaultValue={settings.heroHeadline} />
++         <TextArea label="Hero subheadline" name="heroSubheadline" rows={3} defaultValue={settings.heroSubheadline} />
++         <Field label="Legal entity" name="legalEntityName" defaultValue={settings.legalEntityName} />
++         <Field label="Support email" name="supportEmail" type="email" defaultValue={settings.supportEmail} />
++         <Field label="Primary domain" name="primaryDomain" defaultValue={settings.primaryDomain} />
++ 
++         <fieldset className="space-y-5 border-t border-line pt-6">
++           <legend className="text-lg font-semibold text-ink">Founder</legend>
++           <Field label="Founder name" name="founderName" required defaultValue={settings.founderName} />
++           <Field label="Founder role" name="founderRole" required defaultValue={settings.founderRole} />
++           <TextArea label="Founder bio" name="founderBio" rows={4} defaultValue={settings.founderBio} />
++           <Field label="Founder profile URL" name="founderProfileUrl" type="url" required defaultValue={settings.founderProfileUrl} />
++           <TextArea
++             label="Founder same-as profile URLs"
++             name="founderSameAs"
++             rows={3}
++             defaultValue={parseJsonColumn(stringArraySchema, settings.founderSameAsJson, []).join("\n")}
++             hint="One HTTPS profile URL per line. Used for structured data only."
++           />
++         </fieldset>
++       </ActionForm>
++ 
++       <section aria-labelledby="flags" className="mt-12">
++         <h2 id="flags" className="text-lg font-semibold text-ink">Feature flags</h2>
++         <ul className="mt-4 divide-y divide-line border-y border-line text-sm">
++           {Object.entries(flags).map(([flag, enabled]) => (
++             <li key={flag} className="flex items-center justify-between gap-4 py-3">
++               <span className="font-mono text-xs text-ink">{flag}</span>
++               <Badge tone={enabled ? "success" : "neutral"}>{enabled ? "on" : "off"}</Badge>
++             </li>
++           ))}
++         </ul>
++       </section>
++     </div>
++   );
++ }
++
+
+ ❯ tests/integration/policy-truth.test.ts:139:18
+    137|     const page = readSource('src/app/(admin)/admin/(dashboard)/setting…
+    138|     const action = readSource('src/app/(admin)/_actions/admin-actions.…
+    139|     expect(page).toContain('name="policyVersion"');
+       |                  ^
+    140|     expect(page).toContain('defaultValue={settings.policyVersion}');
+    141|     expect(page).toContain('name="policyEffectiveDate"');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/17]⎯
+
+ FAIL  |integration| tests/integration/policy-truth.test.ts > public policy pages use persisted policy metadata > renders the stored effective date and version on src/app/(public)/privacy/page.tsx
+AssertionError: expected 'import type { Metadata } from "next";…' to contain 'studio.policyVersion'
+
+- Expected
++ Received
+
+- studio.policyVersion
++ import type { Metadata } from "next";
++ import { Section } from "@/components/ui";
++ import { getStudioProfile } from "@/lib/content/studio";
++
++ export const dynamic = "force-dynamic";
++
++ export const metadata: Metadata = { title: "Privacy policy", description: "What this studio collects, why, where it is processed, and how long it is kept." };
++
++ export default async function Page() {
++   const studio = await getStudioProfile();
++   return (
++     <Section className="pt-16">
++       <p className="text-xs font-medium uppercase tracking-widest text-muted">Legal</p>
++       <h1 className="mt-3 text-4xl font-semibold tracking-tight text-ink">Privacy policy</h1>
++       <p className="mt-4 max-w-prose text-lg text-muted">What this studio collects, why, where it is processed, and how long it is kept.</p>
++       <p className="mt-2 text-sm text-muted">Last updated: {new Date().toISOString().slice(0, 10)} · Contact: {studio.supportEmail}</p>
++       <div className="mt-10 max-w-prose space-y-8">
++         <section>
++           <h2 className="text-xl font-semibold tracking-tight text-ink">Data we collect</h2>
++           <p className="mt-3 leading-7 text-muted">Waitlist email addresses submitted voluntarily, cookieless aggregate page analytics (no fingerprinting, no cross-site identifiers), and audit-log entries for administrative actions. No advertising trackers are used.</p>
++         </section>
++         <section>
++           <h2 className="text-xl font-semibold tracking-tight text-ink">Processors</h2>
++           <p className="mt-3 leading-7 text-muted">Hosting and database infrastructure may be provided by Vercel, Turso, Upstash and Cloudflare R2 depending on deployment configuration. Optional AI providers (OpenAI, Anthropic, Groq) receive only prompts the operator explicitly submits. The active providers are listed on this page after configuration.</p>
++         </section>
++         <section>
++           <h2 className="text-xl font-semibold tracking-tight text-ink">Retention</h2>
++           <p className="mt-3 leading-7 text-muted">Waitlist records are retained until you request erasure. Aggregate analytics rollups are retained for 90 days. Audit logs are retained for 12 months. Backups are rotated within 30 days.</p>
++         </section>
++         <section>
++           <h2 className="text-xl font-semibold tracking-tight text-ink">Your rights</h2>
++           <p className="mt-3 leading-7 text-muted">You can export or erase your waitlist record at any time through /privacy/my-data or by emailing the studio. Requests are honoured within 30 days.</p>
++         </section>
++         <section>
++           <h2 className="text-xl font-semibold tracking-tight text-ink">Cookies</h2>
++           <p className="mt-3 leading-7 text-muted">The public site sets no tracking cookies. A session cookie is used only for authenticated administration.</p>
++         </section>
++       </div>
++     </Section>
++   );
++ }
++
+
+ ❯ expectPolicyMetadataWiring tests/integration/policy-truth.test.ts:24:18
+     22| function expectPolicyMetadataWiring(relative: string): void {
+     23|   const source = readSource(relative);
+     24|   expect(source).toContain('studio.policyVersion');
+       |                  ^
+     25|   expect(source).toContain('studio.policyEffectiveDate');
+     26|   expect(source).toContain('Effective');
+ ❯ tests/integration/policy-truth.test.ts:156:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/17]⎯
+
+ FAIL  |integration| tests/integration/policy-truth.test.ts > public policy pages use persisted policy metadata > renders the stored effective date and version on src/app/(public)/terms/page.tsx
+AssertionError: expected 'import type { Metadata } from "next";…' to contain 'studio.policyVersion'
+
+- Expected
++ Received
+
+- studio.policyVersion
++ import type { Metadata } from "next";
++ import { Section } from "@/components/ui";
++ import { getStudioProfile } from "@/lib/content/studio";
++
++ export const dynamic = "force-dynamic";
++
++ export const metadata: Metadata = { title: "Terms of service", description: "The rules for using this website, its documentation and its programmatic interfaces." };
++
++ export default async function Page() {
++   const studio = await getStudioProfile();
++   return (
++     <Section className="pt-16">
++       <p className="text-xs font-medium uppercase tracking-widest text-muted">Legal</p>
++       <h1 className="mt-3 text-4xl font-semibold tracking-tight text-ink">Terms of service</h1>
++       <p className="mt-4 max-w-prose text-lg text-muted">The rules for using this website, its documentation and its programmatic interfaces.</p>
++       <p className="mt-2 text-sm text-muted">Last updated: {new Date().toISOString().slice(0, 10)} · Contact: {studio.supportEmail}</p>
++       <div className="mt-10 max-w-prose space-y-8">
++         <section>
++           <h2 className="text-xl font-semibold tracking-tight text-ink">Use of the site</h2>
++           <p className="mt-3 leading-7 text-muted">Content is provided for information. You may read, quote with attribution, and link to any public page. Automated access is welcome through the documented agent interfaces at reasonable rates.</p>
++         </section>
++         <section>
++           <h2 className="text-xl font-semibold tracking-tight text-ink">Acceptable use</h2>
++           <p className="mt-3 leading-7 text-muted">Do not attempt to disrupt the service, bypass rate limits, scrape personal data, or use the platform to distribute malware. Security research is welcome when reported responsibly.</p>
++         </section>
++         <section>
++           <h2 className="text-xl font-semibold tracking-tight text-ink">Intellectual property</h2>
++           <p className="mt-3 leading-7 text-muted">Project names, copy and documentation are owned by the studio unless a project states otherwise. Open-source projects are governed by their own licences.</p>
++         </section>
++         <section>
++           <h2 className="text-xl font-semibold tracking-tight text-ink">Warranty and liability</h2>
++           <p className="mt-3 leading-7 text-muted">The site is provided as is, without warranty. To the maximum extent permitted by law, the studio is not liable for indirect or consequential damages arising from use of the site.</p>
++         </section>
++         <section>
++           <h2 className="text-xl font-semibold tracking-tight text-ink">Changes</h2>
++           <p className="mt-3 leading-7 text-muted">These terms may be updated; the date above reflects the current version.</p>
++         </section>
++       </div>
++     </Section>
++   );
++ }
++
+
+ ❯ expectPolicyMetadataWiring tests/integration/policy-truth.test.ts:24:18
+     22| function expectPolicyMetadataWiring(relative: string): void {
+     23|   const source = readSource(relative);
+     24|   expect(source).toContain('studio.policyVersion');
+       |                  ^
+     25|   expect(source).toContain('studio.policyEffectiveDate');
+     26|   expect(source).toContain('Effective');
+ ❯ tests/integration/policy-truth.test.ts:156:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/17]⎯
+
+ FAIL  |integration| tests/integration/policy-truth.test.ts > public policy pages use persisted policy metadata > renders the stored effective date and version on src/app/(public)/accessibility/page.tsx
+AssertionError: expected 'import type { Metadata } from "next";…' to contain 'studio.policyVersion'
+
+- Expected
++ Received
+
+- studio.policyVersion
++ import type { Metadata } from "next";
++ import { Section } from "@/components/ui";
++ import { getStudioProfile } from "@/lib/content/studio";
++
++ export const dynamic = "force-dynamic";
++
++ export const metadata: Metadata = { title: "Accessibility statement", description: "An honest account of where this site stands against WCAG 2.2 AA." };
++
++ export default async function Page() {
++   const studio = await getStudioProfile();
++   return (
++     <Section className="pt-16">
++       <p className="text-xs font-medium uppercase tracking-widest text-muted">Legal</p>
++       <h1 className="mt-3 text-4xl font-semibold tracking-tight text-ink">Accessibility statement</h1>
++       <p className="mt-4 max-w-prose text-lg text-muted">An honest account of where this site stands against WCAG 2.2 AA.</p>
++       <p className="mt-2 text-sm text-muted">Last updated: {new Date().toISOString().slice(0, 10)} · Contact: {studio.supportEmail}</p>
++       <div className="mt-10 max-w-prose space-y-8">
++         <section>
++           <h2 className="text-xl font-semibold tracking-tight text-ink">Conformance target</h2>
++           <p className="mt-3 leading-7 text-muted">The public site targets WCAG 2.2 Level AA. Automated axe checks run across six viewports in the verification tier; manual keyboard and screen-reader checks are documented in the audit trail.</p>
++         </section>
++         <section>
++           <h2 className="text-xl font-semibold tracking-tight text-ink">What works</h2>
++           <p className="mt-3 leading-7 text-muted">Semantic landmarks, a skip link, visible focus rings, reduced-motion support, colour contrast checked against the design tokens, and no keyboard traps in the public flows.</p>
++         </section>
++         <section>
++           <h2 className="text-xl font-semibold tracking-tight text-ink">Known limitations</h2>
++           <p className="mt-3 leading-7 text-muted">The admin console is still maturing; complex drag-and-drop editors expose keyboard alternatives but not full parity yet. Data tables are responsive but may require horizontal scrolling at 320px.</p>
++         </section>
++         <section>
++           <h2 className="text-xl font-semibold tracking-tight text-ink">Feedback</h2>
++           <p className="mt-3 leading-7 text-muted">If you encounter a barrier, email the studio and we will respond within five working days.</p>
++         </section>
++       </div>
++     </Section>
++   );
++ }
++
+
+ ❯ expectPolicyMetadataWiring tests/integration/policy-truth.test.ts:24:18
+     22| function expectPolicyMetadataWiring(relative: string): void {
+     23|   const source = readSource(relative);
+     24|   expect(source).toContain('studio.policyVersion');
+       |                  ^
+     25|   expect(source).toContain('studio.policyEffectiveDate');
+     26|   expect(source).toContain('Effective');
+ ❯ tests/integration/policy-truth.test.ts:156:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/17]⎯
+
+ FAIL  |integration| tests/integration/policy-truth.test.ts > public policy pages use persisted policy metadata > renders the stored effective date and version on src/app/(public)/disclosures/page.tsx
+AssertionError: expected 'import type { Metadata } from "next";…' to contain 'studio.policyVersion'
+
+- Expected
++ Received
+
+- studio.policyVersion
++ import type { Metadata } from "next";
++ import { Section } from "@/components/ui";
++ import { getStudioProfile } from "@/lib/content/studio";
++
++ export const dynamic = "force-dynamic";
++
++ export const metadata: Metadata = { title: "Disclosures", description: "Transparency about AI usage, monetisation and data handling." };
++
++ export default async function Page() {
++   const studio = await getStudioProfile();
++   return (
++     <Section className="pt-16">
++       <p className="text-xs font-medium uppercase tracking-widest text-muted">Legal</p>
++       <h1 className="mt-3 text-4xl font-semibold tracking-tight text-ink">Disclosures</h1>
++       <p className="mt-4 max-w-prose text-lg text-muted">Transparency about AI usage, monetisation and data handling.</p>
++       <p className="mt-2 text-sm text-muted">Last updated: {new Date().toISOString().slice(0, 10)} · Contact: {studio.supportEmail}</p>
++       <div className="mt-10 max-w-prose space-y-8">
++         <section>
++           <h2 className="text-xl font-semibold tracking-tight text-ink">AI usage</h2>
++           <p className="mt-3 leading-7 text-muted">AI assistance is used for drafting and code generation. Every AI-produced change to this repository is reviewed by a human before release. Platform copilot features are opt-in and budget-capped.</p>
++         </section>
++         <section>
++           <h2 className="text-xl font-semibold tracking-tight text-ink">Monetisation</h2>
++           <p className="mt-3 leading-7 text-muted">There are no ads, affiliate links or sponsored placements on this site. Some projects are commercial products; their pricing is documented on the project page.</p>
++         </section>
++         <section>
++           <h2 className="text-xl font-semibold tracking-tight text-ink">Data sharing</h2>
++           <p className="mt-3 leading-7 text-muted">Personal data is never sold. Aggregated, non-identifying analytics may be published as portfolio telemetry.</p>
++         </section>
++         <section>
++           <h2 className="text-xl font-semibold tracking-tight text-ink">Source</h2>
++           <p className="mt-3 leading-7 text-muted">The verification evidence for these claims is stored in the repository under evidence/ and regenerated by the verification tiers.</p>
++         </section>
++       </div>
++     </Section>
++   );
++ }
++
+
+ ❯ expectPolicyMetadataWiring tests/integration/policy-truth.test.ts:24:18
+     22| function expectPolicyMetadataWiring(relative: string): void {
+     23|   const source = readSource(relative);
+     24|   expect(source).toContain('studio.policyVersion');
+       |                  ^
+     25|   expect(source).toContain('studio.policyEffectiveDate');
+     26|   expect(source).toContain('Effective');
+ ❯ tests/integration/policy-truth.test.ts:156:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/17]⎯
+
+ FAIL  |integration| tests/integration/policy-truth.test.ts > public policy pages use persisted policy metadata > renders the stored effective date and version on src/app/(public)/privacy/my-data/page.tsx
+AssertionError: expected 'import type { Metadata } from "next";…' to contain 'studio.policyVersion'
+
+- Expected
++ Received
+
+- studio.policyVersion
++ import type { Metadata } from "next";
++ import { Section } from "@/components/ui";
++ import { PrivacyDataForm, PrivacyErasureConfirmation } from "@/components/privacy-data-form";
++ import { getStudioProfile } from "@/lib/content/studio";
++
++ export const dynamic = "force-dynamic";
++
++ export const metadata: Metadata = { title: "Your data", description: "Export or erase the data this studio holds about you." };
++
++ function firstParam(value: string | string[] | undefined): string {
++   return Array.isArray(value) ? value[0] ?? "" : value ?? "";
++ }
++
++ export default async function MyDataPage({ searchParams }: { searchParams: Promise<{ confirm?: string | string[]; token?: string | string[] }> }) {
++   const [studio, params] = await Promise.all([getStudioProfile(), searchParams]);
++   const erasureToken = firstParam(params.confirm) === "erase" ? firstParam(params.token) : "";
++   return (
++     <Section className="pt-16">
++       <p className="text-xs font-medium uppercase tracking-widest text-muted">Privacy</p>
++       <h1 className="mt-3 text-4xl font-semibold tracking-tight text-ink">Your data</h1>
++       <p className="mt-4 max-w-prose text-lg text-muted">
++         This studio only stores data you submitted yourself: a waitlist email address and the date it was added.
++       </p>
++       {erasureToken ? (
++         <div className="mt-10 max-w-3xl">
++           <PrivacyErasureConfirmation token={erasureToken} />
++         </div>
++       ) : null}
++       <div className="mt-10 grid max-w-3xl gap-8 md:grid-cols-2">
++         <div className="rounded border border-line p-6">
++           <h2 className="text-base font-semibold text-ink">Export</h2>
++           <p className="mt-2 text-base leading-7 text-muted">
++             Request a JSON export of every record associated with your email address.
++           </p>
++           <PrivacyDataForm action="export" />
++         </div>
++         <div className="rounded border border-line p-6">
++           <h2 className="text-base font-semibold text-ink">Erase</h2>
++           <p className="mt-2 text-base leading-7 text-muted">
++             Permanently delete every waitlist record associated with your email address.
++           </p>
++           <PrivacyDataForm action="erase" />
++         </div>
++       </div>
++       <p className="mt-8 text-base leading-7 text-muted">
++         Or email <a className="text-ink underline underline-offset-4" href={"mailto:" + studio.supportEmail}>{studio.supportEmail}</a>.
++         Requests are processed within 30 days.
++       </p>
++     </Section>
++   );
++ }
++
+
+ ❯ expectPolicyMetadataWiring tests/integration/policy-truth.test.ts:24:18
+     22| function expectPolicyMetadataWiring(relative: string): void {
+     23|   const source = readSource(relative);
+     24|   expect(source).toContain('studio.policyVersion');
+       |                  ^
+     25|   expect(source).toContain('studio.policyEffectiveDate');
+     26|   expect(source).toContain('Effective');
+ ❯ tests/integration/policy-truth.test.ts:156:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/17]⎯
+
+ FAIL  |integration| tests/integration/policy-truth.test.ts > policy copy matches the verified implementation > describes privacy collection, processors, retention and rights without unsupported guarantees
+AssertionError: missing privacy disclosure: studio.studioname: expected 'import type { metadata } from "next";…' to contain 'studio.studioname'
+
+- Expected
++ Received
+
+- studio.studioname
++ import type { metadata } from "next";
++ import { section } from "@/components/ui";
++ import { getstudioprofile } from "@/lib/content/studio";
++
++ export const dynamic = "force-dynamic";
++
++ export const metadata: metadata = { title: "privacy policy", description: "what this studio collects, why, where it is processed, and how long it is kept." };
++
++ export default async function page() {
++   const studio = await getstudioprofile();
++   return (
++     <section classname="pt-16">
++       <p classname="text-xs font-medium uppercase tracking-widest text-muted">legal</p>
++       <h1 classname="mt-3 text-4xl font-semibold tracking-tight text-ink">privacy policy</h1>
++       <p classname="mt-4 max-w-prose text-lg text-muted">what this studio collects, why, where it is processed, and how long it is kept.</p>
++       <p classname="mt-2 text-sm text-muted">last updated: {new date().toisostring().slice(0, 10)} · contact: {studio.supportemail}</p>
++       <div classname="mt-10 max-w-prose space-y-8">
++         <section>
++           <h2 classname="text-xl font-semibold tracking-tight text-ink">data we collect</h2>
++           <p classname="mt-3 leading-7 text-muted">waitlist email addresses submitted voluntarily, cookieless aggregate page analytics (no fingerprinting, no cross-site identifiers), and audit-log entries for administrative actions. no advertising trackers are used.</p>
++         </section>
++         <section>
++           <h2 classname="text-xl font-semibold tracking-tight text-ink">processors</h2>
++           <p classname="mt-3 leading-7 text-muted">hosting and database infrastructure may be provided by vercel, turso, upstash and cloudflare r2 depending on deployment configuration. optional ai providers (openai, anthropic, groq) receive only prompts the operator explicitly submits. the active providers are listed on this page after configuration.</p>
++         </section>
++         <section>
++           <h2 classname="text-xl font-semibold tracking-tight text-ink">retention</h2>
++           <p classname="mt-3 leading-7 text-muted">waitlist records are retained until you request erasure. aggregate analytics rollups are retained for 90 days. audit logs are retained for 12 months. backups are rotated within 30 days.</p>
++         </section>
++         <section>
++           <h2 classname="text-xl font-semibold tracking-tight text-ink">your rights</h2>
++           <p classname="mt-3 leading-7 text-muted">you can export or erase your waitlist record at any time through /privacy/my-data or by emailing the studio. requests are honoured within 30 days.</p>
++         </section>
++         <section>
++           <h2 classname="text-xl font-semibold tracking-tight text-ink">cookies</h2>
++           <p classname="mt-3 leading-7 text-muted">the public site sets no tracking cookies. a session cookie is used only for authenticated administration.</p>
++         </section>
++       </div>
++     </section>
++   );
++ }
++
+
+ ❯ tests/integration/policy-truth.test.ts:202:61
+    200|       'aim to process',
+    201|     ]) {
+    202|       expect(copy, 'missing privacy disclosure: ' + phrase).toContain(…
+       |                                                             ^
+    203|     }
+    204|     expect(copy).not.toContain('90 days');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/17]⎯
+
+ FAIL  |integration| tests/integration/policy-truth.test.ts > policy copy matches the verified implementation > keeps terms tied to the legal entity and configured automated-access limits
+AssertionError: expected 'import type { Metadata } from "next";…' to contain 'studio.legalEntityName'
+
+- Expected
++ Received
+
+- studio.legalEntityName
++ import type { Metadata } from "next";
++ import { Section } from "@/components/ui";
++ import { getStudioProfile } from "@/lib/content/studio";
++
++ export const dynamic = "force-dynamic";
++
++ export const metadata: Metadata = { title: "Terms of service", description: "The rules for using this website, its documentation and its programmatic interfaces." };
++
++ export default async function Page() {
++   const studio = await getStudioProfile();
++   return (
++     <Section className="pt-16">
++       <p className="text-xs font-medium uppercase tracking-widest text-muted">Legal</p>
++       <h1 className="mt-3 text-4xl font-semibold tracking-tight text-ink">Terms of service</h1>
++       <p className="mt-4 max-w-prose text-lg text-muted">The rules for using this website, its documentation and its programmatic interfaces.</p>
++       <p className="mt-2 text-sm text-muted">Last updated: {new Date().toISOString().slice(0, 10)} · Contact: {studio.supportEmail}</p>
++       <div className="mt-10 max-w-prose space-y-8">
++         <section>
++           <h2 className="text-xl font-semibold tracking-tight text-ink">Use of the site</h2>
++           <p className="mt-3 leading-7 text-muted">Content is provided for information. You may read, quote with attribution, and link to any public page. Automated access is welcome through the documented agent interfaces at reasonable rates.</p>
++         </section>
++         <section>
++           <h2 className="text-xl font-semibold tracking-tight text-ink">Acceptable use</h2>
++           <p className="mt-3 leading-7 text-muted">Do not attempt to disrupt the service, bypass rate limits, scrape personal data, or use the platform to distribute malware. Security research is welcome when reported responsibly.</p>
++         </section>
++         <section>
++           <h2 className="text-xl font-semibold tracking-tight text-ink">Intellectual property</h2>
++           <p className="mt-3 leading-7 text-muted">Project names, copy and documentation are owned by the studio unless a project states otherwise. Open-source projects are governed by their own licences.</p>
++         </section>
++         <section>
++           <h2 className="text-xl font-semibold tracking-tight text-ink">Warranty and liability</h2>
++           <p className="mt-3 leading-7 text-muted">The site is provided as is, without warranty. To the maximum extent permitted by law, the studio is not liable for indirect or consequential damages arising from use of the site.</p>
++         </section>
++         <section>
++           <h2 className="text-xl font-semibold tracking-tight text-ink">Changes</h2>
++           <p className="mt-3 leading-7 text-muted">These terms may be updated; the date above reflects the current version.</p>
++         </section>
++       </div>
++     </Section>
++   );
++ }
++
+
+ ❯ tests/integration/policy-truth.test.ts:214:20
+    212|     const source = readSource('src/app/(public)/terms/page.tsx');
+    213|     const copy = source.toLowerCase();
+    214|     expect(source).toContain('studio.legalEntityName');
+       |                    ^
+    215|     expect(copy).toContain('configured rate limits');
+    216|     expect(copy).toContain('as is');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/17]⎯
+
+ FAIL  |integration| tests/integration/policy-truth.test.ts > policy copy matches the verified implementation > states the measured accessibility scope and unverified areas
+AssertionError: missing accessibility disclosure: selected routes: expected 'import type { metadata } from "next";…' to contain 'selected routes'
+
+- Expected
++ Received
+
+- selected routes
++ import type { metadata } from "next";
++ import { section } from "@/components/ui";
++ import { getstudioprofile } from "@/lib/content/studio";
++
++ export const dynamic = "force-dynamic";
++
++ export const metadata: metadata = { title: "accessibility statement", description: "an honest account of where this site stands against wcag 2.2 aa." };
++
++ export default async function page() {
++   const studio = await getstudioprofile();
++   return (
++     <section classname="pt-16">
++       <p classname="text-xs font-medium uppercase tracking-widest text-muted">legal</p>
++       <h1 classname="mt-3 text-4xl font-semibold tracking-tight text-ink">accessibility statement</h1>
++       <p classname="mt-4 max-w-prose text-lg text-muted">an honest account of where this site stands against wcag 2.2 aa.</p>
++       <p classname="mt-2 text-sm text-muted">last updated: {new date().toisostring().slice(0, 10)} · contact: {studio.supportemail}</p>
++       <div classname="mt-10 max-w-prose space-y-8">
++         <section>
++           <h2 classname="text-xl font-semibold tracking-tight text-ink">conformance target</h2>
++           <p classname="mt-3 leading-7 text-muted">the public site targets wcag 2.2 level aa. automated axe checks run across six viewports in the verification tier; manual keyboard and screen-reader checks are documented in the audit trail.</p>
++         </section>
++         <section>
++           <h2 classname="text-xl font-semibold tracking-tight text-ink">what works</h2>
++           <p classname="mt-3 leading-7 text-muted">semantic landmarks, a skip link, visible focus rings, reduced-motion support, colour contrast checked against the design tokens, and no keyboard traps in the public flows.</p>
++         </section>
++         <section>
++           <h2 classname="text-xl font-semibold tracking-tight text-ink">known limitations</h2>
++           <p classname="mt-3 leading-7 text-muted">the admin console is still maturing; complex drag-and-drop editors expose keyboard alternatives but not full parity yet. data tables are responsive but may require horizontal scrolling at 320px.</p>
++         </section>
++         <section>
++           <h2 classname="text-xl font-semibold tracking-tight text-ink">feedback</h2>
++           <p classname="mt-3 leading-7 text-muted">if you encounter a barrier, email the studio and we will respond within five working days.</p>
++         </section>
++       </div>
++     </section>
++   );
++ }
++
+
+ ❯ tests/integration/policy-truth.test.ts:244:67
+    242|       'five working days',
+    243|     ]) {
+    244|       expect(copy, 'missing accessibility disclosure: ' + phrase).toCo…
+       |                                                                   ^
+    245|     }
+    246|     expect(copy).not.toContain('manual keyboard and screen-reader chec…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/17]⎯
+
+ FAIL  |integration| tests/integration/policy-truth.test.ts > policy copy matches the verified implementation > describes AI review, copilot controls, monetisation and evidence limits truthfully
+AssertionError: missing disclosure: studio.studioname: expected 'import type { metadata } from "next";…' to contain 'studio.studioname'
+
+- Expected
++ Received
+
+- studio.studioname
++ import type { metadata } from "next";
++ import { section } from "@/components/ui";
++ import { getstudioprofile } from "@/lib/content/studio";
++
++ export const dynamic = "force-dynamic";
++
++ export const metadata: metadata = { title: "disclosures", description: "transparency about ai usage, monetisation and data handling." };
++
++ export default async function page() {
++   const studio = await getstudioprofile();
++   return (
++     <section classname="pt-16">
++       <p classname="text-xs font-medium uppercase tracking-widest text-muted">legal</p>
++       <h1 classname="mt-3 text-4xl font-semibold tracking-tight text-ink">disclosures</h1>
++       <p classname="mt-4 max-w-prose text-lg text-muted">transparency about ai usage, monetisation and data handling.</p>
++       <p classname="mt-2 text-sm text-muted">last updated: {new date().toisostring().slice(0, 10)} · contact: {studio.supportemail}</p>
++       <div classname="mt-10 max-w-prose space-y-8">
++         <section>
++           <h2 classname="text-xl font-semibold tracking-tight text-ink">ai usage</h2>
++           <p classname="mt-3 leading-7 text-muted">ai assistance is used for drafting and code generation. every ai-produced change to this repository is reviewed by a human before release. platform copilot features are opt-in and budget-capped.</p>
++         </section>
++         <section>
++           <h2 classname="text-xl font-semibold tracking-tight text-ink">monetisation</h2>
++           <p classname="mt-3 leading-7 text-muted">there are no ads, affiliate links or sponsored placements on this site. some projects are commercial products; their pricing is documented on the project page.</p>
++         </section>
++         <section>
++           <h2 classname="text-xl font-semibold tracking-tight text-ink">data sharing</h2>
++           <p classname="mt-3 leading-7 text-muted">personal data is never sold. aggregated, non-identifying analytics may be published as portfolio telemetry.</p>
++         </section>
++         <section>
++           <h2 classname="text-xl font-semibold tracking-tight text-ink">source</h2>
++           <p classname="mt-3 leading-7 text-muted">the verification evidence for these claims is stored in the repository under evidence/ and regenerated by the verification tiers.</p>
++         </section>
++       </div>
++     </section>
++   );
++ }
++
+
+ ❯ tests/integration/policy-truth.test.ts:273:53
+    271|       'human-review',
+    272|     ]) {
+    273|       expect(copy, 'missing disclosure: ' + phrase).toContain(phrase);
+       |                                                     ^
+    274|     }
+    275|     expect(copy).not.toContain('every ai-produced change');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/17]⎯
+
+ FAIL  |integration| tests/integration/policy-truth.test.ts > policy copy matches the verified implementation > limits my-data self-service to matching waitlist rows and explains exclusions
+AssertionError: missing my-data disclosure: administrator account: expected 'import type { metadata } from "next";…' to contain 'administrator account'
+
+- Expected
++ Received
+
+- administrator account
++ import type { metadata } from "next";
++ import { section } from "@/components/ui";
++ import { privacydataform, privacyerasureconfirmation } from "@/components/privacy-data-form";
++ import { getstudioprofile } from "@/lib/content/studio";
++
++ export const dynamic = "force-dynamic";
++
++ export const metadata: metadata = { title: "your data", description: "export or erase the data this studio holds about you." };
++
++ function firstparam(value: string | string[] | undefined): string {
++   return array.isarray(value) ? value[0] ?? "" : value ?? "";
++ }
++
++ export default async function mydatapage({ searchparams }: { searchparams: promise<{ confirm?: string | string[]; token?: string | string[] }> }) {
++   const [studio, params] = await promise.all([getstudioprofile(), searchparams]);
++   const erasuretoken = firstparam(params.confirm) === "erase" ? firstparam(params.token) : "";
++   return (
++     <section classname="pt-16">
++       <p classname="text-xs font-medium uppercase tracking-widest text-muted">privacy</p>
++       <h1 classname="mt-3 text-4xl font-semibold tracking-tight text-ink">your data</h1>
++       <p classname="mt-4 max-w-prose text-lg text-muted">
++         this studio only stores data you submitted yourself: a waitlist email address and the date it was added.
++       </p>
++       {erasuretoken ? (
++         <div classname="mt-10 max-w-3xl">
++           <privacyerasureconfirmation token={erasuretoken} />
++         </div>
++       ) : null}
++       <div classname="mt-10 grid max-w-3xl gap-8 md:grid-cols-2">
++         <div classname="rounded border border-line p-6">
++           <h2 classname="text-base font-semibold text-ink">export</h2>
++           <p classname="mt-2 text-base leading-7 text-muted">
++             request a json export of every record associated with your email address.
++           </p>
++           <privacydataform action="export" />
++         </div>
++         <div classname="rounded border border-line p-6">
++           <h2 classname="text-base font-semibold text-ink">erase</h2>
++           <p classname="mt-2 text-base leading-7 text-muted">
++             permanently delete every waitlist record associated with your email address.
++           </p>
++           <privacydataform action="erase" />
++         </div>
++       </div>
++       <p classname="mt-8 text-base leading-7 text-muted">
++         or email <a classname="text-ink underline underline-offset-4" href={"mailto:" + studio.supportemail}>{studio.supportemail}</a>.
++         requests are processed within 30 days.
++       </p>
++     </section>
++   );
++ }
++
+
+ ❯ tests/integration/policy-truth.test.ts:296:61
+    294|       '30 days',
+    295|     ]) {
+    296|       expect(copy, 'missing my-data disclosure: ' + phrase).toContain(…
+       |                                                             ^
+    297|     }
+    298|     expect(copy).not.toContain('only stores data you submitted yoursel…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/17]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  17 failed | 2 passed (19)
+   Start at  17:48:38
+   Duration  33.55s (import 77%, transform 13%, tests 9%, worker 1%)
+

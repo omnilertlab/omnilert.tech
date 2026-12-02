@@ -1,0 +1,192 @@
+{
+  "/": {
+    "sampledMs": 3204,
+    "top": [
+      {
+        "selfMs": 2154.3,
+        "functionName": "(program)",
+        "url": "",
+        "line": 0
+      },
+      {
+        "selfMs": 75.9,
+        "functionName": "r",
+        "url": "http://127.0.0.1:3212/_next/static/chunks/webpack-52069ab4af7273d7.js",
+        "line": 1
+      },
+      {
+        "selfMs": 52.5,
+        "functionName": "(anonymous)",
+        "url": "http://127.0.0.1:3212/_next/static/chunks/b0fe05dd-44e9cbed30d28cd7.js",
+        "line": 1
+      },
+      {
+        "selfMs": 37.8,
+        "functionName": "nC",
+        "url": "http://127.0.0.1:3212/_next/static/chunks/b0fe05dd-44e9cbed30d28cd7.js",
+        "line": 1
+      },
+      {
+        "selfMs": 25.3,
+        "functionName": "oq",
+        "url": "http://127.0.0.1:3212/_next/static/chunks/b0fe05dd-44e9cbed30d28cd7.js",
+        "line": 1
+      },
+      {
+        "selfMs": 22.9,
+        "functionName": "c",
+        "url": "http://127.0.0.1:3212/_next/static/chunks/b0fe05dd-44e9cbed30d28cd7.js",
+        "line": 1
+      },
+      {
+        "selfMs": 21.2,
+        "functionName": "r",
+        "url": "http://127.0.0.1:3212/_next/static/chunks/webpack-52069ab4af7273d7.js",
+        "line": 1
+      },
+      {
+        "selfMs": 19.8,
+        "functionName": "r",
+        "url": "http://127.0.0.1:3212/_next/static/chunks/webpack-52069ab4af7273d7.js",
+        "line": 1
+      },
+      {
+        "selfMs": 19.1,
+        "functionName": "nk",
+        "url": "http://127.0.0.1:3212/_next/static/chunks/b0fe05dd-44e9cbed30d28cd7.js",
+        "line": 1
+      },
+      {
+        "selfMs": 18.5,
+        "functionName": "cc",
+        "url": "http://127.0.0.1:3212/_next/static/chunks/b0fe05dd-44e9cbed30d28cd7.js",
+        "line": 1
+      },
+      {
+        "selfMs": 15.9,
+        "functionName": "(idle)",
+        "url": "",
+        "line": 0
+      },
+      {
+        "selfMs": 15.8,
+        "functionName": "7152",
+        "url": "http://127.0.0.1:3212/_next/static/chunks/b0fe05dd-44e9cbed30d28cd7.js",
+        "line": 1
+      },
+      {
+        "selfMs": 14.9,
+        "functionName": "r",
+        "url": "http://127.0.0.1:3212/_next/static/chunks/webpack-52069ab4af7273d7.js",
+        "line": 1
+      },
+      {
+        "selfMs": 13.7,
+        "functionName": "l9",
+        "url": "http://127.0.0.1:3212/_next/static/chunks/b0fe05dd-44e9cbed30d28cd7.js",
+        "line": 1
+      },
+      {
+        "selfMs": 13,
+        "functionName": "nz",
+        "url": "http://127.0.0.1:3212/_next/static/chunks/b0fe05dd-44e9cbed30d28cd7.js",
+        "line": 1
+      }
+    ]
+  },
+  "/projects": {
+    "sampledMs": 3070,
+    "top": [
+      {
+        "selfMs": 1811.8,
+        "functionName": "(program)",
+        "url": "",
+        "line": 0
+      },
+      {
+        "selfMs": 191,
+        "functionName": "5081",
+        "url": "http://127.0.0.1:3212/_next/static/chunks/app/(public)/projects/page-84d74a913217bf06.js",
+        "line": 1
+      },
+      {
+        "selfMs": 95.3,
+        "functionName": "(anonymous)",
+        "url": "http://127.0.0.1:3212/_next/static/chunks/b0fe05dd-44e9cbed30d28cd7.js",
+        "line": 1
+      },
+      {
+        "selfMs": 56.8,
+        "functionName": "j",
+        "url": "http://127.0.0.1:3212/_next/static/chunks/7557-1e122a7994cb1e91.js",
+        "line": 1
+      },
+      {
+        "selfMs": 46.9,
+        "functionName": "c",
+        "url": "http://127.0.0.1:3212/_next/static/chunks/b0fe05dd-44e9cbed30d28cd7.js",
+        "line": 1
+      },
+      {
+        "selfMs": 43.6,
+        "functionName": "k",
+        "url": "http://127.0.0.1:3212/_next/static/chunks/7557-1e122a7994cb1e91.js",
+        "line": 1
+      },
+      {
+        "selfMs": 37.8,
+        "functionName": "r",
+        "url": "http://127.0.0.1:3212/_next/static/chunks/webpack-52069ab4af7273d7.js",
+        "line": 1
+      },
+      {
+        "selfMs": 37.8,
+        "functionName": "nC",
+        "url": "http://127.0.0.1:3212/_next/static/chunks/b0fe05dd-44e9cbed30d28cd7.js",
+        "line": 1
+      },
+      {
+        "selfMs": 28,
+        "functionName": "l9",
+        "url": "http://127.0.0.1:3212/_next/static/chunks/b0fe05dd-44e9cbed30d28cd7.js",
+        "line": 1
+      },
+      {
+        "selfMs": 23.1,
+        "functionName": "nz",
+        "url": "http://127.0.0.1:3212/_next/static/chunks/b0fe05dd-44e9cbed30d28cd7.js",
+        "line": 1
+      },
+      {
+        "selfMs": 20.8,
+        "functionName": "(anonymous)",
+        "url": "http://127.0.0.1:3212/_next/static/chunks/app/(public)/projects/page-84d74a913217bf06.js",
+        "line": 1
+      },
+      {
+        "selfMs": 18.7,
+        "functionName": "oq",
+        "url": "http://127.0.0.1:3212/_next/static/chunks/b0fe05dd-44e9cbed30d28cd7.js",
+        "line": 1
+      },
+      {
+        "selfMs": 16.6,
+        "functionName": "nk",
+        "url": "http://127.0.0.1:3212/_next/static/chunks/b0fe05dd-44e9cbed30d28cd7.js",
+        "line": 1
+      },
+      {
+        "selfMs": 16.4,
+        "functionName": "(anonymous)",
+        "url": "http://127.0.0.1:3212/_next/static/chunks/b0fe05dd-44e9cbed30d28cd7.js",
+        "line": 1
+      },
+      {
+        "selfMs": 15.7,
+        "functionName": "(idle)",
+        "url": "",
+        "line": 0
+      }
+    ]
+  }
+}

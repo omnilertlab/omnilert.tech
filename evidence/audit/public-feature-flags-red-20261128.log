@@ -1,0 +1,3550 @@
+
+ RUN  v5.0.5 P:/Old Projects/omnilertlab
+
+ ❯ |integration| tests/integration/public-feature-flags.test.ts (14 tests | 14 failed) 447349ms
+   ❯ public feature-flag defaults and navigation (3)
+     × seeds Tier A flags on and treats only explicit false as disabled 208506ms
+     × 404s the public HTML layout when the public site is disabled 10198ms
+     × removes disabled docs, roadmap and release links from navigation and footer 390ms
+   ❯ disabled documentation and roadmap surfaces (4)
+     × 404s every studio documentation reader and its metadata when docs are disabled 128658ms
+     × 404s project documentation readers and Markdown twins when docs are disabled 52708ms
+     × 404s the roadmap reader and Markdown twin when roadmap is disabled 5449ms
+     × filters disabled links from the API reference and homepage/about calls to action 2319ms
+   ❯ public-site kill switch on machine-readable surfaces (1)
+     × returns 404 without project data from exports, feeds and agent resources 28436ms
+   ❯ agent directories honour disabled content flags (1)
+     × omits disabled docs, releases, roadmap and demo records from agent bundles 6272ms
+   ❯ truthful project exports (1)
+     × excludes demos and exports docs, releases and source provenance instead of synthetic scores 731ms
+   ❯ MCP feature flags and demo exclusion (4)
+     × never lists or searches demo projects even when demo display is enabled 900ms
+     × rejects direct MCP reads of demo projects 1248ms
+     × returns explicit MCP errors without data when the public site is disabled 788ms
+     × hides release tools and release projections when releases are disabled 734ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 14 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > public feature-flag defaults and navigation > seeds Tier A flags on and treats only explicit false as disabled
+Error: Test timed out in 60000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/integration/public-feature-flags.test.ts:92:3
+     90|
+     91| describe('public feature-flag defaults and navigation', () => {
+     92|   it('seeds Tier A flags on and treats only explicit false as disabled…
+       |   ^
+     93|     const rows = await harness.db.select().from(siteSettings).limit(1);
+     94|     expect(JSON.parse(rows[0]?.featureFlagsJson ?? '{}')).toMatchObjec…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/42]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > public feature-flag defaults and navigation > 404s the public HTML layout when the public site is disabled
+AssertionError: expected ReferenceError: React is not defined to match object { digest: StringContaining "404" }
+
+- Expected
++ Received
+
+- {
+-   "digest": StringContaining "404",
++ ReferenceError {
++   "message": "React is not defined",
+  }
+
+ ❯ expectNotFound tests/integration/public-feature-flags.test.ts:58:23
+     56|
+     57| async function expectNotFound(promise: Promise<unknown>): Promise<void…
+     58|   await expect(promise).rejects.toMatchObject({ digest: expect.stringC…
+       |                       ^
+     59| }
+     60|
+ ❯ tests/integration/public-feature-flags.test.ts:119:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/42]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > public feature-flag defaults and navigation > removes disabled docs, roadmap and release links from navigation and footer
+ReferenceError: React is not defined
+ ❯ PublicLayout src/app/(public)/layout.tsx:47:3
+     45|   const config = getConfig();
+     46|
+     47|   return (
+       |   ^
+     48|     <>
+     49|       <SiteHeader studioName={studio.studioName} nav={NAV} />
+ ❯ tests/integration/public-feature-flags.test.ts:127:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/42]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > disabled documentation and roadmap surfaces > 404s every studio documentation reader and its metadata when docs are disabled
+Error: Test timed out in 60000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/integration/public-feature-flags.test.ts:143:3
+    141|
+    142| describe('disabled documentation and roadmap surfaces', () => {
+    143|   it('404s every studio documentation reader and its metadata when doc…
+       |   ^
+    144|     await setFlags({ docsEnabled: false });
+    145|     const docs = await load<{ default: () => Promise<ReactNode> }>('@/…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/42]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > disabled documentation and roadmap surfaces > 404s project documentation readers and Markdown twins when docs are disabled
+AssertionError: expected ReferenceError: React is not defined to match object { digest: StringContaining "404" }
+
+- Expected
++ Received
+
+- {
+-   "digest": StringContaining "404",
++ ReferenceError {
++   "message": "React is not defined",
+  }
+
+ ❯ expectNotFound tests/integration/public-feature-flags.test.ts:58:23
+     56|
+     57| async function expectNotFound(promise: Promise<unknown>): Promise<void…
+     58|   await expect(promise).rejects.toMatchObject({ digest: expect.stringC…
+       |                       ^
+     59| }
+     60|
+ ❯ tests/integration/public-feature-flags.test.ts:165:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/42]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > disabled documentation and roadmap surfaces > 404s the roadmap reader and Markdown twin when roadmap is disabled
+AssertionError: expected ReferenceError: React is not defined to match object { digest: StringContaining "404" }
+
+- Expected
++ Received
+
+- {
+-   "digest": StringContaining "404",
++ ReferenceError {
++   "message": "React is not defined",
+  }
+
+ ❯ expectNotFound tests/integration/public-feature-flags.test.ts:58:23
+     56|
+     57| async function expectNotFound(promise: Promise<unknown>): Promise<void…
+     58|   await expect(promise).rejects.toMatchObject({ digest: expect.stringC…
+       |                       ^
+     59| }
+     60|
+ ❯ tests/integration/public-feature-flags.test.ts:187:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/42]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > disabled documentation and roadmap surfaces > filters disabled links from the API reference and homepage/about calls to action
+ReferenceError: React is not defined
+ ❯ Module.ApiDocsPage src/app/(public)/docs/api/page.tsx:18:3
+     16|
+     17| export default function ApiDocsPage() {
+     18|   return (
+       |   ^
+     19|     <Section className="pt-16">
+     20|       <SectionHeading
+ ❯ tests/integration/public-feature-flags.test.ts:199:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/42]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > public-site kill switch on machine-readable surfaces > returns 404 without project data from exports, feeds and agent resources
+AssertionError: projects.csv: expected 200 to be 404 // Object.is equality
+
+- Expected
++ Received
+
+- 404
++ 200
+
+ ❯ tests/integration/public-feature-flags.test.ts:249:48
+    247|     for (const entry of cases) {
+    248|       const response = await entry.run();
+    249|       expect.soft(response.status, entry.name).toBe(404);
+       |                                                ^
+    250|       const body = await response.text();
+    251|       expect.soft(body, entry.name).not.toContain('omnilert-lab');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/42]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > public-site kill switch on machine-readable surfaces > returns 404 without project data from exports, feeds and agent resources
+AssertionError: projects.csv: expected 'slug,name,status,featured,stars,forks…' not to contain 'omnilert-lab'
+
+- Expected
++ Received
+
+- omnilert-lab
++ slug,name,status,featured,stars,forks,open_issues,stack,tags,canonical
++ omnilert-lab,Omnilert Lab,in_development,true,0,0,0,Next.js React TypeScript Tailwind CSS Drizzle ORM LibSQL,nextjs typescript cms accessibility open-source,/projects/omnilert-lab
++ chronicle-db,Chronicle DB,live,true,3140,208,26,Rust TypeScript SQLite,database time-travel embedded,/projects/chronicle-db
++ specter-eval,Specter Eval,beta,true,1870,142,34,TypeScript Postgres Next.js,llm evaluation ci,/projects/specter-eval
++ foundry-blueprint,Foundry Blueprint,live,true,980,47,6,TypeScript Tailwind CSS Zod,design-systems tokens accessibility,/projects/foundry-blueprint
++ lattice-ui,Lattice UI,live,false,2410,168,12,React Tailwind CSS TypeScript,design-system react accessibility,/projects/lattice-ui
++ wireframe-mcp,Wireframe MCP,beta,false,640,58,14,TypeScript Node.js Zod,mcp agents design-tools,/projects/wireframe-mcp
++ vaulthouse,Vaulthouse,maintenance,false,860,41,9,TypeScript Postgres Node.js,encryption security privacy,/projects/vaulthouse
++ edge-pulse,Edge Pulse,alpha,false,1510,96,27,TypeScript SQLite Next.js,analytics privacy cookieless,/projects/edge-pulse
++
+
+ ❯ tests/integration/public-feature-flags.test.ts:251:41
+    249|       expect.soft(response.status, entry.name).toBe(404);
+    250|       const body = await response.text();
+    251|       expect.soft(body, entry.name).not.toContain('omnilert-lab');
+       |                                         ^
+    252|       expect.soft(body, entry.name).not.toContain('edge-pulse');
+    253|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/42]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > public-site kill switch on machine-readable surfaces > returns 404 without project data from exports, feeds and agent resources
+AssertionError: projects.csv: expected 'slug,name,status,featured,stars,forks…' not to contain 'edge-pulse'
+
+- Expected
++ Received
+
+- edge-pulse
++ slug,name,status,featured,stars,forks,open_issues,stack,tags,canonical
++ omnilert-lab,Omnilert Lab,in_development,true,0,0,0,Next.js React TypeScript Tailwind CSS Drizzle ORM LibSQL,nextjs typescript cms accessibility open-source,/projects/omnilert-lab
++ chronicle-db,Chronicle DB,live,true,3140,208,26,Rust TypeScript SQLite,database time-travel embedded,/projects/chronicle-db
++ specter-eval,Specter Eval,beta,true,1870,142,34,TypeScript Postgres Next.js,llm evaluation ci,/projects/specter-eval
++ foundry-blueprint,Foundry Blueprint,live,true,980,47,6,TypeScript Tailwind CSS Zod,design-systems tokens accessibility,/projects/foundry-blueprint
++ lattice-ui,Lattice UI,live,false,2410,168,12,React Tailwind CSS TypeScript,design-system react accessibility,/projects/lattice-ui
++ wireframe-mcp,Wireframe MCP,beta,false,640,58,14,TypeScript Node.js Zod,mcp agents design-tools,/projects/wireframe-mcp
++ vaulthouse,Vaulthouse,maintenance,false,860,41,9,TypeScript Postgres Node.js,encryption security privacy,/projects/vaulthouse
++ edge-pulse,Edge Pulse,alpha,false,1510,96,27,TypeScript SQLite Next.js,analytics privacy cookieless,/projects/edge-pulse
++
+
+ ❯ tests/integration/public-feature-flags.test.ts:252:41
+    250|       const body = await response.text();
+    251|       expect.soft(body, entry.name).not.toContain('omnilert-lab');
+    252|       expect.soft(body, entry.name).not.toContain('edge-pulse');
+       |                                         ^
+    253|     }
+    254|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/42]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > public-site kill switch on machine-readable surfaces > returns 404 without project data from exports, feeds and agent resources
+AssertionError: projects.json: expected 200 to be 404 // Object.is equality
+
+- Expected
++ Received
+
+- 404
++ 200
+
+ ❯ tests/integration/public-feature-flags.test.ts:249:48
+    247|     for (const entry of cases) {
+    248|       const response = await entry.run();
+    249|       expect.soft(response.status, entry.name).toBe(404);
+       |                                                ^
+    250|       const body = await response.text();
+    251|       expect.soft(body, entry.name).not.toContain('omnilert-lab');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/42]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > public-site kill switch on machine-readable surfaces > returns 404 without project data from exports, feeds and agent resources
+AssertionError: projects.json: expected '{\n  "generatedAt": "2026-11-28T22:54…' not to contain 'omnilert-lab'
+
+- Expected
++ Received
+
+- omnilert-lab
++ {
++   "generatedAt": "2026-11-28T22:54:30.263Z",
++   "count": 8,
++   "projects": [
++     {
++       "slug": "omnilert-lab",
++       "name": "Omnilert Lab",
++       "tagline": "A production-minded publishing and engineering platform, built in the open",
++       "summary": "The source behind this site: a Next.js platform with a database-backed CMS, reviewed GitHub imports, project documentation, releases, roadmap, search and privacy-conscious public surfaces.",
++       "status": "in_development",
++       "featured": true,
++       "stack": [
++         "Next.js",
++         "React",
++         "TypeScript",
++         "Tailwind CSS",
++         "Drizzle ORM",
++         "LibSQL"
++       ],
++       "tags": [
++         "nextjs",
++         "typescript",
++         "cms",
++         "accessibility",
++         "open-source"
++       ],
++       "stars": 0,
++       "forks": 0,
++       "openIssues": 0,
++       "canonical": "/projects/omnilert-lab",
++       "markdown": "/projects/omnilert-lab.md"
++     },
++     {
++       "slug": "chronicle-db",
++       "name": "Chronicle DB",
++       "tagline": "An append-only embedded database with time-travel queries",
++       "summary": "Embedded storage engine with branchable history: query any commit, diff two snapshots, and export a consistent slice for analytics.",
++       "status": "live",
++       "featured": true,
++       "stack": [
++         "Rust",
++         "TypeScript",
++         "SQLite"
++       ],
++       "tags": [
++         "database",
++         "time-travel",
++         "embedded"
++       ],
++       "stars": 3140,
++       "forks": 208,
++       "openIssues": 26,
++       "canonical": "/projects/chronicle-db",
++       "markdown": "/projects/chronicle-db.md"
++     },
++     {
++       "slug": "specter-eval",
++       "name": "Specter Eval",
++       "tagline": "Regression testing for LLM prompts with golden datasets",
++       "summary": "Snapshot, diff and gate model outputs in CI: deterministic scorers, budget guards and a diff view built for prompt review.",
++       "status": "beta",
++       "featured": true,
++       "stack": [
++         "TypeScript",
++         "Postgres",
++         "Next.js"
++       ],
++       "tags": [
++         "llm",
++         "evaluation",
++         "ci"
++       ],
++       "stars": 1870,
++       "forks": 142,
++       "openIssues": 34,
++       "canonical": "/projects/specter-eval",
++       "markdown": "/projects/specter-eval.md"
++     },
++     {
++       "slug": "foundry-blueprint",
++       "name": "Foundry Blueprint",
++       "tagline": "A design contract your code cannot drift from",
++       "summary": "Turns a design system into machine-checkable constraints: tokens, spacing, type scale and contrast, enforced in CI and consumable by agents.",
++       "status": "live",
++       "featured": true,
++       "stack": [
++         "TypeScript",
++         "Tailwind CSS",
++         "Zod"
++       ],
++       "tags": [
++         "design-systems",
++         "tokens",
++         "accessibility"
++       ],
++       "stars": 980,
++       "forks": 47,
++       "openIssues": 6,
++       "canonical": "/projects/foundry-blueprint",
++       "markdown": "/projects/foundry-blueprint.md"
++     },
++     {
++       "slug": "lattice-ui",
++       "name": "Lattice UI",
++       "tagline": "A Swiss-grid React component system with token-only styling",
++       "summary": "Accessible primitives on a 4px baseline grid: every colour, radius and type step resolves from a token, and every component ships a keyboard path.",
++       "status": "live",
++       "featured": false,
++       "stack": [
++         "React",
++         "Tailwind CSS",
++         "TypeScript"
++       ],
++       "tags": [
++         "design-system",
++         "react",
++         "accessibility"
++       ],
++       "stars": 2410,
++       "forks": 168,
++       "openIssues": 12,
++       "canonical": "/projects/lattice-ui",
++       "markdown": "/projects/lattice-ui.md"
++     },
++     {
++       "slug": "wireframe-mcp",
++       "name": "Wireframe MCP",
++       "tagline": "Model Context Protocol tools for sketching interfaces",
++       "summary": "An MCP server that gives agents wireframe primitives, a token palette and a layout linter, so generated interfaces stay on-grid and on-brand.",
++       "status": "beta",
++       "featured": false,
++       "stack": [
++         "TypeScript",
++         "Node.js",
++         "Zod"
++       ],
++       "tags": [
++         "mcp",
++         "agents",
++         "design-tools"
++       ],
++       "stars": 640,
++       "forks": 58,
++       "openIssues": 14,
++       "canonical": "/projects/wireframe-mcp",
++       "markdown": "/projects/wireframe-mcp.md"
++     },
++     {
++       "slug": "vaulthouse",
++       "name": "Vaulthouse",
++       "tagline": "Field-level encryption for Postgres with envelope rotation",
++       "summary": "Envelope encryption with AES-256-GCM, blind indexes for lookups, and key rotation that never rewrites application code.",
++       "status": "maintenance",
++       "featured": false,
++       "stack": [
++         "TypeScript",
++         "Postgres",
++         "Node.js"
++       ],
++       "tags": [
++         "encryption",
++         "security",
++         "privacy"
++       ],
++       "stars": 860,
++       "forks": 41,
++       "openIssues": 9,
++       "canonical": "/projects/vaulthouse",
++       "markdown": "/projects/vaulthouse.md"
++     },
++     {
++       "slug": "edge-pulse",
++       "name": "Edge Pulse",
++       "tagline": "Privacy-respecting product analytics in one SQLite file",
++       "summary": "Cookieless daily rollups, no raw IPs, and a digest email that summarises the week without collecting personal data.",
++       "status": "alpha",
++       "featured": false,
++       "stack": [
++         "TypeScript",
++         "SQLite",
++         "Next.js"
++       ],
++       "tags": [
++         "analytics",
++         "privacy",
++         "cookieless"
++       ],
++       "stars": 1510,
++       "forks": 96,
++       "openIssues": 27,
++       "canonical": "/projects/edge-pulse",
++       "markdown": "/projects/edge-pulse.md"
++     }
++   ]
++ }
+
+ ❯ tests/integration/public-feature-flags.test.ts:251:41
+    249|       expect.soft(response.status, entry.name).toBe(404);
+    250|       const body = await response.text();
+    251|       expect.soft(body, entry.name).not.toContain('omnilert-lab');
+       |                                         ^
+    252|       expect.soft(body, entry.name).not.toContain('edge-pulse');
+    253|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/42]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > public-site kill switch on machine-readable surfaces > returns 404 without project data from exports, feeds and agent resources
+AssertionError: projects.json: expected '{\n  "generatedAt": "2026-11-28T22:54…' not to contain 'edge-pulse'
+
+- Expected
++ Received
+
+- edge-pulse
++ {
++   "generatedAt": "2026-11-28T22:54:30.263Z",
++   "count": 8,
++   "projects": [
++     {
++       "slug": "omnilert-lab",
++       "name": "Omnilert Lab",
++       "tagline": "A production-minded publishing and engineering platform, built in the open",
++       "summary": "The source behind this site: a Next.js platform with a database-backed CMS, reviewed GitHub imports, project documentation, releases, roadmap, search and privacy-conscious public surfaces.",
++       "status": "in_development",
++       "featured": true,
++       "stack": [
++         "Next.js",
++         "React",
++         "TypeScript",
++         "Tailwind CSS",
++         "Drizzle ORM",
++         "LibSQL"
++       ],
++       "tags": [
++         "nextjs",
++         "typescript",
++         "cms",
++         "accessibility",
++         "open-source"
++       ],
++       "stars": 0,
++       "forks": 0,
++       "openIssues": 0,
++       "canonical": "/projects/omnilert-lab",
++       "markdown": "/projects/omnilert-lab.md"
++     },
++     {
++       "slug": "chronicle-db",
++       "name": "Chronicle DB",
++       "tagline": "An append-only embedded database with time-travel queries",
++       "summary": "Embedded storage engine with branchable history: query any commit, diff two snapshots, and export a consistent slice for analytics.",
++       "status": "live",
++       "featured": true,
++       "stack": [
++         "Rust",
++         "TypeScript",
++         "SQLite"
++       ],
++       "tags": [
++         "database",
++         "time-travel",
++         "embedded"
++       ],
++       "stars": 3140,
++       "forks": 208,
++       "openIssues": 26,
++       "canonical": "/projects/chronicle-db",
++       "markdown": "/projects/chronicle-db.md"
++     },
++     {
++       "slug": "specter-eval",
++       "name": "Specter Eval",
++       "tagline": "Regression testing for LLM prompts with golden datasets",
++       "summary": "Snapshot, diff and gate model outputs in CI: deterministic scorers, budget guards and a diff view built for prompt review.",
++       "status": "beta",
++       "featured": true,
++       "stack": [
++         "TypeScript",
++         "Postgres",
++         "Next.js"
++       ],
++       "tags": [
++         "llm",
++         "evaluation",
++         "ci"
++       ],
++       "stars": 1870,
++       "forks": 142,
++       "openIssues": 34,
++       "canonical": "/projects/specter-eval",
++       "markdown": "/projects/specter-eval.md"
++     },
++     {
++       "slug": "foundry-blueprint",
++       "name": "Foundry Blueprint",
++       "tagline": "A design contract your code cannot drift from",
++       "summary": "Turns a design system into machine-checkable constraints: tokens, spacing, type scale and contrast, enforced in CI and consumable by agents.",
++       "status": "live",
++       "featured": true,
++       "stack": [
++         "TypeScript",
++         "Tailwind CSS",
++         "Zod"
++       ],
++       "tags": [
++         "design-systems",
++         "tokens",
++         "accessibility"
++       ],
++       "stars": 980,
++       "forks": 47,
++       "openIssues": 6,
++       "canonical": "/projects/foundry-blueprint",
++       "markdown": "/projects/foundry-blueprint.md"
++     },
++     {
++       "slug": "lattice-ui",
++       "name": "Lattice UI",
++       "tagline": "A Swiss-grid React component system with token-only styling",
++       "summary": "Accessible primitives on a 4px baseline grid: every colour, radius and type step resolves from a token, and every component ships a keyboard path.",
++       "status": "live",
++       "featured": false,
++       "stack": [
++         "React",
++         "Tailwind CSS",
++         "TypeScript"
++       ],
++       "tags": [
++         "design-system",
++         "react",
++         "accessibility"
++       ],
++       "stars": 2410,
++       "forks": 168,
++       "openIssues": 12,
++       "canonical": "/projects/lattice-ui",
++       "markdown": "/projects/lattice-ui.md"
++     },
++     {
++       "slug": "wireframe-mcp",
++       "name": "Wireframe MCP",
++       "tagline": "Model Context Protocol tools for sketching interfaces",
++       "summary": "An MCP server that gives agents wireframe primitives, a token palette and a layout linter, so generated interfaces stay on-grid and on-brand.",
++       "status": "beta",
++       "featured": false,
++       "stack": [
++         "TypeScript",
++         "Node.js",
++         "Zod"
++       ],
++       "tags": [
++         "mcp",
++         "agents",
++         "design-tools"
++       ],
++       "stars": 640,
++       "forks": 58,
++       "openIssues": 14,
++       "canonical": "/projects/wireframe-mcp",
++       "markdown": "/projects/wireframe-mcp.md"
++     },
++     {
++       "slug": "vaulthouse",
++       "name": "Vaulthouse",
++       "tagline": "Field-level encryption for Postgres with envelope rotation",
++       "summary": "Envelope encryption with AES-256-GCM, blind indexes for lookups, and key rotation that never rewrites application code.",
++       "status": "maintenance",
++       "featured": false,
++       "stack": [
++         "TypeScript",
++         "Postgres",
++         "Node.js"
++       ],
++       "tags": [
++         "encryption",
++         "security",
++         "privacy"
++       ],
++       "stars": 860,
++       "forks": 41,
++       "openIssues": 9,
++       "canonical": "/projects/vaulthouse",
++       "markdown": "/projects/vaulthouse.md"
++     },
++     {
++       "slug": "edge-pulse",
++       "name": "Edge Pulse",
++       "tagline": "Privacy-respecting product analytics in one SQLite file",
++       "summary": "Cookieless daily rollups, no raw IPs, and a digest email that summarises the week without collecting personal data.",
++       "status": "alpha",
++       "featured": false,
++       "stack": [
++         "TypeScript",
++         "SQLite",
++         "Next.js"
++       ],
++       "tags": [
++         "analytics",
++         "privacy",
++         "cookieless"
++       ],
++       "stars": 1510,
++       "forks": 96,
++       "openIssues": 27,
++       "canonical": "/projects/edge-pulse",
++       "markdown": "/projects/edge-pulse.md"
++     }
++   ]
++ }
+
+ ❯ tests/integration/public-feature-flags.test.ts:252:41
+    250|       const body = await response.text();
+    251|       expect.soft(body, entry.name).not.toContain('omnilert-lab');
+    252|       expect.soft(body, entry.name).not.toContain('edge-pulse');
+       |                                         ^
+    253|     }
+    254|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/42]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > public-site kill switch on machine-readable surfaces > returns 404 without project data from exports, feeds and agent resources
+AssertionError: roadmap.md: expected 200 to be 404 // Object.is equality
+
+- Expected
++ Received
+
+- 404
++ 200
+
+ ❯ tests/integration/public-feature-flags.test.ts:249:48
+    247|     for (const entry of cases) {
+    248|       const response = await entry.run();
+    249|       expect.soft(response.status, entry.name).toBe(404);
+       |                                                ^
+    250|       const body = await response.text();
+    251|       expect.soft(body, entry.name).not.toContain('omnilert-lab');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/42]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > public-site kill switch on machine-readable surfaces > returns 404 without project data from exports, feeds and agent resources
+AssertionError: guide markdown: expected 200 to be 404 // Object.is equality
+
+- Expected
++ Received
+
+- 404
++ 200
+
+ ❯ tests/integration/public-feature-flags.test.ts:249:48
+    247|     for (const entry of cases) {
+    248|       const response = await entry.run();
+    249|       expect.soft(response.status, entry.name).toBe(404);
+       |                                                ^
+    250|       const body = await response.text();
+    251|       expect.soft(body, entry.name).not.toContain('omnilert-lab');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/42]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > public-site kill switch on machine-readable surfaces > returns 404 without project data from exports, feeds and agent resources
+AssertionError: project doc markdown: expected 200 to be 404 // Object.is equality
+
+- Expected
++ Received
+
+- 404
++ 200
+
+ ❯ tests/integration/public-feature-flags.test.ts:249:48
+    247|     for (const entry of cases) {
+    248|       const response = await entry.run();
+    249|       expect.soft(response.status, entry.name).toBe(404);
+       |                                                ^
+    250|       const body = await response.text();
+    251|       expect.soft(body, entry.name).not.toContain('omnilert-lab');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/42]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > public-site kill switch on machine-readable surfaces > returns 404 without project data from exports, feeds and agent resources
+AssertionError: project doc markdown: expected '# Installation\n\n> Deploy Edge Pulse…' not to contain 'edge-pulse'
+
+- Expected
++ Received
+
+- edge-pulse
++ # Installation
++
++ > Deploy Edge Pulse next to your app and start collecting daily rollups.
++
++ # Installation
++
++ ## Overview
++
++ Deploy the collector as a single process backed by a SQLite file or LibSQL database.
++
++ ## Setup
++
++ Add the tracking snippet once; it sends no cookies and no identifiers.
++
++ ## Usage
++
++ Rollups are written once per day and the dashboard reads only aggregate rows.
++
++ Canonical page: /projects/edge-pulse/docs/installation
++
+
+ ❯ tests/integration/public-feature-flags.test.ts:252:41
+    250|       const body = await response.text();
+    251|       expect.soft(body, entry.name).not.toContain('omnilert-lab');
+    252|       expect.soft(body, entry.name).not.toContain('edge-pulse');
+       |                                         ^
+    253|     }
+    254|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/42]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > public-site kill switch on machine-readable surfaces > returns 404 without project data from exports, feeds and agent resources
+AssertionError: llms.txt: expected 200 to be 404 // Object.is equality
+
+- Expected
++ Received
+
+- 404
++ 200
+
+ ❯ tests/integration/public-feature-flags.test.ts:249:48
+    247|     for (const entry of cases) {
+    248|       const response = await entry.run();
+    249|       expect.soft(response.status, entry.name).toBe(404);
+       |                                                ^
+    250|       const body = await response.text();
+    251|       expect.soft(body, entry.name).not.toContain('omnilert-lab');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/42]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > public-site kill switch on machine-readable surfaces > returns 404 without project data from exports, feeds and agent resources
+AssertionError: llms.txt: expected '# Omnilert Lab\n\n> Software by Mehrs…' not to contain 'omnilert-lab'
+
+- Expected
++ Received
+
+- omnilert-lab
++ # Omnilert Lab
++
++ > Software by Mehrshad Hamavandy, built in the open with clear engineering decisions.
++
++ Omnilert Lab is Mehrshad Hamavandy’s engineering workspace for production-minded web platforms, tools and documented source code.
++
++ ## Agent interfaces
++
++ - /projects.md - every public project as markdown
++ - /projects/[slug].md - one project as markdown
++ - /projects/[slug]/docs/[docSlug].md - one documentation page as markdown
++ - /changelog.md - studio-wide release stream
++ - /roadmap.md - cross-project roadmap
++ - /sitemap.xml, /robots.txt
++
++ ## Divisions
++
++ - Developer Infrastructure: Durable primitives for teams that ship: queueing, storage engines and evaluation harnesses with explicit failure modes and measured throughput.
++ - Applied AI Systems: Retrieval, evaluation and agent runtimes built around measurement: every model call is traced, budgeted and regression-tested.
++ - Product & Interfaces: Component foundations and interaction patterns that stay legible, keyboard-first and accessible across every viewport.
++ - Operations & Analytics: Operational tooling that answers "is it healthy?" without collecting personal data: cookieless analytics, digests and status automation.
++
++ ## Projects
++
++ - Omnilert Lab (/projects/omnilert-lab): A production-minded publishing and engineering platform, built in the open
++ - Chronicle DB (/projects/chronicle-db): An append-only embedded database with time-travel queries
++ - Specter Eval (/projects/specter-eval): Regression testing for LLM prompts with golden datasets
++ - Foundry Blueprint (/projects/foundry-blueprint): A design contract your code cannot drift from
++ - Lattice UI (/projects/lattice-ui): A Swiss-grid React component system with token-only styling
++ - Wireframe MCP (/projects/wireframe-mcp): Model Context Protocol tools for sketching interfaces
++ - Vaulthouse (/projects/vaulthouse): Field-level encryption for Postgres with envelope rotation
++ - Edge Pulse (/projects/edge-pulse): Privacy-respecting product analytics in one SQLite file
++
++ ## Guides
++
++ - Getting started with the studio API (/docs/getting-started): A ten-minute tour of the public API, authentication scopes and rate limits.
++ - Authentication and scopes (/docs/authentication): Session cookies for humans, scoped tokens for machines, CSRF for mutations.
++ - Rate limits (/docs/rate-limits): Window sizes, headers and structured 429 responses.
++ - Error envelopes (/docs/errors): One error shape across HTML, JSON and Markdown surfaces.
++ - Markdown routes (/docs/markdown-routes): Fetch token-budgeted Markdown for any public surface.
++ - Webhook delivery (/docs/webhooks): Signature headers, idempotency keys and retry policy.
++ - Data model (/docs/data-model): Projects, divisions, releases, roadmap items and documentation.
++ - Health scores (/docs/health-scores): How the deterministic health score and grade are computed.
++ - Cookieless analytics (/docs/analytics): Daily rollups, salt rotation and retention.
++ - Backup and restore (/docs/backup-restore): Transactional snapshots with checksum manifests.
++ - Deployment runbook (/docs/deployment): Zero-environment first launch plus live-mode switches.
++ - Accessibility conformance (/docs/accessibility): WCAG 2.2 AA commitments across every surface.
+
+ ❯ tests/integration/public-feature-flags.test.ts:251:41
+    249|       expect.soft(response.status, entry.name).toBe(404);
+    250|       const body = await response.text();
+    251|       expect.soft(body, entry.name).not.toContain('omnilert-lab');
+       |                                         ^
+    252|       expect.soft(body, entry.name).not.toContain('edge-pulse');
+    253|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/42]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > public-site kill switch on machine-readable surfaces > returns 404 without project data from exports, feeds and agent resources
+AssertionError: llms.txt: expected '# Omnilert Lab\n\n> Software by Mehrs…' not to contain 'edge-pulse'
+
+- Expected
++ Received
+
+- edge-pulse
++ # Omnilert Lab
++
++ > Software by Mehrshad Hamavandy, built in the open with clear engineering decisions.
++
++ Omnilert Lab is Mehrshad Hamavandy’s engineering workspace for production-minded web platforms, tools and documented source code.
++
++ ## Agent interfaces
++
++ - /projects.md - every public project as markdown
++ - /projects/[slug].md - one project as markdown
++ - /projects/[slug]/docs/[docSlug].md - one documentation page as markdown
++ - /changelog.md - studio-wide release stream
++ - /roadmap.md - cross-project roadmap
++ - /sitemap.xml, /robots.txt
++
++ ## Divisions
++
++ - Developer Infrastructure: Durable primitives for teams that ship: queueing, storage engines and evaluation harnesses with explicit failure modes and measured throughput.
++ - Applied AI Systems: Retrieval, evaluation and agent runtimes built around measurement: every model call is traced, budgeted and regression-tested.
++ - Product & Interfaces: Component foundations and interaction patterns that stay legible, keyboard-first and accessible across every viewport.
++ - Operations & Analytics: Operational tooling that answers "is it healthy?" without collecting personal data: cookieless analytics, digests and status automation.
++
++ ## Projects
++
++ - Omnilert Lab (/projects/omnilert-lab): A production-minded publishing and engineering platform, built in the open
++ - Chronicle DB (/projects/chronicle-db): An append-only embedded database with time-travel queries
++ - Specter Eval (/projects/specter-eval): Regression testing for LLM prompts with golden datasets
++ - Foundry Blueprint (/projects/foundry-blueprint): A design contract your code cannot drift from
++ - Lattice UI (/projects/lattice-ui): A Swiss-grid React component system with token-only styling
++ - Wireframe MCP (/projects/wireframe-mcp): Model Context Protocol tools for sketching interfaces
++ - Vaulthouse (/projects/vaulthouse): Field-level encryption for Postgres with envelope rotation
++ - Edge Pulse (/projects/edge-pulse): Privacy-respecting product analytics in one SQLite file
++
++ ## Guides
++
++ - Getting started with the studio API (/docs/getting-started): A ten-minute tour of the public API, authentication scopes and rate limits.
++ - Authentication and scopes (/docs/authentication): Session cookies for humans, scoped tokens for machines, CSRF for mutations.
++ - Rate limits (/docs/rate-limits): Window sizes, headers and structured 429 responses.
++ - Error envelopes (/docs/errors): One error shape across HTML, JSON and Markdown surfaces.
++ - Markdown routes (/docs/markdown-routes): Fetch token-budgeted Markdown for any public surface.
++ - Webhook delivery (/docs/webhooks): Signature headers, idempotency keys and retry policy.
++ - Data model (/docs/data-model): Projects, divisions, releases, roadmap items and documentation.
++ - Health scores (/docs/health-scores): How the deterministic health score and grade are computed.
++ - Cookieless analytics (/docs/analytics): Daily rollups, salt rotation and retention.
++ - Backup and restore (/docs/backup-restore): Transactional snapshots with checksum manifests.
++ - Deployment runbook (/docs/deployment): Zero-environment first launch plus live-mode switches.
++ - Accessibility conformance (/docs/accessibility): WCAG 2.2 AA commitments across every surface.
+
+ ❯ tests/integration/public-feature-flags.test.ts:252:41
+    250|       const body = await response.text();
+    251|       expect.soft(body, entry.name).not.toContain('omnilert-lab');
+    252|       expect.soft(body, entry.name).not.toContain('edge-pulse');
+       |                                         ^
+    253|     }
+    254|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/42]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > public-site kill switch on machine-readable surfaces > returns 404 without project data from exports, feeds and agent resources
+AssertionError: llms-full.txt: expected 200 to be 404 // Object.is equality
+
+- Expected
++ Received
+
+- 404
++ 200
+
+ ❯ tests/integration/public-feature-flags.test.ts:249:48
+    247|     for (const entry of cases) {
+    248|       const response = await entry.run();
+    249|       expect.soft(response.status, entry.name).toBe(404);
+       |                                                ^
+    250|       const body = await response.text();
+    251|       expect.soft(body, entry.name).not.toContain('omnilert-lab');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/42]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > public-site kill switch on machine-readable surfaces > returns 404 without project data from exports, feeds and agent resources
+AssertionError: llms-full.txt: expected '# Omnilert Lab\n\n> Software by Mehrs…' not to contain 'omnilert-lab'
+
+- Expected
++ Received
+
+- omnilert-lab
++ # Omnilert Lab
++
++ > Software by Mehrshad Hamavandy, built in the open with clear engineering decisions.
++
++ Omnilert Lab is Mehrshad Hamavandy’s engineering workspace for production-minded web platforms, tools and documented source code.
++
++ ## Studio
++
++ - Primary domain: omnilertlab.com
++ - Support: owner@omnilertlab.com
++ - Locale: en-US
++
++ ## Project: Omnilert Lab
++
++ - Slug: omnilert-lab
++ - Status: in_development
++ - Visibility: public
++ - Tagline: A production-minded publishing and engineering platform, built in the open
++ - Summary: The source behind this site: a Next.js platform with a database-backed CMS, reviewed GitHub imports, project documentation, releases, roadmap, search and privacy-conscious public surfaces.
++ - Canonical: /projects/omnilert-lab
++
++ ## The platform
++
++ Omnilert Lab is both the name of this engineering workspace and the software that powers it. This repository contains the public site, the authenticated editing console and the service layer beneath them.
++
++ ## What is implemented
++
++ - **A real content model.** Projects, documentation, releases and roadmap entries are stored in LibSQL through Drizzle. Public reads are separated from private drafts.
++ - **A reviewed source workflow.** GitHub repositories can be discovered and imported as drafts. Publication remains a deliberate human action.
++ - **Accessible public surfaces.** Keyboard navigation, visible focus, semantic landmarks, reduced-motion behavior and automated WCAG checks are part of the delivery pipeline.
++ - **Operational boundaries.** Strict Content Security Policy, validated API input, audit history, rate limits and explicit local drivers keep a fresh installation usable without external credentials.
++
++ ## What is not claimed
++
++ Repository popularity, uptime, customer outcomes and release history are only shown when real evidence has been imported. Empty metrics stay empty rather than becoming marketing copy.
++
++ ## Project: Chronicle DB
++
++ - Slug: chronicle-db
++ - Status: live
++ - Visibility: public
++ - Tagline: An append-only embedded database with time-travel queries
++ - Summary: Embedded storage engine with branchable history: query any commit, diff two snapshots, and export a consistent slice for analytics.
++ - Canonical: /projects/chronicle-db
++
++ Chronicle DB writes immutable pages and keeps a page index per commit, so time travel is a planner problem rather than a backup problem.
++
++ ### Documentation
++
++ #### Getting started
++
++ Canonical: /projects/chronicle-db/docs/getting-started
++
++ Open a Chronicle database, write events and query a historical commit.
++
++ # Getting started
++
++ ## Overview
++
++ Chronicle ships as a native binding plus a TypeScript client; opening a path returns a database handle.
++
++ ## Setup
++
++ Writes append immutable pages, and each commit records the page index needed to reconstruct that snapshot.
++
++ ## Usage
++
++ Pass a commit id to the query function to read the database as of any historical point.
++
++
++ #### Page format reference
++
++ Canonical: /projects/chronicle-db/docs/page-format
++
++ Byte layout, compression window and checksum rules for immutable pages.
++
++ # Page format reference
++
++ ## Overview
++
++ Each page begins with a header carrying a magic value, a version, the uncompressed length and a CRC32C.
++
++ ## Setup
++
++ Payloads are compressed with a 128 KiB window; the compactor rewrites only pages outside the retention window.
++
++ ## Usage
++
++ Readers verify the checksum before decoding and surface a structured error rather than panicking.
++
++
++ #### Branching model
++
++ Canonical: /projects/chronicle-db/docs/branching-model
++
++ How branches, snapshots and compaction interact over time.
++
++ # Branching model
++
++ ## Overview
++
++ A branch is a pointer to a commit plus a set of pinned pages that compaction must not reclaim.
++
++ ## Setup
++
++ Merging compares page indexes and copies only divergent pages, so branches stay cheap.
++
++ ## Usage
++
++ Deleting a branch releases its pins; reclaimed pages are zeroed during the next compaction pass.
++
++
++ ### Releases
++
++ - 0.8.4 (2026-02-28): Crash recovery hardening
++ - 0.9.0 (2025-12-28): Time-travel queries
++ - 0.9.2 (2025-10-21): Branch merge fidelity
++
++ ### Roadmap
++
++ - [shipped] Vectorised scans - Columnar decode path for analytical queries.
++ - [in_progress] Encrypted pages - Per-page AES-256-GCM with envelope key rotation.
++ - [planned] WASM build - Run Chronicle in the browser for local-first apps.
++
++ ## Project: Specter Eval
++
++ - Slug: specter-eval
++ - Status: beta
++ - Visibility: public
++ - Tagline: Regression testing for LLM prompts with golden datasets
++ - Summary: Snapshot, diff and gate model outputs in CI: deterministic scorers, budget guards and a diff view built for prompt review.
++ - Canonical: /projects/specter-eval
++
++ Specter Eval treats prompts like code: every change runs against a golden dataset, scores are stored, and the CI gate compares against the last accepted baseline.
++
++ ### Documentation
++
++ #### Writing scorers
++
++ Canonical: /projects/specter-eval/docs/writing-scorers
++
++ Implement a deterministic scorer and register it with the evaluation runner.
++
++ # Writing scorers
++
++ ## Overview
++
++ A scorer is a pure function that receives the case, the model output and a rubric, and returns a score between 0 and 1.
++
++ ## Setup
++
++ Scorers must not perform I/O; anything network-bound belongs in the dataset preparation step.
++
++ ## Usage
++
++ Register scorers by name so the CI gate can compare historical runs case by case.
++
++
++ #### Budget guard
++
++ Canonical: /projects/specter-eval/docs/budget-guard
++
++ Daily and monthly spend ceilings that abort runs instead of overspending.
++
++ # Budget guard
++
++ ## Overview
++
++ Each run records prompt and completion tokens plus an estimated cost in US dollars.
++
++ ## Setup
++
++ Before a provider call the runner checks the configured daily and monthly ceilings.
++
++ ## Usage
++
++ A breach aborts the run with a structured error; partial results stay in the results store for inspection.
++
++
++ #### CI gate reference
++
++ Canonical: /projects/specter-eval/docs/ci-gate
++
++ Threshold, regression tolerance and exit codes for the verify command.
++
++ # CI gate reference
++
++ ## Overview
++
++ The verify command compares the current run against the last accepted baseline.
++
++ ## Setup
++
++ Exit code 0 means every scorer stayed above its threshold, 1 means a regression, 2 means infrastructure failure.
++
++ ## Usage
++
++ The tolerance flag allows small score drift caused by sampling while still failing on real regressions.
++
++
++ ### Releases
++
++ - 0.5.0 (2026-01-13): Golden datasets
++ - 0.5.2 (2025-11-16): Baseline diff view
++ - 0.6.0 (2025-10-10): Rubric scorers and CI tolerance
++
++ ### Roadmap
++
++ - [shipped] Rubric editor - Visual editor that compiles to a deterministic scorer.
++ - [in_progress] Parallel runners - Shard large datasets across runners with cost ceilings.
++ - [planned] Human review queue - Sample low-confidence cases for human labelling.
++
++ ## Project: Foundry Blueprint
++
++ - Slug: foundry-blueprint
++ - Status: live
++ - Visibility: public
++ - Tagline: A design contract your code cannot drift from
++ - Summary: Turns a design system into machine-checkable constraints: tokens, spacing, type scale and contrast, enforced in CI and consumable by agents.
++ - Canonical: /projects/foundry-blueprint
++
++ Foundry Blueprint treats a design system as a compiler target: one contract in, tokens and enforceable rules out, with the same rules available to agents.
++
++ ### Documentation
++
++ #### Getting started
++
++ Canonical: /projects/foundry-blueprint/docs/getting-started
++
++ Author a design contract and compile it into tokens and rules.
++
++ # Getting started
++
++ ## Overview
++
++ A contract is one JSON document: spacing baseline, type scale, colour roles and contrast target.
++
++ ## Setup
++
++ Compile it to CSS custom properties, a Tailwind preset and an agent-readable summary in one command.
++
++ ## Usage
++
++ The compiled output is deterministic, so CI can diff it and fail on accidental drift.
++
++
++ #### Contract schema
++
++ Canonical: /projects/foundry-blueprint/docs/contract-schema
++
++ Every contract field, its bounds and its defaults.
++
++ # Contract schema
++
++ ## Overview
++
++ Spacing accepts a baseline between 2 and 8 pixels; every other spacing value is derived from it.
++
++ ## Setup
++
++ Colour roles are semantic: surface, muted, accent, danger. Hue never appears in a contract.
++
++ ## Usage
++
++ Contrast targets are AA or AAA and are verified for every colour pair in both themes.
++
++
++ #### CI enforcement
++
++ Canonical: /projects/foundry-blueprint/docs/ci-enforcement
++
++ Wiring the contract check into a pipeline without slowing it down.
++
++ # CI enforcement
++
++ ## Overview
++
++ The check runs in under a second on the compiled output, so it can sit in the pre-commit hook.
++
++ ## Setup
++
++ Violations report the file, the token and the expected value; there are no warnings without a rule.
++
++ ## Usage
++
++ Contracts are versioned with the repository, so a design change is a reviewable diff.
++
++
++ ### Roadmap
++
++ - [in_progress] Agent contract export - Publish a compact contract summary sized for a fixed token budget.
++
++ ## Project: Lattice UI
++
++ - Slug: lattice-ui
++ - Status: live
++ - Visibility: public
++ - Tagline: A Swiss-grid React component system with token-only styling
++ - Summary: Accessible primitives on a 4px baseline grid: every colour, radius and type step resolves from a token, and every component ships a keyboard path.
++ - Canonical: /projects/lattice-ui
++
++ Lattice UI is the interface foundation this studio uses. Duplicated tokens are a build failure, not a code review comment.
++
++ ### Documentation
++
++ #### Installation
++
++ Canonical: /projects/lattice-ui/docs/installation
++
++ Add Lattice UI to a Next.js or Vite application with token-only styling.
++
++ # Installation
++
++ ## Overview
++
++ Install the package and import the token stylesheet once in your root layout.
++
++ ## Setup
++
++ Tokens are CSS custom properties on the root and theme selectors; components never inline colours.
++
++ ## Usage
++
++ Wrap the tree in the provider component to enable keyboard shortcuts and density modes.
++
++
++ #### Token reference
++
++ Canonical: /projects/lattice-ui/docs/token-reference
++
++ Spacing, type, radius and colour tokens with their semantic roles.
++
++ # Token reference
++
++ ## Overview
++
++ Spacing tokens sit on a 4px baseline grid and step from one to sixteen.
++
++ ## Setup
++
++ Type tokens pair a size with a line height and a tracking value so headings stay optically consistent.
++
++ ## Usage
++
++ Colour tokens encode role rather than hue: surface, muted text, accent and danger.
++
++
++ #### Accessibility contract
++
++ Canonical: /projects/lattice-ui/docs/accessibility
++
++ Keyboard, focus, contrast and motion guarantees every component must satisfy.
++
++ # Accessibility contract
++
++ ## Overview
++
++ Every interactive component is operable with a keyboard alone and exposes a visible focus ring.
++
++ ## Setup
++
++ Contrast meets WCAG 2.2 AA in both themes, and the token set is contrast-tested in CI.
++
++ ## Usage
++
++ Motion respects the reduced-motion preference and never blocks content from rendering.
++
++
++ ### Releases
++
++ - 2.1.0 (2026-02-08): Keyboard navigation parity
++ - 2.2.0 (2025-12-12): Token-only colours
++ - 2.3.0 (2025-10-17): Density modes
++
++ ### Roadmap
++
++ - [shipped] Density modes - Compact and comfortable spacing tokens.
++ - [in_progress] Data table primitives - Virtualised table with keyboard selection.
++ - [paused] Motion tokens - Standardised easing and duration tokens.
++
++ ## Project: Wireframe MCP
++
++ - Slug: wireframe-mcp
++ - Status: beta
++ - Visibility: public
++ - Tagline: Model Context Protocol tools for sketching interfaces
++ - Summary: An MCP server that gives agents wireframe primitives, a token palette and a layout linter, so generated interfaces stay on-grid and on-brand.
++ - Canonical: /projects/wireframe-mcp
++
++ Wireframe MCP exists so an agent can propose a layout and be told, in the same turn, exactly which spacing rule it broke.
++
++ ### Documentation
++
++ #### Installation
++
++ Canonical: /projects/wireframe-mcp/docs/installation
++
++ Run Wireframe MCP locally over stdio and connect it to an agent.
++
++ # Installation
++
++ ## Overview
++
++ Install the package and add a single entry to your MCP client configuration.
++
++ ## Setup
++
++ The server speaks JSON-RPC over stdio; no ports, no credentials and no network access are required.
++
++ ## Usage
++
++ Every tool is declared with a Zod schema, so clients discover the expected arguments automatically.
++
++
++ #### Tool reference
++
++ Canonical: /projects/wireframe-mcp/docs/tools
++
++ Layout, palette and lint tools with their argument schemas.
++
++ # Tool reference
++
++ ## Overview
++
++ The layout tool composes a 12-column grid from semantic regions and returns the resolved spacing.
++
++ ## Setup
++
++ The palette tool maps semantic roles to the studio token set instead of raw colours.
++
++ ## Usage
++
++ The lint tool reports violations of the 4px baseline, contrast targets and touch targets.
++
++
++ #### Transport and hosting
++
++ Canonical: /projects/wireframe-mcp/docs/transport
++
++ Choosing between local stdio and the hosted streamable transport.
++
++ # Transport and hosting
++
++ ## Overview
++
++ Local stdio keeps everything on the developer machine and needs no credentials.
++
++ ## Setup
++
++ The hosted transport adds shared palettes, an audit log and per-token rate limits.
++
++ ## Usage
++
++ Both transports expose the same tool surface; only authentication and logging differ.
++
++
++ ### Releases
++
++ - 0.3.0 (2026-01-27): Palette tool
++ - 0.4.0 (2025-11-22): Baseline linter
++ - 0.5.0 (2025-10-12): Streamable HTTP transport
++
++ ### Roadmap
++
++ - [in_progress] Screenshot to layout - Accept a screenshot and return a validated layout proposal.
++ - [planned] Figma bridge - Read a Figma frame and emit matching wireframe regions.
++
++ ## Project: Vaulthouse
++
++ - Slug: vaulthouse
++ - Status: maintenance
++ - Visibility: public
++ - Tagline: Field-level encryption for Postgres with envelope rotation
++ - Summary: Envelope encryption with AES-256-GCM, blind indexes for lookups, and key rotation that never rewrites application code.
++ - Canonical: /projects/vaulthouse
++
++ Vaulthouse keeps encryption orthogonal to your schema: ciphertext carries its key id, blind indexes survive rotation, and the SDK never sees plaintext keys on disk.
++
++ ### Documentation
++
++ #### Envelope encryption
++
++ Canonical: /projects/vaulthouse/docs/envelope-encryption
++
++ Ciphertext layout, key ids and rotation semantics for encrypted fields.
++
++ # Envelope encryption
++
++ ## Overview
++
++ Every ciphertext carries a version, a key id, an initialisation vector, an authentication tag and the payload.
++
++ ## Setup
++
++ The key id travels with the value so rotation never requires a schema migration.
++
++ ## Usage
++
++ Decryption verifies the authentication tag before returning plaintext; tampering is a hard error.
++
++
++ #### Blind indexes
++
++ Canonical: /projects/vaulthouse/docs/blind-indexes
++
++ Lookups over encrypted columns without revealing plaintext.
++
++ # Blind indexes
++
++ ## Overview
++
++ A blind index is HMAC-SHA256 of the normalised plaintext under a dedicated index key.
++
++ ## Setup
++
++ Indexes are stored next to the ciphertext and used for equality lookups only.
++
++ ## Usage
++
++ Rotating the index key requires a background re-index; the SDK reports progress per table.
++
++
++ #### Key rotation runbook
++
++ Canonical: /projects/vaulthouse/docs/key-rotation
++
++ Step-by-step rotation with zero downtime.
++
++ # Key rotation runbook
++
++ ## Overview
++
++ Publish the new key with a fresh id and keep the previous key available for reads.
++
++ ## Setup
++
++ Switch writes to the new key, then backfill old rows with a bounded batch job.
++
++ ## Usage
++
++ Retire the previous key once zero rows reference it; the audit log records every step.
++
++
++ ### Releases
++
++ - 1.1.0 (2026-04-29): Envelope format
++ - 1.2.0 (2025-11-04): Blind index rotation
++
++ ### Roadmap
++
++ - [shipped] Index rotation - Rotate blind-index keys without downtime.
++
++ ## Project: Edge Pulse
++
++ - Slug: edge-pulse
++ - Status: alpha
++ - Visibility: public
++ - Tagline: Privacy-respecting product analytics in one SQLite file
++ - Summary: Cookieless daily rollups, no raw IPs, and a digest email that summarises the week without collecting personal data.
++ - Canonical: /projects/edge-pulse
++
++ Edge Pulse proves analytics do not require surveillance: raw events never leave the hashing step, and only daily aggregates reach disk.
++
++ ### Documentation
++
++ #### Installation
++
++ Canonical: /projects/edge-pulse/docs/installation
++
++ Deploy Edge Pulse next to your app and start collecting daily rollups.
++
++ # Installation
++
++ ## Overview
++
++ Deploy the collector as a single process backed by a SQLite file or LibSQL database.
++
++ ## Setup
++
++ Add the tracking snippet once; it sends no cookies and no identifiers.
++
++ ## Usage
++
++ Rollups are written once per day and the dashboard reads only aggregate rows.
++
++
++ #### Privacy model
++
++ Canonical: /projects/edge-pulse/docs/privacy-model
++
++ What is stored, what is discarded and how salt rotation works.
++
++ # Privacy model
++
++ ## Overview
++
++ Raw IP addresses are hashed with a daily rotating salt and used only to deduplicate a single day.
++
++ ## Setup
++
++ Only daily aggregates reach durable storage; event-level rows are discarded after the rollup.
++
++ ## Usage
++
++ Retention is configurable and defaults to 180 days with automatic deletion.
++
++
++ #### Rollup API
++
++ Canonical: /projects/edge-pulse/docs/rollup-api
++
++ Query daily aggregates and export them as CSV or JSON.
++
++ # Rollup API
++
++ ## Overview
++
++ The rollup endpoint returns daily rows with pageviews, unique visitors and CTA clicks for a path and date range.
++
++ ## Setup
++
++ CSV exports guard against formula injection by prefixing dangerous leading characters.
++
++ ## Usage
++
++ All responses include an entity tag so dashboards can revalidate cheaply.
++
++
++ ### Releases
++
++ - 0.4.0 (2025-11-11): Daily salt rotation
++
++ ### Roadmap
++
++ - [in_progress] Digest email - Weekly digest generated from rollups only.
++ - [planned] Goal tracking - Declare goals and track daily progress on rollups.
++
++ ## Guides
++
++ ### Getting started with the studio API
++
++ A ten-minute tour of the public API, authentication scopes and rate limits.
++
++ # Getting started with the studio API
++
++ ## Overview
++
++ The studio API exposes projects, releases, roadmap items and documentation as JSON.
++
++ ## Contract
++
++ Public endpoints require no credentials; write endpoints require a scoped bearer token.
++
++ ## Usage
++
++ Every response includes an entity tag so clients can revalidate cheaply.
++
++
++ ### Authentication and scopes
++
++ Session cookies for humans, scoped tokens for machines, CSRF for mutations.
++
++ # Authentication and scopes
++
++ ## Overview
++
++ Browsers authenticate with an HttpOnly session cookie plus a CSRF token on mutating requests.
++
++ ## Contract
++
++ Machines authenticate with scoped bearer tokens; scopes are read, write, publish and admin.
++
++ ## Usage
++
++ Tokens are hashed at rest and shown exactly once at creation time.
++
++
++ ### Rate limits
++
++ Window sizes, headers and structured 429 responses.
++
++ # Rate limits
++
++ ## Overview
++
++ Rate limits are applied per token or per session over a sliding window.
++
++ ## Contract
++
++ Responses include the remaining budget and the reset instant.
++
++ ## Usage
++
++ Exceeding a limit returns a 429 envelope with a retry-after hint; it is never a silent failure.
++
++
++ ### Error envelopes
++
++ One error shape across HTML, JSON and Markdown surfaces.
++
++ # Error envelopes
++
++ ## Overview
++
++ Errors return a stable code, a human message and a request id for correlation.
++
++ ## Contract
++
++ Validation failures list the offending fields with a remediation hint.
++
++ ## Usage
++
++ Stack traces are never included in production responses.
++
++
++ ### Markdown routes
++
++ Fetch token-budgeted Markdown for any public surface.
++
++ # Markdown routes
++
++ ## Overview
++
++ Append a Markdown extension to any public route to receive a token-budgeted document.
++
++ ## Contract
++
++ Pass a section parameter to narrow the response, or a token budget to truncate deterministically.
++
++ ## Usage
++
++ Markdown output mirrors the HTML content exactly; nothing is invented for agents.
++
++
++ ### Webhook delivery
++
++ Signature headers, idempotency keys and retry policy.
++
++ # Webhook delivery
++
++ ## Overview
++
++ Each delivery carries a timestamp and an HMAC-SHA256 signature over the raw body.
++
++ ## Contract
++
++ Receivers should reject timestamps outside a five-minute tolerance and deduplicate by idempotency key.
++
++ ## Usage
++
++ Failures retry with exponential backoff and are recorded with the response status.
++
++
++ ### Data model
++
++ Projects, divisions, releases, roadmap items and documentation.
++
++ # Data model
++
++ ## Overview
++
++ A division groups projects; a project owns releases, roadmap items, documentation and relationships.
++
++ ## Contract
++
++ Public visibility requires a public flag, a publish timestamp and no soft delete.
++
++ ## Usage
++
++ Derived metrics such as health score are computed from stored signals, never stored twice.
++
++
++ ### Health scores
++
++ How the deterministic health score and grade are computed.
++
++ # Health scores
++
++ ## Overview
++
++ The score weights uptime, activity, documentation and release cadence.
++
++ ## Contract
++
++ Scores are integers from 0 to 100 and grades band them from A to F.
++
++ ## Usage
++
++ The computation is pure: identical inputs always produce identical output.
++
++
++ ### Cookieless analytics
++
++ Daily rollups, salt rotation and retention.
++
++ # Cookieless analytics
++
++ ## Overview
++
++ Events are hashed with a daily rotating salt before aggregation.
++
++ ## Contract
++
++ Only daily aggregate rows are stored; raw identifiers never reach disk.
++
++ ## Usage
++
++ Retention defaults to 180 days and is enforced by a scheduled deletion.
++
++
++ ### Backup and restore
++
++ Transactional snapshots with checksum manifests.
++
++ # Backup and restore
++
++ ## Overview
++
++ Backups copy the database inside a transaction so the snapshot is consistent.
++
++ ## Contract
++
++ A manifest records a SHA-256 digest per file and is verified before restore.
++
++ ## Usage
++
++ Restore is refused when a digest does not match, rather than importing partial data.
++
++
++ ### Deployment runbook
++
++ Zero-environment first launch plus live-mode switches.
++
++ # Deployment runbook
++
++ ## Overview
++
++ A fresh clone runs with no environment variables and seeds itself on first read.
++
++ ## Contract
++
++ Live mode is opt-in per subsystem: database, cache, media, email, AI and GitHub.
++
++ ## Usage
++
++ Health endpoints report degraded when live traffic would run on development keys.
++
++
++ ### Accessibility conformance
++
++ WCAG 2.2 AA commitments across every surface.
++
++ # Accessibility conformance
++
++ ## Overview
++
++ Every page is keyboard navigable with a visible focus indicator.
++
++ ## Contract
++
++ Contrast ratios are verified for both themes in automated checks.
++
++ ## Usage
++
++ Motion respects the reduced-motion preference and never blocks content.
++
++
++ ## Changelog
++
++ - 2026-04-29 Vaulthouse 1.1.0: Envelope format
++ - 2026-02-28 Chronicle DB 0.8.4: Crash recovery hardening
++ - 2026-02-08 Lattice UI 2.1.0: Keyboard navigation parity
++ - 2026-01-27 Wireframe MCP 0.3.0: Palette tool
++ - 2026-01-13 Specter Eval 0.5.0: Golden datasets
++ - 2025-12-28 Chronicle DB 0.9.0: Time-travel queries
++ - 2025-12-12 Lattice UI 2.2.0: Token-only colours
++ - 2025-11-22 Wireframe MCP 0.4.0: Baseline linter
++ - 2025-11-16 Specter Eval 0.5.2: Baseline diff view
++ - 2025-11-11 Edge Pulse 0.4.0: Daily salt rotation
++ - 2025-11-04 Vaulthouse 1.2.0: Blind index rotation
++ - 2025-10-21 Chronicle DB 0.9.2: Branch merge fidelity
++ - 2025-10-17 Lattice UI 2.3.0: Density modes
++ - 2025-10-12 Wireframe MCP 0.5.0: Streamable HTTP transport
++ - 2025-10-10 Specter Eval 0.6.0: Rubric scorers and CI tolerance
++
++ ---
++
++ Total estimated tokens: 5684
++
+
+ ❯ tests/integration/public-feature-flags.test.ts:251:41
+    249|       expect.soft(response.status, entry.name).toBe(404);
+    250|       const body = await response.text();
+    251|       expect.soft(body, entry.name).not.toContain('omnilert-lab');
+       |                                         ^
+    252|       expect.soft(body, entry.name).not.toContain('edge-pulse');
+    253|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/42]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > public-site kill switch on machine-readable surfaces > returns 404 without project data from exports, feeds and agent resources
+AssertionError: llms-full.txt: expected '# Omnilert Lab\n\n> Software by Mehrs…' not to contain 'edge-pulse'
+
+- Expected
++ Received
+
+- edge-pulse
++ # Omnilert Lab
++
++ > Software by Mehrshad Hamavandy, built in the open with clear engineering decisions.
++
++ Omnilert Lab is Mehrshad Hamavandy’s engineering workspace for production-minded web platforms, tools and documented source code.
++
++ ## Studio
++
++ - Primary domain: omnilertlab.com
++ - Support: owner@omnilertlab.com
++ - Locale: en-US
++
++ ## Project: Omnilert Lab
++
++ - Slug: omnilert-lab
++ - Status: in_development
++ - Visibility: public
++ - Tagline: A production-minded publishing and engineering platform, built in the open
++ - Summary: The source behind this site: a Next.js platform with a database-backed CMS, reviewed GitHub imports, project documentation, releases, roadmap, search and privacy-conscious public surfaces.
++ - Canonical: /projects/omnilert-lab
++
++ ## The platform
++
++ Omnilert Lab is both the name of this engineering workspace and the software that powers it. This repository contains the public site, the authenticated editing console and the service layer beneath them.
++
++ ## What is implemented
++
++ - **A real content model.** Projects, documentation, releases and roadmap entries are stored in LibSQL through Drizzle. Public reads are separated from private drafts.
++ - **A reviewed source workflow.** GitHub repositories can be discovered and imported as drafts. Publication remains a deliberate human action.
++ - **Accessible public surfaces.** Keyboard navigation, visible focus, semantic landmarks, reduced-motion behavior and automated WCAG checks are part of the delivery pipeline.
++ - **Operational boundaries.** Strict Content Security Policy, validated API input, audit history, rate limits and explicit local drivers keep a fresh installation usable without external credentials.
++
++ ## What is not claimed
++
++ Repository popularity, uptime, customer outcomes and release history are only shown when real evidence has been imported. Empty metrics stay empty rather than becoming marketing copy.
++
++ ## Project: Chronicle DB
++
++ - Slug: chronicle-db
++ - Status: live
++ - Visibility: public
++ - Tagline: An append-only embedded database with time-travel queries
++ - Summary: Embedded storage engine with branchable history: query any commit, diff two snapshots, and export a consistent slice for analytics.
++ - Canonical: /projects/chronicle-db
++
++ Chronicle DB writes immutable pages and keeps a page index per commit, so time travel is a planner problem rather than a backup problem.
++
++ ### Documentation
++
++ #### Getting started
++
++ Canonical: /projects/chronicle-db/docs/getting-started
++
++ Open a Chronicle database, write events and query a historical commit.
++
++ # Getting started
++
++ ## Overview
++
++ Chronicle ships as a native binding plus a TypeScript client; opening a path returns a database handle.
++
++ ## Setup
++
++ Writes append immutable pages, and each commit records the page index needed to reconstruct that snapshot.
++
++ ## Usage
++
++ Pass a commit id to the query function to read the database as of any historical point.
++
++
++ #### Page format reference
++
++ Canonical: /projects/chronicle-db/docs/page-format
++
++ Byte layout, compression window and checksum rules for immutable pages.
++
++ # Page format reference
++
++ ## Overview
++
++ Each page begins with a header carrying a magic value, a version, the uncompressed length and a CRC32C.
++
++ ## Setup
++
++ Payloads are compressed with a 128 KiB window; the compactor rewrites only pages outside the retention window.
++
++ ## Usage
++
++ Readers verify the checksum before decoding and surface a structured error rather than panicking.
++
++
++ #### Branching model
++
++ Canonical: /projects/chronicle-db/docs/branching-model
++
++ How branches, snapshots and compaction interact over time.
++
++ # Branching model
++
++ ## Overview
++
++ A branch is a pointer to a commit plus a set of pinned pages that compaction must not reclaim.
++
++ ## Setup
++
++ Merging compares page indexes and copies only divergent pages, so branches stay cheap.
++
++ ## Usage
++
++ Deleting a branch releases its pins; reclaimed pages are zeroed during the next compaction pass.
++
++
++ ### Releases
++
++ - 0.8.4 (2026-02-28): Crash recovery hardening
++ - 0.9.0 (2025-12-28): Time-travel queries
++ - 0.9.2 (2025-10-21): Branch merge fidelity
++
++ ### Roadmap
++
++ - [shipped] Vectorised scans - Columnar decode path for analytical queries.
++ - [in_progress] Encrypted pages - Per-page AES-256-GCM with envelope key rotation.
++ - [planned] WASM build - Run Chronicle in the browser for local-first apps.
++
++ ## Project: Specter Eval
++
++ - Slug: specter-eval
++ - Status: beta
++ - Visibility: public
++ - Tagline: Regression testing for LLM prompts with golden datasets
++ - Summary: Snapshot, diff and gate model outputs in CI: deterministic scorers, budget guards and a diff view built for prompt review.
++ - Canonical: /projects/specter-eval
++
++ Specter Eval treats prompts like code: every change runs against a golden dataset, scores are stored, and the CI gate compares against the last accepted baseline.
++
++ ### Documentation
++
++ #### Writing scorers
++
++ Canonical: /projects/specter-eval/docs/writing-scorers
++
++ Implement a deterministic scorer and register it with the evaluation runner.
++
++ # Writing scorers
++
++ ## Overview
++
++ A scorer is a pure function that receives the case, the model output and a rubric, and returns a score between 0 and 1.
++
++ ## Setup
++
++ Scorers must not perform I/O; anything network-bound belongs in the dataset preparation step.
++
++ ## Usage
++
++ Register scorers by name so the CI gate can compare historical runs case by case.
++
++
++ #### Budget guard
++
++ Canonical: /projects/specter-eval/docs/budget-guard
++
++ Daily and monthly spend ceilings that abort runs instead of overspending.
++
++ # Budget guard
++
++ ## Overview
++
++ Each run records prompt and completion tokens plus an estimated cost in US dollars.
++
++ ## Setup
++
++ Before a provider call the runner checks the configured daily and monthly ceilings.
++
++ ## Usage
++
++ A breach aborts the run with a structured error; partial results stay in the results store for inspection.
++
++
++ #### CI gate reference
++
++ Canonical: /projects/specter-eval/docs/ci-gate
++
++ Threshold, regression tolerance and exit codes for the verify command.
++
++ # CI gate reference
++
++ ## Overview
++
++ The verify command compares the current run against the last accepted baseline.
++
++ ## Setup
++
++ Exit code 0 means every scorer stayed above its threshold, 1 means a regression, 2 means infrastructure failure.
++
++ ## Usage
++
++ The tolerance flag allows small score drift caused by sampling while still failing on real regressions.
++
++
++ ### Releases
++
++ - 0.5.0 (2026-01-13): Golden datasets
++ - 0.5.2 (2025-11-16): Baseline diff view
++ - 0.6.0 (2025-10-10): Rubric scorers and CI tolerance
++
++ ### Roadmap
++
++ - [shipped] Rubric editor - Visual editor that compiles to a deterministic scorer.
++ - [in_progress] Parallel runners - Shard large datasets across runners with cost ceilings.
++ - [planned] Human review queue - Sample low-confidence cases for human labelling.
++
++ ## Project: Foundry Blueprint
++
++ - Slug: foundry-blueprint
++ - Status: live
++ - Visibility: public
++ - Tagline: A design contract your code cannot drift from
++ - Summary: Turns a design system into machine-checkable constraints: tokens, spacing, type scale and contrast, enforced in CI and consumable by agents.
++ - Canonical: /projects/foundry-blueprint
++
++ Foundry Blueprint treats a design system as a compiler target: one contract in, tokens and enforceable rules out, with the same rules available to agents.
++
++ ### Documentation
++
++ #### Getting started
++
++ Canonical: /projects/foundry-blueprint/docs/getting-started
++
++ Author a design contract and compile it into tokens and rules.
++
++ # Getting started
++
++ ## Overview
++
++ A contract is one JSON document: spacing baseline, type scale, colour roles and contrast target.
++
++ ## Setup
++
++ Compile it to CSS custom properties, a Tailwind preset and an agent-readable summary in one command.
++
++ ## Usage
++
++ The compiled output is deterministic, so CI can diff it and fail on accidental drift.
++
++
++ #### Contract schema
++
++ Canonical: /projects/foundry-blueprint/docs/contract-schema
++
++ Every contract field, its bounds and its defaults.
++
++ # Contract schema
++
++ ## Overview
++
++ Spacing accepts a baseline between 2 and 8 pixels; every other spacing value is derived from it.
++
++ ## Setup
++
++ Colour roles are semantic: surface, muted, accent, danger. Hue never appears in a contract.
++
++ ## Usage
++
++ Contrast targets are AA or AAA and are verified for every colour pair in both themes.
++
++
++ #### CI enforcement
++
++ Canonical: /projects/foundry-blueprint/docs/ci-enforcement
++
++ Wiring the contract check into a pipeline without slowing it down.
++
++ # CI enforcement
++
++ ## Overview
++
++ The check runs in under a second on the compiled output, so it can sit in the pre-commit hook.
++
++ ## Setup
++
++ Violations report the file, the token and the expected value; there are no warnings without a rule.
++
++ ## Usage
++
++ Contracts are versioned with the repository, so a design change is a reviewable diff.
++
++
++ ### Roadmap
++
++ - [in_progress] Agent contract export - Publish a compact contract summary sized for a fixed token budget.
++
++ ## Project: Lattice UI
++
++ - Slug: lattice-ui
++ - Status: live
++ - Visibility: public
++ - Tagline: A Swiss-grid React component system with token-only styling
++ - Summary: Accessible primitives on a 4px baseline grid: every colour, radius and type step resolves from a token, and every component ships a keyboard path.
++ - Canonical: /projects/lattice-ui
++
++ Lattice UI is the interface foundation this studio uses. Duplicated tokens are a build failure, not a code review comment.
++
++ ### Documentation
++
++ #### Installation
++
++ Canonical: /projects/lattice-ui/docs/installation
++
++ Add Lattice UI to a Next.js or Vite application with token-only styling.
++
++ # Installation
++
++ ## Overview
++
++ Install the package and import the token stylesheet once in your root layout.
++
++ ## Setup
++
++ Tokens are CSS custom properties on the root and theme selectors; components never inline colours.
++
++ ## Usage
++
++ Wrap the tree in the provider component to enable keyboard shortcuts and density modes.
++
++
++ #### Token reference
++
++ Canonical: /projects/lattice-ui/docs/token-reference
++
++ Spacing, type, radius and colour tokens with their semantic roles.
++
++ # Token reference
++
++ ## Overview
++
++ Spacing tokens sit on a 4px baseline grid and step from one to sixteen.
++
++ ## Setup
++
++ Type tokens pair a size with a line height and a tracking value so headings stay optically consistent.
++
++ ## Usage
++
++ Colour tokens encode role rather than hue: surface, muted text, accent and danger.
++
++
++ #### Accessibility contract
++
++ Canonical: /projects/lattice-ui/docs/accessibility
++
++ Keyboard, focus, contrast and motion guarantees every component must satisfy.
++
++ # Accessibility contract
++
++ ## Overview
++
++ Every interactive component is operable with a keyboard alone and exposes a visible focus ring.
++
++ ## Setup
++
++ Contrast meets WCAG 2.2 AA in both themes, and the token set is contrast-tested in CI.
++
++ ## Usage
++
++ Motion respects the reduced-motion preference and never blocks content from rendering.
++
++
++ ### Releases
++
++ - 2.1.0 (2026-02-08): Keyboard navigation parity
++ - 2.2.0 (2025-12-12): Token-only colours
++ - 2.3.0 (2025-10-17): Density modes
++
++ ### Roadmap
++
++ - [shipped] Density modes - Compact and comfortable spacing tokens.
++ - [in_progress] Data table primitives - Virtualised table with keyboard selection.
++ - [paused] Motion tokens - Standardised easing and duration tokens.
++
++ ## Project: Wireframe MCP
++
++ - Slug: wireframe-mcp
++ - Status: beta
++ - Visibility: public
++ - Tagline: Model Context Protocol tools for sketching interfaces
++ - Summary: An MCP server that gives agents wireframe primitives, a token palette and a layout linter, so generated interfaces stay on-grid and on-brand.
++ - Canonical: /projects/wireframe-mcp
++
++ Wireframe MCP exists so an agent can propose a layout and be told, in the same turn, exactly which spacing rule it broke.
++
++ ### Documentation
++
++ #### Installation
++
++ Canonical: /projects/wireframe-mcp/docs/installation
++
++ Run Wireframe MCP locally over stdio and connect it to an agent.
++
++ # Installation
++
++ ## Overview
++
++ Install the package and add a single entry to your MCP client configuration.
++
++ ## Setup
++
++ The server speaks JSON-RPC over stdio; no ports, no credentials and no network access are required.
++
++ ## Usage
++
++ Every tool is declared with a Zod schema, so clients discover the expected arguments automatically.
++
++
++ #### Tool reference
++
++ Canonical: /projects/wireframe-mcp/docs/tools
++
++ Layout, palette and lint tools with their argument schemas.
++
++ # Tool reference
++
++ ## Overview
++
++ The layout tool composes a 12-column grid from semantic regions and returns the resolved spacing.
++
++ ## Setup
++
++ The palette tool maps semantic roles to the studio token set instead of raw colours.
++
++ ## Usage
++
++ The lint tool reports violations of the 4px baseline, contrast targets and touch targets.
++
++
++ #### Transport and hosting
++
++ Canonical: /projects/wireframe-mcp/docs/transport
++
++ Choosing between local stdio and the hosted streamable transport.
++
++ # Transport and hosting
++
++ ## Overview
++
++ Local stdio keeps everything on the developer machine and needs no credentials.
++
++ ## Setup
++
++ The hosted transport adds shared palettes, an audit log and per-token rate limits.
++
++ ## Usage
++
++ Both transports expose the same tool surface; only authentication and logging differ.
++
++
++ ### Releases
++
++ - 0.3.0 (2026-01-27): Palette tool
++ - 0.4.0 (2025-11-22): Baseline linter
++ - 0.5.0 (2025-10-12): Streamable HTTP transport
++
++ ### Roadmap
++
++ - [in_progress] Screenshot to layout - Accept a screenshot and return a validated layout proposal.
++ - [planned] Figma bridge - Read a Figma frame and emit matching wireframe regions.
++
++ ## Project: Vaulthouse
++
++ - Slug: vaulthouse
++ - Status: maintenance
++ - Visibility: public
++ - Tagline: Field-level encryption for Postgres with envelope rotation
++ - Summary: Envelope encryption with AES-256-GCM, blind indexes for lookups, and key rotation that never rewrites application code.
++ - Canonical: /projects/vaulthouse
++
++ Vaulthouse keeps encryption orthogonal to your schema: ciphertext carries its key id, blind indexes survive rotation, and the SDK never sees plaintext keys on disk.
++
++ ### Documentation
++
++ #### Envelope encryption
++
++ Canonical: /projects/vaulthouse/docs/envelope-encryption
++
++ Ciphertext layout, key ids and rotation semantics for encrypted fields.
++
++ # Envelope encryption
++
++ ## Overview
++
++ Every ciphertext carries a version, a key id, an initialisation vector, an authentication tag and the payload.
++
++ ## Setup
++
++ The key id travels with the value so rotation never requires a schema migration.
++
++ ## Usage
++
++ Decryption verifies the authentication tag before returning plaintext; tampering is a hard error.
++
++
++ #### Blind indexes
++
++ Canonical: /projects/vaulthouse/docs/blind-indexes
++
++ Lookups over encrypted columns without revealing plaintext.
++
++ # Blind indexes
++
++ ## Overview
++
++ A blind index is HMAC-SHA256 of the normalised plaintext under a dedicated index key.
++
++ ## Setup
++
++ Indexes are stored next to the ciphertext and used for equality lookups only.
++
++ ## Usage
++
++ Rotating the index key requires a background re-index; the SDK reports progress per table.
++
++
++ #### Key rotation runbook
++
++ Canonical: /projects/vaulthouse/docs/key-rotation
++
++ Step-by-step rotation with zero downtime.
++
++ # Key rotation runbook
++
++ ## Overview
++
++ Publish the new key with a fresh id and keep the previous key available for reads.
++
++ ## Setup
++
++ Switch writes to the new key, then backfill old rows with a bounded batch job.
++
++ ## Usage
++
++ Retire the previous key once zero rows reference it; the audit log records every step.
++
++
++ ### Releases
++
++ - 1.1.0 (2026-04-29): Envelope format
++ - 1.2.0 (2025-11-04): Blind index rotation
++
++ ### Roadmap
++
++ - [shipped] Index rotation - Rotate blind-index keys without downtime.
++
++ ## Project: Edge Pulse
++
++ - Slug: edge-pulse
++ - Status: alpha
++ - Visibility: public
++ - Tagline: Privacy-respecting product analytics in one SQLite file
++ - Summary: Cookieless daily rollups, no raw IPs, and a digest email that summarises the week without collecting personal data.
++ - Canonical: /projects/edge-pulse
++
++ Edge Pulse proves analytics do not require surveillance: raw events never leave the hashing step, and only daily aggregates reach disk.
++
++ ### Documentation
++
++ #### Installation
++
++ Canonical: /projects/edge-pulse/docs/installation
++
++ Deploy Edge Pulse next to your app and start collecting daily rollups.
++
++ # Installation
++
++ ## Overview
++
++ Deploy the collector as a single process backed by a SQLite file or LibSQL database.
++
++ ## Setup
++
++ Add the tracking snippet once; it sends no cookies and no identifiers.
++
++ ## Usage
++
++ Rollups are written once per day and the dashboard reads only aggregate rows.
++
++
++ #### Privacy model
++
++ Canonical: /projects/edge-pulse/docs/privacy-model
++
++ What is stored, what is discarded and how salt rotation works.
++
++ # Privacy model
++
++ ## Overview
++
++ Raw IP addresses are hashed with a daily rotating salt and used only to deduplicate a single day.
++
++ ## Setup
++
++ Only daily aggregates reach durable storage; event-level rows are discarded after the rollup.
++
++ ## Usage
++
++ Retention is configurable and defaults to 180 days with automatic deletion.
++
++
++ #### Rollup API
++
++ Canonical: /projects/edge-pulse/docs/rollup-api
++
++ Query daily aggregates and export them as CSV or JSON.
++
++ # Rollup API
++
++ ## Overview
++
++ The rollup endpoint returns daily rows with pageviews, unique visitors and CTA clicks for a path and date range.
++
++ ## Setup
++
++ CSV exports guard against formula injection by prefixing dangerous leading characters.
++
++ ## Usage
++
++ All responses include an entity tag so dashboards can revalidate cheaply.
++
++
++ ### Releases
++
++ - 0.4.0 (2025-11-11): Daily salt rotation
++
++ ### Roadmap
++
++ - [in_progress] Digest email - Weekly digest generated from rollups only.
++ - [planned] Goal tracking - Declare goals and track daily progress on rollups.
++
++ ## Guides
++
++ ### Getting started with the studio API
++
++ A ten-minute tour of the public API, authentication scopes and rate limits.
++
++ # Getting started with the studio API
++
++ ## Overview
++
++ The studio API exposes projects, releases, roadmap items and documentation as JSON.
++
++ ## Contract
++
++ Public endpoints require no credentials; write endpoints require a scoped bearer token.
++
++ ## Usage
++
++ Every response includes an entity tag so clients can revalidate cheaply.
++
++
++ ### Authentication and scopes
++
++ Session cookies for humans, scoped tokens for machines, CSRF for mutations.
++
++ # Authentication and scopes
++
++ ## Overview
++
++ Browsers authenticate with an HttpOnly session cookie plus a CSRF token on mutating requests.
++
++ ## Contract
++
++ Machines authenticate with scoped bearer tokens; scopes are read, write, publish and admin.
++
++ ## Usage
++
++ Tokens are hashed at rest and shown exactly once at creation time.
++
++
++ ### Rate limits
++
++ Window sizes, headers and structured 429 responses.
++
++ # Rate limits
++
++ ## Overview
++
++ Rate limits are applied per token or per session over a sliding window.
++
++ ## Contract
++
++ Responses include the remaining budget and the reset instant.
++
++ ## Usage
++
++ Exceeding a limit returns a 429 envelope with a retry-after hint; it is never a silent failure.
++
++
++ ### Error envelopes
++
++ One error shape across HTML, JSON and Markdown surfaces.
++
++ # Error envelopes
++
++ ## Overview
++
++ Errors return a stable code, a human message and a request id for correlation.
++
++ ## Contract
++
++ Validation failures list the offending fields with a remediation hint.
++
++ ## Usage
++
++ Stack traces are never included in production responses.
++
++
++ ### Markdown routes
++
++ Fetch token-budgeted Markdown for any public surface.
++
++ # Markdown routes
++
++ ## Overview
++
++ Append a Markdown extension to any public route to receive a token-budgeted document.
++
++ ## Contract
++
++ Pass a section parameter to narrow the response, or a token budget to truncate deterministically.
++
++ ## Usage
++
++ Markdown output mirrors the HTML content exactly; nothing is invented for agents.
++
++
++ ### Webhook delivery
++
++ Signature headers, idempotency keys and retry policy.
++
++ # Webhook delivery
++
++ ## Overview
++
++ Each delivery carries a timestamp and an HMAC-SHA256 signature over the raw body.
++
++ ## Contract
++
++ Receivers should reject timestamps outside a five-minute tolerance and deduplicate by idempotency key.
++
++ ## Usage
++
++ Failures retry with exponential backoff and are recorded with the response status.
++
++
++ ### Data model
++
++ Projects, divisions, releases, roadmap items and documentation.
++
++ # Data model
++
++ ## Overview
++
++ A division groups projects; a project owns releases, roadmap items, documentation and relationships.
++
++ ## Contract
++
++ Public visibility requires a public flag, a publish timestamp and no soft delete.
++
++ ## Usage
++
++ Derived metrics such as health score are computed from stored signals, never stored twice.
++
++
++ ### Health scores
++
++ How the deterministic health score and grade are computed.
++
++ # Health scores
++
++ ## Overview
++
++ The score weights uptime, activity, documentation and release cadence.
++
++ ## Contract
++
++ Scores are integers from 0 to 100 and grades band them from A to F.
++
++ ## Usage
++
++ The computation is pure: identical inputs always produce identical output.
++
++
++ ### Cookieless analytics
++
++ Daily rollups, salt rotation and retention.
++
++ # Cookieless analytics
++
++ ## Overview
++
++ Events are hashed with a daily rotating salt before aggregation.
++
++ ## Contract
++
++ Only daily aggregate rows are stored; raw identifiers never reach disk.
++
++ ## Usage
++
++ Retention defaults to 180 days and is enforced by a scheduled deletion.
++
++
++ ### Backup and restore
++
++ Transactional snapshots with checksum manifests.
++
++ # Backup and restore
++
++ ## Overview
++
++ Backups copy the database inside a transaction so the snapshot is consistent.
++
++ ## Contract
++
++ A manifest records a SHA-256 digest per file and is verified before restore.
++
++ ## Usage
++
++ Restore is refused when a digest does not match, rather than importing partial data.
++
++
++ ### Deployment runbook
++
++ Zero-environment first launch plus live-mode switches.
++
++ # Deployment runbook
++
++ ## Overview
++
++ A fresh clone runs with no environment variables and seeds itself on first read.
++
++ ## Contract
++
++ Live mode is opt-in per subsystem: database, cache, media, email, AI and GitHub.
++
++ ## Usage
++
++ Health endpoints report degraded when live traffic would run on development keys.
++
++
++ ### Accessibility conformance
++
++ WCAG 2.2 AA commitments across every surface.
++
++ # Accessibility conformance
++
++ ## Overview
++
++ Every page is keyboard navigable with a visible focus indicator.
++
++ ## Contract
++
++ Contrast ratios are verified for both themes in automated checks.
++
++ ## Usage
++
++ Motion respects the reduced-motion preference and never blocks content.
++
++
++ ## Changelog
++
++ - 2026-04-29 Vaulthouse 1.1.0: Envelope format
++ - 2026-02-28 Chronicle DB 0.8.4: Crash recovery hardening
++ - 2026-02-08 Lattice UI 2.1.0: Keyboard navigation parity
++ - 2026-01-27 Wireframe MCP 0.3.0: Palette tool
++ - 2026-01-13 Specter Eval 0.5.0: Golden datasets
++ - 2025-12-28 Chronicle DB 0.9.0: Time-travel queries
++ - 2025-12-12 Lattice UI 2.2.0: Token-only colours
++ - 2025-11-22 Wireframe MCP 0.4.0: Baseline linter
++ - 2025-11-16 Specter Eval 0.5.2: Baseline diff view
++ - 2025-11-11 Edge Pulse 0.4.0: Daily salt rotation
++ - 2025-11-04 Vaulthouse 1.2.0: Blind index rotation
++ - 2025-10-21 Chronicle DB 0.9.2: Branch merge fidelity
++ - 2025-10-17 Lattice UI 2.3.0: Density modes
++ - 2025-10-12 Wireframe MCP 0.5.0: Streamable HTTP transport
++ - 2025-10-10 Specter Eval 0.6.0: Rubric scorers and CI tolerance
++
++ ---
++
++ Total estimated tokens: 5684
++
+
+ ❯ tests/integration/public-feature-flags.test.ts:252:41
+    250|       const body = await response.text();
+    251|       expect.soft(body, entry.name).not.toContain('omnilert-lab');
+    252|       expect.soft(body, entry.name).not.toContain('edge-pulse');
+       |                                         ^
+    253|     }
+    254|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/42]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > public-site kill switch on machine-readable surfaces > returns 404 without project data from exports, feeds and agent resources
+AssertionError: sitemap.md: expected 200 to be 404 // Object.is equality
+
+- Expected
++ Received
+
+- 404
++ 200
+
+ ❯ tests/integration/public-feature-flags.test.ts:249:48
+    247|     for (const entry of cases) {
+    248|       const response = await entry.run();
+    249|       expect.soft(response.status, entry.name).toBe(404);
+       |                                                ^
+    250|       const body = await response.text();
+    251|       expect.soft(body, entry.name).not.toContain('omnilert-lab');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/42]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > public-site kill switch on machine-readable surfaces > returns 404 without project data from exports, feeds and agent resources
+AssertionError: sitemap.md: expected '# Sitemap\n\n> Omnilert Lab - Softwar…' not to contain 'omnilert-lab'
+
+- Expected
++ Received
+
+- omnilert-lab
++ # Sitemap
++
++ > Omnilert Lab - Software by Mehrshad Hamavandy, built in the open with clear engineering decisions.
++
++ ## Studio
++
++ - / - studio overview and featured work
++ - /about - who runs the studio and how it works
++ - /roadmap - cross-project roadmap
++ - /changelog - studio-wide release stream
++ - /status - public status and incident history
++ - /ecosystem - how the projects relate to each other
++
++ ## Projects
++
++ - /projects/omnilert-lab - Omnilert Lab - A production-minded publishing and engineering platform, built in the open
++ - /projects/chronicle-db - Chronicle DB - An append-only embedded database with time-travel queries
++ - /projects/specter-eval - Specter Eval - Regression testing for LLM prompts with golden datasets
++ - /projects/foundry-blueprint - Foundry Blueprint - A design contract your code cannot drift from
++ - /projects/lattice-ui - Lattice UI - A Swiss-grid React component system with token-only styling
++ - /projects/wireframe-mcp - Wireframe MCP - Model Context Protocol tools for sketching interfaces
++ - /projects/vaulthouse - Vaulthouse - Field-level encryption for Postgres with envelope rotation
++ - /projects/edge-pulse - Edge Pulse - Privacy-respecting product analytics in one SQLite file
++
++ ## Divisions
++
++ - /division/infrastructure - Developer Infrastructure - Storage, messaging and evaluation primitives that hold up under load
++ - /division/applied-ai - Applied AI Systems - Evaluation-first AI systems with auditable cost and latency
++ - /division/product - Product & Interfaces - Interface systems with typographic discipline
++ - /division/operations - Operations & Analytics - Observability and privacy-respecting measurement
++
++ ## Documentation
++
++ - /docs/getting-started - Getting started with the studio API
++ - /docs/authentication - Authentication and scopes
++ - /docs/rate-limits - Rate limits
++ - /docs/errors - Error envelopes
++ - /docs/markdown-routes - Markdown routes
++ - /docs/webhooks - Webhook delivery
++ - /docs/data-model - Data model
++ - /docs/health-scores - Health scores
++ - /docs/analytics - Cookieless analytics
++ - /docs/backup-restore - Backup and restore
++ - /docs/deployment - Deployment runbook
++ - /docs/accessibility - Accessibility conformance
++
++ ## Machine-readable
++
++ - /llms.txt - compact directory map
++ - /llms-full.txt - complete markdown bundle of all public content
++ - /projects.md - every public project as markdown
++ - /api/openapi.json - OpenAPI 3.1 document for the REST API
++ - /.well-known/agent.json - agent capability manifest
++ - /api/mcp - model context protocol endpoint
++
++ ---
++
++ Total estimated tokens: 624
++
+
+ ❯ tests/integration/public-feature-flags.test.ts:251:41
+    249|       expect.soft(response.status, entry.name).toBe(404);
+    250|       const body = await response.text();
+    251|       expect.soft(body, entry.name).not.toContain('omnilert-lab');
+       |                                         ^
+    252|       expect.soft(body, entry.name).not.toContain('edge-pulse');
+    253|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/42]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > public-site kill switch on machine-readable surfaces > returns 404 without project data from exports, feeds and agent resources
+AssertionError: sitemap.md: expected '# Sitemap\n\n> Omnilert Lab - Softwar…' not to contain 'edge-pulse'
+
+- Expected
++ Received
+
+- edge-pulse
++ # Sitemap
++
++ > Omnilert Lab - Software by Mehrshad Hamavandy, built in the open with clear engineering decisions.
++
++ ## Studio
++
++ - / - studio overview and featured work
++ - /about - who runs the studio and how it works
++ - /roadmap - cross-project roadmap
++ - /changelog - studio-wide release stream
++ - /status - public status and incident history
++ - /ecosystem - how the projects relate to each other
++
++ ## Projects
++
++ - /projects/omnilert-lab - Omnilert Lab - A production-minded publishing and engineering platform, built in the open
++ - /projects/chronicle-db - Chronicle DB - An append-only embedded database with time-travel queries
++ - /projects/specter-eval - Specter Eval - Regression testing for LLM prompts with golden datasets
++ - /projects/foundry-blueprint - Foundry Blueprint - A design contract your code cannot drift from
++ - /projects/lattice-ui - Lattice UI - A Swiss-grid React component system with token-only styling
++ - /projects/wireframe-mcp - Wireframe MCP - Model Context Protocol tools for sketching interfaces
++ - /projects/vaulthouse - Vaulthouse - Field-level encryption for Postgres with envelope rotation
++ - /projects/edge-pulse - Edge Pulse - Privacy-respecting product analytics in one SQLite file
++
++ ## Divisions
++
++ - /division/infrastructure - Developer Infrastructure - Storage, messaging and evaluation primitives that hold up under load
++ - /division/applied-ai - Applied AI Systems - Evaluation-first AI systems with auditable cost and latency
++ - /division/product - Product & Interfaces - Interface systems with typographic discipline
++ - /division/operations - Operations & Analytics - Observability and privacy-respecting measurement
++
++ ## Documentation
++
++ - /docs/getting-started - Getting started with the studio API
++ - /docs/authentication - Authentication and scopes
++ - /docs/rate-limits - Rate limits
++ - /docs/errors - Error envelopes
++ - /docs/markdown-routes - Markdown routes
++ - /docs/webhooks - Webhook delivery
++ - /docs/data-model - Data model
++ - /docs/health-scores - Health scores
++ - /docs/analytics - Cookieless analytics
++ - /docs/backup-restore - Backup and restore
++ - /docs/deployment - Deployment runbook
++ - /docs/accessibility - Accessibility conformance
++
++ ## Machine-readable
++
++ - /llms.txt - compact directory map
++ - /llms-full.txt - complete markdown bundle of all public content
++ - /projects.md - every public project as markdown
++ - /api/openapi.json - OpenAPI 3.1 document for the REST API
++ - /.well-known/agent.json - agent capability manifest
++ - /api/mcp - model context protocol endpoint
++
++ ---
++
++ Total estimated tokens: 624
++
+
+ ❯ tests/integration/public-feature-flags.test.ts:252:41
+    250|       const body = await response.text();
+    251|       expect.soft(body, entry.name).not.toContain('omnilert-lab');
+    252|       expect.soft(body, entry.name).not.toContain('edge-pulse');
+       |                                         ^
+    253|     }
+    254|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/42]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > public-site kill switch on machine-readable surfaces > returns 404 without project data from exports, feeds and agent resources
+AssertionError: AGENTS.md: expected 200 to be 404 // Object.is equality
+
+- Expected
++ Received
+
+- 404
++ 200
+
+ ❯ tests/integration/public-feature-flags.test.ts:249:48
+    247|     for (const entry of cases) {
+    248|       const response = await entry.run();
+    249|       expect.soft(response.status, entry.name).toBe(404);
+       |                                                ^
+    250|       const body = await response.text();
+    251|       expect.soft(body, entry.name).not.toContain('omnilert-lab');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/42]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > public-site kill switch on machine-readable surfaces > returns 404 without project data from exports, feeds and agent resources
+AssertionError: agent.json: expected 200 to be 404 // Object.is equality
+
+- Expected
++ Received
+
+- 404
++ 200
+
+ ❯ tests/integration/public-feature-flags.test.ts:249:48
+    247|     for (const entry of cases) {
+    248|       const response = await entry.run();
+    249|       expect.soft(response.status, entry.name).toBe(404);
+       |                                                ^
+    250|       const body = await response.text();
+    251|       expect.soft(body, entry.name).not.toContain('omnilert-lab');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/42]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > public-site kill switch on machine-readable surfaces > returns 404 without project data from exports, feeds and agent resources
+AssertionError: api-catalog: expected 200 to be 404 // Object.is equality
+
+- Expected
++ Received
+
+- 404
++ 200
+
+ ❯ tests/integration/public-feature-flags.test.ts:249:48
+    247|     for (const entry of cases) {
+    248|       const response = await entry.run();
+    249|       expect.soft(response.status, entry.name).toBe(404);
+       |                                                ^
+    250|       const body = await response.text();
+    251|       expect.soft(body, entry.name).not.toContain('omnilert-lab');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/42]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > public-site kill switch on machine-readable surfaces > returns 404 without project data from exports, feeds and agent resources
+AssertionError: mcp manifest: expected 200 to be 404 // Object.is equality
+
+- Expected
++ Received
+
+- 404
++ 200
+
+ ❯ tests/integration/public-feature-flags.test.ts:249:48
+    247|     for (const entry of cases) {
+    248|       const response = await entry.run();
+    249|       expect.soft(response.status, entry.name).toBe(404);
+       |                                                ^
+    250|       const body = await response.text();
+    251|       expect.soft(body, entry.name).not.toContain('omnilert-lab');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/42]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > public-site kill switch on machine-readable surfaces > returns 404 without project data from exports, feeds and agent resources
+AssertionError: search index: expected 200 to be 404 // Object.is equality
+
+- Expected
++ Received
+
+- 404
++ 200
+
+ ❯ tests/integration/public-feature-flags.test.ts:249:48
+    247|     for (const entry of cases) {
+    248|       const response = await entry.run();
+    249|       expect.soft(response.status, entry.name).toBe(404);
+       |                                                ^
+    250|       const body = await response.text();
+    251|       expect.soft(body, entry.name).not.toContain('omnilert-lab');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/42]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > public-site kill switch on machine-readable surfaces > returns 404 without project data from exports, feeds and agent resources
+AssertionError: search index: expected '{"ok":true,"version":"1","generatedAt…' not to contain 'omnilert-lab'
+
+Expected: "omnilert-lab"
+Received: "{"ok":true,"version":"1","generatedAt":1795906491018,"count":8,"documents":[{"id":"prj__3b5a97fb0c","slug":"omnilert-lab","url":"/projects/omnilert-lab","title":"Omnilert Lab","tagline":"A production-minded publishing and engineering platform, built in the open","summary":"The source behind this site: a Next.js platform with a database-backed CMS, reviewed GitHub imports, project documentation, releases, roadmap, search and privacy-conscious public surfaces.","tags":["nextjs","typescript","cms","accessibility","open-source"],"division":null,"status":"in_development","featured":true,"haystack":"omnilert lab a production-minded publishing and engineering platform, built in the open the source behind this site: a next.js platform with a database-backed cms, reviewed github imports, project documentation, releases, roadmap, search and privacy-conscious public surfaces. nextjs typescript cms accessibility open-source "},{"id":"prj__6a88a19b0c","slug":"chronicle-db","url":"/projects/chronicle-db","title":"Chronicle DB","tagline":"An append-only embedded database with time-travel queries","summary":"Embedded storage engine with branchable history: query any commit, diff two snapshots, and export a consistent slice for analytics.","tags":["database","time-travel","embedded"],"division":null,"status":"live","featured":true,"haystack":"chronicle db an append-only embedded database with time-travel queries embedded storage engine with branchable history: query any commit, diff two snapshots, and export a consistent slice for analytics. database time-travel embedded "},{"id":"prj__7a6d5c7a0c","slug":"specter-eval","url":"/projects/specter-eval","title":"Specter Eval","tagline":"Regression testing for LLM prompts with golden datasets","summary":"Snapshot, diff and gate model outputs in CI: deterministic scorers, budget guards and a diff view built for prompt review.","tags":["llm","evaluation","ci"],"division":null,"status":"beta","featured":true,"haystack":"specter eval regression testing for llm prompts with golden datasets snapshot, diff and gate model outputs in ci: deterministic scorers, budget guards and a diff view built for prompt review. llm evaluation ci "},{"id":"prj__1e375ea011","slug":"foundry-blueprint","url":"/projects/foundry-blueprint","title":"Foundry Blueprint","tagline":"A design contract your code cannot drift from","summary":"Turns a design system into machine-checkable constraints: tokens, spacing, type scale and contrast, enforced in CI and consumable by agents.","tags":["design-systems","tokens","accessibility"],"division":null,"status":"live","featured":true,"haystack":"foundry blueprint a design contract your code cannot drift from turns a design system into machine-checkable constraints: tokens, spacing, type scale and contrast, enforced in ci and consumable by agents. design-systems tokens accessibility "},{"id":"prj__c1146c1a0a","slug":"lattice-ui","url":"/projects/lattice-ui","title":"Lattice UI","tagline":"A Swiss-grid React component system with token-only styling","summary":"Accessible primitives on a 4px baseline grid: every colour, radius and type step resolves from a token, and every component ships a keyboard path.","tags":["design-system","react","accessibility"],"division":null,"status":"live","featured":false,"haystack":"lattice ui a swiss-grid react component system with token-only styling accessible primitives on a 4px baseline grid: every colour, radius and type step resolves from a token, and every component ships a keyboard path. design-system react accessibility "},{"id":"prj__b7348e3c0d","slug":"wireframe-mcp","url":"/projects/wireframe-mcp","title":"Wireframe MCP","tagline":"Model Context Protocol tools for sketching interfaces","summary":"An MCP server that gives agents wireframe primitives, a token palette and a layout linter, so generated interfaces stay on-grid and on-brand.","tags":["mcp","agents","design-tools"],"division":null,"status":"beta","featured":false,"haystack":"wireframe mcp model context protocol tools for sketching interfaces an mcp server that gives agents wireframe primitives, a token palette and a layout linter, so generated interfaces stay on-grid and on-brand. mcp agents design-tools "},{"id":"prj__f548aa790a","slug":"vaulthouse","url":"/projects/vaulthouse","title":"Vaulthouse","tagline":"Field-level encryption for Postgres with envelope rotation","summary":"Envelope encryption with AES-256-GCM, blind indexes for lookups, and key rotation that never rewrites application code.","tags":["encryption","security","privacy"],"division":null,"status":"maintenance","featured":false,"haystack":"vaulthouse field-level encryption for postgres with envelope rotation envelope encryption with aes-256-gcm, blind indexes for lookups, and key rotation that never rewrites application code. encryption security privacy "},{"id":"prj__d778a6cc0a","slug":"edge-pulse","url":"/projects/edge-pulse","title":"Edge Pulse","tagline":"Privacy-respecting product analytics in one SQLite file","summary":"Cookieless daily rollups, no raw IPs, and a digest email that summarises the week without collecting personal data.","tags":["analytics","privacy","cookieless"],"division":null,"status":"alpha","featured":false,"haystack":"edge pulse privacy-respecting product analytics in one sqlite file cookieless daily rollups, no raw ips, and a digest email that summarises the week without collecting personal data. analytics privacy cookieless "}]}"
+
+ ❯ tests/integration/public-feature-flags.test.ts:251:41
+    249|       expect.soft(response.status, entry.name).toBe(404);
+    250|       const body = await response.text();
+    251|       expect.soft(body, entry.name).not.toContain('omnilert-lab');
+       |                                         ^
+    252|       expect.soft(body, entry.name).not.toContain('edge-pulse');
+    253|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/42]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > public-site kill switch on machine-readable surfaces > returns 404 without project data from exports, feeds and agent resources
+AssertionError: search index: expected '{"ok":true,"version":"1","generatedAt…' not to contain 'edge-pulse'
+
+Expected: "edge-pulse"
+Received: "{"ok":true,"version":"1","generatedAt":1795906491018,"count":8,"documents":[{"id":"prj__3b5a97fb0c","slug":"omnilert-lab","url":"/projects/omnilert-lab","title":"Omnilert Lab","tagline":"A production-minded publishing and engineering platform, built in the open","summary":"The source behind this site: a Next.js platform with a database-backed CMS, reviewed GitHub imports, project documentation, releases, roadmap, search and privacy-conscious public surfaces.","tags":["nextjs","typescript","cms","accessibility","open-source"],"division":null,"status":"in_development","featured":true,"haystack":"omnilert lab a production-minded publishing and engineering platform, built in the open the source behind this site: a next.js platform with a database-backed cms, reviewed github imports, project documentation, releases, roadmap, search and privacy-conscious public surfaces. nextjs typescript cms accessibility open-source "},{"id":"prj__6a88a19b0c","slug":"chronicle-db","url":"/projects/chronicle-db","title":"Chronicle DB","tagline":"An append-only embedded database with time-travel queries","summary":"Embedded storage engine with branchable history: query any commit, diff two snapshots, and export a consistent slice for analytics.","tags":["database","time-travel","embedded"],"division":null,"status":"live","featured":true,"haystack":"chronicle db an append-only embedded database with time-travel queries embedded storage engine with branchable history: query any commit, diff two snapshots, and export a consistent slice for analytics. database time-travel embedded "},{"id":"prj__7a6d5c7a0c","slug":"specter-eval","url":"/projects/specter-eval","title":"Specter Eval","tagline":"Regression testing for LLM prompts with golden datasets","summary":"Snapshot, diff and gate model outputs in CI: deterministic scorers, budget guards and a diff view built for prompt review.","tags":["llm","evaluation","ci"],"division":null,"status":"beta","featured":true,"haystack":"specter eval regression testing for llm prompts with golden datasets snapshot, diff and gate model outputs in ci: deterministic scorers, budget guards and a diff view built for prompt review. llm evaluation ci "},{"id":"prj__1e375ea011","slug":"foundry-blueprint","url":"/projects/foundry-blueprint","title":"Foundry Blueprint","tagline":"A design contract your code cannot drift from","summary":"Turns a design system into machine-checkable constraints: tokens, spacing, type scale and contrast, enforced in CI and consumable by agents.","tags":["design-systems","tokens","accessibility"],"division":null,"status":"live","featured":true,"haystack":"foundry blueprint a design contract your code cannot drift from turns a design system into machine-checkable constraints: tokens, spacing, type scale and contrast, enforced in ci and consumable by agents. design-systems tokens accessibility "},{"id":"prj__c1146c1a0a","slug":"lattice-ui","url":"/projects/lattice-ui","title":"Lattice UI","tagline":"A Swiss-grid React component system with token-only styling","summary":"Accessible primitives on a 4px baseline grid: every colour, radius and type step resolves from a token, and every component ships a keyboard path.","tags":["design-system","react","accessibility"],"division":null,"status":"live","featured":false,"haystack":"lattice ui a swiss-grid react component system with token-only styling accessible primitives on a 4px baseline grid: every colour, radius and type step resolves from a token, and every component ships a keyboard path. design-system react accessibility "},{"id":"prj__b7348e3c0d","slug":"wireframe-mcp","url":"/projects/wireframe-mcp","title":"Wireframe MCP","tagline":"Model Context Protocol tools for sketching interfaces","summary":"An MCP server that gives agents wireframe primitives, a token palette and a layout linter, so generated interfaces stay on-grid and on-brand.","tags":["mcp","agents","design-tools"],"division":null,"status":"beta","featured":false,"haystack":"wireframe mcp model context protocol tools for sketching interfaces an mcp server that gives agents wireframe primitives, a token palette and a layout linter, so generated interfaces stay on-grid and on-brand. mcp agents design-tools "},{"id":"prj__f548aa790a","slug":"vaulthouse","url":"/projects/vaulthouse","title":"Vaulthouse","tagline":"Field-level encryption for Postgres with envelope rotation","summary":"Envelope encryption with AES-256-GCM, blind indexes for lookups, and key rotation that never rewrites application code.","tags":["encryption","security","privacy"],"division":null,"status":"maintenance","featured":false,"haystack":"vaulthouse field-level encryption for postgres with envelope rotation envelope encryption with aes-256-gcm, blind indexes for lookups, and key rotation that never rewrites application code. encryption security privacy "},{"id":"prj__d778a6cc0a","slug":"edge-pulse","url":"/projects/edge-pulse","title":"Edge Pulse","tagline":"Privacy-respecting product analytics in one SQLite file","summary":"Cookieless daily rollups, no raw IPs, and a digest email that summarises the week without collecting personal data.","tags":["analytics","privacy","cookieless"],"division":null,"status":"alpha","featured":false,"haystack":"edge pulse privacy-respecting product analytics in one sqlite file cookieless daily rollups, no raw ips, and a digest email that summarises the week without collecting personal data. analytics privacy cookieless "}]}"
+
+ ❯ tests/integration/public-feature-flags.test.ts:252:41
+    250|       const body = await response.text();
+    251|       expect.soft(body, entry.name).not.toContain('omnilert-lab');
+    252|       expect.soft(body, entry.name).not.toContain('edge-pulse');
+       |                                         ^
+    253|     }
+    254|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/42]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > public-site kill switch on machine-readable surfaces > returns 404 without project data from exports, feeds and agent resources
+AssertionError: openapi: expected 200 to be 404 // Object.is equality
+
+- Expected
++ Received
+
+- 404
++ 200
+
+ ❯ tests/integration/public-feature-flags.test.ts:249:48
+    247|     for (const entry of cases) {
+    248|       const response = await entry.run();
+    249|       expect.soft(response.status, entry.name).toBe(404);
+       |                                                ^
+    250|       const body = await response.text();
+    251|       expect.soft(body, entry.name).not.toContain('omnilert-lab');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/42]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > public-site kill switch on machine-readable surfaces > returns 404 without project data from exports, feeds and agent resources
+AssertionError: pulse: expected 200 to be 404 // Object.is equality
+
+- Expected
++ Received
+
+- 404
++ 200
+
+ ❯ tests/integration/public-feature-flags.test.ts:249:48
+    247|     for (const entry of cases) {
+    248|       const response = await entry.run();
+    249|       expect.soft(response.status, entry.name).toBe(404);
+       |                                                ^
+    250|       const body = await response.text();
+    251|       expect.soft(body, entry.name).not.toContain('omnilert-lab');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/42]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > public-site kill switch on machine-readable surfaces > returns 404 without project data from exports, feeds and agent resources
+AssertionError: mcp discovery: expected 200 to be 404 // Object.is equality
+
+- Expected
++ Received
+
+- 404
++ 200
+
+ ❯ tests/integration/public-feature-flags.test.ts:249:48
+    247|     for (const entry of cases) {
+    248|       const response = await entry.run();
+    249|       expect.soft(response.status, entry.name).toBe(404);
+       |                                                ^
+    250|       const body = await response.text();
+    251|       expect.soft(body, entry.name).not.toContain('omnilert-lab');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/42]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > agent directories honour disabled content flags > omits disabled docs, releases, roadmap and demo records from agent bundles
+AssertionError: expected '# Omnilert Lab\n\n> Software by Mehrs…' not to contain 'chronicle-db'
+
+- Expected
++ Received
+
+- chronicle-db
++ # Omnilert Lab
++
++ > Software by Mehrshad Hamavandy, built in the open with clear engineering decisions.
++
++ Omnilert Lab is Mehrshad Hamavandy’s engineering workspace for production-minded web platforms, tools and documented source code.
++
++ ## Agent interfaces
++
++ - /projects.md - every public project as markdown
++ - /projects/[slug].md - one project as markdown
++ - /projects/[slug]/docs/[docSlug].md - one documentation page as markdown
++ - /changelog.md - studio-wide release stream
++ - /roadmap.md - cross-project roadmap
++ - /sitemap.xml, /robots.txt
++
++ ## Divisions
++
++ - Developer Infrastructure: Durable primitives for teams that ship: queueing, storage engines and evaluation harnesses with explicit failure modes and measured throughput.
++ - Applied AI Systems: Retrieval, evaluation and agent runtimes built around measurement: every model call is traced, budgeted and regression-tested.
++ - Product & Interfaces: Component foundations and interaction patterns that stay legible, keyboard-first and accessible across every viewport.
++ - Operations & Analytics: Operational tooling that answers "is it healthy?" without collecting personal data: cookieless analytics, digests and status automation.
++
++ ## Projects
++
++ - Omnilert Lab (/projects/omnilert-lab): A production-minded publishing and engineering platform, built in the open
++ - Chronicle DB (/projects/chronicle-db): An append-only embedded database with time-travel queries
++ - Specter Eval (/projects/specter-eval): Regression testing for LLM prompts with golden datasets
++ - Foundry Blueprint (/projects/foundry-blueprint): A design contract your code cannot drift from
++ - Lattice UI (/projects/lattice-ui): A Swiss-grid React component system with token-only styling
++ - Wireframe MCP (/projects/wireframe-mcp): Model Context Protocol tools for sketching interfaces
++ - Vaulthouse (/projects/vaulthouse): Field-level encryption for Postgres with envelope rotation
++ - Edge Pulse (/projects/edge-pulse): Privacy-respecting product analytics in one SQLite file
++
++ ## Guides
++
++ - Getting started with the studio API (/docs/getting-started): A ten-minute tour of the public API, authentication scopes and rate limits.
++ - Authentication and scopes (/docs/authentication): Session cookies for humans, scoped tokens for machines, CSRF for mutations.
++ - Rate limits (/docs/rate-limits): Window sizes, headers and structured 429 responses.
++ - Error envelopes (/docs/errors): One error shape across HTML, JSON and Markdown surfaces.
++ - Markdown routes (/docs/markdown-routes): Fetch token-budgeted Markdown for any public surface.
++ - Webhook delivery (/docs/webhooks): Signature headers, idempotency keys and retry policy.
++ - Data model (/docs/data-model): Projects, divisions, releases, roadmap items and documentation.
++ - Health scores (/docs/health-scores): How the deterministic health score and grade are computed.
++ - Cookieless analytics (/docs/analytics): Daily rollups, salt rotation and retention.
++ - Backup and restore (/docs/backup-restore): Transactional snapshots with checksum manifests.
++ - Deployment runbook (/docs/deployment): Zero-environment first launch plus live-mode switches.
++ - Accessibility conformance (/docs/accessibility): WCAG 2.2 AA commitments across every surface.
+
+ ❯ tests/integration/public-feature-flags.test.ts:281:56
+    279|
+    280|     for (const body of [directory, bundle, semanticSitemap, agentGuide…
+    281|       for (const slug of demoSlugs()) expect(body).not.toContain(slug);
+       |                                                        ^
+    282|     }
+    283|     for (const path of ['/docs/', '/changelog.md', '/roadmap.md']) exp…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/42]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > truthful project exports > excludes demos and exports docs, releases and source provenance instead of synthetic scores
+AssertionError: expected 'slug,name,status,featured,stars,forks…' to be 'slug,name,status,featured,docs,releas…' // Object.is equality
+
+Expected: "slug,name,status,featured,docs,releases,content_origin,repository,source_synced,stack,tags,canonical"
+Received: "slug,name,status,featured,stars,forks,open_issues,stack,tags,canonical"
+
+ ❯ tests/integration/public-feature-flags.test.ts:322:34
+    320|     };
+    321|
+    322|     expect(csv.split('\r\n')[0]).toBe(
+       |                                  ^
+    323|       'slug,name,status,featured,docs,releases,content_origin,reposito…
+    324|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/42]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > MCP feature flags and demo exclusion > never lists or searches demo projects even when demo display is enabled
+AssertionError: expected [ Array(8) ] to not include 'chronicle-db'
+ ❯ tests/integration/public-feature-flags.test.ts:353:55
+    351|     const slugs = (listed.structuredContent as { slug: string }[]).map…
+    352|     expect(slugs).toContain('omnilert-lab');
+    353|     for (const slug of demoSlugs()) expect(slugs).not.toContain(slug);
+       |                                                       ^
+    354|
+    355|     const searched = await mcp.callMcpTool(harness.db, access, 'search…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/42]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > MCP feature flags and demo exclusion > rejects direct MCP reads of demo projects
+AssertionError: promise resolved "{ content: [ { …(2) } ], …(2) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "content": [
++     {
++       "text": "{\"id\":\"prj__d778a6cc0a\",\"slug\":\"edge-pulse\",\"name\":\"Edge Pulse\",\"tagline\":\"Privacy-respecting product analytics in one SQLite file\",\"summary\":\"Cookieless daily rollups, no raw IPs, and a digest email that summarises the week without collecting personal data.\",\"descriptionMarkdown\":\"Edge Pulse proves analytics do not require surveillance: raw events never leave the hashing step, and only daily aggregates reach disk.\",\"status\":\"alpha\",\"visibility\":\"public\",\"contentOrigin\":\"demo\",\"githubSyncedAt\":\"2025-10-01T09:00:00.000Z\",\"featured\":false,\"divisionId\":\"div__8065cb2f0a\",\"brandColorHex\":\"#b45309\",\"logo\":null,\"stack\":[\"TypeScript\",\"SQLite\",\"Next.js\"],\"tags\":[\"analytics\",\"privacy\",\"cookieless\"],\"links\":[{\"label\":\"Repository\",\"href\":\"https://github.com/atelier-foundry/edge-pulse\",\"kind\":\"repo\"},{\"label\":\"Documentation\",\"href\":\"/projects/edge-pulse/docs\",\"kind\":\"docs\"}],\"languages\":[{\"name\":\"TypeScript\",\"bytes\":184000,\"percentage\":94},{\"name\":\"SQL\",\"bytes\":12000,\"percentage\":6}],\"weeklyCommits\":[7,8,10,9,12,14,13,16,15,18,19,22],\"velocityDeltaPct\":34.5,\"stars\":1510,\"forks\":96,\"openIssues\":27,\"commits30d\":52,\"uptime90dPct\":99.94,\"pricingModel\":\"waitlist\",\"pricingTiers\":[],\"features\":[],\"architecture\":{\"nodes\":[\"collector\",\"salter\",\"rollup-writer\",\"digest\"],\"edges\":[{\"from\":\"collector\",\"to\":\"salter\",\"label\":\"hash\"},{\"from\":\"salter\",\"to\":\"rollup-writer\",\"label\":\"aggregate\"},{\"from\":\"rollup-writer\",\"to\":\"digest\",\"label\":\"summarise\"}],\"summary\":\"Events are hashed with a daily salt and folded into daily rows before storage.\"},\"customMetrics\":[{\"key\":\"retention\",\"label\":\"Data retention\",\"value\":180,\"unit\":\"days\",\"isPublic\":true},{\"key\":\"cookies\",\"label\":\"Cookies set\",\"value\":0,\"unit\":\"cookies\",\"isPublic\":true}],\"demoSpec\":{\"kind\":\"config\",\"title\":\"Rollup configuration\",\"controls\":[{\"key\":\"retention\",\"label\":\"Retention (days)\",\"type\":\"range\",\"min\":30,\"max\":365,\"defaultValue\":180},{\"key\":\"salt\",\"label\":\"Salt rotation\",\"type\":\"select\",\"options\":[\"daily\",\"weekly\"],\"defaultValue\":\"daily\"}],\"template\":\"retention={{retention}}d salt={{salt}}\"},\"publishedAt\":\"2025-06-27T09:00:00.000Z\",\"updatedAt\":\"2025-10-01T09:00:00.000Z\",\"healthScore\":75,\"healthGrade\":\"C\",\"docsCount\":3,\"releasesCount\":1,\"latestRelease\":{\"id\":\"rel_018_040\",\"version\":\"0.4.0\",\"title\":\"Daily salt rotation\",\"bodyMarkdown\":\"### Added\\n\\n- Daily salt rotation for visitor deduplication\\n- CSV export with formula-injection protection\\n\\n### Changed\\n\\n- Rollup writer batches a full day in one transaction\\n\\n### Fixed\\n\\n- Fixed a double-count when a request was retried\",\"added\":[\"Daily salt rotation for visitor deduplication\",\"CSV export with formula-injection protection\"],\"changed\":[\"Rollup writer batches a full day in one transaction\"],\"fixed\":[\"Fixed a double-count when a request was retried\"],\"security\":[],\"breaking\":[],\"isPrerelease\":true,\"releasedAt\":\"2025-11-11T09:00:00.000Z\"}}",
++       "type": "text",
++     },
++   ],
++   "isError": false,
++   "structuredContent": {
++     "architecture": {
++       "edges": [
++         {
++           "from": "collector",
++           "label": "hash",
++           "to": "salter",
++         },
++         {
++           "from": "salter",
++           "label": "aggregate",
++           "to": "rollup-writer",
++         },
++         {
++           "from": "rollup-writer",
++           "label": "summarise",
++           "to": "digest",
++         },
++       ],
++       "nodes": [
++         "collector",
++         "salter",
++         "rollup-writer",
++         "digest",
++       ],
++       "summary": "Events are hashed with a daily salt and folded into daily rows before storage.",
++     },
++     "brandColorHex": "#b45309",
++     "commits30d": 52,
++     "contentOrigin": "demo",
++     "customMetrics": [
++       {
++         "isPublic": true,
++         "key": "retention",
++         "label": "Data retention",
++         "unit": "days",
++         "value": 180,
++       },
++       {
++         "isPublic": true,
++         "key": "cookies",
++         "label": "Cookies set",
++         "unit": "cookies",
++         "value": 0,
++       },
++     ],
++     "demoSpec": {
++       "controls": [
++         {
++           "defaultValue": 180,
++           "key": "retention",
++           "label": "Retention (days)",
++           "max": 365,
++           "min": 30,
++           "type": "range",
++         },
++         {
++           "defaultValue": "daily",
++           "key": "salt",
++           "label": "Salt rotation",
++           "options": [
++             "daily",
++             "weekly",
++           ],
++           "type": "select",
++         },
++       ],
++       "kind": "config",
++       "template": "retention={{retention}}d salt={{salt}}",
++       "title": "Rollup configuration",
++     },
++     "descriptionMarkdown": "Edge Pulse proves analytics do not require surveillance: raw events never leave the hashing step, and only daily aggregates reach disk.",
++     "divisionId": "div__8065cb2f0a",
++     "docsCount": 3,
++     "featured": false,
++     "features": [],
++     "forks": 96,
++     "githubSyncedAt": 2025-10-01T09:00:00.000Z,
++     "healthGrade": "C",
++     "healthScore": 75,
++     "id": "prj__d778a6cc0a",
++     "languages": [
++       {
++         "bytes": 184000,
++         "name": "TypeScript",
++         "percentage": 94,
++       },
++       {
++         "bytes": 12000,
++         "name": "SQL",
++         "percentage": 6,
++       },
++     ],
++     "latestRelease": {
++       "added": [
++         "Daily salt rotation for visitor deduplication",
++         "CSV export with formula-injection protection",
++       ],
++       "bodyMarkdown": "### Added
++
++ - Daily salt rotation for visitor deduplication
++ - CSV export with formula-injection protection
++
++ ### Changed
++
++ - Rollup writer batches a full day in one transaction
++
++ ### Fixed
++
++ - Fixed a double-count when a request was retried",
++       "breaking": [],
++       "changed": [
++         "Rollup writer batches a full day in one transaction",
++       ],
++       "fixed": [
++         "Fixed a double-count when a request was retried",
++       ],
++       "id": "rel_018_040",
++       "isPrerelease": true,
++       "releasedAt": 2025-11-11T09:00:00.000Z,
++       "security": [],
++       "title": "Daily salt rotation",
++       "version": "0.4.0",
++     },
++     "links": [
++       {
++         "href": "https://github.com/atelier-foundry/edge-pulse",
++         "kind": "repo",
++         "label": "Repository",
++       },
++       {
++         "href": "/projects/edge-pulse/docs",
++         "kind": "docs",
++         "label": "Documentation",
++       },
++     ],
++     "logo": null,
++     "name": "Edge Pulse",
++     "openIssues": 27,
++     "pricingModel": "waitlist",
++     "pricingTiers": [],
++     "publishedAt": 2025-06-27T09:00:00.000Z,
++     "releasesCount": 1,
++     "slug": "edge-pulse",
++     "stack": [
++       "TypeScript",
++       "SQLite",
++       "Next.js",
++     ],
++     "stars": 1510,
++     "status": "alpha",
++     "summary": "Cookieless daily rollups, no raw IPs, and a digest email that summarises the week without collecting personal data.",
++     "tagline": "Privacy-respecting product analytics in one SQLite file",
++     "tags": [
++       "analytics",
++       "privacy",
++       "cookieless",
++     ],
++     "updatedAt": 2025-10-01T09:00:00.000Z,
++     "uptime90dPct": 99.94,
++     "velocityDeltaPct": 34.5,
++     "visibility": "public",
++     "weeklyCommits": [
++       7,
++       8,
++       10,
++       9,
++       12,
++       14,
++       13,
++       16,
++       15,
++       18,
++       19,
++       22,
++     ],
++   },
+  }
+
+ ❯ tests/integration/public-feature-flags.test.ts:365:92
+    363|   it('rejects direct MCP reads of demo projects', async () => {
+    364|     const mcp = await load<typeof import('@/lib/mcp')>('@/lib/mcp');
+    365|     await expect(mcp.callMcpTool(harness.db, access, 'get_project', { …
+       |                                                                                            ^
+    366|       code: mcp.JSONRPC_ERRORS.invalid_params,
+    367|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[40/42]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > MCP feature flags and demo exclusion > returns explicit MCP errors without data when the public site is disabled
+AssertionError: expected { jsonrpc: '2.0', id: 1, …(1) } to match object { error: { code: -32003 } }
+(6 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "error": {
+-     "code": -32003,
++   "id": 1,
++   "jsonrpc": "2.0",
++   "result": {
++     "content": [
++       {
++         "text": "[{\"id\":\"prj__3b5a97fb0c\",\"slug\":\"omnilert-lab\",\"name\":\"Omnilert Lab\",\"tagline\":\"A production-minded publishing and engineering platform, built in the open\",\"status\":\"in_development\"},{\"id\":\"prj__6a88a19b0c\",\"slug\":\"chronicle-db\",\"name\":\"Chronicle DB\",\"tagline\":\"An append-only embedded database with time-travel queries\",\"status\":\"live\"},{\"id\":\"prj__7a6d5c7a0c\",\"slug\":\"specter-eval\",\"name\":\"Specter Eval\",\"tagline\":\"Regression testing for LLM prompts with golden datasets\",\"status\":\"beta\"},{\"id\":\"prj__1e375ea011\",\"slug\":\"foundry-blueprint\",\"name\":\"Foundry Blueprint\",\"tagline\":\"A design contract your code cannot drift from\",\"status\":\"live\"},{\"id\":\"prj__c1146c1a0a\",\"slug\":\"lattice-ui\",\"name\":\"Lattice UI\",\"tagline\":\"A Swiss-grid React component system with token-only styling\",\"status\":\"live\"},{\"id\":\"prj__b7348e3c0d\",\"slug\":\"wireframe-mcp\",\"name\":\"Wireframe MCP\",\"tagline\":\"Model Context Protocol tools for sketching interfaces\",\"status\":\"beta\"},{\"id\":\"prj__f548aa790a\",\"slug\":\"vaulthouse\",\"name\":\"Vaulthouse\",\"tagline\":\"Field-level encryption for Postgres with envelope rotation\",\"status\":\"maintenance\"},{\"id\":\"prj__d778a6cc0a\",\"slug\":\"edge-pulse\",\"name\":\"Edge Pulse\",\"tagline\":\"Privacy-respecting product analytics in one SQLite file\",\"status\":\"alpha\"}]",
++         "type": "text",
++       },
++     ],
++     "isError": false,
++     "structuredContent": [
++       {
++         "id": "prj__3b5a97fb0c",
++         "name": "Omnilert Lab",
++         "slug": "omnilert-lab",
++         "status": "in_development",
++         "tagline": "A production-minded publishing and engineering platform, built in the open",
++       },
++       {
++         "id": "prj__6a88a19b0c",
++         "name": "Chronicle DB",
++         "slug": "chronicle-db",
++         "status": "live",
++         "tagline": "An append-only embedded database with time-travel queries",
++       },
++       {
++         "id": "prj__7a6d5c7a0c",
++         "name": "Specter Eval",
++         "slug": "specter-eval",
++         "status": "beta",
++         "tagline": "Regression testing for LLM prompts with golden datasets",
++       },
++       {
++         "id": "prj__1e375ea011",
++         "name": "Foundry Blueprint",
++         "slug": "foundry-blueprint",
++         "status": "live",
++         "tagline": "A design contract your code cannot drift from",
++       },
++       {
++         "id": "prj__c1146c1a0a",
++         "name": "Lattice UI",
++         "slug": "lattice-ui",
++         "status": "live",
++         "tagline": "A Swiss-grid React component system with token-only styling",
++       },
++       {
++         "id": "prj__b7348e3c0d",
++         "name": "Wireframe MCP",
++         "slug": "wireframe-mcp",
++         "status": "beta",
++         "tagline": "Model Context Protocol tools for sketching interfaces",
++       },
++       {
++         "id": "prj__f548aa790a",
++         "name": "Vaulthouse",
++         "slug": "vaulthouse",
++         "status": "maintenance",
++         "tagline": "Field-level encryption for Postgres with envelope rotation",
++       },
++       {
++         "id": "prj__d778a6cc0a",
++         "name": "Edge Pulse",
++         "slug": "edge-pulse",
++         "status": "alpha",
++         "tagline": "Privacy-respecting product analytics in one SQLite file",
++       },
++     ],
+    },
+  }
+
+ ❯ tests/integration/public-feature-flags.test.ts:379:20
+    377|       jsonrpc: '2.0', id: 2, method: 'resources/read', params: { uri: …
+    378|     });
+    379|     expect(listed).toMatchObject({ error: { code: mcp.JSONRPC_ERRORS.f…
+       |                    ^
+    380|     expect(resource).toMatchObject({ error: { code: mcp.JSONRPC_ERRORS…
+    381|     expect(JSON.stringify([listed, resource])).not.toContain('omnilert…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[41/42]⎯
+
+ FAIL  |integration| tests/integration/public-feature-flags.test.ts > MCP feature flags and demo exclusion > hides release tools and release projections when releases are disabled
+AssertionError: promise resolved "{ content: [ { …(2) } ], …(2) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "content": [
++     {
++       "text": "{\"project\":{\"id\":\"prj__d778a6cc0a\",\"slug\":\"edge-pulse\",\"name\":\"Edge Pulse\"},\"entries\":[{\"version\":\"0.4.0\",\"title\":\"Daily salt rotation\",\"releasedAt\":\"2025-11-11T09:00:00.000Z\",\"added\":[\"Daily salt rotation for visitor deduplication\",\"CSV export with formula-injection protection\"],\"changed\":[\"Rollup writer batches a full day in one transaction\"],\"fixed\":[\"Fixed a double-count when a request was retried\"],\"breaking\":[]}]}",
++       "type": "text",
++     },
++   ],
++   "isError": false,
++   "structuredContent": {
++     "entries": [
++       {
++         "added": [
++           "Daily salt rotation for visitor deduplication",
++           "CSV export with formula-injection protection",
++         ],
++         "breaking": [],
++         "changed": [
++           "Rollup writer batches a full day in one transaction",
++         ],
++         "fixed": [
++           "Fixed a double-count when a request was retried",
++         ],
++         "releasedAt": "2025-11-11T09:00:00.000Z",
++         "title": "Daily salt rotation",
++         "version": "0.4.0",
++       },
++     ],
++     "project": {
++       "id": "prj__d778a6cc0a",
++       "name": "Edge Pulse",
++       "slug": "edge-pulse",
++     },
++   },
+  }
+
+ ❯ tests/integration/public-feature-flags.test.ts:388:94
+    386|     await harness.db.update(projects).set({ contentOrigin: 'manual' })…
+    387|     const mcp = await load<typeof import('@/lib/mcp')>('@/lib/mcp');
+    388|     await expect(mcp.callMcpTool(harness.db, access, 'get_changelog', …
+       |                                                                                              ^
+    389|       code: mcp.JSONRPC_ERRORS.forbidden,
+    390|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[42/42]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  14 failed (14)
+   Start at  17:46:09
+   Duration  539.67s (tests 91%, import 7%, transform 2%)
+
