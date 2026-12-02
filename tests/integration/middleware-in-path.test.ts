@@ -123,6 +123,10 @@ async function startServer(): Promise<RunningServer> {
             killer.on('exit', () => resolve());
             killer.on('error', () => resolve());
           } else {
+            if (child.exitCode !== null || child.signalCode !== null) {
+              resolve();
+              return;
+            }
             child.kill(force ? 'SIGKILL' : 'SIGTERM');
             child.once('exit', () => resolve());
           }

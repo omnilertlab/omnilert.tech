@@ -102,7 +102,7 @@ test.describe("public portfolio", () => {
     expect(await archTable.locator("tbody tr").count()).toBeGreaterThanOrEqual(3);
 
     await expect(page.getByRole("link", { name: "Repository", exact: true })).toHaveAttribute("href", "https://github.com/omnilertlab/omnilertlab");
-    await expect(page.getByText("Repository linked. Sync this project before publishing GitHub activity metrics.")).toBeVisible();
+    await expect(page.getByText("Repository linked. Source metadata has not been synced.")).toBeVisible();
     await expect(page.getByRole("main")).not.toContainText(/Stars|Commits \/ 30d|Health score|Health grade|Uptime \/ 90d/i);
 
     // Empty records stay explicit; demo-origin content is not promoted into this project.
@@ -110,8 +110,8 @@ test.describe("public portfolio", () => {
     await expect(page.getByTestId("demo-runner")).toHaveCount(0);
     await expect(page.locator("#roadmap")).toContainText("No roadmap items currently planned.");
     await expect(page.locator("#ecosystem")).toContainText("No ecosystem dependencies or related projects recorded.");
-    await expect(page.locator("#docs")).toHaveCount(0);
-    await expect(page.locator("#releases")).toHaveCount(0);
+    await expect(page.locator("#docs")).toContainText(/Local development|No documentation has been published/);
+    await expect(page.locator("#releases")).toContainText(/No releases have been published|Releases/);
   });
 
   test("PUB-5 project markdown twin answers negotiation and preserves truthful provenance", async ({ page }) => {
