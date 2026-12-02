@@ -1,14 +1,14 @@
 packages:
   - '.'
 
-onlyBuiltDependencies:
-  - esbuild
-  - unrs-resolver
-  - sharp
-  - libxmljs2
-  - '@libsql/client'
-  - libsql
-  - better-sqlite3
+allowBuilds:
+  esbuild: true
+  unrs-resolver: true
+  sharp: true
+  libxmljs2: true
+  '@libsql/client': true
+  libsql: true
+  better-sqlite3: true
 
 overrides:
   tar: ^7.5.22

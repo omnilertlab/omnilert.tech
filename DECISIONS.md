@@ -951,3 +951,9 @@ The `ci` and `audit-full` workflows pinned pnpm 9 in `pnpm/action-setup` while
 two conflicting versions, so every job failed before the install step. Both workflows
 now omit the pin and install the version declared in `package.json`, which is the single
 source of truth. No verification step was changed.
+
+The same commit exposed a second pnpm 12 difference. `pnpm-workspace.yaml` listed the
+packages allowed to run install scripts under `onlyBuiltDependencies`, which pnpm 12
+accepts but does not act on, so a frozen install failed with `ERR_PNPM_IGNORED_BUILDS`.
+The list is converted to the `allowBuilds` map pnpm 12 reads, with the same eight packages.
+Reproduced and verified locally with `CI=1 pnpm install --frozen-lockfile` on pnpm 12.11.2.
