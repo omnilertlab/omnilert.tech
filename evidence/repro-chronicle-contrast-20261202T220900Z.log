@@ -1,0 +1,12 @@
+[WebServer]    ▲ Next.js 15.5.28
+[WebServer]    - Local:        http://localhost:3210
+[WebServer]    - Network:      http://198.19.0.2:3210
+[WebServer] 
+[WebServer]  ✓ Starting...
+[WebServer]  ✓ Ready in 1032ms
+
+Running 1 test using 1 worker
+
+  ✓  1 [wide-1920] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /projects/chronicle-db has no horizontal overflow and no serious axe violation (3.0s)
+
+  1 passed (14.2s)

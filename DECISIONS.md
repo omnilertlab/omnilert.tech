@@ -988,3 +988,22 @@ The exact master PNG ships as `public/icon-512.png` (manifest + Apple touch icon
 (`<img src="/icon.svg">`, 28px) instead of the accent square, and root metadata declares
 the SVG icon, ICO shortcut and PNG Apple icon. No other brand strings were changed: the
 studio name/domain/email rebrand is a separate, still-open owner decision.
+
+## AD-79: Pass the CSP nonce to next-themes so the theme applies before first paint
+
+The `verify:browser` gate failed intermittently (2 of 3 CI runs: PR #4, main after the
+Shield merge) on one test only — `/projects/chronicle-db` at wide-1920, axe
+`color-contrast on 2 node(s)` — while the same test passed locally and on a CI
+re-run. Reproduction with a local axe dump caught it: the flagged nodes were the
+header nav links, measured while the page was mid-theme-switch. Root cause: the
+app serves a strict nonce CSP (`script-src 'self' 'nonce-…' 'strict-dynamic'`),
+but `Providers` never passed the per-request nonce to next-themes, so the
+library's pre-paint theme script (which adds the `.dark` class before first
+paint) was blocked by CSP and the theme only applied after React hydration.
+During the switch, `transition-colors` on the nav links animated their text
+colour toward the dark value while backgrounds had already flipped, and axe —
+which runs right after `domcontentloaded` — caught the low-contrast
+intermediate state. The fix is two lines: `Providers` accepts `nonce` and
+passes it to `ThemeProvider`, and the root layout (which already reads the
+nonce for the JSON-LD script) passes it down. This also removes the real
+user-facing theme flash on slow connections; the test itself is unchanged.
