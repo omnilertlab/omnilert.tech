@@ -27,7 +27,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         {structuredData === null ? null : (
           <script type="application/ld+json" nonce={nonce} dangerouslySetInnerHTML={{ __html: structuredData }} />
         )}
-        <Providers>
+        <Providers nonce={nonce}>
           <SkipLink />
           {children}
         </Providers>

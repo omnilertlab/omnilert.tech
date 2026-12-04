@@ -9,8 +9,8 @@
  ],
  "lastVerifyTier": "verify:fast",
  "lastVerifyStatus": "PASS",
- "lastVerifyTimestamp": "2026-12-02T20:45:00.000Z",
- "lastVerifyAppliesTo": "Shield logo swap (AD-78) on commit ede1480 tree: icon.svg traced from Shield master, icon-512.png, favicon.ico, header Shield tile, manifest + metadata icons",
+ "lastVerifyTimestamp": "2026-12-02T22:31:00.000Z",
+ "lastVerifyAppliesTo": "CSP nonce passed to next-themes (AD-79): Providers accepts nonce, root layout passes it; pre-paint theme script now carries the nonce, fixing intermittent chronicle-db color-contrast failure in verify:browser",
  "commitHash": "10a146a",
  "counts": {
   "pass": 178,
