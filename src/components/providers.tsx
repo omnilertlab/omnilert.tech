@@ -8,7 +8,6 @@ export function Providers({ children, nonce }: { children: React.ReactNode; nonc
       attribute="class"
       defaultTheme="dark"
       forcedTheme="dark"
-      disableTransitionOnChange
       {...(nonce === undefined ? {} : { nonce })}
     >
       {children}

@@ -115,6 +115,13 @@
       animation: none !important;
       transition: none !important;
     }
+
+    /* Route transitions off entirely (AD-82). */
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation: none !important;
+    }
   }
 }
 
@@ -166,7 +173,10 @@
 
 .project-ledger-row::before {
   position: absolute;
-  inset: 0 auto 0 0;
+  /* AD-82: the bar sits 2px OUTSIDE the row (on the container edge / shared
+     divider), never over the text. At left: 0 it sliced the first characters
+     of left-column cards, which carry no left padding. */
+  inset: 0 auto 0 -2px;
   width: 2px;
   background: hsl(var(--accent));
   content: "";
@@ -191,6 +201,9 @@
   transform-origin: left center;
   transition: transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
   will-change: transform;
+  /* Hidden until the measuring effect positions it (AD-82): the transform used
+     to be an inline style, which the production CSP blocks. */
+  visibility: hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -355,6 +368,73 @@
 
 /* Ledger-row hover: name shifts 4px; the Crimson bar is the existing
    .project-ledger-row::before (scaleY, kept verbatim for its tests). */
+
+/* Stagger indices are data attributes, not inline styles (AD-82). The
+   production CSP sets style-src 'self', which blocks style="--i: …"
+   attributes and logs one console error per element (the PSI Best Practices
+   92). data-i carries the same values the inline styles used to; the
+   animation-delay rules below read var(--i) exactly as before. */
+[data-i="0"] { --i: 0; }
+[data-i="1"] { --i: 1; }
+[data-i="2"] { --i: 2; }
+[data-i="3"] { --i: 3; }
+[data-i="4"] { --i: 4; }
+[data-i="5"] { --i: 5; }
+[data-i="6"] { --i: 6; }
+[data-i="7"] { --i: 7; }
+[data-i="8"] { --i: 8; }
+[data-i="9"] { --i: 9; }
+[data-i="10"] { --i: 10; }
+[data-i="11"] { --i: 11; }
+
+.hero-fade[data-hero-delay="350"] { --hero-delay: 350ms; }
+.hero-fade[data-hero-delay="550"] { --hero-delay: 550ms; }
+.hero-fade[data-hero-dur="500"] { --hero-dur: 500ms; }
+
+/* Route transitions (AD-82): the page group is named here (the browser API
+   path — React's <ViewTransition> component 500s SSR in this stack, so the
+   name comes from CSS, not from a component). The default root crossfade is
+   off so the header and footer stay put. Old page fades out fast, new page
+   fades in with a 10px rise. Browsers without View Transitions ignore all
+   of this and navigate instantly, which is the previous behaviour. */
+.page-transition-group {
+  view-transition-name: page;
+}
+@keyframes vt-page-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes vt-page-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+::view-transition-old(page) {
+  animation: vt-page-out 160ms var(--ease-micro) both;
+}
+
+::view-transition-new(page) {
+  animation: vt-page-in 300ms var(--ease-out) both;
+}
+
+/* After the first client-side navigation the mount entrances are suppressed
+   (AD-82): the View Transition crossfade carries the motion, and the new
+   page must snapshot at full brightness — an entrance starting at opacity 0
+   would reproduce the old dim blink inside the transition. First load keeps
+   the entrances. */
+[data-entered="true"] .hero-word,
+[data-entered="true"] .hero-fade,
+[data-entered="true"] [data-editorial-hero-item],
+[data-entered="true"] .editorial-view,
+[data-entered="true"] .reveal--in {
+  animation: none !important;
+}
 .project-ledger-row-name {
   transition: transform 220ms var(--ease-micro);
 }

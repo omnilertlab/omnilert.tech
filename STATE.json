@@ -1,1 +1,23 @@
-{"blockers":[],"commitHash":"629cef8","counts":{"blockedOwner":0,"fail":0,"pass":178,"todo":0},"currentTask":"Phase complete: motion (zero new deps), README rewrite, security headers (frame-src + 404 gap fixed, react 19.3.1, next 15.5.29), performance (bfcache fixed, render-blocking improved; no 100 claim). Gates green; final report to parent next","lastVerifyAppliesTo":"Motion + README + security + performance (AD-81): verify:fast 178/178 PASS, build exit 0, verify:browser public 310/310 PASS (incl. a11y spec 70/70 all viewports + reduced-motion), admin 48/48 PASS (run separately after the combined run's admin leg was SIGTERMed at 965s by the runtime, not by a failure); Lighthouse local before/after in evidence/","lastVerifyStatus":"PASS","lastVerifyTier":"verify:browser","lastVerifyTimestamp":"2026-12-05T07:46:47.000Z","nextActions":["Parent owns push + PR (branch motion-perf-sec); close PR #3 (readme-refresh, superseded) after merge","GTmetrix re-test on the live deployment is needed for any Performance/Structure 100 claim","Yuto dashboard items: Cloudflare proxy/WAF, DNSSEC; pick a repo LICENSE (none exists)"],"phase":"Motion, README, security headers, performance (AD-81)"}
+{
+ "blockers": [],
+ "commitHash": "629cef8",
+ "counts": {
+  "blockedOwner": 0,
+  "fail": 0,
+  "pass": 178,
+  "todo": 0
+ },
+ "currentTask": "AD-83 complete: ADM-10 'Draft release' race fixed test-only (waitForResponse on the server-action POST before reload); 3x p8 spec 5/5 + full admin 48/48 on fresh DBs. Ready for parent to push as second commit on polish-bp100",
+ "lastVerifyAppliesTo": "AD-83 fix (branch polish-bp100): verify:fast 809/809 PASS, build exit 0, p8-console spec 5/5 on 3 consecutive fresh-DB runs, full admin suite 48/48 PASS; public suite not re-run (328/328 in CI on this exact tree; change touches only the one admin spec)",
+ "lastVerifyStatus": "PASS",
+ "lastVerifyTier": "verify:browser",
+ "lastVerifyTimestamp": "2026-12-05T11:34:00.000Z",
+ "nextActions": [
+  "Parent owns push as second commit on polish-bp100 + PR #8 CI re-run",
+  "PSI re-test via the web UI after deploy for the Best Practices 100 claim (PSI API is 429 from the VM)",
+  "Wipe .data-e2e-admin before gate runs (shared dev DB accumulates test projects; see AD-82)",
+  "Yuto dashboard items: Cloudflare proxy/WAF, DNSSEC; pick a repo LICENSE (none exists)",
+  "GTmetrix re-test on the live deployment is needed for any Performance/Structure 100 claim"
+ ],
+ "phase": "Fix ADM-10 Draft-release race from PR #8 CI (AD-83)"
+}

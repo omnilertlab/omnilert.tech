@@ -1,0 +1,423 @@
+$ playwright test --config playwright.admin.config.ts -- tests/e2e-admin/p8-console.spec.ts
+[WebServer]    ▲ Next.js 15.5.29
+[WebServer]    - Local:        http://localhost:3211
+[WebServer]    - Network:      http://198.19.0.2:3211
+[WebServer] 
+[WebServer]  ✓ Starting...
+[WebServer]  ✓ Ready in 3.5s
+[WebServer]  ○ Compiling /middleware ...
+[WebServer]  ✓ Compiled /middleware in 526ms (116 modules)
+[WebServer]  ○ Compiling / ...
+[WebServer]  ✓ Compiled / in 8.2s (1090 modules)
+[WebServer]  GET / 200 in 13502ms
+
+Running 48 tests using 1 worker
+
+[WebServer]  GET / 200 in 230ms
+[WebServer]  ⚠ Cross origin request detected from 127.0.0.1 to /_next/* resource. In a future major version of Next.js, you will need to explicitly configure "allowedDevOrigins" in next.config to allow this.
+[WebServer] Read more: https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins
+  ✓   1 [admin-desktop] › tests/e2e/public-and-admin.spec.ts:54:3 › public portfolio › PUB-2 home page presents the source ledger without aggregate telemetry (3.0s)
+[WebServer]  ○ Compiling /projects ...
+[WebServer]  ✓ Compiled /projects in 2.3s (1121 modules)
+[WebServer]  GET /projects 200 in 2957ms
+[WebServer]  GET /projects?division=apis 200 in 178ms
+[WebServer]  GET /projects 200 in 171ms
+  ✓   2 [admin-desktop] › tests/e2e/public-and-admin.spec.ts:76:3 › public portfolio › PUB-3 project cards in the directory carry status, stack and division, filtered by division (6.0s)
+[WebServer]  ○ Compiling /projects/[slug] ...
+[WebServer]  ✓ Compiled /projects/[slug] in 2s (1428 modules)
+[WebServer]  GET /projects/omnilert-lab 200 in 3495ms
+  ✓   3 [admin-desktop] › tests/e2e/public-and-admin.spec.ts:97:3 › public portfolio › PUB-4 project detail renders architecture and truthful source state without invented content (5.7s)
+[WebServer]  GET /projects/omnilert-lab 200 in 370ms
+[WebServer]  ○ Compiling /md/project ...
+[WebServer]  ✓ Compiled /md/project in 2.4s (1439 modules)
+[WebServer]  GET /projects/omnilert-lab.md 200 in 3044ms
+  ✓   4 [admin-desktop] › tests/e2e/public-and-admin.spec.ts:123:3 › public portfolio › PUB-5 project markdown twin answers negotiation and preserves truthful provenance (6.6s)
+[WebServer]  GET /projects 200 in 397ms
+  ✓   5 [admin-desktop] › tests/e2e/public-and-admin.spec.ts:141:3 › public portfolio › PUB-6 the directory switches presentation for comparison (2.6s)
+[WebServer]  ○ Compiling /changelog ...
+[WebServer]  ✓ Compiled /changelog in 1469ms (1447 modules)
+[WebServer]  GET /changelog 200 in 1907ms
+[WebServer]  ○ Compiling /roadmap ...
+[WebServer]  ✓ Compiled /roadmap in 1499ms (1452 modules)
+[WebServer]  GET /roadmap 200 in 1897ms
+  ✓   6 [admin-desktop] › tests/e2e/public-and-admin.spec.ts:158:3 › public portfolio › PUB-9 PUB-10 roadmap board and changelog feed exclude demonstration records (7.2s)
+[WebServer]  ○ Compiling /division/[divisionSlug] ...
+[WebServer]  ✓ Compiled /division/[divisionSlug] in 2.5s (1457 modules)
+[WebServer]  GET /division/apis 200 in 4201ms
+  ✓   7 [admin-desktop] › tests/e2e/public-and-admin.spec.ts:171:3 › public portfolio › PUB-7 division hub hosts the division description and its public source ledger (6.2s)
+[WebServer]  ○ Compiling /privacy ...
+[WebServer]  ✓ Compiled /privacy in 790ms (1462 modules)
+[WebServer]  GET /privacy 200 in 1077ms
+[WebServer]  ○ Compiling /privacy/my-data ...
+[WebServer]  ✓ Compiled /privacy/my-data in 1047ms (1470 modules)
+[WebServer]  GET /privacy/my-data 200 in 1611ms
+[WebServer]  ○ Compiling /terms ...
+[WebServer]  ✓ Compiled /terms in 1115ms (1472 modules)
+[WebServer]  GET /terms 200 in 1723ms
+[WebServer]  ○ Compiling /accessibility ...
+[WebServer]  ✓ Compiled /accessibility in 1474ms (1474 modules)
+[WebServer]  GET /accessibility 200 in 2096ms
+[WebServer]  ○ Compiling /disclosures ...
+[WebServer]  ✓ Compiled /disclosures in 1197ms (1476 modules)
+[WebServer]  GET /disclosures 200 in 1637ms
+[WebServer]  ○ Compiling /search ...
+[WebServer]  ✓ Compiled /search in 1232ms (1478 modules)
+[WebServer]  GET /search?q=omnilert 200 in 1731ms
+[WebServer]  GET /search?q=chronicle 200 in 97ms
+  ✓   8 [admin-desktop] › tests/e2e/public-and-admin.spec.ts:183:3 › public portfolio › PUB-14 policy pages and the no-JS search fallback answer without console errors (20.9s)
+[WebServer]  ○ Compiling /docs ...
+[WebServer]  ✓ Compiled /docs in 3.2s (1481 modules)
+[WebServer]  GET /docs 200 in 3499ms
+[WebServer]  ○ Compiling /docs/api ...
+[WebServer]  ✓ Compiled /docs/api in 5.4s (1483 modules)
+[WebServer]  GET /docs/api 200 in 5785ms
+  ✓   9 [admin-desktop] › tests/e2e/public-and-admin.spec.ts:207:3 › public portfolio › PUB-11 docs index lists the seeded guides and each opens (12.0s)
+[WebServer]  ○ Compiling /status ...
+[WebServer]  ✓ Compiled /status in 1962ms (1491 modules)
+[WebServer]  GET /status 200 in 2349ms
+  ✓  10 [admin-desktop] › tests/e2e/public-and-admin.spec.ts:217:3 › public portfolio › PUB-12 status page reports every component, including the honest uninstrumented ones (4.6s)
+[WebServer]  GET / 200 in 338ms
+[WebServer]  GET /search 200 in 154ms
+[WebServer]  GET /search?q=Omnilert 200 in 115ms
+  ✓  11 [admin-desktop] › tests/e2e/public-and-admin.spec.ts:227:3 › public portfolio › PUB-13 public search is keyboard-operable without a global command palette (5.1s)
+[WebServer]  GET / 200 in 230ms
+[WebServer]  GET /projects 200 in 337ms
+[WebServer]  GET /projects/omnilert-lab 200 in 511ms
+[WebServer]  GET /changelog 200 in 232ms
+[WebServer]  GET /roadmap 200 in 220ms
+[WebServer]  GET /docs 200 in 212ms
+[WebServer]  GET /status 200 in 168ms
+[WebServer]  ○ Compiling /ecosystem ...
+[WebServer]  ✓ Compiled /ecosystem in 4.6s (1489 modules)
+[WebServer]  GET /ecosystem 200 in 5535ms
+  ✓  12 [admin-desktop] › tests/e2e/public-and-admin.spec.ts:244:3 › public portfolio › PUB-15 public routes render with a skip link and no console errors (23.2s)
+[WebServer]  ○ Compiling /llms.txt ...
+[WebServer]  ✓ Compiled /llms.txt in 976ms (1485 modules)
+[WebServer]  GET / 200 in 1188ms
+[WebServer]  ○ Compiling /projects.md ...
+[WebServer]  ✓ Compiled /projects.md in 1879ms (1487 modules)
+[WebServer]  GET /projects 200 in 2801ms
+[WebServer]  ○ Compiling /changelog.md ...
+[WebServer]  ✓ Compiled /changelog.md in 890ms (1489 modules)
+[WebServer]  GET /changelog 200 in 1900ms
+[WebServer]  ○ Compiling /roadmap.md ...
+[WebServer]  ✓ Compiled /roadmap.md in 815ms (1487 modules)
+[WebServer]  GET /roadmap 200 in 935ms
+[WebServer]  ○ Compiling /md/project ...
+[WebServer]  ✓ Compiled /md/project in 646ms (1158 modules)
+[WebServer]  GET /projects/omnilert-lab 200 in 790ms
+  ✓  13 [admin-desktop] › tests/e2e/public-and-admin.spec.ts:261:3 › public portfolio › PUB-15 markdown twins answer content negotiation for every public surface (8.0s)
+[WebServer]  GET /ecosystem 200 in 292ms
+  ✓  14 [admin-desktop] › tests/e2e/public-and-admin.spec.ts:281:3 › public portfolio › PUB-8 ecosystem graph keeps a real accessible edge table (2.4s)
+[WebServer]  ○ Compiling /api/auth/dev-login ...
+[WebServer]  ✓ Compiled /api/auth/dev-login in 929ms (1517 modules)
+[WebServer]  POST /api/auth/dev-login 200 in 1178ms
+[WebServer]  GET / 200 in 477ms
+[WebServer]  GET / 200 in 383ms
+[WebServer]  GET /projects 200 in 244ms
+  ✓  15 [admin-desktop] › tests/e2e/public-and-admin.spec.ts:301:5 › admin console › DSN-1 through DSN-14 Swiss design system tokens, typography, motion, badges and linter (7.7s)
+[WebServer]  POST /api/auth/dev-login 200 in 72ms
+[WebServer]  ○ Compiling /admin ...
+[WebServer]  ✓ Compiled /admin in 5.6s (1548 modules)
+[WebServer]  GET /admin 200 in 7116ms
+  ✓  16 [admin-desktop] › tests/e2e/public-and-admin.spec.ts:348:3 › admin console › ADM-1 sidebar collapses from the keyboard and links the whole console (10.0s)
+[WebServer]  POST /api/auth/dev-login 200 in 144ms
+[WebServer]  GET /admin 200 in 187ms
+[WebServer]  ○ Compiling /admin/settings ...
+[WebServer]  ✓ Compiled /admin/settings in 2.8s (1570 modules)
+[WebServer]  GET /admin/settings 200 in 3878ms
+  ✓  17 [admin-desktop] › tests/e2e/public-and-admin.spec.ts:362:3 › admin console › ADM-2 Ctrl+K palette navigates the console (7.3s)
+[WebServer]  POST /api/auth/dev-login 200 in 95ms
+[WebServer]  GET /admin 200 in 314ms
+[WebServer]  ○ Compiling /admin/projects ...
+[WebServer]  ✓ Compiled /admin/projects in 3.9s (1931 modules)
+[WebServer]  GET /admin/projects 200 in 4798ms
+  ✓  18 [admin-desktop] › tests/e2e/public-and-admin.spec.ts:373:3 › admin console › ADM-3 keyboard-only navigation: skip link, focus order and shortcuts dialog (8.3s)
+[WebServer]  POST /api/auth/dev-login 200 in 103ms
+[WebServer]  GET /admin 200 in 328ms
+  ✓  19 [admin-desktop] › tests/e2e/public-and-admin.spec.ts:397:3 › admin console › ADM-12 overview shows live KPIs and the pending review queue (4.3s)
+[WebServer]  POST /api/auth/dev-login 200 in 79ms
+[WebServer]  ○ Compiling /admin/projects/new ...
+[WebServer]  ✓ Compiled /admin/projects/new in 2.8s (1634 modules)
+[WebServer]  GET /admin/projects/new 200 in 3414ms
+[WebServer]  POST /admin/projects/new 200 in 448ms
+[WebServer]  ○ Compiling /admin/projects/[id] ...
+[WebServer]  ✓ Compiled /admin/projects/[id] in 2.9s (1642 modules)
+[WebServer]  GET /admin/projects/01m92yv7tj1mwpma2nht0xqgz8 200 in 7811ms
+[WebServer]  GET /admin/projects/01m92yv7tj1mwpma2nht0xqgz8 200 in 627ms
+[WebServer]  POST /admin/projects/01m92yv7tj1mwpma2nht0xqgz8 200 in 825ms
+[WebServer]  GET /admin/projects/01m92yv7tj1mwpma2nht0xqgz8 200 in 2487ms
+[WebServer]  GET /admin/projects 200 in 435ms
+  ✓  20 [admin-desktop] › tests/e2e/public-and-admin.spec.ts:406:3 › admin console › ADM-7 project creation and editing persist through reloads (26.6s)
+[WebServer]  POST /api/auth/dev-login 200 in 138ms
+[WebServer]  GET /admin/projects 200 in 217ms
+  ✓  21 [admin-desktop] › tests/e2e/public-and-admin.spec.ts:436:5 › admin console › ADM-4 ADM-5 multi-view workspace switches to Kanban and allows optimistic inline editing (3.7s)
+[WebServer]  POST /api/auth/dev-login 200 in 118ms
+[WebServer]  GET /admin/projects/new 200 in 2224ms
+[WebServer]  POST /admin/projects/new 200 in 408ms
+[WebServer]  GET /admin/projects/01m92yw46347k20mkg5yny2fjb 200 in 493ms
+[WebServer]  GET /admin/projects 200 in 256ms
+[WebServer]  POST /admin/projects 200 in 894ms
+[WebServer]  GET /admin/projects 200 in 312ms
+  ✓  22 [admin-desktop] › tests/e2e/public-and-admin.spec.ts:463:3 › admin console › ADM-6 bulk visibility change persists for the selected project (13.6s)
+[WebServer]  POST /api/auth/dev-login 200 in 138ms
+[WebServer]  GET /admin/projects/new 200 in 193ms
+[WebServer]  POST /admin/projects/new 200 in 381ms
+[WebServer]  GET /admin/projects/01m92ywf9e8pa3jzxszzs8p9m8 200 in 325ms
+[WebServer]  ○ Compiling /projects/[slug] ...
+[WebServer]  ✓ Compiled /projects/[slug] in 1082ms (1536 modules)
+[WebServer]  GET /projects/e2e-pub-mxablijr-58a6r 404 in 1992ms
+[WebServer]  POST /admin/projects/01m92ywf9e8pa3jzxszzs8p9m8 200 in 1197ms
+[WebServer]  POST /admin/projects/01m92ywf9e8pa3jzxszzs8p9m8 200 in 994ms
+[WebServer]  GET /admin/projects/01m92ywf9e8pa3jzxszzs8p9m8 200 in 490ms
+[WebServer]  GET /projects/e2e-pub-mxablijr-58a6r 200 in 1677ms
+[WebServer]  POST /admin/projects/01m92ywf9e8pa3jzxszzs8p9m8 200 in 1008ms
+[WebServer]  GET /admin/projects/01m92ywf9e8pa3jzxszzs8p9m8 200 in 703ms
+[WebServer]  GET /projects/e2e-pub-mxablijr-58a6r 404 in 275ms
+[WebServer]  GET /admin/projects/01m92ywf9e8pa3jzxszzs8p9m8 200 in 1071ms
+  ✓  23 [admin-desktop] › tests/e2e/public-and-admin.spec.ts:485:3 › admin console › ADM-7 publish and unpublish flip the public project page (22.3s)
+[WebServer]  POST /api/auth/dev-login 200 in 153ms
+[WebServer]  GET /admin/projects/new 200 in 265ms
+[WebServer]  POST /admin/projects/new 200 in 3310ms
+[WebServer]  GET /admin/projects/01m92yx5exacaar2nychw3b1ne 200 in 2876ms
+[WebServer]  POST /admin/projects/01m92yx5exacaar2nychw3b1ne 200 in 590ms
+[WebServer]  POST /admin/projects/01m92yx5exacaar2nychw3b1ne 200 in 879ms
+[WebServer]  GET /projects/e2e-archive-mxablzrj-l3cp2 200 in 914ms
+[WebServer]  ○ Compiling /projects.md ...
+[WebServer]  ✓ Compiled /projects.md in 1130ms (1539 modules)
+[WebServer]  GET /projects.md 200 in 1509ms
+[WebServer]  POST /admin/projects/01m92yx5exacaar2nychw3b1ne 200 in 1037ms
+[WebServer]  GET /admin/projects/01m92yx5exacaar2nychw3b1ne 200 in 1024ms
+[WebServer]  ○ Compiling /projects ...
+[WebServer]  ✓ Compiled /projects in 747ms (1547 modules)
+[WebServer]  GET /projects 200 in 1208ms
+[WebServer]  GET /projects.md 200 in 1124ms
+[WebServer]  GET /admin/projects 200 in 401ms
+  ✓  24 [admin-desktop] › tests/e2e/public-and-admin.spec.ts:513:3 › admin console › ADM-7 archiving hides the project from the public site but keeps it in the console (25.8s)
+[WebServer]  POST /api/auth/dev-login 200 in 119ms
+[WebServer]  GET /admin/projects/new 200 in 280ms
+[WebServer]  POST /admin/projects/new 200 in 510ms
+[WebServer]  GET /admin/projects/01m92yxyq11cfd660xh35bgwnh 200 in 265ms
+[WebServer]  POST /admin/projects/01m92yxyq11cfd660xh35bgwnh 200 in 420ms
+[WebServer]  GET /admin/projects/01m92yxyq11cfd660xh35bgwnh 200 in 319ms
+[WebServer]  ○ Compiling /admin/projects/[id]/revisions ...
+[WebServer]  ✓ Compiled /admin/projects/[id]/revisions in 9s (1909 modules)
+[WebServer]  GET /admin/projects/01m92yxyq11cfd660xh35bgwnh/revisions 200 in 11498ms
+[WebServer]  POST /admin/projects/01m92yxyq11cfd660xh35bgwnh/revisions 200 in 2457ms
+[WebServer]  GET /admin/projects/01m92yxyq11cfd660xh35bgwnh 200 in 1173ms
+[WebServer]  GET /admin/projects/01m92yxyq11cfd660xh35bgwnh/revisions 200 in 892ms
+  ✓  25 [admin-desktop] › tests/e2e/public-and-admin.spec.ts:546:3 › admin console › REV-2 REV-3 revision history diffs an edit and restores the previous revision as rollback (33.8s)
+[WebServer]  POST /api/auth/dev-login 200 in 145ms
+[WebServer]  GET /admin/projects/new 200 in 512ms
+[WebServer]  POST /admin/projects/new 200 in 589ms
+[WebServer]  GET /admin/projects/01m92yz1aa419hqksn9hvqyfhs 200 in 782ms
+[WebServer]  ○ Compiling /admin/projects/[id]/docs ...
+[WebServer]  ✓ Compiled /admin/projects/[id]/docs in 2.9s (1901 modules)
+[WebServer]  GET /admin/projects/01m92yz1aa419hqksn9hvqyfhs/docs 200 in 5636ms
+[WebServer]  POST /admin/projects/01m92yz1aa419hqksn9hvqyfhs/docs 200 in 1909ms
+[WebServer]  POST /admin/projects/01m92yz1aa419hqksn9hvqyfhs/docs 200 in 1074ms
+  ✓  26 [admin-desktop] › tests/e2e/public-and-admin.spec.ts:579:5 › admin console › ADM-8 docs editor creates, edits and publishes a documentation page in the tree (22.6s)
+[WebServer]  POST /api/auth/dev-login 200 in 171ms
+[WebServer]  GET /admin/projects/new 200 in 398ms
+[WebServer]  POST /admin/projects/new 200 in 532ms
+[WebServer]  GET /admin/projects/01m92yzptt4h39b0mjq4mgc20f 200 in 603ms
+[WebServer]  POST /admin/projects/01m92yzptt4h39b0mjq4mgc20f 200 in 705ms
+[WebServer]  POST /admin/projects/01m92yzptt4h39b0mjq4mgc20f 200 in 878ms
+[WebServer]  ○ Compiling /admin/projects/[id]/releases ...
+[WebServer]  ✓ Compiled /admin/projects/[id]/releases in 2.3s (1237 modules)
+[WebServer]  GET /admin/projects/01m92yzptt4h39b0mjq4mgc20f/releases 200 in 5597ms
+[WebServer]  POST /admin/projects/01m92yzptt4h39b0mjq4mgc20f/releases 200 in 978ms
+[WebServer]  ○ Compiling /changelog ...
+[WebServer]  ✓ Compiled /changelog in 1411ms (893 modules)
+[WebServer]  GET /changelog 200 in 2168ms
+[WebServer]  GET /admin/projects/01m92yzptt4h39b0mjq4mgc20f/releases 200 in 1087ms
+[WebServer]  POST /admin/projects/01m92yzptt4h39b0mjq4mgc20f/releases 200 in 774ms
+  ✓  27 [admin-desktop] › tests/e2e/public-and-admin.spec.ts:607:3 › admin console › ADM-9 releases manager creates, edits and publishes a release that reaches the changelog (28.7s)
+[WebServer]  POST /api/auth/dev-login 200 in 153ms
+[WebServer]  GET /admin/projects/new 200 in 510ms
+[WebServer]  POST /admin/projects/new 200 in 593ms
+[WebServer]  GET /admin/projects/01m92z0k4n2b1ss2ba4bcj6q7d 200 in 601ms
+[WebServer]  POST /admin/projects/01m92z0k4n2b1ss2ba4bcj6q7d 200 in 908ms
+[WebServer]  POST /admin/projects/01m92z0k4n2b1ss2ba4bcj6q7d 200 in 909ms
+[WebServer]  ○ Compiling /admin/projects/[id]/roadmap ...
+[WebServer]  ✓ Compiled /admin/projects/[id]/roadmap in 12.1s (1245 modules)
+[WebServer]  GET /admin/projects/01m92z0k4n2b1ss2ba4bcj6q7d/roadmap 200 in 19898ms
+[WebServer]  POST /admin/projects/01m92z0k4n2b1ss2ba4bcj6q7d/roadmap 200 in 1391ms
+[WebServer]  GET /admin/projects/01m92z0k4n2b1ss2ba4bcj6q7d/roadmap 200 in 597ms
+[WebServer]  ○ Compiling /roadmap ...
+[WebServer]  ✓ Compiled /roadmap in 15.7s (905 modules)
+[WebServer]  GET /roadmap 200 in 16475ms
+[WebServer]  GET /admin/projects/01m92z0k4n2b1ss2ba4bcj6q7d/roadmap 200 in 671ms
+[WebServer]  POST /admin/projects/01m92z0k4n2b1ss2ba4bcj6q7d/roadmap 200 in 1743ms
+[WebServer]  GET /admin/projects/01m92z0k4n2b1ss2ba4bcj6q7d 200 in 558ms
+  ✓  28 [admin-desktop] › tests/e2e/public-and-admin.spec.ts:649:3 › admin console › ADM-10 milestone created in the console appears on the public roadmap and converts to a release draft (1.1m)
+[WebServer]  POST /api/auth/dev-login 200 in 208ms
+[WebServer]  GET /admin/projects/new 200 in 321ms
+[WebServer]  POST /admin/projects/new 200 in 537ms
+[WebServer]  GET /admin/projects/01m92z2kwa39zqp7xs6ksdnx70 200 in 499ms
+[WebServer]  ○ Compiling /api/v1/admin/projects/[id] ...
+[WebServer]  ✓ Compiled /api/v1/admin/projects/[id] in 24.6s (1293 modules)
+[WebServer]  PATCH /api/v1/admin/projects/01m92z2kwa39zqp7xs6ksdnx70?propose=true 202 in 27672ms
+[WebServer]  PATCH /api/v1/admin/projects/01m92z2kwa39zqp7xs6ksdnx70?propose=true 202 in 219ms
+[WebServer]  ○ Compiling /admin/proposals ...
+[WebServer]  ✓ Compiled /admin/proposals in 12.9s (1298 modules)
+[WebServer]  GET /admin/proposals 200 in 17501ms
+[WebServer]  POST /admin/proposals 200 in 1430ms
+[WebServer]  GET /admin/proposals 200 in 692ms
+[WebServer]  POST /admin/proposals 200 in 633ms
+[WebServer]  GET /admin/projects/01m92z2kwa39zqp7xs6ksdnx70 200 in 905ms
+[WebServer]  GET /admin/proposals 200 in 243ms
+  ✓  29 [admin-desktop] › tests/e2e/public-and-admin.spec.ts:693:3 › admin console › ADM-11 proposals raised by an agent are approved and rejected from the console (1.1m)
+[WebServer]  POST /api/auth/dev-login 200 in 225ms
+[WebServer]  GET /admin/projects/new 200 in 354ms
+[WebServer]  POST /admin/projects/new 200 in 514ms
+[WebServer]  GET /admin/projects/01m92z4p5j6s21g9k7vcgdfny3 200 in 374ms
+[WebServer]  ○ Compiling /admin/activity ...
+[WebServer]  ✓ Compiled /admin/activity in 18.7s (1296 modules)
+[WebServer]  GET /admin/activity 200 in 19617ms
+  ✓  30 [admin-desktop] › tests/e2e/public-and-admin.spec.ts:749:3 › admin console › ADM-14 every console write appends an audit entry with its before/after snapshot (26.8s)
+[WebServer]  POST /api/auth/dev-login 200 in 149ms
+[WebServer]  ○ Compiling /admin/settings ...
+[WebServer]  ✓ Compiled /admin/settings in 700ms (946 modules)
+[WebServer]  GET /admin/settings 200 in 1241ms
+[WebServer]  POST /admin/settings 200 in 589ms
+[WebServer]  GET /admin/settings 200 in 508ms
+[WebServer]  ○ Compiling / ...
+[WebServer]  ✓ Compiled / in 7.7s (914 modules)
+[WebServer]  GET / 200 in 8899ms
+  ✓  31 [admin-desktop] › tests/e2e/public-and-admin.spec.ts:762:3 › admin console › ADM-15 settings saved in the console rebrand the public site (17.0s)
+[WebServer]  POST /api/auth/dev-login 200 in 186ms
+[WebServer]  ○ Compiling /admin/tokens ...
+[WebServer]  ✓ Compiled /admin/tokens in 1199ms (1270 modules)
+[WebServer]  GET /admin/tokens 200 in 1685ms
+[WebServer]  POST /admin/tokens 200 in 746ms
+[WebServer]  GET /admin/tokens 200 in 627ms
+  ✓  32 [admin-desktop] › tests/e2e/public-and-admin.spec.ts:779:3 › admin console › ADM-16 a token issued in the console is listed with its prefix and can be revoked (6.4s)
+[WebServer]  POST /api/auth/dev-login 200 in 109ms
+[WebServer]  ○ Compiling /admin/webhooks ...
+[WebServer]  ✓ Compiled /admin/webhooks in 896ms (1272 modules)
+[WebServer]  GET /admin/webhooks 200 in 1405ms
+[WebServer]  POST /admin/webhooks 200 in 506ms
+[WebServer]  GET /admin/webhooks 200 in 2377ms
+[WebServer]  POST /admin/webhooks 200 in 410ms
+[WebServer]  GET /admin/webhooks 200 in 338ms
+  ✓  33 [admin-desktop] › tests/e2e/public-and-admin.spec.ts:805:3 › admin console › ADM-17 a webhook endpoint is registered, listed and can be paused (12.8s)
+[WebServer]  POST /api/auth/dev-login 200 in 160ms
+[WebServer]  ○ Compiling /api/telemetry ...
+[WebServer]  ✓ Compiled /api/telemetry in 6.2s (1316 modules)
+[WebServer]  POST /api/telemetry 204 in 6450ms
+[WebServer]  ○ Compiling /admin/analytics ...
+[WebServer]  ✓ Compiled /admin/analytics in 3.5s (1320 modules)
+[WebServer]  GET /admin/analytics 200 in 3872ms
+  ✓  34 [admin-desktop] › tests/e2e/public-and-admin.spec.ts:825:3 › admin console › ADM-13 analytics reflects real traffic recorded through the telemetry endpoint (13.0s)
+[WebServer]  ○ Compiling /admin/login ...
+[WebServer]  ✓ Compiled /admin/login in 5.9s (1328 modules)
+[WebServer]  GET /admin/login?next=%2Fadmin 200 in 6273ms
+  ✓  35 [admin-desktop] › tests/e2e-admin/admin.spec.ts:23:3 › admin console › redirects anonymous visitors to the sign-in page (8.5s)
+[WebServer]  POST /api/auth/dev-login 200 in 173ms
+[WebServer]  ○ Compiling /admin ...
+[WebServer]  ✓ Compiled /admin in 889ms (968 modules)
+[WebServer]  GET /admin 200 in 1462ms
+  ✓  36 [admin-desktop] › tests/e2e-admin/admin.spec.ts:30:3 › admin console › signs in and renders the overview with navigation (3.9s)
+[WebServer]  POST /api/auth/dev-login 200 in 580ms
+[WebServer]  ○ Compiling /admin/projects ...
+[WebServer]  ✓ Compiled /admin/projects in 4.2s (1319 modules)
+[WebServer]  GET /admin/projects 200 in 5101ms
+[WebServer]  ○ Compiling /admin/projects/new ...
+[WebServer]  ✓ Compiled /admin/projects/new in 843ms (1319 modules)
+[WebServer]  GET /admin/projects/new 200 in 1423ms
+[WebServer]  GET /admin/proposals 200 in 305ms
+[WebServer]  ○ Compiling /admin/team ...
+[WebServer]  ✓ Compiled /admin/team in 5s (1650 modules)
+[WebServer]  GET /admin/team 200 in 5571ms
+[WebServer]  ○ Compiling /admin/settings ...
+[WebServer]  ✓ Compiled /admin/settings in 920ms (1296 modules)
+[WebServer]  GET /admin/settings 200 in 1506ms
+[WebServer]  ○ Compiling /admin/activity ...
+[WebServer]  ✓ Compiled /admin/activity in 1190ms (1303 modules)
+[WebServer]  GET /admin/activity 200 in 4533ms
+[WebServer]  GET /admin/analytics 200 in 296ms
+[WebServer]  GET /admin/tokens 200 in 336ms
+[WebServer]  GET /admin/webhooks 200 in 414ms
+[WebServer]  ○ Compiling /admin/dev-mailbox ...
+[WebServer]  ✓ Compiled /admin/dev-mailbox in 2.1s (1636 modules)
+[WebServer]  GET /admin/dev-mailbox 200 in 3068ms
+[WebServer]  ○ Compiling /admin/divisions ...
+[WebServer]  ✓ Compiled /admin/divisions in 1803ms (1638 modules)
+[WebServer]  GET /admin/divisions 200 in 2292ms
+[WebServer]  ○ Compiling /admin/media ...
+[WebServer]  ✓ Compiled /admin/media in 2.4s (1640 modules)
+[WebServer]  GET /admin/media 200 in 3131ms
+  ✓  37 [admin-desktop] › tests/e2e-admin/admin.spec.ts:41:3 › admin console › every admin surface renders its heading (49.0s)
+[WebServer]  POST /api/auth/dev-login 200 in 117ms
+[WebServer]  GET /admin 200 in 302ms
+  ✓  38 [admin-desktop] › tests/e2e-admin/admin.spec.ts:64:3 › admin console › keyboard shortcut dialog opens and closes (2.8s)
+[WebServer]  POST /api/auth/dev-login 200 in 87ms
+[WebServer]  GET /admin/projects 200 in 380ms
+[WebServer]  ○ Compiling /admin/projects/[id] ...
+[WebServer]  ✓ Compiled /admin/projects/[id] in 6.9s (1256 modules)
+[WebServer]  GET /admin/projects/prj__3b5a97fb0c 200 in 8526ms
+[WebServer]  GET /admin/projects/does-not-exist 404 in 390ms
+  ✓  39 [admin-desktop] › tests/e2e-admin/admin.spec.ts:74:3 › admin console › project detail lists revisions and refuses an unknown id (15.8s)
+[WebServer]  POST /api/auth/dev-login 200 in 107ms
+[WebServer]  GET /admin 200 in 294ms
+[WebServer]  GET /admin/tokens 200 in 332ms
+  ✓  40 [admin-desktop] › tests/e2e-admin/admin.spec.ts:88:3 › admin console › command palette opens with Ctrl+K and jumps to a console surface (4.4s)
+[WebServer]  POST /api/auth/dev-login 200 in 160ms
+[WebServer]  GET /admin/activity 200 in 417ms
+  ✓  41 [admin-desktop] › tests/e2e-admin/admin.spec.ts:101:3 › admin console › audit explorer filters, opens a diff and offers exports (5.1s)
+[WebServer]  POST /api/auth/dev-login 200 in 181ms
+[WebServer]  GET /admin/settings 200 in 507ms
+[WebServer]  POST /admin/settings 200 in 1002ms
+  ✓  42 [admin-desktop] › tests/e2e-admin/admin.spec.ts:126:3 › admin console › a console write form submits successfully (5.3s)
+[WebServer]  POST /api/auth/dev-login 200 in 113ms
+[WebServer]  GET /admin/login 200 in 248ms
+  ✓  43 [admin-desktop] › tests/e2e-admin/admin.spec.ts:138:3 › admin console › admin pages are not indexable (7.4s)
+[WebServer]  POST /api/auth/dev-login 200 in 124ms
+[WebServer]  GET /admin/projects/new 200 in 449ms
+[WebServer]  POST /admin/projects/new 200 in 636ms
+[WebServer]  GET /admin/projects/01m92za55z2mm9jhewb41w69h9 200 in 570ms
+[WebServer]  ○ Compiling /admin/projects/[id]/roadmap ...
+[WebServer]  ✓ Compiled /admin/projects/[id]/roadmap in 2.3s (1252 modules)
+[WebServer]  GET /admin/projects/01m92za55z2mm9jhewb41w69h9/roadmap 200 in 3988ms
+[WebServer]  POST /admin/projects/01m92za55z2mm9jhewb41w69h9/roadmap 200 in 1598ms
+[WebServer]  GET /admin/projects/01m92za55z2mm9jhewb41w69h9/roadmap 200 in 5761ms
+  ✓  44 [admin-desktop] › tests/e2e-admin/p8-console.spec.ts:45:3 › P8 console surfaces › ADM-10 roadmap: board renders and creating a milestone really persists (23.8s)
+[WebServer]  POST /api/auth/dev-login 200 in 177ms
+[WebServer]  GET /admin/projects/new 200 in 376ms
+[WebServer]  POST /admin/projects/new 200 in 573ms
+[WebServer]  GET /admin/projects/01m92zaw5b3a4qgwdb48hr5gyj 200 in 919ms
+[WebServer]  GET /admin/projects/01m92zaw5b3a4qgwdb48hr5gyj/roadmap 200 in 906ms
+[WebServer]  POST /admin/projects/01m92zaw5b3a4qgwdb48hr5gyj/roadmap 200 in 891ms
+[WebServer]  POST /admin/projects/01m92zaw5b3a4qgwdb48hr5gyj/roadmap 200 in 1493ms
+[WebServer]  GET /admin/projects/01m92zaw5b3a4qgwdb48hr5gyj/roadmap 200 in 881ms
+  ✓  45 [admin-desktop] › tests/e2e-admin/p8-console.spec.ts:67:3 › P8 console surfaces › ADM-10 roadmap: a shipped milestone converts into a release draft (16.2s)
+[WebServer]  POST /api/auth/dev-login 200 in 94ms
+[WebServer]  GET /admin/projects/new 200 in 232ms
+[WebServer]  POST /admin/projects/new 200 in 577ms
+[WebServer]  GET /admin/projects/01m92zbbzqbfqe715zg4bg9n9f 200 in 596ms
+[WebServer]  GET /admin/projects/01m92zbbzqbfqe715zg4bg9n9f 200 in 775ms
+[WebServer]  POST /admin/projects/01m92zbbzqbfqe715zg4bg9n9f 200 in 1191ms
+[WebServer]  ○ Compiling /admin/projects/[id]/revisions ...
+[WebServer]  ✓ Compiled /admin/projects/[id]/revisions in 1454ms (1232 modules)
+[WebServer]  GET /admin/projects/01m92zbbzqbfqe715zg4bg9n9f/revisions 200 in 2522ms
+[WebServer]  GET /admin/projects/01m92zbbzqbfqe715zg4bg9n9f/revisions?compare=1 200 in 603ms
+[WebServer]  POST /admin/projects/01m92zbbzqbfqe715zg4bg9n9f/revisions?compare=1 200 in 918ms
+[WebServer]  GET /admin/projects/01m92zbbzqbfqe715zg4bg9n9f 200 in 1199ms
+  ✓  46 [admin-desktop] › tests/e2e-admin/p8-console.spec.ts:102:3 › P8 console surfaces › ADM-9 revisions: an edit creates a revision, the diff names the change, and restore reverts it (23.1s)
+[WebServer]  POST /api/auth/dev-login 200 in 180ms
+[WebServer]  ○ Compiling /admin/webhooks ...
+[WebServer]  ✓ Compiled /admin/webhooks in 761ms (1221 modules)
+[WebServer]  GET /admin/webhooks 200 in 1220ms
+[WebServer]  POST /admin/webhooks 200 in 385ms
+[WebServer]  GET /admin/webhooks 200 in 282ms
+  ✓  47 [admin-desktop] › tests/e2e-admin/p8-console.spec.ts:140:3 › P8 console surfaces › ADM-17 webhooks: registering an endpoint really persists and both delivery logs render (6.3s)
+[WebServer]  POST /api/auth/dev-login 200 in 153ms
+[WebServer]  GET /admin/projects 200 in 408ms
+[WebServer]  POST /admin/projects 200 in 989ms
+[WebServer]  GET /admin/projects 200 in 401ms
+  ✓  48 [admin-desktop] › tests/e2e-admin/p8-console.spec.ts:160:3 › P8 console surfaces › ADM-6 bulk bar: shift-range selection drives the toolbar and a batch write persists (10.3s)
+
+  Slow test file: [admin-desktop] › tests/e2e/public-and-admin.spec.ts (9.0m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  48 passed (12.5m)

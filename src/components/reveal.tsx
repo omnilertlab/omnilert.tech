@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 export interface RevealProps {
@@ -56,7 +56,10 @@ export function Reveal({ as = "div", className, index = 0, children, ...rest }: 
       ref={(node: HTMLElement | null) => {
         elementRef.current = node;
       }}
-      style={{ "--i": capped } as CSSProperties}
+      // Stagger index is a data attribute (AD-82): an inline style would be
+      // blocked by the production CSP (style-src 'self') and log a console
+      // error per element. globals.css maps data-i to --i.
+      data-i={capped}
       className={cn("reveal", inView ? "reveal--in" : undefined, className)}
       {...rest}
     >

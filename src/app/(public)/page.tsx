@@ -1,4 +1,4 @@
-import { Fragment, type CSSProperties } from "react";
+import { Fragment } from "react";
 import Link from "next/link";
 import { ProjectLedger } from "@/components/project-ledger";
 import { ReleaseRoadmap, type RoadmapPreview } from "@/components/release-roadmap";
@@ -59,17 +59,17 @@ export default async function HomePage() {
             >
               {studio.heroHeadline.split(" ").map((word, index, words) => (
                 <Fragment key={word + "-" + index}>
-                  <span aria-hidden="true" className="hero-word" style={{ "--i": index } as CSSProperties}>
+                  <span aria-hidden="true" className="hero-word" data-i={index}>
                     {word}
                   </span>
                   {index < words.length - 1 ? " " : null}
                 </Fragment>
               ))}
             </h1>
-            <p className="hero-fade mt-8 max-w-2xl text-lead text-muted-foreground" style={{ "--hero-delay": "350ms" } as CSSProperties}>
+            <p className="hero-fade mt-8 max-w-2xl text-lead text-muted-foreground" data-hero-delay="350">
               {studio.heroSubheadline}
             </p>
-            <div className="hero-fade mt-10 flex flex-wrap gap-3" style={{ "--hero-delay": "550ms" } as CSSProperties}>
+            <div className="hero-fade mt-10 flex flex-wrap gap-3" data-hero-delay="550">
               <Link href="/projects" className={buttonStyles("primary")}>View work</Link>
               <Link href="/about" className={buttonStyles("ghost")}>About the lab</Link>
             </div>

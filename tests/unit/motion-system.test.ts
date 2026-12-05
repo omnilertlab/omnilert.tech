@@ -24,6 +24,11 @@ describe("editorial motion system", () => {
     expect(css).toContain("@keyframes editorial-dialog-in");
     expect(css).toContain(".project-ledger-row::before");
     expect(css).toContain("transform: scaleY(0)");
+    // AD-82: the hover bar sits 2px outside the row so it can never cover text.
+    expect(css).toContain("inset: 0 auto 0 -2px");
+    // AD-82: route transitions are View Transition keyframes, not a framework.
+    expect(css).toContain("::view-transition-new(page)");
+    expect(css).toContain("@keyframes vt-page-in");
     expect(css).toContain("@media (prefers-reduced-motion: reduce)");
     expect(css).toContain("animation: none !important");
   });

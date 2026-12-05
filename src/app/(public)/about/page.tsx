@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import type { CSSProperties } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Reveal } from "@/components/reveal";
@@ -50,7 +49,7 @@ export default async function AboutPage() {
             <p className="text-sm font-medium text-muted-foreground">{studio.founderRole}</p>
             <h1
               className="hero-fade mt-5 text-balance text-display-sm font-semibold text-foreground"
-              style={{ "--hero-dur": "500ms" } as CSSProperties}
+              data-hero-dur="500"
             >
               {studio.founderName}
             </h1>

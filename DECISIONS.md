@@ -1231,3 +1231,235 @@ failures were JS-dependent tests across untouched routes while another
 worker rebuilt `.next` mid-flight, and all passed in isolated re-runs.
 The full `verify:browser` suite was therefore re-run in a quiet tree as
 the final gate (see STATE.json lastVerify).
+
+## AD-82: Best Practices 92 → 100, red-line fix, smooth route transitions, modern pill hovers (5 Dec 2026)
+
+Branch `polish-bp100` from remote main `b83d5288` (PR #7). Trigger: user
+ran PageSpeed Insights mobile — Performance 100, Accessibility 100, **Best
+Practices 92**, SEO 100 — and reported three UX defects, all confirmed by
+live browser QA: (1) a red bar slicing text on hovered `/projects` cards,
+(2) instant content swap + whole-page dim-to-bright fade on navigation,
+(3) no visible hover change on the red pill CTAs. Research notes:
+`~/workspace/omnilert-tech-redesign/polish-ad82-research.md` (Aceternity +
+React Bits patterns adapted to CSS-only; no framer-motion — the transition
+quality does not need it).
+
+**Best Practices — diagnosis first, measured not guessed.** A local
+production build + Playwright console probe (mobile 390 px + desktop
+1440 px, 9 routes + hover / view-toggle / menu / client-navigation
+interactions) found **136 console errors (68 per viewport), ALL** `[error]
+Applying inline style violates ... 'style-src 'self''` — React SSR emits
+inline `style="--i: …"` attributes (hero words, Reveal stagger, menu links,
+hero delays), blocked by the production `documentCsp` (`style-src 'self'`,
+no `unsafe-inline`). Side effect: the blocked `--i` meant the hero stagger
+silently never ran live (delays fell back to 0). **Stale-chunk hypothesis
+REJECTED** — the errors reproduce deterministically on the local production
+build, minutes after deploy is irrelevant. **Why the suite missed it:** the
+console-error tests (PUB-14/PUB-15) live in
+`tests/e2e/public-and-admin.spec.ts`, which runs under
+`playwright.admin.config.ts` against `next dev` (dev CSP carries
+`'unsafe-inline'` in `style-src`) — vacuously green for production CSP.
+The "Issues" panel audit is the same violations (Chrome lists CSP
+violations there), so fixing the errors fixes both red-triangle audits.
+`csp-xss` already passes (nonce + `strict-dynamic`, no `unsafe-inline` in
+`script-src`); the CSP itself is unchanged and verified, not weakened.
+
+**Best Practices — the last error.** After removing the inline styles the
+probe fell to 20 errors (10 per viewport), all one hash. The hash was
+verified by sha256 to be **next-themes' `disableTransitionOnChange` style
+element** (`*,*::before,*::after{...transition:none!important}`), injected
+once per page load; `style-src 'self'` carries no nonce, so even a
+correctly nonced element is blocked. Fix: drop `disableTransitionOnChange`
+from `Providers` — the theme is forced dark with no toggle and nothing
+calls `setTheme`, so the prop was dead weight. (Threading the nonce into
+`style-src` was considered and rejected — a wider CSP change for a prop
+that does nothing here.) Probe after the fix: **0 console errors, 0
+warnings, 0 failed requests, both viewports** (136 → 20 → 0).
+**Trusted Types: documented deferral, not faked.** Adding a
+`trusted-types` policy requires auditing every DOM write in the app
+(`innerHTML`, `document.write`, script/style injection points) and is a
+refactor beyond this polish phase; the audit is informative, not scored,
+and the two scored failures are fixed. **PSI score:** the PSI API returns
+429 (anonymous-consumer daily quota) from the VM, so no fresh score could
+be fetched here — the parent re-tests via the web UI after deploy. The
+code cause of the 92 is gone (zero console errors on the production
+build); the 100 itself is unconfirmed until that re-test. **Agentic
+Browsing 2/3** is out of scope (user asked about Best Practices).
+
+**Red line — root cause and fix.** `.project-ledger-row::before` (the
+Crimson hover/focus accent bar) used `inset: 0 auto 0 0`, i.e. 2 px wide
+INSIDE the row at its left edge, exactly where left-column card text sits
+flush. Fix in `src/app/globals.css`: `inset` → `0 auto 0 -2px` — the bar
+now sits 2 px OUTSIDE the row, on the container edge / shared divider, and
+can never overlap text. Verified by e2e geometry (bar right edge == first
+text left, desktop and 390 px) and by the visual probe (barRightEdge 148 ==
+textLeft 148 desktop, 24 == 24 mobile).
+
+**Inline styles removed (the 136-error fix).** `Reveal` (`data-i`), home
+hero words (`data-i`) + hero-fade delays (`data-hero-delay="350"/"550"`),
+About hero (`data-hero-dur="500"`), menu links (`data-i`); the
+project-subnav indicator moved to CSSOM via ref + `useLayoutEffect`
+(class defaults to `visibility: hidden`). CSS data-attribute rules
+(`[data-i="0"]`…`[data-i="11"]`, hero-delay/dur) added to `globals.css`.
+No `style={{` remains outside `opengraph-image.tsx` files (pinned by new
+`tests/unit/no-inline-styles.test.ts`, which scans `src/components` +
+`src/app/(public)` + `src/app/(admin)`, comment-stripped).
+
+**Route transitions — React component evaluated and REJECTED.** The
+`<ViewTransition>` component from React 19.3.1 (stable export, a symbol)
+**500s every public page on the dev server** ("Element type is invalid …
+got: undefined" — the server renderer does not accept the symbol); the
+`experimental.viewTransition` flag was added to `next.config.ts` then
+removed again, and Next's own docs call the flag experimental and not
+recommended for production. **Replacement:** manual
+`document.startViewTransition(() => startTransition(() =>
+router.push(...)))` behind a capture-phase document click listener in new
+`src/components/page-transition.tsx` (Next's `<Link>` respects the
+preventDefault — verified in `node_modules/next/dist/client/link.js` — so
+no double navigation; skips hash/mailto/tel/external/`_blank`/download/
+`/api/`/file-extension links and same-path clicks; browsers without the API
+fall through to plain Link navigation). The page group is named in CSS
+(`.page-transition-group { view-transition-name: page; }`); VT CSS disables
+the root crossfade, old page fades out 160 ms, new fades+rises 300 ms;
+`prefers-reduced-motion` disables all VT animations. Verified live in the
+probe: `vt-page-in` + `vt-page-out` animations running simultaneously
+mid-transition (the first probe filter missed them because
+`String(CSSPseudoElement)` does not contain 'view-transition' — the
+animation NAMES are the proof). **Entrance gate:** after the first
+client-side navigation the gate sets `data-entered="true"` and `globals.css`
+suppresses `.hero-word`, `.hero-fade`, `[data-editorial-hero-item]`,
+`.editorial-view`, `.reveal--in` under it, so VT snapshots are
+full-brightness (a mount entrance starting at opacity 0 would reproduce
+the dim blink inside the transition). **Recorded trade-off:** after a
+client-side navigation the directory grid/table toggle loses its 220 ms
+fade (instant swap); on first load it keeps the fade.
+
+**Button hovers — pill invert (the choice).** The old 1 px lift + 2%
+scale was imperceptible in stills. Primary pills now **invert on hover**
+(`hover:bg-frost hover:text-void`, 21:1; resting black-on-crimson stays
+5.39:1) + keep translateY/scale; `transition-transform` → `transition` so
+colours animate (200 ms). Chosen over a fill sweep / sliding arrow because
+the invert reads clearly in a still screenshot and needs no extra
+elements. Applied consistently via the shared `Button` primary variant
+(header CONTACT, hero VIEW WORK, all primary buttons). Focus-visible states
+kept.
+
+**Small fixes.** (a) Status pill nowrap: first attempt put
+`whitespace-nowrap` on the shared `Badge` base — it REGRESSED two
+pre-existing tests (17 px horizontal overflow on `/` at 768 px: the
+nowrap'd "In development" badge stuck out of its homepage card). Reverted
+the base change; nowrap is now scoped to the directory table's status
+`<td>` (`whitespace-nowrap` inherits to the badge span — the e2e assertion
+on the span's computed style still passes) and the homepage cards keep
+wrapping. (b) Header tagline shortened in the seed to `'Independent
+software lab — documented in the open.'` (the 105-char tagline truncated
+with an ellipsis at 1920 px; the centre column only had ~580–700 px);
+header `<p>` dropped `max-w-64`/`xl:max-w-md`, added `min-w-0`, keeps
+`truncate` as a safety net. Note: the seed only applies to fresh DBs — the
+e2e DB still carries the old tagline, which fits exactly at 1440 px
+(713 == 713) and is hidden below `lg`. (c) All 8 projects show "0 docs"
+and "0 releases" — real data, not a bug; left honest, nothing invented.
+
+**Verification.** `verify:fast` exit 0 (49 test files, 809 tests,
+req:check 178/178); `pnpm build` exit 0, First Load JS shared still
+102 kB (zero bundle delta); console probe 136 → 20 → 0 errors; visual
+probe: pill hover crimson → frost confirmed, VT crossfade running, ledger
+bar geometry exact, tagline overflow 0 at 1920 px; public e2e **328
+passed** (polish-ad82 18 + public-redesign/a11y 151 incl. a11y spec 70/70
+all viewports + reduced-motion + smoke/p7 120 + accessibility/review 39);
+admin e2e **48 passed**. New tests: `tests/e2e/polish-ad82.spec.ts`
+(6 tests × 3 projects), `tests/unit/no-inline-styles.test.ts`,
+`tests/unit/motion-system.test.ts` extended (ledger `inset`,
+`::view-transition-new(page)`, `@keyframes vt-page-in`). No new
+dependencies (zero-dep brief preserved); no LICENSE decision.
+
+**Process notes — the admin gate needed a fresh DB.** The first full admin
+run on the branch failed 2 tests (PUB-15 hydration mismatch on
+`/ecosystem`, ADM-10 "has release" never appearing). Both reproduced in
+isolated re-runs, then **both passed on the branch with a fresh
+`.data-e2e-admin`**, and both passed on the base commit with a fresh DB.
+Matrix: branch+polluted-DB fail, branch+fresh-DB pass, base+fresh-DB pass,
+base+polluted-DB pass (one run). Root causes are pre-existing and
+DB-state-dependent, not AD-82 code: PUB-15 is a 1-ulp `Math.cos`
+difference (`238.64745084375787` vs `...79`) in the ecosystem graph's pure
+layout math — the graph is untouched by this branch; with many
+test-created projects in the shared DB some angle straddles a rounding
+boundary between Node's V8 and Chromium's V8. ADM-10 clicks "Draft
+release" then reloads with no wait for the POST, so on a loaded VM the
+reload can cancel the conversion; the sibling ADM-10 test
+(public-and-admin.spec.ts:649, same flow) passed throughout. Lesson
+recorded: `.data-e2e-admin` is never wiped between suite runs, so it
+accumulates test-created projects; the gate state is a FRESH DB (what CI
+uses) — wipe it before a gate run. **Other process notes:** the VM was
+replaced mid-run (pnpm vanished — reinstalled 12.11.2 via npm; Playwright
+browsers survived); `/tmp` is a 512 MB tmpfs — a base-commit worktree
+there hit ENOSPC during install, moved to `~/workspace/omnilert-base-check`
+(removed after the check); the full `verify:browser` single process
+exceeds the ~20-min exec cap (killed at 1202 s with the suite ~97% done),
+so the public suite was run sharded by spec file against one production
+server (same total coverage, 328 tests) and the admin suite separately —
+the runner's "passed=0 failed=0 / suite process did not start" summary
+line is a mis-report of the killed run, not a result. Three of my own new
+tests initially failed and were fixed, not weakened: the directory toggle
+is buttons, not radios (`getByText("table")`, matching the existing
+specs); the VT `data-entered` assertion raced the second render (now
+`toHaveAttribute`, auto-retried); the pill RGB is `rgb(252, 29, 70)`,
+not `28`.
+
+## AD-83: Fix the ADM-10 "Draft release" race that failed PR #8 CI (5 Dec 2026)
+
+Branch `polish-bp100` (PR #8, AD-82). Trigger: CI run 47509616122, job
+`verify:browser` — public suite 328/328, admin suite 47/48. The one
+failure, twice (attempt + retry):
+`tests/e2e-admin/p8-console.spec.ts:67:3` "ADM-10 roadmap: a shipped
+milestone converts into a release draft" — `expect(locator).toBeVisible()`
+failed, "has release" not found after `page.reload()`.
+
+**Root cause (diagnosed in AD-82, confirmed here): a pre-existing timing
+race, not a product regression.** "Draft release" is a React Server Action
+POST via the shared `ActionForm` (`src/components/admin/action-form.tsx`,
+`useTransition`); the click returns as soon as the transition starts. The
+test reloaded immediately, so on a loaded CI runner the reload could land
+before the server action persisted the release (the navigation aborts the
+in-flight POST). The neighbouring test does not race because it waits for
+the created title to appear before reloading. The test file was untouched
+by AD-82; ADM-10 passed on main's CI (PR #7 green) and locally on a fresh
+DB. No product code changed.
+
+**Fix (test-only):** in `tests/e2e-admin/p8-console.spec.ts` the test now
+starts `page.waitForResponse` for the server-action POST (method POST,
+pathname ending `/roadmap`) before the click, awaits it after the click,
+and asserts status 200 before reloading. The 30 s `expect` for
+"has release" and the reload are unchanged — the assertion is not
+weakened, no sleeps were added. Chosen over waiting for the status text
+because the response wait is the precise synchronisation point: the
+action awaits `releaseFromRoadmapItem` before returning, so a 200 means
+the release row is durable in the DB and the reloaded page must show it.
+
+**Verification (fresh `.data-e2e-admin` before every run, per AD-82's
+recommendation).** `pnpm verify:fast` PASS (49 files, 809 tests);
+`pnpm build` exit 0, First Load JS shared still 102 kB; the p8 spec
+`tests/e2e-admin/p8-console.spec.ts` passed 5/5 on three consecutive
+fresh-DB runs (the ADM-10 convert test at 12.4 s, 14.3 s, 20.0 s — the
+spread is the CI-load variance the race fed on); full admin suite
+48/48 PASS (12.5 min). The public suite was NOT re-run: it was 328/328
+in CI on this exact tree and this change touches only the one admin spec
+file, which the public config never loads. Evidence:
+`evidence/verify-fast-ad83-20261205T1110Z.log`,
+`evidence/build-ad83-20261205T1113Z.log`,
+`evidence/admin-p8-ad83-spec1-20261205T1128Z.log`,
+`evidence/admin-p8-ad83-spec2-20261205T1130Z.log`,
+`evidence/admin-p8-ad83-spec3-20261205T1132Z.log`,
+`evidence/admin-full-ad83-20261205T1114Z.log`.
+
+**Process notes.** The first `verify:fast` run failed with 258 test
+failures, all `ENOSPC: no space left on device` copying the template DB
+(`evidence/verify-fast-ad83-20261205T1105Z.log`) — `/tmp` is a 512 MB
+tmpfs at 94% (435 MB is the pnpm store, which must NOT be deleted:
+`node_modules` hard-links into it). Re-ran with `TMPDIR` pointed at a
+scratch dir on the overlay disk (7.3 GB free); all green. Scratch removed
+afterwards. Also: the positional file filter did not take effect when
+passed through `pnpm test:e2e:admin -- <spec>` — that invocation ran all
+48 tests (kept as the full-admin proof); spec-only runs used
+`pnpm exec playwright test --config playwright.admin.config.ts <spec>`
+directly, which filtered correctly.

@@ -12,7 +12,7 @@ export const STUDIO_PROFILE = {
   studioName: 'OmniLertLab',
   studioShortName: 'OmniLertLab',
   legalEntityName: 'OmniLertLab',
-  tagline: 'Independent software lab — production-minded web platforms, APIs and tools, documented in the open.',
+  tagline: 'Independent software lab — documented in the open.',
   heroHeadline: 'Software that ships, documented in the open.',
   heroSubheadline:
     'OmniLertLab is an independent software lab building production-minded web platforms, APIs and tools — with the engineering record public.',

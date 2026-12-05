@@ -5,9 +5,12 @@ export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
 export type ButtonSize = "sm" | "md";
 
 const VARIANTS: Record<ButtonVariant, string> = {
-  // Primary: the one crimson action per view. Hover is motion only —
-  // translateY(-1px) + scale(1.02), press scale(0.98); the fill never changes.
-  primary: "bg-accent text-accent-ink uppercase tracking-wide transition-transform duration-base ease-micro hover:-translate-y-px hover:scale-102 active:scale-98",
+  // Primary: the one crimson action per view. Hover inverts to frost/void
+  // (AD-82) — the old translateY(-1px) + scale(1.02) alone was invisible in
+  // stills and read as "no hover" in QA. Frost on void is 21:1, so the
+  // 5.39:1 black-on-crimson resting state and the inverted hover state both
+  // pass AA; the lift is kept for the press feel.
+  primary: "bg-accent text-accent-ink uppercase tracking-wide transition duration-base ease-micro hover:-translate-y-px hover:scale-102 hover:bg-frost hover:text-void active:scale-98",
   secondary: "ghost-underline text-foreground",
   ghost: "ghost-underline text-muted-foreground hover:text-foreground",
   danger: "bg-frost text-void hover:opacity-90",

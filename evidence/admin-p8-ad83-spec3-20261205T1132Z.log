@@ -1,0 +1,69 @@
+[WebServer]    ▲ Next.js 15.5.29
+[WebServer]    - Local:        http://localhost:3211
+[WebServer]    - Network:      http://198.19.0.2:3211
+[WebServer] 
+[WebServer]  ✓ Starting...
+[WebServer]  ✓ Ready in 2.4s
+[WebServer]  ✓ Compiled /middleware in 374ms (116 modules)
+[WebServer]  ○ Compiling / ...
+[WebServer]  ✓ Compiled / in 6.2s (1090 modules)
+[WebServer]  GET / 200 in 12040ms
+
+Running 5 tests using 1 worker
+
+[WebServer]  ○ Compiling /api/auth/dev-login ...
+[WebServer]  ✓ Compiled /api/auth/dev-login in 2.8s (1122 modules)
+[WebServer]  POST /api/auth/dev-login 200 in 3232ms
+[WebServer]  ○ Compiling /admin/projects/new ...
+[WebServer]  ✓ Compiled /admin/projects/new in 3.8s (1177 modules)
+[WebServer]  GET /admin/projects/new 200 in 4546ms
+[WebServer]  ⚠ Cross origin request detected from 127.0.0.1 to /_next/* resource. In a future major version of Next.js, you will need to explicitly configure "allowedDevOrigins" in next.config to allow this.
+[WebServer] Read more: https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins
+[WebServer]  POST /admin/projects/new 200 in 585ms
+[WebServer]  ○ Compiling /admin/projects/[id] ...
+[WebServer]  ✓ Compiled /admin/projects/[id] in 2.7s (1185 modules)
+[WebServer]  GET /admin/projects/01m92zm5zd1degrcd9hrwc36hy 200 in 6588ms
+[WebServer]  ○ Compiling /admin/projects/[id]/roadmap ...
+[WebServer]  ✓ Compiled /admin/projects/[id]/roadmap in 4.5s (1197 modules)
+[WebServer]  GET /admin/projects/01m92zm5zd1degrcd9hrwc36hy/roadmap 200 in 7709ms
+[WebServer]  POST /admin/projects/01m92zm5zd1degrcd9hrwc36hy/roadmap 200 in 1588ms
+[WebServer]  GET /admin/projects/01m92zm5zd1degrcd9hrwc36hy/roadmap 200 in 1111ms
+  ✓  1 [admin-desktop] › tests/e2e-admin/p8-console.spec.ts:45:3 › P8 console surfaces › ADM-10 roadmap: board renders and creating a milestone really persists (36.2s)
+[WebServer]  POST /api/auth/dev-login 200 in 300ms
+[WebServer]  GET /admin/projects/new 200 in 413ms
+[WebServer]  POST /admin/projects/new 200 in 510ms
+[WebServer]  GET /admin/projects/01m92zn21a3hg8ewswwwyg05yj 200 in 787ms
+[WebServer]  GET /admin/projects/01m92zn21a3hg8ewswwwyg05yj/roadmap 200 in 1891ms
+[WebServer]  POST /admin/projects/01m92zn21a3hg8ewswwwyg05yj/roadmap 200 in 1190ms
+[WebServer]  POST /admin/projects/01m92zn21a3hg8ewswwwyg05yj/roadmap 200 in 2302ms
+[WebServer]  GET /admin/projects/01m92zn21a3hg8ewswwwyg05yj/roadmap 200 in 1205ms
+  ✓  2 [admin-desktop] › tests/e2e-admin/p8-console.spec.ts:67:3 › P8 console surfaces › ADM-10 roadmap: a shipped milestone converts into a release draft (20.0s)
+[WebServer]  POST /api/auth/dev-login 200 in 113ms
+[WebServer]  GET /admin/projects/new 200 in 351ms
+[WebServer]  POST /admin/projects/new 200 in 497ms
+[WebServer]  GET /admin/projects/01m92znnecbn5b6602adgdkcyj 200 in 771ms
+[WebServer]  GET /admin/projects/01m92znnecbn5b6602adgdkcyj 200 in 1117ms
+[WebServer]  POST /admin/projects/01m92znnecbn5b6602adgdkcyj 200 in 1083ms
+[WebServer]  ○ Compiling /admin/projects/[id]/revisions ...
+[WebServer]  ✓ Compiled /admin/projects/[id]/revisions in 3s (1167 modules)
+[WebServer]  GET /admin/projects/01m92znnecbn5b6602adgdkcyj/revisions 200 in 5313ms
+[WebServer]  GET /admin/projects/01m92znnecbn5b6602adgdkcyj/revisions?compare=1 200 in 513ms
+[WebServer]  POST /admin/projects/01m92znnecbn5b6602adgdkcyj/revisions?compare=1 200 in 1018ms
+[WebServer]  GET /admin/projects/01m92znnecbn5b6602adgdkcyj 200 in 779ms
+  ✓  3 [admin-desktop] › tests/e2e-admin/p8-console.spec.ts:102:3 › P8 console surfaces › ADM-9 revisions: an edit creates a revision, the diff names the change, and restore reverts it (26.3s)
+[WebServer]  POST /api/auth/dev-login 200 in 158ms
+[WebServer]  ○ Compiling /admin/webhooks ...
+[WebServer]  ✓ Compiled /admin/webhooks in 2.4s (1172 modules)
+[WebServer]  GET /admin/webhooks 200 in 3245ms
+[WebServer]  POST /admin/webhooks 200 in 584ms
+[WebServer]  GET /admin/webhooks 200 in 585ms
+  ✓  4 [admin-desktop] › tests/e2e-admin/p8-console.spec.ts:140:3 › P8 console surfaces › ADM-17 webhooks: registering an endpoint really persists and both delivery logs render (9.9s)
+[WebServer]  POST /api/auth/dev-login 200 in 92ms
+[WebServer]  ○ Compiling /admin/projects ...
+[WebServer]  ✓ Compiled /admin/projects in 3.1s (1555 modules)
+[WebServer]  GET /admin/projects 200 in 3807ms
+[WebServer]  POST /admin/projects 200 in 813ms
+[WebServer]  GET /admin/projects 200 in 495ms
+  ✓  5 [admin-desktop] › tests/e2e-admin/p8-console.spec.ts:160:3 › P8 console surfaces › ADM-6 bulk bar: shift-range selection drives the toolbar and a batch write persists (10.1s)
+
+  5 passed (2.0m)

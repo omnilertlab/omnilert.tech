@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { PageTransition } from "@/components/page-transition";
 import { getStudioProfile } from "@/lib/content/studio";
 
 const NAV = [
@@ -29,7 +30,7 @@ export default async function PublicLayout({ children }: { children: React.React
     <>
       <SiteHeader studioName={studio.studioName} tagline={studio.tagline} supportEmail={studio.supportEmail} nav={nav} />
       <main id="main" className="min-h-dvh">
-        {children}
+        <PageTransition>{children}</PageTransition>
       </main>
       <SiteFooter studioName={studio.studioName} supportEmail={studio.supportEmail} />
     </>

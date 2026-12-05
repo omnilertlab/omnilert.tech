@@ -96,7 +96,7 @@ export function ProjectDirectory({ projects }: { projects: DirectoryProject[] })
                     </Link>
                     <p className="mt-1 max-w-sm text-base leading-7 text-muted-foreground">{project.tagline}</p>
                   </th>
-                  <td className="px-4 py-4"><StatusBadge status={project.status} /></td>
+                  <td className="whitespace-nowrap px-4 py-4"><StatusBadge status={project.status} /></td>
                   <td className="px-4 py-4 text-muted-foreground">
                     {project.repositoryHref ? (
                       <a href={project.repositoryHref} target="_blank" rel="noreferrer noopener" className="inline-flex min-h-11 items-center hover:text-foreground hover:underline">
