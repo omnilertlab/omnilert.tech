@@ -40,7 +40,9 @@ afterEach(() => {
 
 describe('truthful public record surfaces', () => {
   it('keeps unpublished projects out of addressable agent records', async () => {
-    await harness.db.update(projects).set({ publishedAt: null }).where(eq(projects.slug, 'omnilert-lab'));
+    // AD-80: all eight seeded projects are published, so every row is
+    // unpublished here to prove the empty-list contract.
+    await harness.db.update(projects).set({ publishedAt: null });
     const { listAddressableProjects } = await import('@/lib/content/projects');
     expect(await listAddressableProjects()).toEqual([]);
   });
@@ -50,7 +52,7 @@ describe('truthful public record surfaces', () => {
     const response = await GET();
     const body = await response.text();
     expect(response.status).toBe(200);
-    expect(body).toContain('Omnilert Lab');
+    expect(body).toContain('OmniLertLab');
     expect(body).not.toContain('Edge Pulse');
     expect(body).not.toMatch(/health|stars|commits \(30d\)|velocity/i);
   });

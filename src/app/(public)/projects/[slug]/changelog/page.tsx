@@ -57,7 +57,7 @@ export default async function ReleasesPage({ params }: PageProps) {
           <li aria-current="page" className="text-ink">Releases</li>
         </ol>
       </nav>
-      <h1 className="mt-6 text-4xl font-semibold tracking-tight text-ink">Changelog</h1>
+      <h1 className="mt-6 text-heading font-semibold tracking-tight text-ink">Changelog</h1>
       <p className="mt-3 max-w-prose text-muted">Every published release, newest first, generated from the project database.</p>
 
       {releases.length === 0 ? (

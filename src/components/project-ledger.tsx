@@ -38,7 +38,7 @@ export function ProjectLedger({ projects }: ProjectLedgerProps) {
 
   return (
     <div data-testid="project-ledger" className="border-t border-border">
-      {projects.map((project) => {
+      {projects.map((project, index) => {
         const repository = project.links.find((link) => link.kind === "repo" || link.kind === "repository");
         const synced = project.contentOrigin === "github" ? project.githubSyncedAt : null;
         const provenance = synced
@@ -54,8 +54,9 @@ export function ProjectLedger({ projects }: ProjectLedgerProps) {
             className="project-ledger-row grid gap-5 border-b border-border py-8 md:grid-cols-12 md:gap-8 md:py-10"
           >
             <div className="min-w-0 md:col-span-5">
-              <p className="text-sm text-muted-foreground">{provenance}</p>
-              <h3 className="mt-2 text-2xl font-semibold tracking-tight text-foreground md:text-3xl">
+              <p className="font-mono text-xs tabular-nums text-graphite-text">{String(index + 1).padStart(2, "0")}</p>
+              <p className="mt-2 text-sm text-muted-foreground">{provenance}</p>
+              <h3 className="mt-2 text-heading-sm font-semibold tracking-tight text-foreground">
                 <Link href={"/projects/" + project.slug} className="hover:underline hover:decoration-2 hover:underline-offset-4">
                   {project.name}
                 </Link>

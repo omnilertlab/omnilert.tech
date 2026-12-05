@@ -20,7 +20,7 @@ const LOG_FILE = path.join(LOG_DIR, 'a11y.log');
 const PORT = Number(process.env.A11Y_PORT ?? 3416);
 const BASE = 'http://127.0.0.1:' + String(PORT);
 
-const ROUTES = ['/', '/projects', '/projects/chronicle-db', '/changelog', '/roadmap', '/docs', '/about', '/status', '/privacy', '/terms', '/accessibility', '/disclosures', '/tools/stack-explorer'];
+const ROUTES = ['/', '/projects', '/projects/mcp-trust-ledger', '/changelog', '/roadmap', '/docs', '/about', '/status', '/privacy', '/terms', '/accessibility', '/disclosures', '/tools/stack-explorer'];
 
 const chunks: string[] = [];
 

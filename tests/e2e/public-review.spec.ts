@@ -27,11 +27,15 @@ test.describe("public content review", () => {
     expect(box?.height ?? 9999).toBeLessThan(240);
   });
 
-  test("gives paused roadmap items the warning tone and one status icon", async ({ page }) => {
+  // AD-80: the seed carries no roadmap items, so the public roadmap is an
+  // honest empty list. The paused-badge tone is pinned at component level in
+  // tests/unit/roadmap-status-badge.test.ts (D7: all tones are monochrome, so
+  // there is no warning-colour class to assert on the page).
+  test("shows an honest empty roadmap instead of inventing paused items", async ({ page }) => {
     await page.goto("/roadmap");
-    const badge = page.locator('[class*="text-status-warn"]').filter({ hasText: "paused" }).first();
-    await expect(badge).toBeVisible();
-    await expect(badge.locator("svg")).toHaveCount(1);
+    await expect(page.getByRole("heading", { level: 1, name: "What ships next." })).toBeVisible();
+    await expect(page.locator("main ol li")).toHaveCount(0);
+    await expect(page.locator('[class*="text-status-warn"]')).toHaveCount(0);
   });
 
   test("keeps ecosystem graph labels readable on a phone without page overflow", async ({ page }) => {

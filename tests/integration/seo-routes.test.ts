@@ -79,6 +79,11 @@ beforeEach(async () => {
   resetBlob();
 
   const real = await harness.db.select({ id: projects.id }).from(projects).where(eq(projects.slug, 'omnilert-lab'));
+  // AD-80: demo, unlisted and private projects are no longer seeded, so the
+  // leakage fixtures are created explicitly here.
+  await insertProject('prj_demo', 'edge-pulse', { contentOrigin: 'demo' });
+  await insertProject('prj_unlisted', 'aether-queue', { visibility: 'unlisted' });
+  await insertProject('prj_private', 'quantum-ledger', { visibility: 'private', publishedAt: null });
   const demo = await harness.db.select({ id: projects.id }).from(projects).where(eq(projects.slug, 'edge-pulse'));
   const unlisted = await harness.db.select({ id: projects.id }).from(projects).where(eq(projects.slug, 'aether-queue'));
   const privateProject = await harness.db.select({ id: projects.id }).from(projects).where(eq(projects.slug, 'quantum-ledger'));
@@ -172,13 +177,13 @@ describe('SEO public origin fallback', () => {
     resetConfigCache();
 
     expect(getConfig().raw.NODE_ENV).toBe('production');
-    expect((await getStudioProfile()).primaryDomain).toBe('omnilertlab.com');
-    expect(await getPublicBaseUrl()).toBe('https://omnilertlab.com/');
+    expect((await getStudioProfile()).primaryDomain).toBe('omnilert.tech');
+    expect(await getPublicBaseUrl()).toBe('https://omnilert.tech/');
     const sitemapEntries = await sitemap();
-    expect(sitemapEntries.every((entry) => new URL(entry.url).origin === 'https://omnilertlab.com'), sitemapEntries[0]?.url).toBe(true);
-    expect((await robots()).sitemap).toBe('https://omnilertlab.com/sitemap.xml');
+    expect(sitemapEntries.every((entry) => new URL(entry.url).origin === 'https://omnilert.tech'), sitemapEntries[0]?.url).toBe(true);
+    expect((await robots()).sitemap).toBe('https://omnilert.tech/sitemap.xml');
     const xml = await (await getFeed()).text();
-    expect(xml).toContain('https://omnilertlab.com/projects/real-second/changelog#1.2.3');
+    expect(xml).toContain('https://omnilert.tech/projects/real-second/changelog#1.2.3');
     expect(xml).not.toContain('localhost:3000');
   });
 });
@@ -199,7 +204,7 @@ describe('SEO sitemap', () => {
       '/projects/real-second',
       '/projects/real-second/changelog',
       '/projects/real-second/docs/published',
-      '/division/infrastructure',
+      '/division/apis',
       '/docs',
       '/docs/api',
       '/docs/getting-started',

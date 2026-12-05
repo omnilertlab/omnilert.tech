@@ -1,0 +1,131 @@
+$ next build
+   ▲ Next.js 15.5.28
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 57s
+   Linting and checking validity of types ...
+
+./src/components/layout/site-header.tsx
+54:13  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+97:15  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+./src/lib/seed/docs.ts
+26:10  Warning: 'body' is defined but never used. Allowed unused vars must match /^_/u.  @typescript-eslint/no-unused-vars
+
+info  - Need to disable some ESLint rules? Learn more here: https://nextjs.org/docs/app/api-reference/config/eslint#disabling-rules
+   Collecting page data ...
+   Generating static pages (0/6) ...
+   Generating static pages (1/6) 
+   Generating static pages (2/6) 
+   Generating static pages (4/6) 
+ ✓ Generating static pages (6/6)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                     Size  First Load JS
+┌ ƒ /                                        1.23 kB         128 kB
+├ ƒ /_not-found                                260 B         103 kB
+├ ƒ /.well-known/agent.json                    260 B         103 kB
+├ ƒ /.well-known/AGENTS.md                     260 B         103 kB
+├ ƒ /.well-known/api-catalog                   260 B         103 kB
+├ ƒ /.well-known/llms-full.txt                 260 B         103 kB
+├ ƒ /.well-known/llms.txt                      260 B         103 kB
+├ ƒ /.well-known/mcp                           260 B         103 kB
+├ ƒ /.well-known/sitemap.md                    260 B         103 kB
+├ ƒ /about                                     167 B         106 kB
+├ ƒ /accessibility                           1.24 kB         124 kB
+├ ƒ /admin                                   1.26 kB         128 kB
+├ ƒ /admin/account                            1.9 kB         125 kB
+├ ƒ /admin/activity                          3.09 kB         126 kB
+├ ƒ /admin/analytics                         1.24 kB         124 kB
+├ ƒ /admin/dev-mailbox                       1.24 kB         124 kB
+├ ƒ /admin/divisions                         1.26 kB         128 kB
+├ ƒ /admin/login                             2.26 kB         112 kB
+├ ƒ /admin/media                             1.24 kB         124 kB
+├ ƒ /admin/projects                          5.91 kB         132 kB
+├ ƒ /admin/projects/[id]                      2.7 kB         129 kB
+├ ƒ /admin/projects/[id]/docs                1.93 kB         128 kB
+├ ƒ /admin/projects/[id]/releases            1.93 kB         128 kB
+├ ƒ /admin/projects/[id]/revisions           1.93 kB         128 kB
+├ ƒ /admin/projects/[id]/roadmap             1.93 kB         128 kB
+├ ƒ /admin/projects/import                   1.93 kB         128 kB
+├ ƒ /admin/projects/new                      1.93 kB         128 kB
+├ ƒ /admin/proposals                         2.68 kB         126 kB
+├ ƒ /admin/settings                           1.9 kB         125 kB
+├ ƒ /admin/team                              1.24 kB         124 kB
+├ ƒ /admin/tokens                             1.9 kB         125 kB
+├ ƒ /admin/webhooks                           1.9 kB         125 kB
+├ ƒ /AGENTS.md                                 260 B         103 kB
+├ ƒ /api/auth/dev-login                        260 B         103 kB
+├ ƒ /api/auth/login                            260 B         103 kB
+├ ƒ /api/auth/logout                           260 B         103 kB
+├ ƒ /api/auth/magic-link                       260 B         103 kB
+├ ƒ /api/auth/session                          260 B         103 kB
+├ ƒ /api/auth/totp                             260 B         103 kB
+├ ƒ /api/health                                260 B         103 kB
+├ ƒ /api/mcp                                   260 B         103 kB
+├ ƒ /api/media/[...key]                        260 B         103 kB
+├ ƒ /api/openapi.json                          260 B         103 kB
+├ ƒ /api/projects/[slug]/logo                  260 B         103 kB
+├ ƒ /api/pulse                                 260 B         103 kB
+├ ƒ /api/search-index                          260 B         103 kB
+├ ƒ /api/telemetry                             260 B         103 kB
+├ ƒ /api/v1/admin/ai/copilot                   260 B         103 kB
+├ ƒ /api/v1/admin/github/sync                  260 B         103 kB
+├ ƒ /api/v1/admin/projects                     260 B         103 kB
+├ ƒ /api/v1/admin/projects/[id]                260 B         103 kB
+├ ƒ /api/v1/admin/proposals                    260 B         103 kB
+├ ƒ /api/v1/admin/proposals/[id]/approve       260 B         103 kB
+├ ƒ /api/v1/admin/proposals/[id]/reject        260 B         103 kB
+├ ƒ /api/v1/admin/settings                     260 B         103 kB
+├ ƒ /api/v1/admin/webhooks                     260 B         103 kB
+├ ƒ /api/waitlist                              260 B         103 kB
+├ ƒ /api/waitlist/data                         260 B         103 kB
+├ ƒ /api/webhooks/deploy                       260 B         103 kB
+├ ƒ /api/webhooks/github                       260 B         103 kB
+├ ƒ /changelog                               1.26 kB         128 kB
+├ ƒ /changelog.md                              260 B         103 kB
+├ ƒ /changelog.xml                             260 B         103 kB
+├ ƒ /disclosures                             1.24 kB         124 kB
+├ ƒ /division/[divisionSlug]                 1.23 kB         128 kB
+├ ƒ /docs                                    1.26 kB         128 kB
+├ ƒ /docs/[slug]                             1.76 kB         128 kB
+├ ƒ /docs/api                                1.26 kB         128 kB
+├ ƒ /docs/twin/[...path]                       260 B         103 kB
+├ ƒ /ecosystem                               2.33 kB         129 kB
+├ ƒ /llms-full.txt                             260 B         103 kB
+├ ƒ /llms.txt                                  260 B         103 kB
+├ ƒ /md/project                                260 B         103 kB
+├ ƒ /md/project-doc/[slug]/[doc]               260 B         103 kB
+├ ○ /opengraph-image                           260 B         103 kB
+├ ƒ /privacy                                 1.24 kB         124 kB
+├ ƒ /privacy/my-data                          2.6 kB         126 kB
+├ ƒ /projects                                4.96 kB         132 kB
+├ ƒ /projects.csv                              260 B         103 kB
+├ ƒ /projects.json                             260 B         103 kB
+├ ƒ /projects.md                               260 B         103 kB
+├ ƒ /projects/[slug]                         3.48 kB         130 kB
+├ ƒ /projects/[slug].md                        260 B         103 kB
+├ ƒ /projects/[slug]/changelog               1.26 kB         128 kB
+├ ƒ /projects/[slug]/docs/[docSlug]          1.76 kB         128 kB
+├ ƒ /projects/[slug]/opengraph-image-1le12y    260 B         103 kB
+├ ƒ /roadmap                                 1.26 kB         128 kB
+├ ƒ /roadmap.md                                260 B         103 kB
+├ ƒ /robots.txt                                260 B         103 kB
+├ ƒ /search                                  1.26 kB         128 kB
+├ ƒ /sitemap.md                                260 B         103 kB
+├ ƒ /sitemap.xml                               260 B         103 kB
+├ ƒ /status                                  1.24 kB         124 kB
+├ ƒ /terms                                   1.24 kB         124 kB
+└ ƒ /tools/stack-explorer                    3.67 kB         130 kB
++ First Load JS shared by all                 103 kB
+  ├ chunks/2070-7242186d90339c56.js          46.4 kB
+  ├ chunks/a762aac4-3dff19d08fea95a9.js      54.2 kB
+  └ other shared chunks (total)              1.93 kB
+
+
+ƒ Middleware                                 35.4 kB
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

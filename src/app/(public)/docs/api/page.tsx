@@ -43,13 +43,13 @@ export default async function ApiDocsPage() {
           <li key={surface.href} className="flex flex-wrap items-center justify-between gap-3 py-4">
             <div>
               <Link href={surface.href} className="text-sm font-medium text-ink hover:underline">{surface.label}</Link>
-              <p className="mt-1 text-base leading-7 text-muted">{surface.note}</p>
+              <p className="mt-1 text-base leading-relaxed text-muted">{surface.note}</p>
             </div>
             <Link href={surface.href} className={buttonStyles("ghost", "sm")}>Open</Link>
           </li>
         ))}
       </ul>
-      <p className="mt-10 max-w-prose text-base leading-7 text-muted">
+      <p className="mt-10 max-w-prose text-base leading-relaxed text-muted">
         The OpenAPI 3.1 document is generated from the live route registry, keeping the published contract aligned with the implemented API.
       </p>
     </Section>

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { EmptyState, Section, SectionHeading, buttonStyles } from "@/components/ui";
 import { ProjectDirectory } from "@/components/project-directory";
 import { CompareMatrix } from "@/components/compare-matrix";
+import { cn } from "@/lib/utils";
 import { listPublicProjects, type ProjectFilters } from "@/lib/content/projects";
 import { getPublicDivisions, getStudioProfile } from "@/lib/content/studio";
 
@@ -55,20 +56,31 @@ export default async function ProjectsPage({ searchParams }: PageProps) {
 
       <div className="mt-4 flex flex-wrap items-center gap-3 text-sm">
         <span className="text-muted-foreground">Export:</span>
-        <a href="/projects.csv" className="inline-flex min-h-11 items-center text-accent underline-offset-4 hover:underline" download>CSV</a>
-        <a href="/projects.json" className="inline-flex min-h-11 items-center text-accent underline-offset-4 hover:underline" download>JSON</a>
-        <a href="/projects.md" className="inline-flex min-h-11 items-center text-accent underline-offset-4 hover:underline">Markdown</a>
+        <a href="/projects.csv" className="inline-flex min-h-11 items-center text-muted-foreground underline-offset-4 hover:text-foreground hover:underline" download>CSV</a>
+        <a href="/projects.json" className="inline-flex min-h-11 items-center text-muted-foreground underline-offset-4 hover:text-foreground hover:underline" download>JSON</a>
+        <a href="/projects.md" className="inline-flex min-h-11 items-center text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">Markdown</a>
       </div>
 
       <nav aria-label="Filter by division" className="mt-8 flex flex-wrap gap-2">
-        <Link href="/projects" className={buttonStyles(params.division ? "ghost" : "secondary", "sm")}>
+        <Link
+          href="/projects"
+          className={cn(
+            "inline-flex min-h-11 items-center rounded-full border px-4 text-sm transition-colors",
+            params.division ? "border-border text-muted-foreground hover:text-foreground" : "border-frost bg-frost text-void",
+          )}
+        >
           All
         </Link>
         {divisions.map((division) => (
           <Link
             key={division.id}
             href={"/projects?division=" + division.slug}
-            className={buttonStyles(params.division === division.slug ? "secondary" : "ghost", "sm")}
+            className={cn(
+              "inline-flex min-h-11 items-center rounded-full border px-4 text-sm transition-colors",
+              params.division === division.slug
+                ? "border-frost bg-frost text-void"
+                : "border-border text-muted-foreground hover:text-foreground",
+            )}
           >
             {division.shortName}
           </Link>

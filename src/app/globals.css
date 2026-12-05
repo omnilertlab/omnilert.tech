@@ -5,44 +5,32 @@
 
 @layer base {
   :root {
-    --background: 210 20% 96%;
-    --surface: 0 0% 100%;
-    --surface-subtle: 210 24% 92%;
-    --foreground: 215 24% 16%;
-    --muted-foreground: 214 12% 39%;
-    --border: 212 18% 85%;
-    --border-strong: 213 14% 66%;
-    --accent: 226 72% 51%;
-    --accent-ink: 0 0% 100%;
-    --ring: 226 72% 51%;
-    --status-ok: 151 61% 28%;
-    --status-warn: 32 88% 29%;
-    --status-danger: 354 68% 41%;
-    --status-info: 217 82% 40%;
+    --void: 0 0% 0%;
+    --ash: 0 0% 80%;
+    --frost: 0 0% 100%;
+    --graphite: 0 0% 30%;
+    --graphite-text: 0 0% 54%;
+    --crimson: 349 97% 55%;
+    --background: 0 0% 0%;
+    --surface: 0 0% 0%;
+    --surface-subtle: 0 0% 7%;
+    --foreground: 0 0% 100%;
+    --muted-foreground: 0 0% 80%;
+    --border: 0 0% 20%;
+    --border-strong: 0 0% 30%;
+    --accent: 349 97% 55%;
+    --accent-ink: 0 0% 0%;
+    --ring: 0 0% 100%;
+    --status-ok: 0 0% 80%;
+    --status-warn: 0 0% 80%;
+    --status-danger: 0 0% 80%;
+    --status-info: 0 0% 80%;
     --canvas: var(--background);
     --ink: var(--foreground);
     --muted: var(--muted-foreground);
     --line: var(--border);
-    --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-    --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
-    color-scheme: light;
-  }
-
-  .dark {
-    --background: 216 24% 9%;
-    --surface: 216 20% 13%;
-    --surface-subtle: 216 16% 19%;
-    --foreground: 210 20% 96%;
-    --muted-foreground: 212 10% 72%;
-    --border: 215 14% 25%;
-    --border-strong: 213 12% 42%;
-    --accent: 224 100% 76%;
-    --accent-ink: 222 40% 12%;
-    --ring: 224 100% 76%;
-    --status-ok: 151 58% 65%;
-    --status-warn: 38 94% 67%;
-    --status-danger: 354 84% 72%;
-    --status-info: 213 94% 74%;
+    --font-sans: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
     color-scheme: dark;
   }
 
@@ -183,7 +171,7 @@
   left: 0;
   width: 100%;
   height: 2px;
-  background: hsl(var(--accent));
+  background: hsl(var(--foreground));
   pointer-events: none;
   transform-origin: left center;
   transition: transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1);

@@ -1,22 +1,19 @@
 {
- "phase": "Founder-led production redesign",
- "currentTask": "AD-74 direction recorded; implementing the founder and content-provenance truth layer before replacing the public visual system",
+ "phase": "ThoughtLab redesign (AD-80)",
+ "currentTask": "Phase 4 complete (verify:fast 807/807 PASS, build exit 0, a11y 70/70, verify:browser public 310/310 + admin 48/48); Phase 5 final report to parent next",
  "nextActions": [
-  "Add tested founder settings and demo-content provenance controls",
-  "Implement reviewed GitHub repository import and source evidence",
-  "Rebuild the public homepage, about page, project surfaces, SEO, and performance boundaries",
-  "Run fresh browser, accessibility, SEO, performance, security, and full verification gates"
+  "Phase 5: final report to parent (files per phase, verification evidence, PR title/body); parent owns push + PR"
  ],
- "lastVerifyTier": "verify:fast",
+ "lastVerifyTier": "verify:browser",
  "lastVerifyStatus": "PASS",
- "lastVerifyTimestamp": "2026-12-02T22:31:00.000Z",
- "lastVerifyAppliesTo": "CSP nonce passed to next-themes (AD-79): Providers accepts nonce, root layout passes it; pre-paint theme script now carries the nonce, fixing intermittent chronicle-db color-contrast failure in verify:browser",
+ "lastVerifyTimestamp": "2026-12-04T23:30:00.000Z",
+ "lastVerifyAppliesTo": "ThoughtLab redesign Phase 4 (AD-80): e2e audit rewrites (public-redesign, public-and-admin, a11y, p7, smoke, public-review, unit badge test), subnav click-authoritative fix, docs empty-state 16px, dialog overlay animation, THIRD_PARTY.md fonts, requirements.yml contract texts; visual QA 7 screenshots (home/projects/about 390+1440, project 390) 0px overflow, on-lock",
  "commitHash": "10a146a",
  "counts": {
-  "pass": 178,
+  "blockedOwner": 0,
   "fail": 0,
-  "todo": 0,
-  "blockedOwner": 0
+  "pass": 178,
+  "todo": 0
  },
  "blockers": []
 }

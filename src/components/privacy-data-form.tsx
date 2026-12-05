@@ -40,7 +40,7 @@ export function PrivacyDataForm({ action }: { action: "export" | "erase" }) {
         maxLength={254}
         required
         aria-describedby={uid + "-status"}
-        className="h-11 w-full rounded-md border border-border bg-background px-3 text-base text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        className="h-11 w-full border border-border px-3 text-base text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       />
       <Button type="submit" variant="secondary" disabled={state === "submitting"}>
         {state === "submitting" ? "Sending…" : label}
@@ -78,9 +78,9 @@ export function PrivacyErasureConfirmation({ token }: { token: string }) {
   }
 
   return (
-    <section aria-labelledby={uid + "-heading"} className="rounded-md border border-border bg-surface p-6">
+    <section aria-labelledby={uid + "-heading"} className="border-t border-border pt-6">
       <h2 id={uid + "-heading"} className="text-xl font-semibold text-foreground">Confirm data erasure</h2>
-      <p className="mt-3 text-base leading-7 text-muted-foreground">
+      <p className="mt-3 text-base leading-relaxed text-muted-foreground">
         This permanently deletes every waitlist record associated with your email address. This action cannot be undone.
       </p>
       <form aria-label="Confirm data erasure" aria-busy={state === "submitting"} className="mt-5 space-y-3" onSubmit={submit}>

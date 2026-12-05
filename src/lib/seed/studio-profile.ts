@@ -9,22 +9,22 @@ import type { NewSiteSettingsRow } from '@/lib/db/schema';
 import type { NewDivisionRow } from '@/lib/db/schema';
 
 export const STUDIO_PROFILE = {
-  studioName: 'Omnilert Lab',
-  studioShortName: 'Omnilert',
-  legalEntityName: 'Omnilert Lab',
-  tagline: 'Software by Mehrshad Hamavandy, built in the open with clear engineering decisions.',
-  heroHeadline: 'I build useful software and show how it works.',
+  studioName: 'OmniLertLab',
+  studioShortName: 'OmniLertLab',
+  legalEntityName: 'OmniLertLab',
+  tagline: 'Independent software lab — production-minded web platforms, APIs and tools, documented in the open.',
+  heroHeadline: 'Software that ships, documented in the open.',
   heroSubheadline:
-    'Omnilert Lab is Mehrshad Hamavandy’s engineering workspace for production-minded web platforms, tools and documented source code.',
+    'OmniLertLab is an independent software lab building production-minded web platforms, APIs and tools — with the engineering record public.',
   founderName: 'Mehrshad Hamavandy',
   founderRole: 'Founder & software developer',
   founderBio:
-    'Mehrshad Hamavandy founded Omnilert Lab and builds its software platform. The work focuses on clear interfaces, durable data models, accessible systems and source code that explains its decisions.',
+    'Mehrshad Hamavandy founded OmniLertLab and builds its software platform. The work focuses on clear interfaces, durable data models, accessible systems and source code that explains its decisions.',
   founderProfileUrl: 'https://github.com/omnilertlab',
-  founderSameAs: ['https://github.com/omnilertlab'],
-  primaryDomain: 'omnilertlab.com',
-  supportEmail: 'owner@omnilertlab.com',
-  accentHex: '#2854d9',
+  founderSameAs: ['https://github.com/omnilertlab', 'https://omnilert.tech'],
+  primaryDomain: 'omnilert.tech',
+  supportEmail: 'hi@omnilert.tech',
+  accentHex: '#fc1c46',
   locale: 'en-US',
   policyVersion: '1.0',
   policyEffectiveDate: '2026-11-28',
@@ -43,13 +43,13 @@ export const STUDIO_PROFILE = {
     showDemoContent: false,
   },
   seoDefaults: {
-    titleTemplate: '%s · Omnilert Lab',
-    title: 'Omnilert Lab — software by Mehrshad Hamavandy',
+    titleTemplate: '%s · OmniLertLab',
+    title: 'OmniLertLab — Software by Mehrshad Hamavandy',
     description:
-      'Omnilert Lab is Mehrshad Hamavandy’s engineering workspace: production-minded web platforms, useful developer tools and documented source code.',
-    ogImageAlt: 'Omnilert Lab — Mehrshad Hamavandy, founder and software developer',
+      'OmniLertLab is an independent software lab: production-minded web platforms, compliance APIs, trust tooling and documented source code — founded by Mehrshad Hamavandy.',
+    ogImageAlt: 'OmniLertLab — Mehrshad Hamavandy, founder and software developer',
     twitterCard: 'summary_large_image',
-    keywords: ['Mehrshad Hamavandy', 'Omnilert Lab', 'software developer', 'Next.js', 'TypeScript'],
+    keywords: ['Mehrshad Hamavandy', 'OmniLertLab', 'software developer', 'Next.js', 'TypeScript'],
   },
 } as const;
 
@@ -64,7 +64,7 @@ export interface SeedDivision {
   readonly sortOrder: number;
 }
 
-/** Four public divisions used by the seeded portfolio. */
+/** Six public divisions used by the seeded portfolio. */
 /**
  * Ink drawn on top of a project brand colour ([AI-4]).
  *
@@ -87,48 +87,70 @@ export function defaultOwnerEmail(): string {
 
 export const SEED_DIVISIONS: readonly SeedDivision[] = [
   {
-    slug: 'infrastructure',
-    name: 'Developer Infrastructure',
-    shortName: 'Infrastructure',
-    tagline: 'Storage, messaging and evaluation primitives that hold up under load',
+    slug: 'apis',
+    name: 'APIs & Compliance',
+    shortName: 'APIs',
+    tagline: 'Compliance and validation APIs that answer in milliseconds.',
     description:
-      'Durable primitives for teams that ship: queueing, storage engines and evaluation harnesses with explicit failure modes and measured throughput.',
-    accentHex: '#2563eb',
+      'Compliance and validation APIs on the edge: sanctions screening, VAT and IBAN checks, served from Cloudflare Workers with paid access via x402.',
+    accentHex: '#ffffff',
     icon: 'server',
     sortOrder: 1,
   },
   {
-    slug: 'applied-ai',
-    name: 'Applied AI Systems',
-    shortName: 'Applied AI',
-    tagline: 'Evaluation-first AI systems with auditable cost and latency',
+    slug: 'trust',
+    name: 'Trust & Verification',
+    shortName: 'Trust',
+    tagline: 'Allow-lists and verification for the MCP ecosystem.',
     description:
-      'Retrieval, evaluation and agent runtimes built around measurement: every model call is traced, budgeted and regression-tested.',
-    accentHex: '#7c3aed',
-    icon: 'sparkles',
+      'Allow-lists and verification for the MCP ecosystem: a live registry of verified servers and a license-gated lockfile for CI.',
+    accentHex: '#cccccc',
+    icon: 'shield-check',
     sortOrder: 2,
   },
   {
-    slug: 'product',
-    name: 'Product & Interfaces',
-    shortName: 'Product',
-    tagline: 'Interface systems with typographic discipline',
+    slug: 'data',
+    name: 'Data & Discovery',
+    shortName: 'Data',
+    tagline: 'Public-data actors that turn official sources into structured feeds.',
     description:
-      'Component foundations and interaction patterns that stay legible, keyboard-first and accessible across every viewport.',
-    accentHex: '#0d9488',
-    icon: 'layout-grid',
+      'Public-data actors that turn official sources into structured feeds: EU tenders, drug labels, clinical trials and the Federal Register.',
+    accentHex: '#cccccc',
+    icon: 'database',
     sortOrder: 3,
   },
   {
-    slug: 'operations',
-    name: 'Operations & Analytics',
-    shortName: 'Operations',
-    tagline: 'Observability and privacy-respecting measurement',
+    slug: 'games',
+    name: 'Games & Interactive',
+    shortName: 'Games',
+    tagline: 'Plugins and tools for Minecraft and FiveM servers.',
     description:
-      'Operational tooling that answers "is it healthy?" without collecting personal data: cookieless analytics, digests and status automation.',
-    accentHex: '#b45309',
-    icon: 'activity',
+      'Plugins and tools for Minecraft and FiveM servers: economy shops for Folia and a toolkit for QBX roleplay frameworks.',
+    accentHex: '#ffffff',
+    icon: 'gamepad',
     sortOrder: 4,
+  },
+  {
+    slug: 'research',
+    name: 'Research & Forecasting',
+    shortName: 'Research',
+    tagline: 'Forecasting systems, measured in public.',
+    description:
+      'Forecasting systems, measured in public: an autonomous forecaster on Metaculus with its track record in the open.',
+    accentHex: '#cccccc',
+    icon: 'trending-up',
+    sortOrder: 5,
+  },
+  {
+    slug: 'education',
+    name: 'Education Platforms',
+    shortName: 'Education',
+    tagline: 'Learning platforms built for real classrooms.',
+    description:
+      'Learning platforms built for real classrooms: a learning management system with courses, carts, assignments and certificates.',
+    accentHex: '#ffffff',
+    icon: 'graduation-cap',
+    sortOrder: 6,
   },
 ];
 

@@ -48,25 +48,29 @@ async function projectRowText(page: Page, slug: string): Promise<string> {
 }
 
 test.describe("public portfolio", () => {
-  test("PUB-2 home page presents the founder and a source ledger without aggregate telemetry", async ({ page }) => {
+  // AD-80 (D12/D13): the homepage hero carries the studio headline and the
+  // source ledger; the founder is named on About + in SEO only, and the
+  // footer is a single quiet line with no founder credit.
+  test("PUB-2 home page presents the source ledger without aggregate telemetry", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("I build useful software and show how it works.");
-    await expect(page.getByText("Mehrshad Hamavandy", { exact: true }).first()).toBeVisible();
-    await expect(page.getByRole("link", { name: "View projects", exact: true })).toHaveAttribute("href", "/projects");
-    await expect(page.getByRole("link", { name: "Founder profile on GitHub" })).toHaveAttribute("href", "https://github.com/omnilertlab");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Software that ships, documented in the open.");
+    await expect(page.getByText("Mehrshad Hamavandy", { exact: true })).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "View work", exact: true })).toHaveAttribute("href", "/projects");
 
     const ledger = page.getByTestId("project-ledger");
-    await expect(ledger.getByRole("link", { name: "Omnilert Lab", exact: true })).toBeVisible();
-    await expect(ledger).toContainText("Source available");
-    await expect(ledger.getByRole("link", { name: "View source" })).toHaveAttribute("href", "https://github.com/omnilertlab/omnilertlab");
-    await expect(ledger.getByRole("link", { name: "View source" })).toHaveAttribute("rel", /noopener/);
-    await expect(ledger.getByRole("link", { name: "View source" })).toHaveAttribute("rel", /noreferrer/);
+    const lab = ledger.locator('article[data-project-slug="omnilert-lab"]');
+    await expect(lab.getByRole("link", { name: "OmniLertLab", exact: true })).toBeVisible();
+    await expect(lab).toContainText("Source available");
+    await expect(lab.getByRole("link", { name: "View source" })).toHaveAttribute("href", "https://github.com/omnilertlab/omnilert.tech");
+    await expect(lab.getByRole("link", { name: "View source" })).toHaveAttribute("rel", /noopener/);
+    await expect(lab.getByRole("link", { name: "View source" })).toHaveAttribute("rel", /noreferrer/);
     await expect(ledger.getByRole("link", { name: /Chronicle DB|Specter Eval|Quantum Ledger/ })).toHaveCount(0);
 
     await expect(page.getByRole("region", { name: "Studio pulse" })).toHaveCount(0);
     await expect(page.getByRole("main")).not.toContainText(/Stars|Commits \/ 30d|Mean health|Mean uptime|Health percentile/i);
-    await expect(page.getByRole("contentinfo")).toContainText(/Omnilert/);
-    await expect(page.getByRole("contentinfo")).toContainText("Founded and built by Mehrshad Hamavandy.");
+    await expect(page.getByRole("contentinfo")).toContainText(/OmniLertLab/);
+    await expect(page.getByRole("contentinfo")).toContainText("hi@omnilert.tech");
+    await expect(page.getByRole("contentinfo")).not.toContainText("Founded and built by");
   });
 
   test("PUB-3 project cards in the directory carry status, stack and division, filtered by division", async ({ page }) => {
@@ -75,12 +79,14 @@ test.describe("public portfolio", () => {
     await expect(page.getByText(/Showing \d+ projects?/)).toBeVisible();
     await expect(page.getByText("quantum-ledger")).toHaveCount(0);
 
+    // The filter pills render the division short name ("APIs"); the filtered
+    // page heading carries the full division name.
     const filters = page.getByRole("navigation", { name: "Filter by division" });
-    await filters.getByRole("link", { name: "Product", exact: true }).click();
-    await expect(page).toHaveURL(/\/projects\?division=product/);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Product & Interfaces");
+    await filters.getByRole("link", { name: "APIs", exact: true }).click();
+    await expect(page).toHaveURL(/\/projects\?division=apis/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("APIs & Compliance");
     await expect(page.getByText("Showing 1 project", { exact: true })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Omnilert Lab", exact: true }).first()).toBeVisible();
+    await expect(page.getByRole("link", { name: "Edge APIs", exact: true }).first()).toBeVisible();
     await expect(page.getByRole("link", { name: /Chronicle DB|Specter Eval|Quantum Ledger/ })).toHaveCount(0);
 
     await filters.getByRole("link", { name: "All", exact: true }).click();
@@ -90,7 +96,7 @@ test.describe("public portfolio", () => {
 
   test("PUB-4 project detail renders architecture and truthful source state without invented content", async ({ page }) => {
     await page.goto("/projects/omnilert-lab");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Omnilert Lab");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("OmniLertLab");
     await expect(page.getByRole("navigation", { name: "Breadcrumb" })).toContainText("Projects");
 
     // Architecture: the drawing is paired with a table of every node and edge.
@@ -101,7 +107,7 @@ test.describe("public portfolio", () => {
     await expect(archTable.getByRole("columnheader", { name: "Connections" })).toBeVisible();
     expect(await archTable.locator("tbody tr").count()).toBeGreaterThanOrEqual(3);
 
-    await expect(page.getByRole("link", { name: "Repository", exact: true })).toHaveAttribute("href", "https://github.com/omnilertlab/omnilertlab");
+    await expect(page.getByRole("link", { name: "Repository", exact: true })).toHaveAttribute("href", "https://github.com/omnilertlab/omnilert.tech");
     await expect(page.getByText("Repository linked. Source metadata has not been synced.")).toBeVisible();
     await expect(page.getByRole("main")).not.toContainText(/Stars|Commits \/ 30d|Health score|Health grade|Uptime \/ 90d/i);
 
@@ -116,7 +122,7 @@ test.describe("public portfolio", () => {
 
   test("PUB-5 project markdown twin answers negotiation and preserves truthful provenance", async ({ page }) => {
     await page.goto("/projects/omnilert-lab");
-    await expect(page.getByRole("heading", { level: 1, name: "Omnilert Lab" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "OmniLertLab" })).toBeVisible();
 
     const markdown = await page.request.get(BASE + "/projects/omnilert-lab.md", {
       headers: { Accept: "text/markdown" },
@@ -124,10 +130,10 @@ test.describe("public portfolio", () => {
     expect(markdown.status()).toBe(200);
     expect(markdown.headers()["content-type"]).toContain("text/markdown");
     const body = await markdown.text();
-    expect(body).toContain("# Omnilert Lab");
+    expect(body).toContain("# OmniLertLab");
     expect(body).toContain("The source behind this site");
     expect({
-      includesRepository: body.includes("https://github.com/omnilertlab/omnilertlab"),
+      includesRepository: body.includes("https://github.com/omnilertlab/omnilert.tech"),
       excludesUnsupportedMetrics: !/health score|stars|commits \(30d\)|velocity/i.test(body),
     }).toEqual({ includesRepository: true, excludesUnsupportedMetrics: true });
   });
@@ -163,12 +169,14 @@ test.describe("public portfolio", () => {
   });
 
   test("PUB-7 division hub hosts the division description and its public source ledger", async ({ page }) => {
-    await page.goto("/division/product");
-    await expect(page.getByRole("heading", { name: "Product & Interfaces" }).first()).toBeVisible();
+    await page.goto("/division/apis");
+    await expect(page.getByRole("heading", { name: "APIs & Compliance" }).first()).toBeVisible();
     await expect(page.getByRole("link", { name: "All projects" })).toHaveAttribute("href", "/projects");
     const ledger = page.getByTestId("project-ledger");
-    await expect(ledger.getByRole("link", { name: "Omnilert Lab", exact: true })).toBeVisible();
-    await expect(ledger).toContainText("Source available");
+    await expect(ledger.getByRole("link", { name: "Edge APIs", exact: true })).toBeVisible();
+    // Edge APIs has a live site link but no repository link, so its ledger row
+    // states the honest provenance instead of claiming source availability.
+    await expect(ledger).toContainText("Published project");
     await expect(ledger.getByRole("link", { name: /Chronicle DB|Specter Eval|Quantum Ledger/ })).toHaveCount(0);
   });
 
@@ -186,7 +194,7 @@ test.describe("public portfolio", () => {
     await page.goto("/search?q=omnilert");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Search public work.");
     await expect(page.getByRole("searchbox", { name: "Search projects" })).toHaveValue("omnilert");
-    await expect(page.getByRole("link", { name: "Omnilert Lab", exact: true })).toBeVisible();
+    await expect(page.getByRole("link", { name: "OmniLertLab", exact: true })).toBeVisible();
 
     await page.getByRole("searchbox", { name: "Search projects" }).fill("chronicle");
     await page.getByRole("searchbox", { name: "Search projects" }).press("Enter");
@@ -217,23 +225,20 @@ test.describe("public portfolio", () => {
   });
 
   test("PUB-13 public search is keyboard-operable without a global command palette", async ({ page }) => {
+    // AD-80: the header carries no Search link and no command palette; the
+    // search route is reached directly and stays a plain server form.
     await page.goto("/");
     await page.keyboard.press("Control+k");
     await expect(page.locator("[cmdk-input]")).toHaveCount(0);
 
-    const searchLink = page.getByRole("banner").getByRole("link", { name: "Search", exact: true });
-    await expect(searchLink).toHaveAttribute("href", "/search");
-    await searchLink.focus();
-    await page.keyboard.press("Enter");
-    await expect(page).toHaveURL(/\/search$/);
-
+    await page.goto("/search");
     const search = page.getByRole("searchbox", { name: "Search projects" });
     await search.focus();
     await expect(search).toBeFocused();
     await search.fill("Omnilert");
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL(/\/search\?q=Omnilert$/);
-    await expect(page.getByRole("link", { name: "Omnilert Lab", exact: true })).toBeVisible();
+    await expect(page.getByRole("link", { name: "OmniLertLab", exact: true })).toBeVisible();
   });
 
   test("PUB-15 public routes render with a skip link and no console errors", async ({ page }) => {
@@ -255,11 +260,11 @@ test.describe("public portfolio", () => {
 
   test("PUB-15 markdown twins answer content negotiation for every public surface", async ({ page }) => {
     const surfaces: Array<[string, RegExp]> = [
-      ["/", /Omnilert Lab/],
-      ["/projects", /Omnilert Lab/],
+      ["/", /OmniLertLab/],
+      ["/projects", /OmniLertLab/],
       ["/changelog", /^# Changelog/],
       ["/roadmap", /^# Roadmap/],
-      ["/projects/omnilert-lab", /Omnilert Lab/],
+      ["/projects/omnilert-lab", /OmniLertLab/],
     ];
     for (const [path, marker] of surfaces) {
       const response = await page.request.get(BASE + path, { headers: { Accept: "text/markdown" } });
@@ -320,16 +325,12 @@ test.describe("admin console", () => {
     const skip = page.getByRole("link", { name: /skip to content/i });
     await expect(skip).toBeFocused();
 
-    // DSN-9: theme switching persists the selected appearance
-    const themeButton = page.getByRole("button", { name: /Switch to (dark|light) theme/ });
-    await expect(themeButton).toBeVisible();
-    const currentTheme = await page.locator("html").evaluate((element) => element.classList.contains("dark") ? "dark" : "light");
-    const nextTheme = currentTheme === "dark" ? "light" : "dark";
-    await themeButton.click();
-    await expect(page.locator("html")).toHaveClass(new RegExp(nextTheme));
-    await expect(page.locator("html")).not.toHaveClass(new RegExp(currentTheme));
+    // DSN-9: dark-only. There is no theme toggle: the document is always
+    // dark and stays dark across a reload (AD-80, forcedTheme="dark").
+    await expect(page.getByRole("button", { name: /Switch to (dark|light) theme/ })).toHaveCount(0);
+    await expect(page.locator("html")).toHaveClass(/dark/);
     await page.reload();
-    await expect(page.locator("html")).toHaveClass(new RegExp(nextTheme));
+    await expect(page.locator("html")).toHaveClass(/dark/);
 
     // DSN-10: multimodal status badges on /projects
     await page.goto("/projects");
@@ -446,15 +447,16 @@ test.describe("admin console", () => {
     await viewToggle.getByRole("radio", { name: "Table view" }).click();
     await expect(page.getByTestId("projects-table")).toBeVisible();
 
-    // ADM-5: inline cell editing
-    const editBtn = page.getByRole("button", { name: /inline edit chronicle db/i });
+    // ADM-5: inline cell editing (seeded MCP Trust Ledger row; chronicle-db
+    // was a deleted demo project — AD-80).
+    const editBtn = page.getByRole("button", { name: /inline edit mcp trust ledger/i });
     if (await editBtn.isVisible()) {
       await editBtn.click();
-      const input = page.getByTestId("inline-edit-chronicle-db");
+      const input = page.getByTestId("inline-edit-mcp-trust-ledger");
       await expect(input).toBeVisible();
-      await input.fill("Chronicle DB Modified");
+      await input.fill("MCP Trust Ledger Modified");
       await input.press("Enter");
-      await expect(page.getByText("Chronicle DB Modified")).toBeVisible();
+      await expect(page.getByText("MCP Trust Ledger Modified")).toBeVisible();
     }
   });
 
@@ -760,7 +762,7 @@ test.describe("admin console", () => {
   test("ADM-15 settings saved in the console rebrand the public site", async ({ page }) => {
     const tagline = "Operator-edited tagline " + stamp();
     await page.goto("/admin/settings");
-    await page.locator('input[name="studioName"]').fill("Omnilert Lab");
+    await page.locator('input[name="studioName"]').fill("OmniLertLab");
     await page.locator('input[name="tagline"]').fill(tagline);
     await page.getByRole("button", { name: "Save settings" }).click();
     await expect(page.getByText("Settings saved")).toBeVisible();
@@ -768,7 +770,10 @@ test.describe("admin console", () => {
     await page.reload();
     await expect(page.locator('input[name="tagline"]')).toHaveValue(tagline);
     await page.goto("/");
-    await expect(page.getByRole("contentinfo")).toContainText(tagline);
+    // AD-80: the tagline lives in the header now, not the footer — the footer
+    // is a single quiet line (studio name, support email, legal links).
+    await expect(page.getByRole("banner")).toContainText(tagline);
+    await expect(page.getByRole("contentinfo")).not.toContainText(tagline);
   });
 
   test("ADM-16 a token issued in the console is listed with its prefix and can be revoked", async ({ page }) => {

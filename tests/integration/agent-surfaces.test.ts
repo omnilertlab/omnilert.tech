@@ -18,7 +18,7 @@ import http from 'node:http';
 import net from 'node:net';
 import path from 'node:path';
 import { spawn, type ChildProcess } from 'node:child_process';
-import { apiTokens } from '@/lib/db/schema';
+import { apiTokens, projectDocs } from '@/lib/db/schema';
 import { hashApiToken, tokenPrefix } from '@/lib/auth/tokens';
 import { estimateTokens } from '@/lib/content/agent-surfaces';
 import { JSONRPC_ERRORS, MCP_PROTOCOL_VERSION, MCP_TOOLS } from '@/lib/mcp';
@@ -130,6 +130,23 @@ beforeAll(async () => {
     createdAt: Date.now(),
   });
   token = raw;
+  // AD-80: no project docs are seeded, so the AGT-5 markdown surface is
+  // exercised with one explicit doc row for the first public project.
+  await harness.db.insert(projectDocs).values({
+    id: 'doc_agent_surface',
+    projectId: SEED_IDS.project(TRUTH_SLUGS[0]!),
+    slug: 'overview',
+    title: 'Overview',
+    summary: 'Overview of the platform.',
+    bodyMarkdown: '# Overview\n\nThe platform is a production-minded publishing and engineering workspace, built in the open.\n',
+    section: 'guide',
+    versionTag: 'latest',
+    isPublished: true,
+    sortOrder: 0,
+    tokenEstimate: 24,
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+  });
   // The public truth layer serves only records with a real source provenance;
   // demo projects stay displayable but are not part of the machine surface.
   const firstSlug = TRUTH_SLUGS[0];

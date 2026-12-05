@@ -32,7 +32,7 @@ const INP_LIMIT_MS = 200;
 const RESPONSE_P95_LIMIT_MS = 400;
 const SOAK_ITERATIONS = 500;
 
-const ROUTES = ['/', '/projects', '/projects/chronicle-db', '/changelog', '/roadmap', '/docs', '/status', '/tools/stack-explorer'];
+const ROUTES = ['/', '/projects', '/projects/mcp-trust-ledger', '/changelog', '/roadmap', '/docs', '/status', '/tools/stack-explorer'];
 
 const chunks: string[] = [];
 let failures = 0;

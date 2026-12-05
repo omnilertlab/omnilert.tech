@@ -83,7 +83,7 @@ export function EcosystemGraph({ nodes, edges }: { nodes: GraphNode[]; edges: Gr
             const isActive = active === node.slug;
             return (
               <g key={node.slug} transform={"translate(" + position.x + " " + position.y + ")"}>
-                <circle r={isActive ? 7 : 5} className={cn("fill-current", isActive ? "text-ink" : "text-accent")} />
+                <circle r={isActive ? 7 : 5} className={cn("fill-current", isActive ? "text-ink" : "text-muted")} />
                 <text
                   y={-12}
                   textAnchor="middle"

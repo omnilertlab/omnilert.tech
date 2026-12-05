@@ -1,0 +1,9 @@
+$ tsx tools/verify-fast.ts
+
+> typecheck
+tests/integration/db-schema.test.ts(187,58): error TS2493: Tuple type 'readonly []' of length '0' has no element at index '0'.
+$ tsc --noEmit
+[ELIFECYCLE] Command failed with exit code 2.
+
+verify:fast FAIL - typecheck (log: evidence/verify-fast.log)
+[ELIFECYCLE] Command failed with exit code 1.

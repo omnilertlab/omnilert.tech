@@ -139,7 +139,7 @@ export default async function ProjectPage({ params }: PageProps) {
         <div className="mt-8 flex flex-wrap items-start justify-between gap-6">
           <div className="max-w-3xl">
             <p className="text-sm font-medium text-muted-foreground">{division?.name ?? "General"}</p>
-            <h1 className="mt-3 text-4xl font-semibold tracking-tight text-foreground md:text-5xl">{project.name}</h1>
+            <h1 className="mt-3 text-heading font-semibold tracking-tight text-foreground">{project.name}</h1>
             <p className="mt-4 max-w-prose text-lg leading-8 text-muted-foreground">{project.tagline}</p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <StatusBadge status={project.status} />
@@ -209,7 +209,7 @@ export default async function ProjectPage({ params }: PageProps) {
             </div>
 
             <div id="architecture" className="mt-16 scroll-mt-52">
-              <h2 className="text-2xl font-semibold tracking-tight text-foreground">Architecture</h2>
+              <h2 className="text-heading-sm font-semibold tracking-tight text-foreground">Architecture</h2>
               {architecture.summary.length > 0 ? (
                 <p className="mt-3 max-w-prose text-base leading-7 text-muted-foreground">{architecture.summary}</p>
               ) : null}
@@ -259,7 +259,7 @@ export default async function ProjectPage({ params }: PageProps) {
             </div>
 
             <div id="demo" className="mt-16 scroll-mt-52">
-              <h2 className="text-2xl font-semibold tracking-tight text-foreground">Demo</h2>
+              <h2 className="text-heading-sm font-semibold tracking-tight text-foreground">Demo</h2>
               {project.demoSpec.kind === "none" ? (
                 <p className="mt-4 text-base text-muted-foreground">No interactive demo recorded for this project.</p>
               ) : (
@@ -270,9 +270,9 @@ export default async function ProjectPage({ params }: PageProps) {
             </div>
             {docsEnabled ? (
               <div id="docs" className="mt-16 scroll-mt-52">
-                <h2 className="text-2xl font-semibold tracking-tight text-foreground">Documentation</h2>
+                <h2 className="text-heading-sm font-semibold tracking-tight text-foreground">Documentation</h2>
                 {docs.length === 0 ? (
-                  <p className="mt-4 text-sm text-muted-foreground">No documentation has been published for this project yet.</p>
+                  <p className="mt-4 text-base text-muted-foreground">No documentation has been published for this project yet.</p>
                 ) : (
                   <ul className="mt-6 divide-y divide-line border-y border-border">
                     {docs.map((doc) => (
@@ -294,7 +294,7 @@ export default async function ProjectPage({ params }: PageProps) {
             {releasesEnabled ? (
               <div id="releases" className="mt-16 scroll-mt-52">
                 <div className="flex items-end justify-between gap-4">
-                  <h2 className="text-2xl font-semibold tracking-tight text-foreground">Releases</h2>
+                  <h2 className="text-heading-sm font-semibold tracking-tight text-foreground">Releases</h2>
                   <Link href={"/projects/" + project.slug + "/changelog"} className={buttonStyles("ghost", "sm")}>All releases</Link>
                 </div>
                 {releases.length === 0 ? (

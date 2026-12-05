@@ -91,7 +91,7 @@ export function StackExplorer({ projects, initialSelection }: StackExplorerProps
             value={queryDraft}
             onChange={(event) => setQueryDraft(event.target.value)}
             placeholder="Name, tagline or tag"
-            className="mt-2 h-12 w-full rounded border border-border bg-background px-3 text-base text-foreground placeholder:text-muted-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            className="mt-2 h-12 w-full border border-border px-3 text-base text-foreground placeholder:text-muted-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           />
         </div>
 
@@ -105,8 +105,8 @@ export function StackExplorer({ projects, initialSelection }: StackExplorerProps
                 <label
                   key={facet.value}
                   className={
-                    "inline-flex min-h-11 cursor-pointer items-center rounded border px-3 text-sm focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring " +
-                    (pressed ? "border-foreground bg-foreground text-background" : "border-border text-muted-foreground hover:text-foreground")
+                    "inline-flex min-h-11 cursor-pointer items-center rounded-full border px-3 text-sm focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring " +
+                    (pressed ? "border-frost bg-frost text-void" : "border-border text-muted-foreground hover:text-foreground")
                   }
                 >
                   <input
@@ -117,7 +117,7 @@ export function StackExplorer({ projects, initialSelection }: StackExplorerProps
                     onChange={() => setSelection((current) => ({ ...current, languages: toggle(current.languages, facet.value) }))}
                     className="sr-only"
                   />
-                  {facet.label} <span className={pressed ? "text-background/70" : "text-muted-foreground"}>({facet.count})</span>
+                  {facet.label} <span className={pressed ? "text-void/70" : "text-muted-foreground"}>({facet.count})</span>
                 </label>
               );
             })}
@@ -133,8 +133,8 @@ export function StackExplorer({ projects, initialSelection }: StackExplorerProps
                 <label
                   key={facet.value}
                   className={
-                    "inline-flex min-h-11 cursor-pointer items-center rounded border px-3 text-sm focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring " +
-                    (pressed ? "border-foreground bg-foreground text-background" : "border-border text-muted-foreground hover:text-foreground")
+                    "inline-flex min-h-11 cursor-pointer items-center rounded-full border px-3 text-sm focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring " +
+                    (pressed ? "border-frost bg-frost text-void" : "border-border text-muted-foreground hover:text-foreground")
                   }
                 >
                   <input
@@ -145,7 +145,7 @@ export function StackExplorer({ projects, initialSelection }: StackExplorerProps
                     onChange={() => setSelection((current) => ({ ...current, divisions: toggle(current.divisions, facet.value) }))}
                     className="sr-only"
                   />
-                  {facet.label} <span className={pressed ? "text-background/70" : "text-muted-foreground"}>({facet.count})</span>
+                  {facet.label} <span className={pressed ? "text-void/70" : "text-muted-foreground"}>({facet.count})</span>
                 </label>
               );
             })}
@@ -161,8 +161,8 @@ export function StackExplorer({ projects, initialSelection }: StackExplorerProps
                 <label
                   key={facet.value}
                   className={
-                    "inline-flex min-h-11 cursor-pointer items-center rounded border px-3 text-sm focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring " +
-                    (pressed ? "border-foreground bg-foreground text-background" : "border-border text-muted-foreground hover:text-foreground")
+                    "inline-flex min-h-11 cursor-pointer items-center rounded-full border px-3 text-sm focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring " +
+                    (pressed ? "border-frost bg-frost text-void" : "border-border text-muted-foreground hover:text-foreground")
                   }
                 >
                   <input
@@ -173,7 +173,7 @@ export function StackExplorer({ projects, initialSelection }: StackExplorerProps
                     onChange={() => setSelection((current) => ({ ...current, statuses: toggle(current.statuses, facet.value) }))}
                     className="sr-only"
                   />
-                  {facet.label} <span className={pressed ? "text-background/70" : "text-muted-foreground"}>({facet.count})</span>
+                  {facet.label} <span className={pressed ? "text-void/70" : "text-muted-foreground"}>({facet.count})</span>
                 </label>
               );
             })}
@@ -183,21 +183,21 @@ export function StackExplorer({ projects, initialSelection }: StackExplorerProps
         <div className="mt-6 flex flex-wrap gap-2">
           <button
             type="submit"
-            className="inline-flex min-h-11 items-center rounded border border-foreground bg-foreground px-3 text-sm font-medium text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            className="inline-flex min-h-11 items-center rounded-full border border-frost bg-frost px-3 text-sm font-medium text-void focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             Apply filters
           </button>
           <button
             type="button"
             onClick={reset}
-            className="inline-flex min-h-11 items-center rounded border border-border px-3 text-sm font-medium text-muted-foreground hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            className="inline-flex min-h-11 items-center rounded-full border border-border px-3 text-sm font-medium text-muted-foreground hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             Reset
           </button>
           <a
             href={shareHref}
             data-testid="explorer-share-link"
-            className="inline-flex min-h-11 items-center rounded border border-border px-3 text-sm font-medium text-muted-foreground hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            className="inline-flex min-h-11 items-center rounded-full border border-border px-3 text-sm font-medium text-muted-foreground hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             Shareable link
           </a>
@@ -209,7 +209,7 @@ export function StackExplorer({ projects, initialSelection }: StackExplorerProps
           <h2 id={uid + "-totals"} className="text-lg font-semibold text-foreground">Published record summary</h2>
           <dl data-testid="explorer-aggregates" className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
             {summaries.map(([label, value]) => (
-              <div key={label} className="rounded border border-border bg-surface p-4">
+              <div key={label} className="border-t border-border pt-4">
                 <dt className="text-sm text-muted-foreground">{label}</dt>
                 <dd className="mt-1 font-mono text-xl text-foreground">{value}</dd>
               </div>
@@ -241,9 +241,9 @@ export function StackExplorer({ projects, initialSelection }: StackExplorerProps
           {sorted.length === 0 ? (
             <p className="mt-3 text-base text-muted-foreground">No public project matches those filters.</p>
           ) : (
-            <ul className="mt-4 space-y-3">
+            <ul className="mt-4 divide-y divide-border border-y border-border">
               {sorted.map((project) => (
-                <li key={project.slug} className="rounded border border-border bg-surface p-4">
+                <li key={project.slug} className="py-4">
                   <div className="flex flex-wrap items-baseline justify-between gap-3">
                     <Link href={"/projects/" + project.slug} className="text-base font-medium text-foreground hover:underline hover:underline-offset-4">
                       {project.name}

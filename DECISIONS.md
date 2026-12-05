@@ -1007,3 +1007,126 @@ intermediate state. The fix is two lines: `Providers` accepts `nonce` and
 passes it to `ThemeProvider`, and the root layout (which already reads the
 nonce for the JSON-LD script) passes it down. This also removes the real
 user-facing theme flash on slow connections; the test itself is unchanged.
+
+## AD-80: ThoughtLab redesign — Void canvas, Space Grotesk, real work
+
+Rebuilds the public site on the ThoughtLab design system (Refero style
+82d52a5f): void-black `#000000` canvas, one geometric sans (Space Grotesk
+Variable, self-hosted via `@fontsource-variable`), Frost `#ffffff` / Ash
+`#cccccc` type, and a single Crimson Signal `#fc1c46` reserved for the one
+primary action per view. No shadows, no card fills, no second accent. Work is
+a stacked transparent ledger, not a card grid; the footer is a single quiet
+line; the header is a 72px transparent row with a full-screen overlay menu.
+Full reference lock, token extraction and decision ledger live in
+`~/workspace/omnilert-tech-redesign/REDESIGN-LOCK-AND-PLAN.md`.
+
+Deliberate deviations from the reference (all for the repo's WCAG 2.2 AA gate):
+Graphite `#4c4c4c` is 2.45:1 on Void, so meta text uses `#8a8a8a` (6.08:1);
+the crimson pill uses black text (5.39:1; white on crimson is 3.89:1);
+dark-only theme (`forcedTheme="dark"`, AD-79 nonce flow intact); no WebGL
+sphere (repo bans `three`; the monumental display type is the visual event).
+Type is fluid (`clamp()` display sizes) so the 198px scale jumps survive at
+360px without overflow. Status semantics go monochrome (icon + label, never
+colour). Fonts are vendored woff2 (`@fontsource-variable/*`), no CDN, no
+build-time network; Geist removed after the swap.
+
+Content: the 8 public demo projects + 1 private demo are deleted from the
+seed and replaced by real OmniLertLab work (Edge APIs, MCP Trust Ledger,
+Apify Actors, FoliaShop, QBX Toolkit, Metaculus Forecasting, Fluenva LMS;
+`omnilert-lab` kept). No invented metrics, testimonials, stars/forks or
+links — every number and URL verified or omitted. Seed rebrand: `OmniLertLab`,
+`omnilert.tech`, `hi@omnilert.tech`, accent `#fc1c46` (same values as PR #4).
+
+Founder placement (user instruction): Mehrshad Hamavandy appears in visible
+UI only on the About page (founder section). SEO keeps him: homepage + About
+titles/descriptions, Person + ProfilePage JSON-LD (`sameAs` github.com/
+omnilertlab + omnilert.tech), `authors`/`creator`.
+
+Test changes (genuine contract changes only, never weakened): a11y
+`PUBLIC_ROUTES` `/projects/chronicle-db` → `/projects/mcp-trust-ledger`;
+theme-toggle + founder-in-nav/footer assertions removed or retargeted;
+demo-slug references → real slugs; the founder-truth test asserts the new
+placement rule (About + SEO only); seed-value assertions updated to the new
+brand values. Admin console inherits the new tokens only — no UX restructure.
+
+Phase 2 completion (4 Dec 2026, gate green: `verify:fast` 804/804 PASS,
+`pnpm build` exit 0): homepage hero + ledger, projects index (directory,
+compare matrix, filter pills, export links), project detail page, About page,
+project OG card (founder credit removed) and DemoRunner/subnav tokens all on
+the new system; `project-showcase.tsx` + `project-card.tsx` deleted (zero
+imports; the redesign spec asserts the showcase region absent). Two seed bugs
+found by the gate and fixed in-product, not in tests: every real project had
+`publishedDaysAgo: null`, so `publicConditions()` (`publishedAt IS NOT NULL`)
+listed only `omnilert-lab` — all eight now publish at seed time; and
+`seedManifest()` hard-coded `docs: 24`, now derived as
+`seededDocCount() + SEED_GUIDES.length` (= 12 guides, 0 project docs).
+`resolveBidirectionalEdges()` gained an optional edge-set parameter (default
+still the seed) so the inverse-kind derivation stays unit-tested with the
+seed carrying zero edges by design — no invented relationships. The Phase 4
+test audit was pulled forward into the Phase 2 gate (26 failures → 0):
+`db-schema`, `seed-consistency`, `projects-crud`, `founder-content-truth`,
+`public-feature-flags`, `public-record-surfaces`, `seo-routes`,
+`agent-surfaces`, `rel1-inverse-kinds` now assert the AD-80 contract
+(8 public projects, 6 divisions, 0 docs/releases/roadmap/relationships
+seeded, `OmniLertLab` / `omnilert.tech`); demo-dependent assertions use
+explicit in-test fixture rows instead of seeded demos.
+
+Phase 3 completion (4 Dec 2026, gate green: `verify:fast` 804/804 PASS,
+`pnpm build` exit 0): token/type-scale pass on docs, changelog, roadmap,
+status, search, stack-explorer, ecosystem, legal pages, division pages,
+project changelog/doc pages and Markdown prose (long-form 1.6);
+`SystemModeBadge` deleted (its `mode` prop does not map onto
+`summary.health.configMode`); SEO verified (Person `sameAs` incl.
+omnilert.tech). Note: no AD-80 paragraph was appended for Phase 3 at the
+time; this paragraph records it retrospectively. `STATE.json` `counts.pass`
+was corrected 178 (requirements) after a wrong 804 (vitest count) failed
+`tests/unit/tooling.test.ts`.
+
+Phase 4 completion (4 Dec 2026, gates green): full e2e audit against the
+AD-80 contract. Rewrote `tests/e2e/public-redesign.spec.ts` (dark-only, no
+theme toggle; Space Grotesk type; "View work" hero link; search is a direct
+route with no banner link or palette; menu button "Open navigation menu";
+44px controls without Search/theme-toggle; `/division/apis`; surface-blur
+fallback retargeted to the project sub-nav; one editorial hero item; deleted
+demo slug 404s; H1 "OmniLertLab"; About bio sentence; homepage asserts the
+founder is NOT named (D12); WCAG single dark pass), `tests/e2e/public-and-
+admin.spec.ts` (PUB-2/3/4/5/7/13/14/15, DSN-9 dark-only, ADM-4/5 inline
+edit on `mcp-trust-ledger`, ADM-15 studioName `OmniLertLab`), `tests/e2e/
+a11y-and-responsive.spec.ts` (`/projects/mcp-trust-ledger`),
+`tests/e2e/p7-surfaces.spec.ts` (`OmniLertLab`, 4 `in_development` projects),
+`tests/e2e/public-smoke.spec.ts` (menu-button affordance, deleted demo slug
+404), `tests/unit/project-ledger.test.ts` (fixture name + repo URL) and
+`tools/audit-*.ts` + `tools/audit-crawl.ts` routes. `requirements.yml`
+texts updated (CMP-2, DSN-2/3/4/9, PRJ-16, PUB-2); `THIRD_PARTY.md` font
+row corrected to Space Grotesk/JetBrains Mono Variable with the CMP-2 unit
+assertion. Four root causes found by the browser gate and fixed in-product:
+(1) project docs empty-state paragraph was 14px (`text-sm` → `text-base`
+in `projects/[slug]/page.tsx`); (2) the project sub-nav scroll-spy reverted
+a clicked tab on short pages — the target section can never scroll to the
+activation line, so clicks are now authoritative for 1500ms
+(`project-subnav.tsx`, `suppressSpyUntilRef`); (3) the mobile menu overlay
+carried no dialog animation — it now has `editorial-dialog-overlay` +
+`data-state="open"` (`site-header.tsx`); (4) `RoadmapStatusBadge` "warning"
+tone is monochrome by design (D7) — `text-status-warn` only exists in
+`health-badge.tsx` — so the paused-badge e2e assertion became an honest
+empty-roadmap assertion plus a new `tests/unit/roadmap-status-badge.test.ts`
+(3 tests). Two test-contract corrections: the overflow spec's 320px width
+is below the plan §8 mobile floor (360px; the 48px display headline
+overflows 7px at 320px, clean at 360px) and the division filter pills
+render `shortName` ("APIs"), not the full division name. Infrastructure
+found along the way (not product defects): Playwright browsers were missing
+after a VM replacement (`playwright install chromium`); the e2e data dir
+`.data-e2e` held the Dec-2 demo seed and `db:seed --force` never reseeds a
+populated DB (`seedStudioDatabase` early-returns) — the stale dir was
+deleted and re-seeded fresh (6 divisions, 8 projects, 12 docs); pnpm
+vanished from PATH twice more (reinstalled 12.11.2). Gates: `verify:fast`
+807/807 PASS (48 files), `pnpm build` exit 0, a11y spec 70/70 PASS (all
+viewports), `verify:browser` public suite 310/310 PASS, admin suite 48/48
+PASS (47 + ADM-15 re-run after its footer→banner tagline fix).
+
+Phase 4 visual QA (4 Dec 2026, after the gates): 7 screenshots against a
+production build on a fresh seed — `/`, `/projects`, `/about` at 390px and
+1440px, `/projects/mcp-trust-ledger` at 390px — all 0px horizontal overflow;
+void canvas, monumental Frost display type, one crimson pill per view,
+hairline rules, pill filters, mono numerals all read as the lock specifies.
+Founder appears only on About (D12). No visual defects found.

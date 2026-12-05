@@ -24,7 +24,7 @@ export default async function SearchPage({ searchParams }: PageProps) {
           type="search"
           defaultValue={query}
           placeholder="Search projects"
-          className="h-12 w-full rounded border border-border bg-surface px-3 text-base text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          className="h-12 w-full border border-border px-3 text-base text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         />
         <button type="submit" className={buttonStyles("primary", "md")}>Search</button>
       </form>

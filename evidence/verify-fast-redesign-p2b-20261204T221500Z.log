@@ -1,0 +1,1086 @@
+$ tsx tools/verify-fast.ts
+
+> typecheck
+$ tsc --noEmit
+
+> lint
+
+/home/hatch/workspace/omnilert-tech-preview-check/src/components/layout/site-header.tsx
+  54:13  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  96:15  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/home/hatch/workspace/omnilert-tech-preview-check/src/lib/seed/docs.ts
+  26:10  warning  'body' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+✖ 3 problems (0 errors, 3 warnings)
+
+$ eslint .
+
+> test
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.5 [39m[90m/home/hatch/workspace/omnilert-tech-preview-check[39m
+      [2mCoverage enabled with [22m[33mv8[39m
+
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/middleware-in-path.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 30467[2mms[22m[39m
+   [32m✓[39m SEC-3/SEC-4: guards and CSRF are enforced over HTTP [2m(6)[22m
+     [33m[2m✓[22m[39m redirects an anonymous GET /admin to the login page with the return path[33m 1286[2mms[22m[39m
+     [33m[2m✓[22m[39m separates server-action POSTs from plain cross-site posts[33m 8569[2mms[22m[39m
+     [33m[2m✓[22m[39m lets a plain public GET through the middleware without a CSRF rejection[33m 9495[2mms[22m[39m
+     [33m[2m✓[22m[39m rewrites a public page to its markdown twin only because the middleware runs[33m 1509[2mms[22m[39m
+ [31m❯[39m [30m[45m integration [49m[39m tests/integration/agent-surfaces.test.ts [2m([22m[2m34 tests[22m[2m | [22m[31m3 failed[39m[2m)[22m[33m 18261[2mms[22m[39m
+   [32m✓[39m [AGT-1] the agent operating guide exists and is served as a document [2m(2)[22m
+     [32m✓[39m serves dynamic AGENTS.md and /.well-known/AGENTS.md with all discovery URLs and conventions[32m 70[2mms[22m[39m
+     [32m✓[39m ships AGENTS.md at the repository root with engineering rules[32m 6[2mms[22m[39m
+   [31m❯[39m [AGT-2] agent.json and the API catalog describe the machine surface [2m(4)[22m
+[31m     [31m×[31m publishes a capability manifest with every entry point[39m[32m 51[2mms[22m[39m
+     [32m✓[39m publishes an RFC 9727 linkset pointing at the OpenAPI document[32m 28[2mms[22m[39m
+     [32m✓[39m publishes an MCP manifest naming the transport and the versions[32m 36[2mms[22m[39m
+     [32m✓[39m stamps every discovery document with a token estimate[32m 74[2mms[22m[39m
+   [31m❯[39m [AGT-3] llms.txt is a directory and llms-full.txt is the whole bundle [2m(3)[22m
+     [32m✓[39m serves a compact directory that links the routes an agent needs[32m 40[2mms[22m[39m
+[31m     [31m×[31m serves a bundle that is strictly larger and carries every public project[39m[32m 77[2mms[22m[39m
+     [32m✓[39m serves byte-identical aliases under /.well-known[32m 131[2mms[22m[39m
+   [32m✓[39m [AGT-4] sitemap.md lists sections with summaries and token estimates [2m(2)[22m
+     [32m✓[39m groups the site into sections an agent can slice by[32m 37[2mms[22m[39m
+     [32m✓[39m serves the /.well-known alias from the same builder[32m 48[2mms[22m[39m
+   [31m❯[39m [AGT-5] every markdown surface is text/markdown with a token estimate [2m(7)[22m
+     [32m✓[39m serves /projects.md as markdown[32m 26[2mms[22m[39m
+     [32m✓[39m serves /changelog.md as markdown[32m 21[2mms[22m[39m
+     [32m✓[39m serves /roadmap.md as markdown[32m 32[2mms[22m[39m
+     [32m✓[39m serves /sitemap.md as markdown[32m 21[2mms[22m[39m
+     [32m✓[39m serves one project as markdown with its docs and releases[32m 31[2mms[22m[39m
+[31m     [31m×[31m serves one documentation page as markdown[39m[32m 1[2mms[22m[39m
+     [32m✓[39m answers 404 markdown for an unknown project and never leaks a private one[32m 17[2mms[22m[39m
+   [32m✓[39m [AGT-6] section index and token-budget slicing [2m(2)[22m
+     [32m✓[39m lists sections with token estimates on ?sections[32m 20[2mms[22m[39m
+     [32m✓[39m returns one section truncated inside the budget[32m 33[2mms[22m[39m
+   [32m✓[39m [AGT-7] the MCP endpoint speaks JSON-RPC 2.0 [2m(4)[22m
+     [32m✓[39m answers discovery on GET without a token[32m 256[2mms[22m[39m
+     [32m✓[39m supports initialize, tools/list and tools/call[32m 158[2mms[22m[39m
+     [32m✓[39m reports protocol failures as JSON-RPC codes, never as HTTP 500[32m 78[2mms[22m[39m
+     [32m✓[39m refuses an anonymous call and a token without read:projects[32m 53[2mms[22m[39m
+   [32m✓[39m [AGT-9] scoped bearer tokens gate the admin API [2m(4)[22m
+     [32m✓[39m answers 401 in the problem envelope without a token[32m 77[2mms[22m[39m
+     [32m✓[39m answers 403 insufficient_scope for a token missing project.read[32m 30[2mms[22m[39m
+     [32m✓[39m lists projects for a token that holds the scope[32m 22[2mms[22m[39m
+     [32m✓[39m refuses a token that is not an fnd_ bearer at all[32m 21[2mms[22m[39m
+   [32m✓[39m [AGT-11] OpenAPI 3.1 document and the live REST behaviour [2m(2)[22m
+     [32m✓[39m serves a 3.1 document that documents the admin and agent routes[32m 35[2mms[22m[39m
+     [32m✓[39m stamps the documented error envelope on a real failure[32m 19[2mms[22m[39m
+   [32m✓[39m [AGT-5] Accept: text/markdown is negotiated over real HTTP [2m(4)[22m
+     [33m[2m✓[22m[39m serves markdown to an agent and HTML to a browser on the same URL[33m 7310[2mms[22m[39m
+     [33m[2m✓[22m[39m honours the X-Agent-Client header as well as the Accept media type[33m 548[2mms[22m[39m
+     [33m[2m✓[22m[39m serves the studio root as markdown for an agent[33m 562[2mms[22m[39m
+     [33m[2m✓[22m[39m negotiates markdown on a single project page[33m 578[2mms[22m[39m
+ [31m❯[39m [30m[45m integration [49m[39m tests/integration/public-feature-flags.test.ts [2m([22m[2m28 tests[22m[2m | [22m[31m3 failed[39m[2m)[22m[33m 5590[2mms[22m[39m
+   [32m✓[39m public feature-flag defaults and navigation [2m(3)[22m
+     [33m[2m✓[22m[39m seeds Tier A flags on and treats only explicit false as disabled[33m 1704[2mms[22m[39m
+     [32m✓[39m 404s the public HTML layout when the public site is disabled[32m 61[2mms[22m[39m
+     [32m✓[39m removes disabled docs, roadmap and release links from navigation and footer[32m 29[2mms[22m[39m
+   [32m✓[39m disabled documentation and roadmap surfaces [2m(5)[22m
+     [33m[2m✓[22m[39m 404s every studio documentation reader and its metadata when docs are disabled[33m 976[2mms[22m[39m
+     [32m✓[39m 404s project documentation readers and Markdown twins when docs are disabled[32m 95[2mms[22m[39m
+     [32m✓[39m 404s the roadmap reader and Markdown twin when roadmap is disabled[32m 65[2mms[22m[39m
+     [32m✓[39m filters disabled links from the API reference and homepage while keeping enabled documentation[32m 151[2mms[22m[39m
+     [32m✓[39m removes disabled documentation calls to action from the homepage and about page[32m 52[2mms[22m[39m
+   [32m✓[39m public-site kill switch on machine-readable surfaces [2m(1)[22m
+     [33m[2m✓[22m[39m returns 404 without project data from exports, feeds and agent resources[33m 492[2mms[22m[39m
+   [32m✓[39m agent directories honour disabled content flags [2m(1)[22m
+     [32m✓[39m omits disabled docs, releases, roadmap and demo records from agent bundles[32m 149[2mms[22m[39m
+   [32m✓[39m disabled content in project exports and discovery [2m(5)[22m
+     [32m✓[39m omits disabled documentation and release projections from project machine surfaces[32m 118[2mms[22m[39m
+     [32m✓[39m does not read disabled guides or project docs when building the sitemap[32m 41[2mms[22m[39m
+     [32m✓[39m returns an empty sitemap before reading content when the public site is disabled[32m 28[2mms[22m[39m
+     [32m✓[39m blocks search-engine crawling when the public site is disabled[32m 28[2mms[22m[39m
+     [32m✓[39m omits disabled release and demo-project counts from the public pulse[32m 36[2mms[22m[39m
+   [31m❯[39m truthful project exports [2m(1)[22m
+[31m     [31m×[31m excludes demos and exports docs, releases and source provenance instead of synthetic scores[39m[32m 76[2mms[22m[39m
+   [31m❯[39m MCP feature flags and demo exclusion [2m(5)[22m
+     [32m✓[39m never lists or searches demo projects even when demo display is enabled[32m 43[2mms[22m[39m
+     [32m✓[39m rejects direct MCP reads of demo projects[32m 31[2mms[22m[39m
+     [32m✓[39m returns explicit MCP errors without data when the public site is disabled[32m 42[2mms[22m[39m
+[31m     [31m×[31m hides release tools and release projections when releases are disabled[39m[32m 103[2mms[22m[39m
+     [32m✓[39m does not expose derived health or disabled documentation links as MCP evidence[32m 150[2mms[22m[39m
+   [32m✓[39m disabled content stays out of client projections [2m(1)[22m
+     [32m✓[39m omits disabled counts and release data from directory, compare and explorer props[32m 217[2mms[22m[39m
+   [32m✓[39m demo records never enter public machine surfaces [2m(1)[22m
+     [32m✓[39m excludes demos from roadmap, changelog, full agent bundles, search and project-doc twins[32m 110[2mms[22m[39m
+   [32m✓[39m public metadata and social images honor access policy [2m(3)[22m
+     [32m✓[39m 404s social images when the public site is disabled and rejects demo project images[32m 68[2mms[22m[39m
+     [32m✓[39m does not serialize the public entity graph while the public site is disabled[32m 289[2mms[22m[39m
+     [32m✓[39m guards metadata for disabled sections and the public kill switch[32m 269[2mms[22m[39m
+   [31m❯[39m disabled content is not fetched or advertised [2m(2)[22m
+     [32m✓[39m does not fetch disabled homepage or project sections[32m 69[2mms[22m[39m
+[31m     [31m×[31m removes disabled docs links and demo Markdown controls from project records[39m[32m 94[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/rbac-and-scopes.test.ts [2m([22m[2m42 tests[22m[2m)[22m[33m 3454[2mms[22m[39m
+   [32m✓[39m SEC-2: password login [2m(5)[22m
+     [33m[2m✓[22m[39m accepts the right password and refuses the wrong one[33m 444[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/mcp-and-openapi.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 2478[2mms[22m[39m
+   [32m✓[39m AGT-7: MCP discovery and protocol [2m(8)[22m
+     [33m[2m✓[22m[39m narrows every tool result with the token project allow-list[33m 307[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/csrf-protection.test.ts [2m([22m[2m25 tests[22m[2m)[22m[33m 1732[2mms[22m[39m
+   [32m✓[39m SEC-2: login handler issues HttpOnly SameSite=Lax cookies [2m(4)[22m
+     [33m[2m✓[22m[39m sets foundry_session (HttpOnly) and foundry_csrf (script readable) on success[33m 316[2mms[22m[39m
+     [33m[2m✓[22m[39m does not issue a session cookie when TOTP is still required[33m 306[2mms[22m[39m
+     [33m[2m✓[22m[39m answers 401 identically for an unknown account and a wrong password[33m 312[2mms[22m[39m
+ [31m❯[39m [30m[45m integration [49m[39m tests/integration/projects-crud.test.ts [2m([22m[2m35 tests[22m[2m | [22m[31m3 failed[39m[2m)[22m[33m 1165[2mms[22m[39m
+   [32m✓[39m PRJ-10: created rows, derived metrics and custom KPI tiles [2m(5)[22m
+     [32m✓[39m creates the row with the documented defaults, one revision and one audit entry[32m 12[2mms[22m[39m
+     [32m✓[39m rejects a slug that is already taken and leaves the first project untouched[32m 10[2mms[22m[39m
+     [32m✓[39m rejects invalid input with a typed validation error and writes no rows at all[32m 5[2mms[22m[39m
+     [32m✓[39m exposes the stored custom KPI tiles through the public content layer[32m 25[2mms[22m[39m
+     [32m✓[39m computes the deterministic health score and grade from the stored row[32m 21[2mms[22m[39m
+   [32m✓[39m read and list: visibility filtering ([PRJ-2]) [2m(3)[22m
+     [32m✓[39m hides soft-deleted rows from reads, slug resolution and listings until asked[32m 16[2mms[22m[39m
+     [32m✓[39m lists only public, live rows by default and widens for the admin filter[32m 42[2mms[22m[39m
+     [32m✓[39m requires public, published and not-deleted for the public content layer[32m 73[2mms[22m[39m
+   [32m✓[39m public project logo projection [2m(7)[22m
+     [32m✓[39m projects an opaque same-origin logo URL without private metadata[32m 31[2mms[22m[39m
+     [32m✓[39m serves safe SVG bytes through the opaque route without redirecting to storage[32m 45[2mms[22m[39m
+     [32m✓[39m refuses unsafe stored SVG bytes through the public logo route[32m 30[2mms[22m[39m
+     [32m✓[39m returns null for absent, dangling, unsafe and disallowed logo assets[32m 94[2mms[22m[39m
+     [32m✓[39m returns 404 when a safe logo row has no stored object[32m 24[2mms[22m[39m
+     [32m✓[39m uses the project name when a legacy logo asset has blank alt text[32m 24[2mms[22m[39m
+     [32m✓[39m never exposes logos belonging to private, unlisted, unpublished or deleted projects[32m 90[2mms[22m[39m
+   [32m✓[39m update: partial patches, revisions and audit ([PRJ-2]) [2m(2)[22m
+     [32m✓[39m patches only the supplied fields and appends a snapshot plus an audit diff[32m 14[2mms[22m[39m
+     [32m✓[39m rejects an empty patch, an unknown id and an illegal status jump[32m 14[2mms[22m[39m
+   [32m✓[39m archive and unarchive ([PRJ-1], [PRJ-2]) [2m(1)[22m
+     [32m✓[39m archives a project out of the working list and unarchives it back to live[32m 52[2mms[22m[39m
+   [32m✓[39m delete semantics: trash, restore, permanent purge ([PRJ-1], [PRJ-2]) [2m(1)[22m
+     [32m✓[39m moves a project to Trash, restores it, then purges it with its children[32m 92[2mms[22m[39m
+   [32m✓[39m PRJ-15: atomic bulk actions [2m(2)[22m
+     [32m✓[39m applies every write or none of them when one row in the batch is invalid[32m 31[2mms[22m[39m
+     [32m✓[39m commits the whole batch when every row is valid[32m 19[2mms[22m[39m
+   [32m✓[39m PRJ-14: one-click cloning [2m(1)[22m
+     [32m✓[39m clones structure, stack, demo spec and pricing into a fresh unpublished project[32m 26[2mms[22m[39m
+   [32m✓[39m PRJ-11: data-driven demo specs [2m(2)[22m
+     [32m✓[39m round-trips terminal, api and config specs through the public content layer[32m 52[2mms[22m[39m
+     [32m✓[39m rejects a spec kind the runner cannot render[32m 3[2mms[22m[39m
+   [32m✓[39m PRJ-12: pricing models and encrypted waitlists [2m(2)[22m
+     [32m✓[39m accepts exactly the six documented pricing models[32m 33[2mms[22m[39m
+     [32m✓[39m stores waitlist addresses encrypted under a blind index with a double opt-in[32m 16[2mms[22m[39m
+   [32m✓[39m PRJ-13: field-level GitHub sync locks [2m(1)[22m
+     [32m✓[39m updates unlocked fields, preserves locked ones and records the sync[32m 14[2mms[22m[39m
+   [31m❯[39m PRJ-16: the seeded portfolio [2m(1)[22m
+[31m     [31m×[31m seeds the named projects and keeps the draft and unlisted projects out of public reads[39m[32m 17[2mms[22m[39m
+   [32m✓[39m PRJ-17: CSV export of the public portfolio [2m(1)[22m
+     [32m✓[39m exports only public rows and neutralises spreadsheet formulas[32m 35[2mms[22m[39m
+   [31m❯[39m REL-2: relationship integrity in the seeded graph [2m(1)[22m
+[31m     [31m×[31m has no self-links, no duplicate edges and no dependency cycle[39m[32m 11[2mms[22m[39m
+   [32m✓[39m REL-4: server-rendered dependency graph with an accessible table [2m(1)[22m
+     [32m✓[39m renders the SVG graph and its HTML table alternative without a browser[32m 19[2mms[22m[39m
+   [32m✓[39m REL-5: edges to non-public projects on public views [2m(1)[22m
+     [32m✓[39m suppresses a relationship whose target is private, archived or deleted[32m 33[2mms[22m[39m
+   [32m✓[39m batched public portfolio reads [2m(2)[22m
+     [32m✓[39m matches single-project roadmap reads, including visibility and ordering[32m 40[2mms[22m[39m
+     [32m✓[39m matches single-project relationship reads and suppresses hidden targets and edges[32m 84[2mms[22m[39m
+   [31m❯[39m PRJ-18: portfolio stack and publication-record explorer [2m(1)[22m
+[31m     [31m×[31m aggregates and filters exactly the rows the public directory lists[39m[32m 16[2mms[22m[39m
+ [31m❯[39m [30m[45m integration [49m[39m tests/integration/db-schema.test.ts [2m([22m[2m27 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 590[2mms[22m[39m
+   [32m✓[39m DB-1: schema and migrations [2m(5)[22m
+     [32m✓[39m declares the 21 tables the brief enumerates[32m 1[2mms[22m[39m
+     [32m✓[39m ships one ordered migration file covering every table[32m 1[2mms[22m[39m
+     [32m✓[39m applies migrations once and records them in __migrations[32m 27[2mms[22m[39m
+     [32m✓[39m enables foreign keys and WAL via the documented pragmas[32m 24[2mms[22m[39m
+     [32m✓[39m resolves a zero-env local file URL under DATA_DIR[32m 1[2mms[22m[39m
+   [32m✓[39m DB-2: idempotent seed [2m(5)[22m
+     [32m✓[39m seeds the documented portfolio then reports a no-op re-run[32m 48[2mms[22m[39m
+     [32m✓[39m bootstraps migrations and seed on first read, then stays a no-op[32m 30[2mms[22m[39m
+     [32m✓[39m stores exactly one site settings row with the seeded domain[32m 29[2mms[22m[39m
+     [32m✓[39m keeps private and unlisted seeds out of the public set[32m 59[2mms[22m[39m
+     [32m✓[39m spreads seed content across the projects so pages can render[32m 28[2mms[22m[39m
+   [32m✓[39m DB-3/DB-4: rows and JSON payloads survive a round trip [2m(4)[22m
+     [32m✓[39m round-trips every *_json column through JSON.parse[32m 31[2mms[22m[39m
+     [32m✓[39m tolerates corrupt JSON without throwing[32m 27[2mms[22m[39m
+     [32m✓[39m scripts the relationships consistently[32m 36[2mms[22m[39m
+     [32m✓[39m exposes every seed collection through the module surface[32m 1[2mms[22m[39m
+   [31m❯[39m DB-5: cascade deletes and transactions [2m(4)[22m
+[31m     [31m×[31m deletes child rows when a project is removed[39m[32m 29[2mms[22m[39m
+     [32m✓[39m nulls the division reference instead of deleting the project[32m 31[2mms[22m[39m
+     [32m✓[39m rolls a transaction back when the callback throws[32m 29[2mms[22m[39m
+     [32m✓[39m keeps media assets when their project is deleted[32m 30[2mms[22m[39m
+   [32m✓[39m DB-3: strict JSON column validation [2m(6)[22m
+     [32m✓[39m registers every *_json column declared in the schema[32m 1[2mms[22m[39m
+     [32m✓[39m parses a valid payload into typed data[32m 1[2mms[22m[39m
+     [32m✓[39m never throws on corrupt, missing or wrong-shaped values[32m 2[2mms[22m[39m
+     [32m✓[39m validates before writing and rejects invalid payloads[32m 2[2mms[22m[39m
+     [32m✓[39m parses whole rows without mutating non-JSON fields[32m 31[2mms[22m[39m
+     [32m✓[39m degrades a corrupted row to defaults instead of throwing[32m 32[2mms[22m[39m
+   [32m✓[39m BRAND requirements ([BRAND-1]–[BRAND-4]) [2m(3)[22m
+     [32m✓[39m [BRAND-1]/[BRAND-2] seeds the default white-label studio profile[32m 28[2mms[22m[39m
+     [32m✓[39m [BRAND-3] allows white-label updates without touching code[32m 30[2mms[22m[39m
+     [32m✓[39m [BRAND-4] configures Tier A flags as active and Tier B as opt-in[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/services-releases-roadmap.test.ts [2m([22m[2m24 tests[22m[2m)[22m[33m 419[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/services-projects.test.ts [2m([22m[2m30 tests[22m[2m)[22m[33m 594[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/gdpr-data-rights.test.ts [2m([22m[2m36 tests[22m[2m)[22m[33m 535[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/fresh-boot.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 455[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/agent-write-contract.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 448[2mms[22m[39m
+ [31m❯[39m [30m[45m integration [49m[39m tests/integration/founder-content-truth.test.ts [2m([22m[2m14 tests[22m[2m | [22m[31m6 failed[39m[2m)[22m[32m 228[2mms[22m[39m
+   [31m❯[39m founder identity is real, editable and machine-readable [2m(4)[22m
+[31m     [31m×[31m seeds Mehrshad Hamavandy without inventing an employer or client history[39m[32m 18[2mms[22m[39m
+[31m     [31m×[31m stores flat feature flags and usable SEO defaults instead of silent empty fallbacks[39m[32m 15[2mms[22m[39m
+     [32m✓[39m validates, persists and audits founder profile edits[32m 15[2mms[22m[39m
+     [32m✓[39m rejects unsafe founder URLs and malformed same-as data[32m 9[2mms[22m[39m
+   [31m❯[39m demo content is explicit test data, never the production portfolio [2m(6)[22m
+[31m     [31m×[31m marks every fictional seed project as demo and keeps one real public flagship[39m[32m 10[2mms[22m[39m
+     [32m✓[39m exposes the real flagship stack from the canonical stored shape[32m 14[2mms[22m[39m
+     [32m✓[39m hides demo rows from every public read by default[32m 28[2mms[22m[39m
+[31m     [31m×[31m does not expose a demo project logo or relationship target[39m[32m 11[2mms[22m[39m
+[31m     [31m×[31m includes demo rows only after explicit test-mode opt-in[39m[32m 13[2mms[22m[39m
+[31m     [31m×[31m marks opted-in demo project metadata as non-indexable[39m[32m 15[2mms[22m[39m
+   [32m✓[39m stored source links survive the public contract [2m(2)[22m
+     [32m✓[39m normalizes legacy url links to href without dropping repository evidence[32m 10[2mms[22m[39m
+     [32m✓[39m recognizes both repo and repository link kinds in structured data[32m 8[2mms[22m[39m
+   [32m✓[39m migration 0006 repairs existing databases [2m(2)[22m
+     [32m✓[39m adds the real flagship to a populated legacy database without overwriting operator edits[32m 33[2mms[22m[39m
+     [32m✓[39m adds founder fields and backfills known fictional projects as demo[32m 28[2mms[22m[39m
+ [31m❯[39m [30m[45m integration [49m[39m tests/integration/public-surfaces.test.ts [2m([22m[2m39 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 261[2mms[22m[39m
+   [31m❯[39m PUB-12: the stack explorer aggregates truthful publication records [2m(13)[22m
+     [32m✓[39m sums documentation, releases and architecture over exactly the selected members[32m 1[2mms[22m[39m
+     [32m✓[39m reports zeroes for an empty selection instead of NaN[32m 0[2mms[22m[39m
+     [32m✓[39m ORs facets inside a dimension and ANDs across dimensions[32m 0[2mms[22m[39m
+     [32m✓[39m matches the text query against name, tagline and tags[32m 0[2mms[22m[39m
+     [32m✓[39m builds facet counts from the data, not from a hard-coded list[32m 1[2mms[22m[39m
+     [32m✓[39m computes publication-record aggregates inside the filtered selection[32m 1[2mms[22m[39m
+     [32m✓[39m counts the documentation, releases and architecture records that are present[32m 0[2mms[22m[39m
+     [32m✓[39m does not infer publication records from project metadata[32m 0[2mms[22m[39m
+     [32m✓[39m normalises language share across multiple project records[32m 0[2mms[22m[39m
+     [32m✓[39m normalises the language share to whole percents[32m 0[2mms[22m[39m
+     [32m✓[39m reads its filters from the query string so the no-JS form works[32m 0[2mms[22m[39m
+     [32m✓[39m keeps every control keyboard reachable with a visible focus ring[32m 0[2mms[22m[39m
+[31m     [31m×[31m computes the same publication-record aggregates a browser would, against the seeded portfolio[39m[32m 19[2mms[22m[39m
+   [32m✓[39m PUB-13: the status page only claims what it can measure [2m(11)[22m
+     [32m✓[39m probes the real database, KV and blob drivers[32m 16[2mms[22m[39m
+     [32m✓[39m never claims a GitHub component state it cannot observe[32m 13[2mms[22m[39m
+     [32m✓[39m reports the AI component from the run ledger, not from configuration[32m 18[2mms[22m[39m
+     [32m✓[39m counts the webhook delivery ledger and its success rate[32m 15[2mms[22m[39m
+     [32m✓[39m says the ledger is empty rather than printing a fake 100%[32m 13[2mms[22m[39m
+     [32m✓[39m builds the 90-day bars from analytics rollups and marks gaps as unrecorded[32m 16[2mms[22m[39m
+     [32m✓[39m reports uptime as unavailable when nothing has been recorded[32m 13[2mms[22m[39m
+     [32m✓[39m derives the AI cache hit rate from repeated cache keys in the window[32m 14[2mms[22m[39m
+     [32m✓[39m exposes the sync-run table from the AI run ledger and labels its source[32m 14[2mms[22m[39m
+     [32m✓[39m labels every component state with a human word[32m 8[2mms[22m[39m
+     [32m✓[39m renders an unavailable block as a sentence, never as a green bar[32m 8[2mms[22m[39m
+   [32m✓[39m PUB-4: the project landing page matches the brief [2m(7)[22m
+     [32m✓[39m offers exactly the seven sub-nav labels the brief names[32m 1[2mms[22m[39m
+     [32m✓[39m gives every sub-nav label a real section to scroll to[32m 0[2mms[22m[39m
+     [32m✓[39m renders the architecture diagram with an accessible companion table[32m 0[2mms[22m[39m
+     [32m✓[39m renders the demo runner only when the project records steps[32m 0[2mms[22m[39m
+     [32m✓[39m keeps the sub-nav keyboard operable with one roving tab stop[32m 0[2mms[22m[39m
+     [32m✓[39m builds a diagram from the seeded architecture instead of an empty one[32m 1[2mms[22m[39m
+     [32m✓[39m parses the stored architecture shape the seed writes[32m 37[2mms[22m[39m
+   [32m✓[39m public content stays database-backed [2m(2)[22m
+     [32m✓[39m uses founder and studio settings instead of hard-coded identity on About[32m 0[2mms[22m[39m
+     [32m✓[39m builds project metadata from the editable founder profile[32m 0[2mms[22m[39m
+   [32m✓[39m PUB-6: the directory and comparison matrix match the brief [2m(5)[22m
+     [32m✓[39m enforces the three-project cap in the state reducer, not just the button[32m 0[2mms[22m[39m
+     [32m✓[39m uses the shared focus-trapping dialog for the comparison drawer[32m 0[2mms[22m[39m
+     [32m✓[39m offers a grid and a table presentation of the same rows[32m 0[2mms[22m[39m
+     [32m✓[39m keeps the CSV and JSON export links the brief requires[32m 0[2mms[22m[39m
+     [32m✓[39m round-trips every export route over real data[32m 42[2mms[22m[39m
+   [32m✓[39m DSN-10: health and release states have non-colour cues [2m(1)[22m
+     [32m✓[39m pairs health, prerelease and roadmap badges with decorative icons[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/webhooks-security.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 289[2mms[22m[39m
+ [31m❯[39m [30m[45m integration [49m[39m tests/integration/public-record-surfaces.test.ts [2m([22m[2m5 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 159[2mms[22m[39m
+   [31m❯[39m truthful public record surfaces [2m(4)[22m
+     [32m✓[39m keeps unpublished projects out of addressable agent records[32m 27[2mms[22m[39m
+[31m     [31m×[31m omits demo fixtures and derived health from the project index[39m[32m 33[2mms[22m[39m
+     [32m✓[39m serves source and publication records without synthetic project scores[32m 38[2mms[22m[39m
+     [32m✓[39m never serves demo project records to agents even when demo display is enabled[32m 25[2mms[22m[39m
+   [32m✓[39m release feature flag [2m(1)[22m
+     [32m✓[39m disables the studio feed, changelog and project release pages[32m 36[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/services-documents.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 187[2mms[22m[39m
+ [31m❯[39m [30m[45m integration [49m[39m tests/integration/seed-consistency.test.ts [2m([22m[2m7 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[32m 79[2mms[22m[39m
+   [31m❯[39m PUB-1/PUB-6: the seed cannot silently change what /projects lists [2m(7)[22m
+[31m     [31m×[31m lists exactly the public rows the seed created, with the same slugs[39m[32m 16[2mms[22m[39m
+     [32m✓[39m keeps every seeded slug unique and readable at /projects[32m 12[2mms[22m[39m
+     [32m✓[39m never lists an unlisted or private seeded project[32m 11[2mms[22m[39m
+[31m     [31m×[31m counts the public rows the way seedManifest() reports them[39m[32m 11[2mms[22m[39m
+     [32m✓[39m publishes every listed project: visibility public, published_at set, not deleted[32m 12[2mms[22m[39m
+     [32m✓[39m pins the rows the seed actually created against the seed declaration[32m 8[2mms[22m[39m
+     [32m✓[39m still exposes the studio profile the marketing copy quotes[32m 9[2mms[22m[39m
+ [31m❯[39m [30m[45m integration [49m[39m tests/integration/seo-routes.test.ts [2m([22m[2m4 tests[22m[2m | [22m[31m4 failed[39m[2m)[22m[32m 39[2mms[22m[39m
+   [31m❯[39m SEO public origin fallback [2m(1)[22m
+[31m     [31m×[31m uses the persisted primary domain instead of localhost when APP_BASE_URL is unset[39m[32m 11[2mms[22m[39m
+   [31m❯[39m SEO sitemap [2m(1)[22m
+[31m     [31m×[31m lists absolute public routes, divisions and published docs without private or demo leakage[39m[32m 9[2mms[22m[39m
+   [31m❯[39m SEO robots [2m(1)[22m
+[31m     [31m×[31m uses the configured sitemap origin and blocks admin, API and private tools[39m[32m 9[2mms[22m[39m
+   [31m❯[39m RSS changelog feed [2m(1)[22m
+[31m     [31m×[31m uses published real releases, founder identity, escaped XML and absolute canonical links[39m[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/ai-copilot-and-cache.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 104[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/policy-truth.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 42[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/github-import.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 84[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/services-cache.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 27[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/req-check-controls.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 3792[2mms[22m[39m
+   [32m✓[39m req-check negative controls [2m(6)[22m
+     [33m[2m✓[22m[39m passes on the real registry (control baseline)[33m 754[2mms[22m[39m
+     [33m[2m✓[22m[39m FAILS when a PASS entry has an empty evidence path[33m 572[2mms[22m[39m
+     [33m[2m✓[22m[39m FAILS when a PASS entry cites an evidence file that does not exist[33m 590[2mms[22m[39m
+     [33m[2m✓[22m[39m FAILS when an entry claims a result from a verifier that does not exist[33m 568[2mms[22m[39m
+     [33m[2m✓[22m[39m does not exempt a TODO entry with a stale verifier path from the existence pass[33m 645[2mms[22m[39m
+     [33m[2m✓[22m[39m FAILS when a PASS entry appears with an empty evidence path under --strict too[33m 659[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/auth-crypto.test.ts [2m([22m[2m22 tests[22m[2m)[22m[33m 1094[2mms[22m[39m
+   [32m✓[39m SEC-2: PBKDF2-HMAC-SHA512 known answers [2m(5)[22m
+     [33m[2m✓[22m[39m verifies the right password, rejects the wrong one, and salts differ[33m 795[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/tooling.test.ts [2m([22m[2m27 tests[22m[2m)[22m[33m 797[2mms[22m[39m
+   [32m✓[39m CMP-4: legal-gating on commercial flags [2m(2)[22m
+     [33m[2m✓[22m[39m refuses to enable commercial flags without a signed legal review[33m 785[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/math.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 900[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/db6-math.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 515[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/blob.test.ts [2m([22m[2m16 tests[22m[2m)[22m[33m 346[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/kv.test.ts [2m([22m[2m19 tests[22m[2m)[22m[33m 720[2mms[22m[39m
+   [32m✓[39m FileKV [2m(6)[22m
+     [33m[2m✓[22m[39m property: file driver round-trips values[33m 375[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/security.test.ts [2m([22m[2m48 tests[22m[2m)[22m[33m 780[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/rate-limit-webhook.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 234[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/sanitize.test.ts [2m([22m[2m27 tests[22m[2m)[22m[32m 169[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/config-modes.test.ts [2m([22m[2m21 tests[22m[2m)[22m[32m 137[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/api-guard.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/seo.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/openapi-validity.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/design-lint.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/architecture-diagram.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/project-ledger.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/verify-browser-summary.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [31m❯[39m [30m[42m unit [49m[39m tests/unit/rel1-inverse-kinds.test.ts [2m([22m[2m8 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[32m 16[2mms[22m[39m
+   [31m❯[39m REL-1: canonical edge kinds [2m(8)[22m
+     [32m✓[39m is exactly the six kinds the brief names[32m 0[2mms[22m[39m
+     [32m✓[39m maps every kind to a kind in the same set (total map)[32m 0[2mms[22m[39m
+     [32m✓[39m is involutive: inverse(inverse(k)) === k for all six kinds[32m 0[2mms[22m[39m
+     [32m✓[39m only companion_to and shared_core map to themselves[32m 0[2mms[22m[39m
+     [32m✓[39m pairs powers with depends_on and succeeded_by with spin_off_of[32m 0[2mms[22m[39m
+[31m     [31m×[31m derives inbound edges with the inverse kind[39m[32m 5[2mms[22m[39m
+     [32m✓[39m never authors a self-link in the seed data[32m 0[2mms[22m[39m
+[31m     [31m×[31m covers all six kinds across the seed set[39m[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/webhook-errors.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/stack-explorer-records.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/arc-stack.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/motion-system.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+
+[2m Test Files [22m [1m[31m10 failed[39m[22m[2m | [22m[1m[32m37 passed[39m[22m[90m (47)[39m
+[2m      Tests [22m [1m[31m26 failed[39m[22m[2m | [22m[1m[32m778 passed[39m[22m[90m (804)[39m
+[2m   Start at [22m 21:42:19
+[2m   Duration [22m 85.45s[2m (tests 94%, import 4%, transform 2%)[22m
+
+$ node --max-old-space-size=4096 node_modules/vitest/vitest.mjs run --coverage
+[90mstderr[2m | tests/unit/kv.test.ts[2m > [22m[2mcreateKv resolution ([CFG-3.2])[2m > [22m[2mfalls back to memory when the data directory is not writable
+[22m[39m[kv] data directory is not writable, falling back to the memory driver
+
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 26 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[45m integration [49m[39m tests/integration/agent-surfaces.test.ts[2m > [22m[AGT-2] agent.json and the API catalog describe the machine surface[2m > [22mpublishes a capability manifest with every entry point
+[31m[1mAssertionError[22m: expected 1 to be 8 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 8[39m
+[31m+ 1[39m
+
+[36m [2m❯[22m tests/integration/agent-surfaces.test.ts:[2m192:30[22m[39m
+    [90m190|[39m     expect(body['api-catalog']).toBe('/.well-known/api-catalog');
+    [90m191|[39m     const content = body.content as Record<string, number>;
+    [90m192|[39m     expect(content.projects).toBe(TRUTH_SLUGS.length);
+    [90m   |[39m                              [31m^[39m
+    [90m193|[39m   });
+    [90m194|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/26]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[45m integration [49m[39m tests/integration/agent-surfaces.test.ts[2m > [22m[AGT-3] llms.txt is a directory and llms-full.txt is the whole bundle[2m > [22mserves a bundle that is strictly larger and carries every public project
+[31m[1mAssertionError[22m: bundle must include edge-apis: expected '# OmniLertLab\n\n> Independent softwa…' to contain 'edge-apis'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- edge-apis[39m
+[31m+ # OmniLertLab[39m
+[31m+[39m
+[31m+ > Independent software lab — production-minded web platforms, APIs and tools, documented in the open.[39m
+[31m+[39m
+[31m+ OmniLertLab is an independent software lab building production-minded web platforms, APIs and tools — with the engineering record public.[39m
+[31m+[39m
+[31m+ ## Studio[39m
+[31m+[39m
+[31m+ - Primary domain: omnilert.tech[39m
+[31m+ - Support: hi@omnilert.tech[39m
+[31m+ - Locale: en-US[39m
+[31m+[39m
+[31m+ ## Project: OmniLertLab[39m
+[31m+[39m
+[31m+ - Slug: omnilert-lab[39m
+[31m+ - Status: in_development[39m
+[31m+ - Visibility: public[39m
+[31m+ - Tagline: A production-minded publishing and engineering platform, built in the open[39m
+[31m+ - Summary: The source behind this site: a Next.js platform with a database-backed CMS, reviewed GitHub imports, project documentation, releases, roadmap, search and privacy-conscious public surfaces.[39m
+[31m+ - Canonical: /projects/omnilert-lab[39m
+[31m+[39m
+[31m+ ## The platform[39m
+[31m+[39m
+[31m+ OmniLertLab is both the name of this engineering workspace and the software that powers it. This repository contains the public site, the authenticated editing console and the service layer beneath them.[39m
+[31m+[39m
+[31m+ ## What is implemented[39m
+[31m+[39m
+[31m+ - **A real content model.** Projects, documentation, releases and roadmap entries are stored in LibSQL through Drizzle. Public reads are separated from private drafts.[39m
+[31m+ - **A reviewed source workflow.** GitHub repositories can be discovered and imported as drafts. Publication remains a deliberate human action.[39m
+[31m+ - **Accessible public surfaces.** Keyboard navigation, visible focus, semantic landmarks, reduced-motion behavior and automated WCAG checks are part of the delivery pipeline.[39m
+[31m+ - **Operational boundaries.** Strict Content Security Policy, validated API input, audit history, rate limits and explicit local drivers keep a fresh installation usable without external credentials.[39m
+[31m+[39m
+[31m+ ## What is not claimed[39m
+[31m+[39m
+[31m+ Repository popularity, uptime, customer outcomes and release history are only shown when real evidence has been imported. Empty metrics stay empty rather than becoming marketing copy.[39m
+[31m+[39m
+[31m+ ## Guides[39m
+[31m+[39m
+[31m+ ### Getting started with the studio API[39m
+[31m+[39m
+[31m+ A ten-minute tour of the public API, authentication scopes and rate limits.[39m
+[31m+[39m
+[31m+ # Getting started with the studio API[39m
+[31m+[39m
+[31m+ ## Overview[39m
+[31m+[39m
+[31m+ The studio API exposes projects, releases, roadmap items and documentation as JSON.[39m
+[31m+[39m
+[31m+ ## Contract[39m
+[31m+[39m
+[31m+ Public endpoints require no credentials; write endpoints require a scoped bearer token.[39m
+[31m+[39m
+[31m+ ## Usage[39m
+[31m+[39m
+[31m+ Every response includes an entity tag so clients can revalidate cheaply.[39m
+[31m+[39m
+[31m+[39m
+[31m+ ### Authentication and scopes[39m
+[31m+[39m
+[31m+ Session cookies for humans, scoped tokens for machines, CSRF for mutations.[39m
+[31m+[39m
+[31m+ # Authentication and scopes[39m
+[31m+[39m
+[31m+ ## Overview[39m
+[31m+[39m
+[31m+ Browsers authenticate with an HttpOnly session cookie plus a CSRF token on mutating requests.[39m
+[31m+[39m
+[31m+ ## Contract[39m
+[31m+[39m
+[31m+ Machines authenticate with scoped bearer tokens; scopes are read, write, publish and admin.[39m
+[31m+[39m
+[31m+ ## Usage[39m
+[31m+[39m
+[31m+ Tokens are hashed at rest and shown exactly once at creation time.[39m
+[31m+[39m
+[31m+[39m
+[31m+ ### Rate limits[39m
+[31m+[39m
+[31m+ Window sizes, headers and structured 429 responses.[39m
+[31m+[39m
+[31m+ # Rate limits[39m
+[31m+[39m
+[31m+ ## Overview[39m
+[31m+[39m
+[31m+ Rate limits are applied per token or per session over a sliding window.[39m
+[31m+[39m
+[31m+ ## Contract[39m
+[31m+[39m
+[31m+ Responses include the remaining budget and the reset instant.[39m
+[31m+[39m
+[31m+ ## Usage[39m
+[31m+[39m
+[31m+ Exceeding a limit returns a 429 envelope with a retry-after hint; it is never a silent failure.[39m
+[31m+[39m
+[31m+[39m
+[31m+ ### Error envelopes[39m
+[31m+[39m
+[31m+ One error shape across HTML, JSON and Markdown surfaces.[39m
+[31m+[39m
+[31m+ # Error envelopes[39m
+[31m+[39m
+[31m+ ## Overview[39m
+[31m+[39m
+[31m+ Errors return a stable code, a human message and a request id for correlation.[39m
+[31m+[39m
+[31m+ ## Contract[39m
+[31m+[39m
+[31m+ Validation failures list the offending fields with a remediation hint.[39m
+[31m+[39m
+[31m+ ## Usage[39m
+[31m+[39m
+[31m+ Stack traces are never included in production responses.[39m
+[31m+[39m
+[31m+[39m
+[31m+ ### Markdown routes[39m
+[31m+[39m
+[31m+ Fetch token-budgeted Markdown for any public surface.[39m
+[31m+[39m
+[31m+ # Markdown routes[39m
+[31m+[39m
+[31m+ ## Overview[39m
+[31m+[39m
+[31m+ Append a Markdown extension to any public route to receive a token-budgeted document.[39m
+[31m+[39m
+[31m+ ## Contract[39m
+[31m+[39m
+[31m+ Pass a section parameter to narrow the response, or a token budget to truncate deterministically.[39m
+[31m+[39m
+[31m+ ## Usage[39m
+[31m+[39m
+[31m+ Markdown output mirrors the HTML content exactly; nothing is invented for agents.[39m
+[31m+[39m
+[31m+[39m
+[31m+ ### Webhook delivery[39m
+[31m+[39m
+[31m+ Signature headers, idempotency keys and retry policy.[39m
+[31m+[39m
+[31m+ # Webhook delivery[39m
+[31m+[39m
+[31m+ ## Overview[39m
+[31m+[39m
+[31m+ Each delivery carries a timestamp and an HMAC-SHA256 signature over the raw body.[39m
+[31m+[39m
+[31m+ ## Contract[39m
+[31m+[39m
+[31m+ Receivers should reject timestamps outside a five-minute tolerance and deduplicate by idempotency key.[39m
+[31m+[39m
+[31m+ ## Usage[39m
+[31m+[39m
+[31m+ Failures retry with exponential backoff and are recorded with the response status.[39m
+[31m+[39m
+[31m+[39m
+[31m+ ### Data model[39m
+[31m+[39m
+[31m+ Projects, divisions, releases, roadmap items and documentation.[39m
+[31m+[39m
+[31m+ # Data model[39m
+[31m+[39m
+[31m+ ## Overview[39m
+[31m+[39m
+[31m+ A division groups projects; a project owns releases, roadmap items, documentation and relationships.[39m
+[31m+[39m
+[31m+ ## Contract[39m
+[31m+[39m
+[31m+ Public visibility requires a public flag, a publish timestamp and no soft delete.[39m
+[31m+[39m
+[31m+ ## Usage[39m
+[31m+[39m
+[31m+ Derived metrics such as health score are computed from stored signals, never stored twice.[39m
+[31m+[39m
+[31m+[39m
+[31m+ ### Health scores[39m
+[31m+[39m
+[31m+ How the deterministic health score and grade are computed.[39m
+[31m+[39m
+[31m+ # Health scores[39m
+[31m+[39m
+[31m+ ## Overview[39m
+[31m+[39m
+[31m+ The score weights uptime, activity, documentation and release cadence.[39m
+[31m+[39m
+[31m+ ## Contract[39m
+[31m+[39m
+[31m+ Scores are integers from 0 to 100 and grades band them from A to F.[39m
+[31m+[39m
+[31m+ ## Usage[39m
+[31m+[39m
+[31m+ The computation is pure: identical inputs always produce identical output.[39m
+[31m+[39m
+[31m+[39m
+[31m+ ### Cookieless analytics[39m
+[31m+[39m
+[31m+ Daily rollups, salt rotation and retention.[39m
+[31m+[39m
+[31m+ # Cookieless analytics[39m
+[31m+[39m
+[31m+ ## Overview[39m
+[31m+[39m
+[31m+ Events are hashed with a daily rotating salt before aggregation.[39m
+[31m+[39m
+[31m+ ## Contract[39m
+[31m+[39m
+[31m+ Only daily aggregate rows are stored; raw identifiers never reach disk.[39m
+[31m+[39m
+[31m+ ## Usage[39m
+[31m+[39m
+[31m+ Retention defaults to 180 days and is enforced by a scheduled deletion.[39m
+[31m+[39m
+[31m+[39m
+[31m+ ### Backup and restore[39m
+[31m+[39m
+[31m+ Transactional snapshots with checksum manifests.[39m
+[31m+[39m
+[31m+ # Backup and restore[39m
+[31m+[39m
+[31m+ ## Overview[39m
+[31m+[39m
+[31m+ Backups copy the database inside a transaction so the snapshot is consistent.[39m
+[31m+[39m
+[31m+ ## Contract[39m
+[31m+[39m
+[31m+ A manifest records a SHA-256 digest per file and is verified before restore.[39m
+[31m+[39m
+[31m+ ## Usage[39m
+[31m+[39m
+[31m+ Restore is refused when a digest does not match, rather than importing partial data.[39m
+[31m+[39m
+[31m+[39m
+[31m+ ### Deployment runbook[39m
+[31m+[39m
+[31m+ Zero-environment first launch plus live-mode switches.[39m
+[31m+[39m
+[31m+ # Deployment runbook[39m
+[31m+[39m
+[31m+ ## Overview[39m
+[31m+[39m
+[31m+ A fresh clone runs with no environment variables and seeds itself on first read.[39m
+[31m+[39m
+[31m+ ## Contract[39m
+[31m+[39m
+[31m+ Live mode is opt-in per subsystem: database, cache, media, email, AI and GitHub.[39m
+[31m+[39m
+[31m+ ## Usage[39m
+[31m+[39m
+[31m+ Health endpoints report degraded when live traffic would run on development keys.[39m
+[31m+[39m
+[31m+[39m
+[31m+ ### Accessibility conformance[39m
+[31m+[39m
+[31m+ WCAG 2.2 AA commitments across every surface.[39m
+[31m+[39m
+[31m+ # Accessibility conformance[39m
+[31m+[39m
+[31m+ ## Overview[39m
+[31m+[39m
+[31m+ Every page is keyboard navigable with a visible focus indicator.[39m
+[31m+[39m
+[31m+ ## Contract[39m
+[31m+[39m
+[31m+ Contrast ratios are verified for both themes in automated checks.[39m
+[31m+[39m
+[31m+ ## Usage[39m
+[31m+[39m
+[31m+ Motion respects the reduced-motion preference and never blocks content.[39m
+[31m+[39m
+[31m+[39m
+[31m+[39m
+[31m+ ---[39m
+[31m+[39m
+[31m+ Total estimated tokens: 1627[39m
+[31m+[39m
+
+[36m [2m❯[22m tests/integration/agent-surfaces.test.ts:[2m244:57[22m[39m
+    [90m242|[39m     expect(full.length).toBeGreaterThan(directory.length * 2);
+    [90m243|[39m     for (const publicSlug of TRUTH_SLUGS) {
+    [90m244|[39m       expect(full, 'bundle must include ' + publicSlug).toContain(publ…
+    [90m   |[39m                                                         [31m^[39m
+    [90m245|[39m     }
+    [90m246|[39m     for (const demoSlug of seededPublicSlugs().filter((demoSlug) => !T…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/26]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[45m integration [49m[39m tests/integration/agent-surfaces.test.ts[2m > [22m[AGT-5] every markdown surface is text/markdown with a token estimate[2m > [22mserves one documentation page as markdown
+[31m[1mAssertionError[22m: expected '' not to be '' // Object.is equality[39m
+[36m [2m❯[22m tests/integration/agent-surfaces.test.ts:[2m314:25[22m[39m
+    [90m312|[39m
+    [90m313|[39m   it('serves one documentation page as markdown', async () => {
+    [90m314|[39m     expect(docSlug).not.toBe('');
+    [90m   |[39m                         [31m^[39m
+    [90m315|[39m     const response = await docMarkdown(slug, docSlug);
+    [90m316|[39m     expect(response.status).toBe(200);
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/26]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[45m integration [49m[39m tests/integration/db-schema.test.ts[2m > [22mDB-5: cascade deletes and transactions[2m > [22mdeletes child rows when a project is removed
+[31m[1mError[22m: Failed query: insert into "project_relationships" ("id", "source_project_id", "target_project_id", "kind", "label", "is_public", "sort_order", "created_at") values (?, ?, ?, ?, ?, ?, ?, ?)
+params: edge_cascade,prj__f9e5a65610,prj__3fe4f9fa14,depends_on,,1,0,1[39m
+[90m [2m❯[22m LibSQLPreparedQuery.queryWithCache node_modules/.pnpm/drizzle-orm@0.45.4_@libsql+client@0.17.4_gel@2.2.1_supports-color@7.2.0_/node_modules/src/sqlite-core/session.ts:[2m80:11[22m[39m
+[90m [2m❯[22m LibSQLPreparedQuery.run node_modules/.pnpm/drizzle-orm@0.45.4_@libsql+client@0.17.4_gel@2.2.1_supports-color@7.2.0_/node_modules/src/libsql/session.ts:[2m197:10[22m[39m
+[36m [2m❯[22m tests/integration/db-schema.test.ts:[2m271:5[22m[39m
+    [90m269|[39m     await db.db.insert(projectReleases).values({ id: 'rel_cascade', pr…
+    [90m270|[39m     await db.db.insert(projectRoadmapItems).values({ id: 'rm_cascade',…
+    [90m271|[39m     await db.db.insert(projectRelationships).values({ id: 'edge_cascad…
+    [90m   |[39m     [31m^[39m
+    [90m272|[39m     expect((await db.db.select().from(projectDocs).where(eq(projectDoc…
+    [90m273|[39m     await db.db.delete(projects).where(eq(projects.id, projectId));
+
+[31m[1mCaused by: LibsqlError[22m: SQLITE_CONSTRAINT: FOREIGN KEY constraint failed[39m
+[90m [2m❯[22m mapSqliteError node_modules/.pnpm/@libsql+client@0.17.4/node_modules/@libsql/client/lib-esm/sqlite3.js:[2m435:16[22m[39m
+[90m [2m❯[22m executeStmt node_modules/.pnpm/@libsql+client@0.17.4/node_modules/@libsql/client/lib-esm/sqlite3.js:[2m338:15[22m[39m
+[90m [2m❯[22m Sqlite3Client.execute node_modules/.pnpm/@libsql+client@0.17.4/node_modules/@libsql/client/lib-esm/sqlite3.js:[2m83:16[22m[39m
+[90m [2m❯[22m node_modules/.pnpm/drizzle-orm@0.45.4_@libsql+client@0.17.4_gel@2.2.1_supports-color@7.2.0_/node_modules/drizzle-orm/libsql/session.js:[2m123:60[22m[39m
+[90m [2m❯[22m LibSQLPreparedQuery.queryWithCache node_modules/.pnpm/drizzle-orm@0.45.4_@libsql+client@0.17.4_gel@2.2.1_supports-color@7.2.0_/node_modules/drizzle-orm/sqlite-core/session.js:[2m41:22[22m[39m
+[90m [2m❯[22m LibSQLPreparedQuery.run node_modules/.pnpm/drizzle-orm@0.45.4_@libsql+client@0.17.4_gel@2.2.1_supports-color@7.2.0_/node_modules/drizzle-orm/libsql/session.js:[2m121:23[22m[39m
+[90m [2m❯[22m QueryPromise.run node_modules/.pnpm/drizzle-orm@0.45.4_@libsql+client@0.17.4_gel@2.2.1_supports-color@7.2.0_/node_modules/drizzle-orm/sqlite-core/query-builders/insert.js:[2m162:28[22m[39m
+[90m [2m❯[22m QueryPromise.execute node_modules/.pnpm/drizzle-orm@0.45.4_@libsql+client@0.17.4_gel@2.2.1_supports-color@7.2.0_/node_modules/drizzle-orm/sqlite-core/query-builders/insert.js:[2m174:54[22m[39m
+[90m [2m❯[22m QueryPromise.then node_modules/.pnpm/drizzle-orm@0.45.4_@libsql+client@0.17.4_gel@2.2.1_supports-color@7.2.0_/node_modules/drizzle-orm/query-promise.js:[2m21:17[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22m[39m
+[31m[1mSerialized Error:[22m[39m [90m{ code: 'SQLITE_CONSTRAINT', extendedCode: 'SQLITE_CONSTRAINT_FOREIGNKEY', rawCode: 787 }[39m
+[31m[1mCaused by: SqliteError[22m: FOREIGN KEY constraint failed[39m
+[90m [2m❯[22m convertError node_modules/.pnpm/libsql@0.5.29/node_modules/libsql/index.js:[2m59:12[22m[39m
+[90m [2m❯[22m Statement.run node_modules/.pnpm/libsql@0.5.29/node_modules/libsql/index.js:[2m335:13[22m[39m
+[90m [2m❯[22m executeStmt node_modules/.pnpm/@libsql+client@0.17.4/node_modules/@libsql/client/lib-esm/sqlite3.js:[2m331:34[22m[39m
+[90m [2m❯[22m Sqlite3Client.execute node_modules/.pnpm/@libsql+client@0.17.4/node_modules/@libsql/client/lib-esm/sqlite3.js:[2m83:16[22m[39m
+[90m [2m❯[22m node_modules/.pnpm/drizzle-orm@0.45.4_@libsql+client@0.17.4_gel@2.2.1_supports-color@7.2.0_/node_modules/drizzle-orm/libsql/session.js:[2m123:60[22m[39m
+[90m [2m❯[22m LibSQLPreparedQuery.queryWithCache node_modules/.pnpm/drizzle-orm@0.45.4_@libsql+client@0.17.4_gel@2.2.1_supports-color@7.2.0_/node_modules/drizzle-orm/sqlite-core/session.js:[2m41:22[22m[39m
+[90m [2m❯[22m LibSQLPreparedQuery.run node_modules/.pnpm/drizzle-orm@0.45.4_@libsql+client@0.17.4_gel@2.2.1_supports-color@7.2.0_/node_modules/drizzle-orm/libsql/session.js:[2m121:23[22m[39m
+[90m [2m❯[22m QueryPromise.run node_modules/.pnpm/drizzle-orm@0.45.4_@libsql+client@0.17.4_gel@2.2.1_supports-color@7.2.0_/node_modules/drizzle-orm/sqlite-core/query-builders/insert.js:[2m162:28[22m[39m
+[90m [2m❯[22m QueryPromise.execute node_modules/.pnpm/drizzle-orm@0.45.4_@libsql+client@0.17.4_gel@2.2.1_supports-color@7.2.0_/node_modules/drizzle-orm/sqlite-core/query-builders/insert.js:[2m174:54[22m[39m
+[90m [2m❯[22m QueryPromise.then node_modules/.pnpm/drizzle-orm@0.45.4_@libsql+client@0.17.4_gel@2.2.1_supports-color@7.2.0_/node_modules/drizzle-orm/query-promise.js:[2m21:17[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22m[39m
+[31m[1mSerialized Error:[22m[39m [90m{ code: 'SQLITE_CONSTRAINT_FOREIGNKEY', rawCode: 787 }[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/26]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[45m integration [49m[39m tests/integration/founder-content-truth.test.ts[2m > [22mfounder identity is real, editable and machine-readable[2m > [22mseeds Mehrshad Hamavandy without inventing an employer or client history
+[31m[1mAssertionError[22m: expected 'OmniLertLab' to be 'Omnilert Lab' // Object.is equality[39m
+
+Expected: [32m"Omni[7ml[27mert[7m [27mLab"[39m
+Received: [31m"Omni[7mL[27mertLab"[39m
+
+[36m [2m❯[22m tests/integration/founder-content-truth.test.ts:[2m69:31[22m[39m
+    [90m 67|[39m   it('seeds Mehrshad Hamavandy without inventing an employer or client…
+    [90m 68|[39m     const studio = await getStudioProfile();
+    [90m 69|[39m     expect(studio.studioName).toBe('Omnilert Lab');
+    [90m   |[39m                               [31m^[39m
+    [90m 70|[39m     expect(studio.founderName).toBe('Mehrshad Hamavandy');
+    [90m 71|[39m     expect(studio.founderRole).toBe('Founder & software developer');
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/26]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[45m integration [49m[39m tests/integration/founder-content-truth.test.ts[2m > [22mfounder identity is real, editable and machine-readable[2m > [22mstores flat feature flags and usable SEO defaults instead of silent empty fallbacks
+[31m[1mAssertionError[22m: expected 'OmniLertLab is an independent softwar…' to contain 'Omnilert Lab'[39m
+
+Expected: [32m"Omni[7mlert Lab[27m"[39m
+Received: [31m"Omni[7mLertLab is an independent software lab: production-minded web platforms, compliance APIs, trust tooling and documented source code — founded by Mehrshad Hamavandy.[27m"[39m
+
+[36m [2m❯[22m tests/integration/founder-content-truth.test.ts:[2m84:44[22m[39m
+    [90m 82|[39m     expect(studio.featureFlags.showDemoContent).not.toBe(true);
+    [90m 83|[39m     expect(studio.seoDefaults.title).toContain('Mehrshad Hamavandy');
+    [90m 84|[39m     expect(studio.seoDefaults.description).toContain('Omnilert Lab');
+    [90m   |[39m                                            [31m^[39m
+    [90m 85|[39m   });
+    [90m 86|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/26]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[45m integration [49m[39m tests/integration/founder-content-truth.test.ts[2m > [22mdemo content is explicit test data, never the production portfolio[2m > [22mmarks every fictional seed project as demo and keeps one real public flagship
+[31m[1mAssertionError[22m: edge-apis: expected 'manual' to be 'demo' // Object.is equality[39m
+
+Expected: [32m"demo"[39m
+Received: [31m"manual"[39m
+
+[36m [2m❯[22m tests/integration/founder-content-truth.test.ts:[2m117:93[22m[39m
+    [90m115|[39m     const bySlug = new Map(rows.map((row) => [row.slug, row.contentOri…
+    [90m116|[39m     for (const project of SEED_PROJECTS) {
+    [90m117|[39m       if (project.slug !== REAL_PUBLIC_SLUG) expect(bySlug.get(project…
+    [90m   |[39m                                                                                             [31m^[39m
+    [90m118|[39m     }
+    [90m119|[39m     expect(bySlug.get(REAL_PUBLIC_SLUG)).toBe('github');
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/26]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[45m integration [49m[39m tests/integration/founder-content-truth.test.ts[2m > [22mdemo content is explicit test data, never the production portfolio[2m > [22mdoes not expose a demo project logo or relationship target
+[31m[1mAssertionError[22m: expected undefined to be defined[39m
+[36m [2m❯[22m tests/integration/founder-content-truth.test.ts:[2m141:21[22m[39m
+    [90m139|[39m     const demo = await harness.db.select().from(projects).where(eq(pro…
+    [90m140|[39m     const real = await harness.db.select().from(projects).where(eq(pro…
+    [90m141|[39m     expect(demo[0]).toBeDefined();
+    [90m   |[39m                     [31m^[39m
+    [90m142|[39m     expect(real[0]).toBeDefined();
+    [90m143|[39m     await harness.db.insert(mediaAssets).values({
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/26]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[45m integration [49m[39m tests/integration/founder-content-truth.test.ts[2m > [22mdemo content is explicit test data, never the production portfolio[2m > [22mincludes demo rows only after explicit test-mode opt-in
+[31m[1mAssertionError[22m: expected [ 'omnilert-lab' ] to include 'edge-pulse'[39m
+[36m [2m❯[22m tests/integration/founder-content-truth.test.ts:[2m173:51[22m[39m
+    [90m171|[39m     resetConfigCache();
+    [90m172|[39m     const listed = await listPublicProjects();
+    [90m173|[39m     expect(listed.map((project) => project.slug)).toContain('edge-puls…
+    [90m   |[39m                                                   [31m^[39m
+    [90m174|[39m     expect(listed.map((project) => project.slug)).toContain(REAL_PUBLI…
+    [90m175|[39m     expect((await getPublicProject('edge-pulse'))?.slug).toBe('edge-pu…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/26]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[45m integration [49m[39m tests/integration/founder-content-truth.test.ts[2m > [22mdemo content is explicit test data, never the production portfolio[2m > [22mmarks opted-in demo project metadata as non-indexable
+[31m[1mAssertionError[22m: expected undefined to deeply equal { index: false, follow: false }[39m
+
+[32m- Expected:[39m
+{
+  "follow": false,
+  "index": false,
+}
+
+[31m+ Received:[39m
+undefined
+
+[36m [2m❯[22m tests/integration/founder-content-truth.test.ts:[2m182:29[22m[39m
+    [90m180|[39m     resetConfigCache();
+    [90m181|[39m     const metadata = await generateProjectMetadata({ params: Promise.r…
+    [90m182|[39m     expect(metadata.robots).toEqual({ index: false, follow: false });
+    [90m   |[39m                             [31m^[39m
+    [90m183|[39m   });
+    [90m184|[39m });
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/26]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[45m integration [49m[39m tests/integration/projects-crud.test.ts[2m > [22mPRJ-16: the seeded portfolio[2m > [22mseeds the named projects and keeps the draft and unlisted projects out of public reads
+[31m[1mAssertionError[22m: expected [ 'apify-actors', 'edge-apis', …(6) ] to include 'vaulthouse'[39m
+[36m [2m❯[22m tests/integration/projects-crud.test.ts:[2m900:21[22m[39m
+    [90m898|[39m     expect(slugs).toEqual(SEED_PROJECTS.map((project) => project.slug)…
+    [90m899|[39m     for (const slug of ['vaulthouse', 'chronicle-db', 'specter-eval', …
+    [90m900|[39m       expect(slugs).toContain(slug);
+    [90m   |[39m                     [31m^[39m
+    [90m901|[39m     }
+    [90m902|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/26]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[45m integration [49m[39m tests/integration/projects-crud.test.ts[2m > [22mREL-2: relationship integrity in the seeded graph[2m > [22mhas no self-links, no duplicate edges and no dependency cycle
+[31m[1mAssertionError[22m: expected 0 to be greater than 0[39m
+[36m [2m❯[22m tests/integration/projects-crud.test.ts:[2m965:26[22m[39m
+    [90m963|[39m       .from(projectRelationships);
+    [90m964|[39m
+    [90m965|[39m     expect(edges.length).toBeGreaterThan(0);
+    [90m   |[39m                          [31m^[39m
+    [90m966|[39m     expect(edges.filter((edge) => edge.sourceId === edge.targetId)).to…
+    [90m967|[39m     const keys = edges.map((edge) => edge.sourceId + '>' + edge.target…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/26]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[45m integration [49m[39m tests/integration/projects-crud.test.ts[2m > [22mPRJ-18: portfolio stack and publication-record explorer[2m > [22maggregates and filters exactly the rows the public directory lists
+[31m[1mAssertionError[22m: expected 1 to be 8 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 8[39m
+[31m+ 1[39m
+
+[36m [2m❯[22m tests/integration/projects-crud.test.ts:[2m1219:33[22m[39m
+    [90m1217|[39m       architectureCount: explorer.filter((project) => project.hasArchi…
+    [90m1218|[39m     });
+    [90m1219|[39m     expect(totals.projectCount).toBe(seededPublicSlugs().length);
+    [90m   |[39m                                 [31m^[39m
+    [90m1220|[39m
+    [90m1221|[39m     for (const project of explorer) {
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/26]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[45m integration [49m[39m tests/integration/public-feature-flags.test.ts[2m > [22mtruthful project exports[2m > [22mexcludes demos and exports docs, releases and source provenance instead of synthetic scores
+[31m[1mAssertionError[22m: expected 'slug,name,status,featured,docs,releas…' to contain 'github,https://github.com/omnilertlab…'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [7mgithub,https://github.com/omnilertlab[27m/omnilertlab[39m
+[31m+ slug,name,status,featured,docs,releases,content_origin,repository,source_synced,stack,tags,canonical[39m
+[31m+ [7momnilert-lab,"'=HYPERLINK(""http://evil.test"",""click"")",in_development,true,0,0,github,https://github.com/omnilertlab/omnilert.tech,,Next.js React TypeScript Tailwind CSS Drizzle ORM LibSQL,nextjs typescript cms accessibility open-source,/projects[27m/omnilert[7m-[27mlab[7m[27m[39m
+[31m+[39m
+
+[36m [2m❯[22m tests/integration/public-feature-flags.test.ts:[2m433:17[22m[39m
+    [90m431|[39m     expect(csv).toContain("'=HYPERLINK");
+    [90m432|[39m     expect(csv).toContain('omnilert-lab,');
+    [90m433|[39m     expect(csv).toContain('github,https://github.com/omnilertlab/omnil…
+    [90m   |[39m                 [31m^[39m
+    [90m434|[39m     expect(csv).not.toMatch(/stars|forks|open_issues/i);
+    [90m435|[39m     expect(JSON.stringify(payload)).not.toMatch(/stars|forks|openIssue…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/26]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[45m integration [49m[39m tests/integration/public-feature-flags.test.ts[2m > [22mMCP feature flags and demo exclusion[2m > [22mhides release tools and release projections when releases are disabled
+[31m[1mMcpToolError[22m: no public project with slug edge-pulse[39m
+[36m [2m❯[22m Module.callMcpTool src/lib/mcp.ts:[2m201:63[22m[39m
+    [90m199|[39m         releasesEnabled: flags.releasesEnabled !== false,
+    [90m200|[39m       });
+    [90m201|[39m       if (!project || project.contentOrigin === 'demo') throw new McpT…
+    [90m   |[39m                                                               [31m^[39m
+    [90m202|[39m       if (access.allowedProjectIds && !access.allowedProjectIds.includ…
+    [90m203|[39m         throw new McpToolError(JSONRPC_ERRORS.forbidden, 'token is not…
+[90m [2m❯[22m tests/integration/public-feature-flags.test.ts:[2m500:21[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/26]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[45m integration [49m[39m tests/integration/public-feature-flags.test.ts[2m > [22mdisabled content is not fetched or advertised[2m > [22mremoves disabled docs links and demo Markdown controls from project records
+[31m[1mError[22m: NEXT_HTTP_ERROR_FALLBACK;404[39m
+[90m [2m❯[22m notFound node_modules/.pnpm/next@15.5.28_@playwright+test@1.64.1_@types+node@22.20.5_react-dom@19.0.0_react@19.0.0__react@19.0.0/node_modules/next/src/client/components/not-found.ts:[2m25:17[22m[39m
+[36m [2m❯[22m Module.ProjectPage src/app/(public)/projects/[slug]/page.tsx:[2m84:17[22m[39m
+    [90m 82|[39m   const releasesEnabled = flags.releasesEnabled !== false;
+    [90m 83|[39m   const project = await getPublicProject(slug, { docsEnabled, releases…
+    [90m 84|[39m   if (!project) notFound();
+    [90m   |[39m                 [31m^[39m
+    [90m 85|[39m   const nonce = (await headers()).get(CSP_NONCE_HEADER) ?? undefined;
+    [90m 86|[39m
+[90m [2m❯[22m tests/integration/public-feature-flags.test.ts:[2m669:18[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/26]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[45m integration [49m[39m tests/integration/public-record-surfaces.test.ts[2m > [22mtruthful public record surfaces[2m > [22momits demo fixtures and derived health from the project index
+[31m[1mAssertionError[22m: expected '# Projects\n\n## OmniLertLab\n\n- slu…' to contain 'Omnilert Lab'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- Omnilert Lab[39m
+[31m+ # Projects[39m
+[31m+[39m
+[31m+ ## OmniLertLab[39m
+[31m+[39m
+[31m+ - slug: omnilert-lab[39m
+[31m+ - status: in_development[39m
+[31m+ - tagline: A production-minded publishing and engineering platform, built in the open[39m
+[31m+ - summary: The source behind this site: a Next.js platform with a database-backed CMS, reviewed GitHub imports, project documentation, releases, roadmap, search and privacy-conscious public surfaces.[39m
+[31m+ - docs: 0[39m
+[31m+ - releases: 0[39m
+[31m+[39m
+
+[36m [2m❯[22m tests/integration/public-record-surfaces.test.ts:[2m53:18[22m[39m
+    [90m 51|[39m     const body = await response.text();
+    [90m 52|[39m     expect(response.status).toBe(200);
+    [90m 53|[39m     expect(body).toContain('Omnilert Lab');
+    [90m   |[39m                  [31m^[39m
+    [90m 54|[39m     expect(body).not.toContain('Edge Pulse');
+    [90m 55|[39m     expect(body).not.toMatch(/health|stars|commits \(30d\)|velocity/i);
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/26]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[45m integration [49m[39m tests/integration/public-surfaces.test.ts[2m > [22mPUB-12: the stack explorer aggregates truthful publication records[2m > [22mcomputes the same publication-record aggregates a browser would, against the seeded portfolio
+[31m[1mAssertionError[22m: expected [ 'omnilert-lab' ] to deeply equal [ 'apify-actors', 'edge-apis', …(6) ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "apify-actors",[39m
+[32m-   "edge-apis",[39m
+[32m-   "fluenva-lms",[39m
+[32m-   "foliashop",[39m
+[32m-   "mcp-trust-ledger",[39m
+[32m-   "metaculus-forecasting",[39m
+[2m    "omnilert-lab",[22m
+[32m-   "qbx-toolkit",[39m
+[2m  ][22m
+
+[36m [2m❯[22m tests/integration/public-surfaces.test.ts:[2m269:62[22m[39m
+    [90m267|[39m
+    [90m268|[39m       expect(projects.length).toBeGreaterThan(0);
+    [90m269|[39m       expect(projects.map((project) => project.slug).sort()).toEqual([…
+    [90m   |[39m                                                              [31m^[39m
+    [90m270|[39m       expect(aggregate(projects)).toEqual({
+    [90m271|[39m         projectCount: projects.length,
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/26]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[45m integration [49m[39m tests/integration/seed-consistency.test.ts[2m > [22mPUB-1/PUB-6: the seed cannot silently change what /projects lists[2m > [22mlists exactly the public rows the seed created, with the same slugs
+[31m[1mAssertionError[22m: expected [ 'omnilert-lab' ] to deeply equal [ 'apify-actors', 'edge-apis', …(6) ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "apify-actors",[39m
+[32m-   "edge-apis",[39m
+[32m-   "fluenva-lms",[39m
+[32m-   "foliashop",[39m
+[32m-   "mcp-trust-ledger",[39m
+[32m-   "metaculus-forecasting",[39m
+[2m    "omnilert-lab",[22m
+[32m-   "qbx-toolkit",[39m
+[2m  ][22m
+
+[36m [2m❯[22m tests/integration/seed-consistency.test.ts:[2m48:37[22m[39m
+    [90m 46|[39m     // Sorted comparison: the seed declares 8 public projects, so a ne…
+    [90m 47|[39m     // row in sample-projects.ts fails here until the claim is updated…
+    [90m 48|[39m     expect([...listedSlugs].sort()).toEqual([...expectedSlugs].sort());
+    [90m   |[39m                                     [31m^[39m
+    [90m 49|[39m
+    [90m 50|[39m     // Count equality is asserted separately so a failure message name…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/26]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[45m integration [49m[39m tests/integration/seed-consistency.test.ts[2m > [22mPUB-1/PUB-6: the seed cannot silently change what /projects lists[2m > [22mcounts the public rows the way seedManifest() reports them
+[31m[1mAssertionError[22m: expected 1 to be 8 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 8[39m
+[31m+ 1[39m
+
+[36m [2m❯[22m tests/integration/seed-consistency.test.ts:[2m89:27[22m[39m
+    [90m 87|[39m     // AD-80: every seeded project is public, so the listed count equa…
+    [90m 88|[39m     // manifest count instead of falling short by the private/unlisted…
+    [90m 89|[39m     expect(listed.length).toBe(manifest.projects);
+    [90m   |[39m                           [31m^[39m
+    [90m 90|[39m     expect(manifest.projects - listed.length).toBe(SEED_PROJECTS.lengt…
+    [90m 91|[39m   });
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/26]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[45m integration [49m[39m tests/integration/seo-routes.test.ts[2m > [22mSEO public origin fallback[2m > [22muses the persisted primary domain instead of localhost when APP_BASE_URL is unset
+[41m[1m FAIL [22m[49m [30m[45m integration [49m[39m tests/integration/seo-routes.test.ts[2m > [22mSEO sitemap[2m > [22mlists absolute public routes, divisions and published docs without private or demo leakage
+[41m[1m FAIL [22m[49m [30m[45m integration [49m[39m tests/integration/seo-routes.test.ts[2m > [22mSEO robots[2m > [22muses the configured sitemap origin and blocks admin, API and private tools
+[41m[1m FAIL [22m[49m [30m[45m integration [49m[39m tests/integration/seo-routes.test.ts[2m > [22mRSS changelog feed[2m > [22muses published real releases, founder identity, escaped XML and absolute canonical links
+[31m[1mAssertionError[22m: expected undefined to be truthy[39m
+
+[32m- Expected:[39m
+true
+
+[31m+ Received:[39m
+undefined
+
+[36m [2m❯[22m tests/integration/seo-routes.test.ts:[2m86:23[22m[39m
+    [90m 84|[39m   const privateProject = await harness.db.select({ id: projects.id }).…
+    [90m 85|[39m   expect(real[0]?.id).toBeTruthy();
+    [90m 86|[39m   expect(demo[0]?.id).toBeTruthy();
+    [90m   |[39m                       [31m^[39m
+    [90m 87|[39m   expect(unlisted[0]?.id).toBeTruthy();
+    [90m 88|[39m   expect(privateProject[0]?.id).toBeTruthy();
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/26]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/unit/rel1-inverse-kinds.test.ts[2m > [22mREL-1: canonical edge kinds[2m > [22mderives inbound edges with the inverse kind
+[31m[1mAssertionError[22m: expected 0 to be greater than 0[39m
+[36m [2m❯[22m tests/unit/rel1-inverse-kinds.test.ts:[2m57:34[22m[39m
+    [90m 55|[39m   it('derives inbound edges with the inverse kind', () => {
+    [90m 56|[39m     const edges = resolveBidirectionalEdges('chronicle-db');
+    [90m 57|[39m     expect(edges.inbound.length).toBeGreaterThan(0);
+    [90m   |[39m                                  [31m^[39m
+    [90m 58|[39m     for (const edge of edges.inbound) {
+    [90m 59|[39m       expect(RELATIONSHIP_KINDS).toContain(edge.kind);
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/26]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/unit/rel1-inverse-kinds.test.ts[2m > [22mREL-1: canonical edge kinds[2m > [22mcovers all six kinds across the seed set
+[31m[1mAssertionError[22m: expected [] to deeply equal [ 'companion_to', 'depends_on', …(4) ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   "companion_to",[39m
+[32m-   "depends_on",[39m
+[32m-   "powers",[39m
+[32m-   "shared_core",[39m
+[32m-   "spin_off_of",[39m
+[32m-   "succeeded_by",[39m
+[32m- ][39m
+[31m+ [][39m
+
+[36m [2m❯[22m tests/unit/rel1-inverse-kinds.test.ts:[2m77:31[22m[39m
+    [90m 75|[39m   it('covers all six kinds across the seed set', () => {
+    [90m 76|[39m     const kinds = new Set(SEED_RELATIONSHIPS.map((relationship) => rel…
+    [90m 77|[39m     expect([...kinds].sort()).toEqual([...RELATIONSHIP_KINDS].sort());
+    [90m   |[39m                               [31m^[39m
+    [90m 78|[39m   });
+    [90m 79|[39m });
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/26]⎯[22m[39m
+
+[ELIFECYCLE] Test failed. See above for more details.
+
+verify:fast FAIL - test (log: evidence/verify-fast.log)
+[ELIFECYCLE] Command failed with exit code 1.

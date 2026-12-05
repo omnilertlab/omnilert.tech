@@ -23,6 +23,12 @@ export function ProjectSubnav({ items }: { items: SubnavItem[] }) {
   const [focusIndex, setFocusIndex] = useState(0);
   const [indicator, setIndicator] = useState({ x: 0, scale: 0, ready: false });
   const listRef = useRef<HTMLUListElement | null>(null);
+  // AD-80: a clicked tab is authoritative. The scroll-spy recomputes from
+  // section geometry on scroll, and on a short page (empty docs/releases/
+  // roadmap/ecosystem sections) the target section can never scroll up to the
+  // activation line — the spy would revert the click as the smooth scroll
+  // runs. Suppress spy updates briefly after a click so the chosen tab sticks.
+  const suppressSpyUntilRef = useRef(0);
 
   useLayoutEffect(() => {
     const list = listRef.current;
@@ -53,6 +59,7 @@ export function ProjectSubnav({ items }: { items: SubnavItem[] }) {
     let frame = 0;
     const update = () => {
       frame = 0;
+      if (performance.now() < suppressSpyUntilRef.current) return;
       const rootStyle = getComputedStyle(document.documentElement);
       const sectionStyle = getComputedStyle(first);
       const activationLine = Number.parseFloat(rootStyle.scrollPaddingTop) + Number.parseFloat(sectionStyle.scrollMarginTop);
@@ -132,7 +139,10 @@ export function ProjectSubnav({ items }: { items: SubnavItem[] }) {
               aria-current={active === item.id ? "location" : undefined}
               tabIndex={index === focusIndex ? 0 : -1}
               onFocus={() => setFocusIndex(index)}
-              onClick={() => setActive(item.id)}
+              onClick={() => {
+                setActive(item.id);
+                suppressSpyUntilRef.current = performance.now() + 1500;
+              }}
               className={cn(
                 "inline-flex min-h-11 items-center whitespace-nowrap text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
                 active === item.id ? "text-ink" : "text-muted hover:text-ink",

@@ -113,7 +113,8 @@ describe("CMP compliance requirements ([CMP-1], [CMP-2], [CMP-3], [CMP-5])", () 
     const tpPath = path.join(ROOT, "THIRD_PARTY.md");
     expect(fs.existsSync(tpPath)).toBe(true);
     const content = fs.readFileSync(tpPath, "utf8");
-    expect(content).toContain("Geist");
+    expect(content).toContain("Space Grotesk");
+    expect(content).toContain("JetBrains Mono");
     expect(content).toContain("Lucide");
     expect(content).toContain("MIT");
   });

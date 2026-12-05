@@ -3,10 +3,10 @@
  * the public site claims ([PUB-1], [PUB-6], [DB-2], [PRJ-16]).
  *
  * The Lead's defect report: the README and the brief make marketing claims about
- * the portfolio ("eight public projects", "one private draft") while nothing tied
- * the seed rows to the rows `/projects` actually lists. Editing `sample-projects.ts`
- * could therefore publish an extra project or silently hide one, and every green
- * gate would stay green.
+ * the portfolio ("eight public projects") while nothing tied the seed rows to the
+ * rows `/projects` actually lists. Editing `sample-projects.ts` could therefore
+ * publish an extra project or silently hide one, and every green gate would stay
+ * green.
  *
  * This suite closes that hole by seeding a real migrated LibSQL database with the
  * real seed module and comparing it against the real content layer
@@ -43,7 +43,7 @@ describe('PUB-1/PUB-6: the seed cannot silently change what /projects lists', ()
     const listedSlugs = listed.map((project) => project.slug);
     const expectedSlugs = seededPublicSlugs();
 
-    // Sorted comparison: the seed declares 7 public projects, so a new public
+    // Sorted comparison: the seed declares 8 public projects, so a new public
     // row in sample-projects.ts fails here until the claim is updated with it.
     expect([...listedSlugs].sort()).toEqual([...expectedSlugs].sort());
 
@@ -72,11 +72,11 @@ describe('PUB-1/PUB-6: the seed cannot silently change what /projects lists', ()
       expect(listedSlugs.has(project.slug), project.visibility + ' project leaked into /projects: ' + project.slug).toBe(false);
     }
 
-    // The brief names exactly one private draft ([AUD-DAT-2]); assert the seed
-    // still matches that claim instead of trusting the comment above it.
+    // AD-80: the seed declares no private or unlisted projects — every seeded
+    // project is public, and private drafts are created by admins, not seeded.
     const nonPublic = SEED_PROJECTS.filter((project) => project.visibility !== 'public');
-    expect(nonPublic.length, 'the brief advertises one private draft plus one unlisted project').toBe(2);
-    expect(nonPublic.filter((project) => project.visibility === 'private')).toHaveLength(1);
+    expect(nonPublic.length, 'the seed declares no private or unlisted projects').toBe(0);
+    expect(nonPublic.filter((project) => project.visibility === 'private')).toHaveLength(0);
   });
 
   it('counts the public rows the way seedManifest() reports them', async () => {
@@ -84,7 +84,9 @@ describe('PUB-1/PUB-6: the seed cannot silently change what /projects lists', ()
     const manifest = seedManifest();
 
     expect(manifest.projects).toBe(SEED_PROJECTS.length);
-    expect(listed.length).toBeLessThan(manifest.projects);
+    // AD-80: every seeded project is public, so the listed count equals the
+    // manifest count instead of falling short by the private/unlisted rows.
+    expect(listed.length).toBe(manifest.projects);
     expect(manifest.projects - listed.length).toBe(SEED_PROJECTS.length - seededPublicSlugs().length);
   });
 

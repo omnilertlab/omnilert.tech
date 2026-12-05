@@ -1,10 +1,10 @@
 /**
- * Seeded 8-project portfolio ([PRJ-16]).
+ * Seeded real-work portfolio (AD-80).
  *
- * Seven public projects, one unlisted (accessible by URL only) and one private
- * draft that must never appear in public aggregates ([AUD-DAT-2]). Metric
- * values are deterministic so health scores, percentiles and velocity deltas
- * are reproducible across seeds, tests and independent re-derivation.
+ * Only real, verifiable OmniLertLab work is public. Every number and link in
+ * this file was verified against MEMORY.md or a live source before seeding;
+ * unverifiable links are omitted, not guessed. No invented metrics,
+ * testimonials, stars/forks or links.
  */
 import type { NewProjectRow, PricingModel, ProjectStatus, ProjectVisibility, ProjectContentOrigin } from '@/lib/db/schema';
 
@@ -45,573 +45,23 @@ export interface SeedProject {
 const techStack = (entries: readonly [string, string, string][]) =>
   entries.map(([name, version, role]) => ({ name, version, role }));
 
+const NO_METRICS: SeedProject['customMetrics'] = [];
+const NO_COMMITS: SeedProject['weeklyCommits12w'] = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+
 export const SEED_PROJECTS: readonly SeedProject[] = [
   {
-    slug: 'aether-queue',
-    name: 'Aether Queue',
-    tagline: 'Durable job queues with exactly-once delivery guarantees',
-    summary:
-      'A single-binary durable queue for TypeScript services: at-least-once delivery, idempotent consumers and a deterministic replay log.',
-    divisionSlug: 'infrastructure',
-    status: 'live',
-    visibility: 'unlisted',
-    featured: true,
-    sortOrder: 1,
-    brandColorHex: '#2563eb',
-    demoKind: 'terminal',
-    demoSpec: {
-      kind: 'terminal',
-      title: 'Enqueue and drain a batch',
-      prompt: '$ npx aether enqueue --queue emails --payload ./batch.json',
-      lines: [
-        { text: 'aether 1.4.0 · sqlite-backed · 1 writer, 4 workers', tone: 'muted' },
-        { text: '✓ queued 1,024 jobs in 41ms', tone: 'success' },
-        { text: '✓ drained 1,024 jobs in 2.8s (365 jobs/s)', tone: 'success' },
-        { text: 'retries=0 duplicates=0', tone: 'muted' },
-      ],
-    } as Record<string, unknown>,
-    pricingModel: 'free_oss',
-    pricingTiers: [{ name: 'Open source', priceUsd: 0, cadence: 'forever', features: ['MIT licensed', 'Unlimited jobs', 'Community support'] }],
-    stack: techStack([
-      ['TypeScript', '5.9', 'implementation'],
-      ['SQLite', '3.47', 'durable log'],
-      ['Node.js', '22 LTS', 'runtime'],
-    ]),
-    tags: ['queue', 'durability', 'background-jobs'],
-    links: [
-      { label: 'Repository', url: 'https://github.com/atelier-foundry/aether-queue', kind: 'repo' as const },
-      { label: 'Documentation', url: '/projects/aether-queue/docs', kind: 'docs' as const },
-    ],
-    architecture: {
-      nodes: ['producer', 'log', 'scheduler', 'worker', 'dead-letter'],
-      edges: [
-        { from: 'producer', to: 'log', label: 'append' },
-        { from: 'log', to: 'scheduler', label: 'lease' },
-        { from: 'scheduler', to: 'worker', label: 'dispatch' },
-        { from: 'worker', to: 'dead-letter', label: 'exhausted retries' },
-      ],
-      summary: 'Append-only log with leased dispatch and an explicit dead-letter path.',
-    },
-    featureFlags: { beta: false, waitlist: false, demo: true },
-    customMetrics: [
-      { key: 'throughput', label: 'Jobs/s', value: 365, unit: 'jobs/s', isPublic: true },
-      { key: 'p99', label: 'p99 latency', value: 42, unit: 'ms', isPublic: true },
-    ],
-    githubRepo: 'atelier-foundry/aether-queue',
-    stars: 4820,
-    forks: 312,
-    openIssues: 18,
-    commits30d: 96,
-    weeklyCommits12w: [14, 18, 21, 19, 24, 22, 26, 31, 28, 34, 37, 41],
-    languages: { TypeScript: 812_000, Rust: 96_000, Shell: 12_000 },
-    uptime90dPct: 99.98,
-    publishedDaysAgo: 420,
-    descriptionMarkdown:
-      'Aether Queue keeps ordering guarantees explicit. Producers append to a durable log, the scheduler leases batches to workers, and exhausted retries land in a dead-letter queue you can replay byte-for-byte.',
-  },
-  {
-    slug: 'chronicle-db',
-    name: 'Chronicle DB',
-    tagline: 'An append-only embedded database with time-travel queries',
-    summary:
-      'Embedded storage engine with branchable history: query any commit, diff two snapshots, and export a consistent slice for analytics.',
-    divisionSlug: 'infrastructure',
-    status: 'live',
-    visibility: 'public',
-    featured: true,
-    sortOrder: 2,
-    brandColorHex: '#0f766e',
-    demoKind: 'api',
-    demoSpec: {
-      kind: 'api',
-      title: 'Time-travel query',
-      endpoints: [
-        { method: 'GET', path: '/v1/branches', description: 'List branches', response: { branches: ['main', 'experiment/compaction'] } },
-        {
-          method: 'GET',
-          path: '/v1/query?commit=7f3a&sql=select%20count(*)%20from%20events',
-          description: 'Query a historical commit',
-          response: { commit: '7f3a', rows: [{ count: 48210 }], elapsedMs: 3 },
-        },
-      ],
-    } as Record<string, unknown>,
-    pricingModel: 'freemium',
-    pricingTiers: [
-      { name: 'Hobby', priceUsd: 0, cadence: 'month', features: ['1 branch', 'Local only'] },
-      { name: 'Team', priceUsd: 24, cadence: 'month', features: ['Unlimited branches', 'Encrypted replicas'] },
-    ],
-    stack: techStack([
-      ['Rust', '1.83', 'storage engine'],
-      ['TypeScript', '5.9', 'client bindings'],
-      ['SQLite', '3.47', 'index layer'],
-    ]),
-    tags: ['database', 'time-travel', 'embedded'],
-    links: [
-      { label: 'Repository', url: 'https://github.com/atelier-foundry/chronicle-db', kind: 'repo' as const },
-      { label: 'Documentation', url: '/projects/chronicle-db/docs', kind: 'docs' as const },
-    ],
-    architecture: {
-      nodes: ['client', 'query-planner', 'immutable-pages', 'compactor'],
-      edges: [
-        { from: 'client', to: 'query-planner', label: 'SQL' },
-        { from: 'query-planner', to: 'immutable-pages', label: 'scan' },
-        { from: 'compactor', to: 'immutable-pages', label: 'rewrite' },
-      ],
-      summary: 'Immutable pages plus a planner that resolves any commit through a page index.',
-    },
-    featureFlags: { beta: false, waitlist: false, demo: true },
-    customMetrics: [
-      { key: 'p50', label: 'Query p50', value: 3, unit: 'ms', isPublic: true },
-      { key: 'compression', label: 'Compression', value: 4.2, unit: '×', isPublic: true },
-    ],
-    githubRepo: 'atelier-foundry/chronicle-db',
-    stars: 3140,
-    forks: 208,
-    openIssues: 26,
-    commits30d: 58,
-    weeklyCommits12w: [8, 9, 11, 12, 10, 14, 15, 13, 16, 18, 17, 21],
-    languages: { Rust: 640_000, TypeScript: 128_000 },
-    uptime90dPct: 99.95,
-    publishedDaysAgo: 330,
-    descriptionMarkdown:
-      'Chronicle DB writes immutable pages and keeps a page index per commit, so time travel is a planner problem rather than a backup problem.',
-  },
-  {
-    slug: 'specter-eval',
-    name: 'Specter Eval',
-    tagline: 'Regression testing for LLM prompts with golden datasets',
-    summary:
-      'Snapshot, diff and gate model outputs in CI: deterministic scorers, budget guards and a diff view built for prompt review.',
-    divisionSlug: 'applied-ai',
-    status: 'beta',
-    visibility: 'public',
-    featured: true,
-    sortOrder: 3,
-    brandColorHex: '#7c3aed',
-    demoKind: 'config',
-    demoSpec: {
-      kind: 'config',
-      title: 'Configure a scorer',
-      controls: [
-        { key: 'scorer', label: 'Scorer', type: 'select', options: ['exact', 'semantic', 'rubric'], defaultValue: 'rubric' },
-        { key: 'threshold', label: 'Pass threshold', type: 'range', min: 0, max: 1, defaultValue: 0.86 },
-        { key: 'dataset', label: 'Dataset', type: 'text', defaultValue: 'support-triage' },
-      ],
-      template: 'scorer={{scorer}} threshold={{threshold}} dataset={{dataset}}',
-    } as Record<string, unknown>,
-    pricingModel: 'tiered_saas',
-    pricingTiers: [
-      { name: 'Solo', priceUsd: 0, cadence: 'month', features: ['500 eval runs/mo'] },
-      { name: 'Studio', priceUsd: 89, cadence: 'month', features: ['25k eval runs/mo', 'Rubric scorers'] },
-      { name: 'Enterprise', priceUsd: null, cadence: 'year', features: ['SSO', 'Private runners'] },
-    ],
-    stack: techStack([
-      ['TypeScript', '5.9', 'implementation'],
-      ['Postgres', '16', 'run history'],
-      ['Next.js', '15', 'review UI'],
-    ]),
-    tags: ['llm', 'evaluation', 'ci'],
-    links: [
-      { label: 'Repository', url: 'https://github.com/atelier-foundry/specter-eval', kind: 'repo' as const },
-      { label: 'Documentation', url: '/projects/specter-eval/docs', kind: 'docs' as const },
-    ],
-    architecture: {
-      nodes: ['cli', 'runner', 'scorers', 'results-store', 'ci-gate'],
-      edges: [
-        { from: 'cli', to: 'runner', label: 'submit' },
-        { from: 'runner', to: 'scorers', label: 'score' },
-        { from: 'runner', to: 'results-store', label: 'persist' },
-        { from: 'results-store', to: 'ci-gate', label: 'compare' },
-      ],
-      summary: 'Runs are scored by pluggable scorers and diffed against the last green baseline.',
-    },
-    featureFlags: { beta: true, waitlist: false, demo: true },
-    customMetrics: [
-      { key: 'runs', label: 'Runs evaluated', value: 184_000, unit: 'runs', isPublic: true },
-      { key: 'flaky', label: 'Flaky rate', value: 0.6, unit: '%', isPublic: true },
-    ],
-    githubRepo: 'atelier-foundry/specter-eval',
-    stars: 1870,
-    forks: 142,
-    openIssues: 34,
-    commits30d: 74,
-    weeklyCommits12w: [12, 15, 14, 18, 21, 19, 23, 22, 26, 29, 31, 28],
-    languages: { TypeScript: 420_000, Python: 86_000 },
-    uptime90dPct: 99.72,
-    publishedDaysAgo: 210,
-    descriptionMarkdown:
-      'Specter Eval treats prompts like code: every change runs against a golden dataset, scores are stored, and the CI gate compares against the last accepted baseline.',
-  },
-  {
-    slug: 'lattice-ui',
-    name: 'Lattice UI',
-    tagline: 'A Swiss-grid React component system with token-only styling',
-    summary:
-      'Accessible primitives on a 4px baseline grid: every colour, radius and type step resolves from a token, and every component ships a keyboard path.',
-    divisionSlug: 'product',
-    status: 'live',
-    visibility: 'public',
-    featured: false,
-    sortOrder: 4,
-    brandColorHex: '#0d9488',
-    demoKind: 'config',
-    demoSpec: {
-      kind: 'config',
-      title: 'Token playground',
-      controls: [
-        { key: 'density', label: 'Density', type: 'select', options: ['compact', 'comfortable'], defaultValue: 'comfortable' },
-        { key: 'radius', label: 'Radius', type: 'select', options: ['sm', 'md', 'lg'], defaultValue: 'md' },
-      ],
-      template: 'data-density="{{density}}" data-radius="{{radius}}"',
-    } as Record<string, unknown>,
-    pricingModel: 'free_oss',
-    pricingTiers: [{ name: 'Open source', priceUsd: 0, cadence: 'forever', features: ['MIT licensed', 'Figma library', 'WCAG 2.2 AA'] }],
-    stack: techStack([
-      ['React', '19', 'runtime'],
-      ['Tailwind CSS', '3.4', 'tokens'],
-      ['TypeScript', '5.9', 'types'],
-    ]),
-    tags: ['design-system', 'react', 'accessibility'],
-    links: [
-      { label: 'Repository', url: 'https://github.com/atelier-foundry/lattice-ui', kind: 'repo' as const },
-      { label: 'Documentation', url: '/projects/lattice-ui/docs', kind: 'docs' as const },
-    ],
-    architecture: {
-      nodes: ['tokens', 'primitives', 'patterns', 'docs-site'],
-      edges: [
-        { from: 'tokens', to: 'primitives', label: 'resolve' },
-        { from: 'primitives', to: 'patterns', label: 'compose' },
-        { from: 'patterns', to: 'docs-site', label: 'document' },
-      ],
-      summary: 'Tokens feed primitives, primitives compose into patterns, patterns are documented with live props.',
-    },
-    featureFlags: { beta: false, waitlist: false, demo: true },
-    customMetrics: [
-      { key: 'components', label: 'Components', value: 48, unit: 'components', isPublic: true },
-      { key: 'a11y', label: 'axe violations', value: 0, unit: 'issues', isPublic: true },
-    ],
-    githubRepo: 'atelier-foundry/lattice-ui',
-    stars: 2410,
-    forks: 168,
-    openIssues: 12,
-    commits30d: 41,
-    weeklyCommits12w: [6, 7, 9, 8, 11, 10, 12, 13, 12, 14, 15, 16],
-    languages: { TypeScript: 268_000, CSS: 41_000 },
-    uptime90dPct: 100,
-    publishedDaysAgo: 540,
-    descriptionMarkdown:
-      'Lattice UI is the interface foundation this studio uses. Duplicated tokens are a build failure, not a code review comment.',
-  },
-  {
-    slug: 'wireframe-mcp',
-    name: 'Wireframe MCP',
-    tagline: 'Model Context Protocol tools for sketching interfaces',
-    summary:
-      'An MCP server that gives agents wireframe primitives, a token palette and a layout linter, so generated interfaces stay on-grid and on-brand.',
-    divisionSlug: 'applied-ai',
-    status: 'beta',
-    visibility: 'public',
-    featured: false,
-    sortOrder: 5,
-    brandColorHex: '#0f766e',
-    demoKind: 'api',
-    demoSpec: {
-      kind: 'api',
-      title: 'Ask the server for a layout',
-      endpoints: [
-        {
-          method: 'POST',
-          path: '/mcp/tools/wireframe.layout',
-          description: 'Compose a grid from semantic regions',
-          response: { grid: '12 cols', regions: ['header', 'main', 'aside'], violations: [] },
-        },
-        {
-          method: 'POST',
-          path: '/mcp/tools/wireframe.lint',
-          description: 'Check spacing against the 4px baseline',
-          response: { ok: true, violations: [], repaired: 3 },
-        },
-      ],
-    } as Record<string, unknown>,
-    pricingModel: 'freemium',
-    pricingTiers: [
-      { name: 'Local', priceUsd: 0, cadence: 'forever', features: ['stdio transport', 'All tools', 'MIT licensed'] },
-      { name: 'Team', priceUsd: 29, cadence: 'month', features: ['Hosted transport', 'Shared token palettes', 'Audit log'] },
-    ],
-    stack: techStack([
-      ['TypeScript', '5.9', 'server'],
-      ['Node.js', '22 LTS', 'runtime'],
-      ['Zod', '3.25', 'tool schemas'],
-    ]),
-    tags: ['mcp', 'agents', 'design-tools'],
-    links: [
-      { label: 'Repository', url: 'https://github.com/atelier-foundry/wireframe-mcp', kind: 'repo' as const },
-      { label: 'Documentation', url: '/projects/wireframe-mcp/docs', kind: 'docs' as const },
-    ],
-    architecture: {
-      nodes: ['client', 'transport', 'tool-registry', 'layout-engine', 'linter'],
-      edges: [
-        { from: 'client', to: 'transport', label: 'JSON-RPC' },
-        { from: 'transport', to: 'tool-registry', label: 'dispatch' },
-        { from: 'tool-registry', to: 'layout-engine', label: 'compose' },
-        { from: 'layout-engine', to: 'linter', label: 'validate' },
-      ],
-      summary: 'Tools are declared with Zod schemas, composed by the layout engine and checked by the baseline linter before a response is returned.',
-    },
-    featureFlags: { beta: true, waitlist: false, demo: true },
-    customMetrics: [
-      { key: 'tools', label: 'Registered tools', value: 14, unit: 'tools', isPublic: true },
-      { key: 'p95', label: 'Tool p95', value: 41, unit: 'ms', isPublic: true },
-    ],
-    githubRepo: 'atelier-foundry/wireframe-mcp',
-    stars: 640,
-    forks: 58,
-    openIssues: 14,
-    commits30d: 74,
-    weeklyCommits12w: [8, 9, 11, 10, 13, 15, 14, 17, 19, 18, 21, 24],
-    languages: { TypeScript: 118_000, JSON: 6_000 },
-    uptime90dPct: 99.93,
-    publishedDaysAgo: 118,
-    descriptionMarkdown:
-      'Wireframe MCP exists so an agent can propose a layout and be told, in the same turn, exactly which spacing rule it broke.',
-  },
-  {
-    slug: 'vaulthouse',
-    name: 'Vaulthouse',
-    tagline: 'Field-level encryption for Postgres with envelope rotation',
-    summary:
-      'Envelope encryption with AES-256-GCM, blind indexes for lookups, and key rotation that never rewrites application code.',
-    divisionSlug: 'infrastructure',
-    status: 'maintenance',
-    visibility: 'public',
-    featured: false,
-    sortOrder: 6,
-    brandColorHex: '#334155',
-    demoKind: 'api',
-    demoSpec: {
-      kind: 'api',
-      title: 'Encrypt and blind-index',
-      endpoints: [
-        {
-          method: 'POST',
-          path: '/v1/encrypt',
-          description: 'Encrypt a field',
-          response: { ciphertext: 'v1:9f2c:41ba:6d…', keyId: 'k-2025-10' },
-        },
-        {
-          method: 'POST',
-          path: '/v1/blind-index',
-          description: 'Derive a searchable blind index',
-          response: { index: 'hmac-sha256:3c1f…' },
-        },
-      ],
-    } as Record<string, unknown>,
-    pricingModel: 'enterprise',
-    pricingTiers: [{ name: 'Enterprise', priceUsd: null, cadence: 'year', features: ['BYOK', 'Audit exports', 'Support SLA'] }],
-    stack: techStack([
-      ['TypeScript', '5.9', 'SDK'],
-      ['Postgres', '16', 'storage'],
-      ['Node.js', '22 LTS', 'runtime'],
-    ]),
-    tags: ['encryption', 'security', 'privacy'],
-    links: [
-      { label: 'Repository', url: 'https://github.com/atelier-foundry/vaulthouse', kind: 'repo' as const },
-      { label: 'Documentation', url: '/projects/vaulthouse/docs', kind: 'docs' as const },
-    ],
-    architecture: {
-      nodes: ['sdk', 'key-service', 'cipher-engine', 'blind-index'],
-      edges: [
-        { from: 'sdk', to: 'key-service', label: 'fetch key' },
-        { from: 'sdk', to: 'cipher-engine', label: 'encrypt' },
-        { from: 'cipher-engine', to: 'blind-index', label: 'index' },
-      ],
-      summary: 'Keys are fetched per write, envelopes carry their key id, and blind indexes stay stable across rotations.',
-    },
-    featureFlags: { beta: false, waitlist: false, demo: false },
-    customMetrics: [
-      { key: 'rotation', label: 'Rotation time', value: 6, unit: 'min', isPublic: true },
-      { key: 'overhead', label: 'Encrypt overhead', value: 0.4, unit: 'ms', isPublic: true },
-    ],
-    githubRepo: 'atelier-foundry/vaulthouse',
-    stars: 860,
-    forks: 41,
-    openIssues: 9,
-    commits30d: 12,
-    weeklyCommits12w: [4, 3, 5, 3, 2, 4, 3, 2, 3, 2, 2, 3],
-    languages: { TypeScript: 96_000, SQL: 8_000 },
-    uptime90dPct: 99.99,
-    publishedDaysAgo: 610,
-    descriptionMarkdown:
-      'Vaulthouse keeps encryption orthogonal to your schema: ciphertext carries its key id, blind indexes survive rotation, and the SDK never sees plaintext keys on disk.',
-  },
-  {
-    slug: 'edge-pulse',
-    name: 'Edge Pulse',
-    tagline: 'Privacy-respecting product analytics in one SQLite file',
-    summary:
-      'Cookieless daily rollups, no raw IPs, and a digest email that summarises the week without collecting personal data.',
-    divisionSlug: 'operations',
-    status: 'alpha',
-    visibility: 'public',
-    featured: false,
-    sortOrder: 7,
-    brandColorHex: '#b45309',
-    demoKind: 'config',
-    demoSpec: {
-      kind: 'config',
-      title: 'Rollup configuration',
-      controls: [
-        { key: 'retention', label: 'Retention (days)', type: 'range', min: 30, max: 365, defaultValue: 180 },
-        { key: 'salt', label: 'Salt rotation', type: 'select', options: ['daily', 'weekly'], defaultValue: 'daily' },
-      ],
-      template: 'retention={{retention}}d salt={{salt}}',
-    } as Record<string, unknown>,
-    pricingModel: 'waitlist',
-    pricingTiers: [{ name: 'Early access', priceUsd: null, cadence: 'forever', features: ['Waitlist only', 'Self-hosted'] }],
-    stack: techStack([
-      ['TypeScript', '5.9', 'ingest'],
-      ['SQLite', '3.47', 'rollups'],
-      ['Next.js', '15', 'dashboard'],
-    ]),
-    tags: ['analytics', 'privacy', 'cookieless'],
-    links: [
-      { label: 'Repository', url: 'https://github.com/atelier-foundry/edge-pulse', kind: 'repo' as const },
-      { label: 'Documentation', url: '/projects/edge-pulse/docs', kind: 'docs' as const },
-    ],
-    architecture: {
-      nodes: ['collector', 'salter', 'rollup-writer', 'digest'],
-      edges: [
-        { from: 'collector', to: 'salter', label: 'hash' },
-        { from: 'salter', to: 'rollup-writer', label: 'aggregate' },
-        { from: 'rollup-writer', to: 'digest', label: 'summarise' },
-      ],
-      summary: 'Events are hashed with a daily salt and folded into daily rows before storage.',
-    },
-    featureFlags: { beta: true, waitlist: true, demo: true },
-    customMetrics: [
-      { key: 'retention', label: 'Data retention', value: 180, unit: 'days', isPublic: true },
-      { key: 'cookies', label: 'Cookies set', value: 0, unit: 'cookies', isPublic: true },
-    ],
-    githubRepo: 'atelier-foundry/edge-pulse',
-    stars: 1_510,
-    forks: 96,
-    openIssues: 27,
-    commits30d: 52,
-    weeklyCommits12w: [7, 8, 10, 9, 12, 14, 13, 16, 15, 18, 19, 22],
-    languages: { TypeScript: 184_000, SQL: 12_000 },
-    uptime90dPct: 99.94,
-    publishedDaysAgo: 96,
-    descriptionMarkdown:
-      'Edge Pulse proves analytics do not require surveillance: raw events never leave the hashing step, and only daily aggregates reach disk.',
-  },
-  {
-    slug: 'foundry-blueprint',
-    name: 'Foundry Blueprint',
-    tagline: 'A design contract your code cannot drift from',
-    summary:
-      'Turns a design system into machine-checkable constraints: tokens, spacing, type scale and contrast, enforced in CI and consumable by agents.',
-    divisionSlug: 'product',
-    status: 'live',
-    visibility: 'public',
-    featured: true,
-    sortOrder: 8,
-    brandColorHex: '#7c3aed',
-    demoKind: 'config',
-    demoSpec: {
-      kind: 'config',
-      title: 'Compile a design contract',
-      controls: [
-        { key: 'baseline', label: 'Spacing baseline (px)', type: 'range', min: 2, max: 8, defaultValue: 4 },
-        { key: 'contrast', label: 'Contrast target', type: 'select', options: ['AA', 'AAA'], defaultValue: 'AA' },
-      ],
-      template: 'baseline={{baseline}}px contrast={{contrast}} rules={{rules}}',
-    } as Record<string, unknown>,
-    pricingModel: 'tiered_saas',
-    pricingTiers: [
-      { name: 'Studio', priceUsd: 0, cadence: 'forever', features: ['One contract', 'CLI checks', 'CI recipe'] },
-      { name: 'Agency', priceUsd: 79, cadence: 'month', features: ['Unlimited contracts', 'Agent exports', 'Contrast reports'] },
-    ],
-    stack: techStack([
-      ['TypeScript', '5.9', 'compiler'],
-      ['Tailwind CSS', '3.4', 'token output'],
-      ['Zod', '3.25', 'contract schema'],
-    ]),
-    tags: ['design-systems', 'tokens', 'accessibility'],
-    links: [
-      { label: 'Repository', url: 'https://github.com/atelier-foundry/foundry-blueprint', kind: 'repo' as const },
-      { label: 'Documentation', url: '/projects/foundry-blueprint/docs', kind: 'docs' as const },
-    ],
-    architecture: {
-      nodes: ['contract', 'parser', 'validator', 'emitters'],
-      edges: [
-        { from: 'contract', to: 'parser', label: 'load' },
-        { from: 'parser', to: 'validator', label: 'check' },
-        { from: 'validator', to: 'emitters', label: 'emit tokens' },
-      ],
-      summary: 'The contract is the source of truth; emitters produce CSS variables, a Tailwind preset and an agent-readable summary.',
-    },
-    featureFlags: { beta: false, waitlist: false, demo: true },
-    customMetrics: [
-      { key: 'contracts', label: 'Contracts compiled', value: 2_140, unit: 'contracts', isPublic: true },
-      { key: 'violations', label: 'Violations caught', value: 38_600, unit: 'issues', isPublic: true },
-    ],
-    githubRepo: 'atelier-foundry/foundry-blueprint',
-    stars: 980,
-    forks: 47,
-    openIssues: 6,
-    commits30d: 41,
-    weeklyCommits12w: [5, 6, 6, 8, 9, 9, 11, 10, 12, 13, 15, 16],
-    languages: { TypeScript: 96_000, CSS: 14_000 },
-    uptime90dPct: 99.98,
-    publishedDaysAgo: 210,
-    descriptionMarkdown:
-      'Foundry Blueprint treats a design system as a compiler target: one contract in, tokens and enforceable rules out, with the same rules available to agents.',
-  },
-  {
-    slug: 'quantum-ledger',
-    name: 'Quantum Ledger',
-    tagline: 'Double-entry accounting primitives (private draft)',
-    summary: 'Unreleased double-entry ledger primitives. Private draft used to prove non-public work never leaks into public surfaces.',
-    divisionSlug: 'operations',
-    status: 'in_development',
-    visibility: 'private',
-    featured: false,
-    sortOrder: 9,
-    brandColorHex: '#4c1d95',
-    demoKind: 'none',
-    demoSpec: {},
-    pricingModel: 'internal',
-    pricingTiers: [],
-    stack: techStack([['TypeScript', '5.9', 'prototype']]),
-    tags: ['ledger', 'accounting'],
-    links: [],
-    architecture: { nodes: ['journal', 'accounts'], edges: [], summary: 'Draft; not published anywhere.' },
-    featureFlags: { beta: true, waitlist: false, demo: false },
-    customMetrics: [{ key: 'entries', label: 'Entries', value: 0, unit: 'rows', isPublic: false }],
-    githubRepo: 'atelier-foundry/quantum-ledger',
-    stars: 0,
-    forks: 0,
-    openIssues: 0,
-    commits30d: 7,
-    weeklyCommits12w: [1, 0, 2, 1, 1, 2, 0, 1, 2, 1, 1, 2],
-    languages: { TypeScript: 18_000 },
-    uptime90dPct: 100,
-    publishedDaysAgo: null,
-    descriptionMarkdown: 'Private draft. Never shown in public directories, aggregates, sitemaps or agent manifests.',
-  },
-  {
     slug: 'omnilert-lab',
-    name: 'Omnilert Lab',
+    name: 'OmniLertLab',
     tagline: 'A production-minded publishing and engineering platform, built in the open',
     summary:
       'The source behind this site: a Next.js platform with a database-backed CMS, reviewed GitHub imports, project documentation, releases, roadmap, search and privacy-conscious public surfaces.',
-    divisionSlug: 'product',
+    divisionSlug: 'platform',
     status: 'in_development',
     visibility: 'public',
     contentOrigin: 'github',
     featured: true,
     sortOrder: 0,
-    brandColorHex: '#2854d9',
+    brandColorHex: '#ffffff',
     demoKind: 'none',
     demoSpec: {},
     pricingModel: 'internal',
@@ -626,7 +76,7 @@ export const SEED_PROJECTS: readonly SeedProject[] = [
     ]),
     tags: ['nextjs', 'typescript', 'cms', 'accessibility', 'open-source'],
     links: [
-      { label: 'Repository', url: 'https://github.com/omnilertlab/omnilertlab', kind: 'repo' as const },
+      { label: 'Repository', url: 'https://github.com/omnilertlab/omnilert.tech', kind: 'repo' as const },
       { label: 'Read the case study', url: '/projects/omnilert-lab', kind: 'site' as const },
     ],
     architecture: {
@@ -641,18 +91,18 @@ export const SEED_PROJECTS: readonly SeedProject[] = [
     },
     featureFlags: { publicSite: true, githubSync: true, demo: false },
     customMetrics: [],
-    githubRepo: 'omnilertlab/omnilertlab',
+    githubRepo: 'omnilertlab/omnilert.tech',
     stars: 0,
     forks: 0,
     openIssues: 0,
     commits30d: 0,
-    weeklyCommits12w: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    weeklyCommits12w: NO_COMMITS,
     languages: {},
     uptime90dPct: 0,
     publishedDaysAgo: 0,
     descriptionMarkdown: `## The platform
 
-Omnilert Lab is both the name of this engineering workspace and the software that powers it. This repository contains the public site, the authenticated editing console and the service layer beneath them.
+OmniLertLab is both the name of this engineering workspace and the software that powers it. This repository contains the public site, the authenticated editing console and the service layer beneath them.
 
 ## What is implemented
 
@@ -665,12 +115,446 @@ Omnilert Lab is both the name of this engineering workspace and the software tha
 
 Repository popularity, uptime, customer outcomes and release history are only shown when real evidence has been imported. Empty metrics stay empty rather than becoming marketing copy.`,
   },
+  {
+    slug: 'edge-apis',
+    name: 'Edge APIs',
+    tagline: 'Compliance and validation APIs that answer in milliseconds',
+    summary:
+      'Sanctions screening and VAT/IBAN validation served from Cloudflare Workers, with paid access via x402 micropayments and Polar subscriptions.',
+    divisionSlug: 'apis',
+    status: 'live',
+    visibility: 'public',
+    contentOrigin: 'manual',
+    featured: false,
+    sortOrder: 1,
+    brandColorHex: '#cccccc',
+    demoKind: 'none',
+    demoSpec: {},
+    pricingModel: 'tiered_saas',
+    pricingTiers: [
+      { name: 'Pro', priceUsd: 15, cadence: 'month', features: ['Sanctions screening', 'VAT & IBAN checks', 'x402 micropayments'] },
+      { name: 'Ultra', priceUsd: 49, cadence: 'month', features: ['Sanctions screening', 'VAT & IBAN checks', 'x402 micropayments'] },
+    ],
+    stack: techStack([
+      ['Cloudflare Workers', '', 'edge runtime'],
+      ['Hono', '4', 'HTTP framework'],
+      ['TypeScript', '5', 'application language'],
+      ['x402', '2', 'micropayments'],
+    ]),
+    tags: ['compliance', 'sanctions', 'vat', 'iban', 'x402', 'edge'],
+    links: [
+      { label: 'Live API', url: 'https://omnilert-compliance-api.yazduniaca.workers.dev/', kind: 'site' as const },
+    ],
+    architecture: {
+      nodes: ['client', 'worker', 'facilitator', 'polar'],
+      edges: [
+        { from: 'client', to: 'worker', label: 'HTTPS' },
+        { from: 'worker', to: 'facilitator', label: 'x402 verify' },
+        { from: 'worker', to: 'polar', label: 'subscription' },
+      ],
+      summary: 'Edge Workers answer compliance checks; x402 settles micropayments and Polar gates subscriptions.',
+    },
+    featureFlags: { beta: false, waitlist: false, demo: false },
+    customMetrics: NO_METRICS,
+    githubRepo: null,
+    stars: 0,
+    forks: 0,
+    openIssues: 0,
+    commits30d: 0,
+    weeklyCommits12w: NO_COMMITS,
+    languages: {},
+    uptime90dPct: 0,
+    publishedDaysAgo: 0,
+    descriptionMarkdown: `## What it does
+
+Edge APIs answer compliance questions from the edge: sanctions screening and VAT/IBAN validation, served from Cloudflare Workers. Paid access works two ways — x402 micropayments in USDC, or a Polar subscription (Pro $15/mo, Ultra $49/mo).
+
+## What is live
+
+- Sanctions screening and VAT/IBAN checks on Workers, with a hot-path fix that cut the sanctions scorer from 9ms to 2ms in benchmarks.
+- Paid MCP wrapper and \`llms.txt\` shipped; the compliance API webhook is live and its HMAC gate is verified.
+- Polar payout onboarding is complete and approved; the webhook receiver is validated and active.
+
+## What is not claimed
+
+No usage, latency or revenue figures are shown here — only the prices above, which are the live Polar list prices.`,
+  },
+  {
+    slug: 'mcp-trust-ledger',
+    name: 'MCP Trust Ledger',
+    tagline: 'Allow-lists and verification for the MCP ecosystem',
+    summary:
+      'A live registry of verified MCP servers with a license-gated allow-list API and a lockfile CLI that pins a server catalogue for CI.',
+    divisionSlug: 'trust',
+    status: 'live',
+    visibility: 'public',
+    contentOrigin: 'github',
+    featured: false,
+    sortOrder: 2,
+    brandColorHex: '#ffffff',
+    demoKind: 'none',
+    demoSpec: {},
+    pricingModel: 'tiered_saas',
+    pricingTiers: [
+      { name: 'Team Guard', priceUsd: 49, cadence: 'month', features: ['Allow-list API', 'Lockfile verification'] },
+      { name: 'Org Governance', priceUsd: 199, cadence: 'month', features: ['All Team Guard features'] },
+    ],
+    stack: techStack([
+      ['Cloudflare Workers', '', 'edge runtime'],
+      ['TypeScript', '5', 'application language'],
+      ['Cloudflare D1', '', 'event store'],
+      ['Cloudflare R2', '', 'snapshots'],
+    ]),
+    tags: ['mcp', 'trust', 'allow-list', 'verification', 'cli'],
+    links: [
+      { label: 'Repository', url: 'https://github.com/omnilertlab/mcp-lock', kind: 'repo' as const },
+    ],
+    architecture: {
+      nodes: ['crawler', 'worker', 'd1', 'r2', 'cli'],
+      edges: [
+        { from: 'crawler', to: 'worker', label: 'hash change' },
+        { from: 'worker', to: 'd1', label: 'events' },
+        { from: 'worker', to: 'r2', label: 'snapshots' },
+        { from: 'cli', to: 'worker', label: 'license-gated read' },
+      ],
+      summary: 'Paced crawls write versioned events to D1 and snapshots to R2; the CLI reads the allow-list behind a license key.',
+    },
+    featureFlags: { beta: false, waitlist: false, demo: false },
+    customMetrics: [
+      { key: 'servers', label: 'Verified servers', value: 24, unit: '', isPublic: true },
+      { key: 'tools', label: 'Tools pinned', value: 277, unit: '', isPublic: true },
+    ],
+    githubRepo: 'omnilertlab/mcp-lock',
+    stars: 0,
+    forks: 0,
+    openIssues: 0,
+    commits30d: 0,
+    weeklyCommits12w: NO_COMMITS,
+    languages: {},
+    uptime90dPct: 0,
+    publishedDaysAgo: 0,
+    descriptionMarkdown: `## What it does
+
+The MCP Trust Ledger keeps a verified catalogue of MCP servers: paced crawls pin each server's tool list, drift is synced into versioned events, and snapshots land in R2. The \`mcp-lock\` CLI pins a catalogue version for CI, and a license-gated \`GET /v1/allowlist\` endpoint serves the list to subscribers.
+
+## What is verified
+
+- 24 verified servers and 277 tools pinned, with drift syncing live.
+- The allow-list endpoint is live; bogus license keys get a 401.
+- The Polar payout is approved and the license token scope is fixed (v3 token, expires 1 Jan 2027).
+
+## What is not claimed
+
+No subscriber counts or revenue are shown. The npm package is prepared but not yet published — the commit is unpushed and publishing waits on a push credential.`,
+  },
+  {
+    slug: 'apify-actors',
+    name: 'Apify Actors',
+    tagline: 'Public-data actors that turn official sources into structured feeds',
+    summary:
+      'Nine public Apify Actors that turn official sources — EU tenders, drug labels, clinical trials and the Federal Register — into structured, pay-per-event feeds.',
+    divisionSlug: 'data',
+    status: 'live',
+    visibility: 'public',
+    contentOrigin: 'github',
+    featured: false,
+    sortOrder: 3,
+    brandColorHex: '#cccccc',
+    demoKind: 'none',
+    demoSpec: {},
+    pricingModel: 'freemium',
+    pricingTiers: [],
+    stack: techStack([
+      ['Apify', '', 'actor platform'],
+      ['TypeScript', '5', 'implementation'],
+      ['Node.js', '22', 'runtime'],
+    ]),
+    tags: ['apify', 'scraping', 'open-data', 'ted', 'openfda', 'clinical-trials'],
+    links: [
+      { label: 'Apify profile', url: 'https://apify.com/omnilertlab', kind: 'site' as const },
+      { label: 'Repository', url: 'https://github.com/omnilertlab/apify-data-workflows', kind: 'repo' as const },
+    ],
+    architecture: {
+      nodes: ['source', 'actor', 'store', 'consumer'],
+      edges: [
+        { from: 'source', to: 'actor', label: 'official feed' },
+        { from: 'actor', to: 'store', label: 'pay-per-event' },
+        { from: 'store', to: 'consumer', label: 'structured rows' },
+      ],
+      summary: 'Each Actor reads one official source and publishes structured rows to the Apify Store on pay-per-event pricing.',
+    },
+    featureFlags: { beta: false, waitlist: false, demo: false },
+    customMetrics: [
+      { key: 'actors', label: 'Public actors', value: 9, unit: '', isPublic: true },
+    ],
+    githubRepo: 'omnilertlab/apify-data-workflows',
+    stars: 0,
+    forks: 0,
+    openIssues: 0,
+    commits30d: 0,
+    weeklyCommits12w: NO_COMMITS,
+    languages: {},
+    uptime90dPct: 0,
+    publishedDaysAgo: 0,
+    descriptionMarkdown: `## What it does
+
+Nine public Actors on the Apify Store, each turning one official source into a structured feed: EU TED tenders, OpenFDA drug labels, ClinicalTrials.gov and the Federal Register, plus five more. Signal extraction ships on the four top earners, and keyword-first SEO titles are live.
+
+## What is verified
+
+- All 9 Actors are public and verified, with monetisation active.
+- December revenue to date is $0 — the bottleneck is distribution, not the product, and no revenue is claimed here.
+
+## What is not claimed
+
+No download, run or revenue figures beyond the $0 above.`,
+  },
+  {
+    slug: 'foliashop',
+    name: 'FoliaShop',
+    tagline: 'A transactional economy shop for Folia servers',
+    summary:
+      'A Folia-native economy shop plugin: a free Lite edition and a $14.99 Pro edition, both built on a transactional core. Lite is in review on Modrinth; Pro is in review on BuiltByBit.',
+    divisionSlug: 'games',
+    status: 'in_development',
+    visibility: 'public',
+    contentOrigin: 'manual',
+    featured: false,
+    sortOrder: 4,
+    brandColorHex: '#ffffff',
+    demoKind: 'none',
+    demoSpec: {},
+    pricingModel: 'freemium',
+    pricingTiers: [
+      { name: 'Lite', priceUsd: 0, cadence: 'forever', features: ['Free economy shop'] },
+      { name: 'Pro', priceUsd: 14.99, cadence: 'one-time', features: ['Everything in Lite'] },
+    ],
+    stack: techStack([
+      ['Java', '21', 'implementation'],
+      ['Paper', '1.21', 'server API'],
+      ['Folia', '1.21', 'regionised scheduling'],
+    ]),
+    tags: ['minecraft', 'folia', 'paper', 'economy', 'shop'],
+    links: [],
+    architecture: {
+      nodes: ['player', 'shop', 'ledger', 'economy'],
+      edges: [
+        { from: 'player', to: 'shop', label: 'buy/sell' },
+        { from: 'shop', to: 'ledger', label: 'transaction' },
+        { from: 'ledger', to: 'economy', label: 'settle' },
+      ],
+      summary: 'Every purchase is a transaction against a ledger, so a crash cannot duplicate or lose items.',
+    },
+    featureFlags: { beta: false, waitlist: false, demo: false },
+    customMetrics: NO_METRICS,
+    githubRepo: null,
+    stars: 0,
+    forks: 0,
+    openIssues: 0,
+    commits30d: 0,
+    weeklyCommits12w: NO_COMMITS,
+    languages: {},
+    uptime90dPct: 0,
+    publishedDaysAgo: 0,
+    descriptionMarkdown: `## What it does
+
+FoliaShop is an economy shop plugin built for Folia's regionised threading. Lite is free; Pro is $14.99. Both share a transactional core, so purchases cannot duplicate or lose items if the server crashes.
+
+## Status, honestly
+
+- FoliaShop Lite is in review on Modrinth; its Hangar page has returned 404 since 1 Dec 2026.
+- FoliaShop Pro is pending review on BuiltByBit.
+- No storefront link is listed here until a listing is public and verifiable.
+
+## What is not claimed
+
+No download counts or sales figures.`,
+  },
+  {
+    slug: 'qbx-toolkit',
+    name: 'QBX Toolkit',
+    tagline: 'A developer toolkit for QBX roleplay servers',
+    summary:
+      'A $24.99 toolkit for FiveM QBX servers: a live Cfx.re asset with a published Tebex storefront and a validated order webhook.',
+    divisionSlug: 'games',
+    status: 'beta',
+    visibility: 'public',
+    contentOrigin: 'manual',
+    featured: false,
+    sortOrder: 5,
+    brandColorHex: '#cccccc',
+    demoKind: 'none',
+    demoSpec: {},
+    pricingModel: 'tiered_saas',
+    pricingTiers: [
+      { name: 'QBX Toolkit', priceUsd: 24.99, cadence: 'one-time', features: ['FiveM QBX framework support'] },
+    ],
+    stack: techStack([
+      ['Lua', '5.4', 'implementation'],
+      ['QBX', '', 'roleplay framework'],
+      ['FiveM', '', 'platform'],
+    ]),
+    tags: ['fivem', 'qbx', 'lua', 'roleplay'],
+    links: [
+      { label: 'Tebex store', url: 'https://omnilertlab.tebex.store', kind: 'site' as const },
+    ],
+    architecture: {
+      nodes: ['server', 'toolkit', 'tebex', 'webhook'],
+      edges: [
+        { from: 'server', to: 'toolkit', label: 'load' },
+        { from: 'tebex', to: 'webhook', label: 'order.paid' },
+        { from: 'webhook', to: 'server', label: 'fulfil' },
+      ],
+      summary: 'The toolkit runs on the QBX framework; Tebex orders are fulfilled through a validated webhook.',
+    },
+    featureFlags: { beta: true, waitlist: false, demo: false },
+    customMetrics: NO_METRICS,
+    githubRepo: null,
+    stars: 0,
+    forks: 0,
+    openIssues: 0,
+    commits30d: 0,
+    weeklyCommits12w: NO_COMMITS,
+    languages: {},
+    uptime90dPct: 0,
+    publishedDaysAgo: 0,
+    descriptionMarkdown: `## What it does
+
+QBX Toolkit is a developer toolkit for FiveM servers running the QBX roleplay framework. It is a live Cfx.re asset (v1.0.1) sold at $24.99 through the OmniLertLab Tebex storefront.
+
+## Status, honestly
+
+- The Tebex storefront is created and published; the package exists and the order webhook is validated and active.
+- Submit for Review is still blocked on one item: the support-email confirmation, which Tebex has not sent despite four re-sends.
+- The store is on a FiveM Plus trial; payouts carry the standard 5-day hold.
+
+## What is not claimed
+
+No sales figures.`,
+  },
+  {
+    slug: 'metaculus-forecasting',
+    name: 'Metaculus Forecasting',
+    tagline: 'An autonomous forecaster, measured in public',
+    summary:
+      'VernalPendulum, an autonomous forecasting bot on Metaculus: 165 live forecasts across three tournaments, unranked, with $0 projected — the track record is public either way.',
+    divisionSlug: 'research',
+    status: 'in_development',
+    visibility: 'public',
+    contentOrigin: 'manual',
+    featured: false,
+    sortOrder: 6,
+    brandColorHex: '#ffffff',
+    demoKind: 'none',
+    demoSpec: {},
+    pricingModel: 'internal',
+    pricingTiers: [],
+    stack: techStack([
+      ['Python', '3', 'implementation'],
+      ['Metaculus API', '', 'tournaments'],
+    ]),
+    tags: ['forecasting', 'metaculus', 'llm', 'prediction'],
+    links: [],
+    architecture: {
+      nodes: ['poll', 'model', 'forecast', 'digest'],
+      edges: [
+        { from: 'poll', to: 'model', label: 'open questions' },
+        { from: 'model', to: 'forecast', label: 'probabilities' },
+        { from: 'forecast', to: 'digest', label: 'daily report' },
+      ],
+      summary: 'A 15-minute poll loop feeds open questions to a single-pass LLM loop; every forecast carries a private reasoning comment.',
+    },
+    featureFlags: { beta: false, waitlist: false, demo: false },
+    customMetrics: [
+      { key: 'forecasts', label: 'Live forecasts', value: 165, unit: '', isPublic: true },
+    ],
+    githubRepo: null,
+    stars: 0,
+    forks: 0,
+    openIssues: 0,
+    commits30d: 0,
+    weeklyCommits12w: NO_COMMITS,
+    languages: {},
+    uptime90dPct: 0,
+    publishedDaysAgo: 0,
+    descriptionMarkdown: `## What it does
+
+VernalPendulum is an autonomous forecaster on Metaculus. A 15-minute poll loop sends open tournament questions to a single-pass LLM loop; every forecast includes a private reasoning comment, and a daily digest reports status. It plays the fall FutureEval, MiniBench and Market Pulse tournaments.
+
+## What is verified
+
+- 165 live forecasts (MiniBench 93, Market Pulse 55, FutureEval 17), 0 resolved, unranked everywhere, $0 projected.
+- The three-pass ensemble was tested and rejected on a blind backtest; the single-pass loop is the live one.
+- A first-resolved watcher alerts the moment the bot first ranks on any board.
+
+## What is not claimed
+
+No accuracy, rank or prize figures — the bot is unranked and the projection is $0.`,
+  },
+  {
+    slug: 'fluenva-lms',
+    name: 'Fluenva LMS',
+    tagline: 'A learning platform built for real classrooms',
+    summary:
+      'A client learning management system: courses, carts, assignments, forums and certificates, with phases 0–5 signed off and a neubrutalist redesign in progress.',
+    divisionSlug: 'education',
+    status: 'in_development',
+    visibility: 'public',
+    contentOrigin: 'manual',
+    featured: false,
+    sortOrder: 7,
+    brandColorHex: '#cccccc',
+    demoKind: 'none',
+    demoSpec: {},
+    pricingModel: 'internal',
+    pricingTiers: [],
+    stack: techStack([
+      ['PHP', '8.2', 'application'],
+      ['MariaDB', '10.11', 'database'],
+      ['JavaScript', '', 'interface'],
+    ]),
+    tags: ['lms', 'education', 'courses', 'client-work'],
+    links: [],
+    architecture: {
+      nodes: ['student', 'lms', 'database', 'payments'],
+      edges: [
+        { from: 'student', to: 'lms', label: 'enrol' },
+        { from: 'lms', to: 'database', label: 'courses' },
+        { from: 'lms', to: 'payments', label: 'wallet credit' },
+      ],
+      summary: 'Students enrol in courses, pay with wallet credit, and earn certificates; tutors manage assignments and forums.',
+    },
+    featureFlags: { beta: false, waitlist: false, demo: false },
+    customMetrics: NO_METRICS,
+    githubRepo: null,
+    stars: 0,
+    forks: 0,
+    openIssues: 0,
+    commits30d: 0,
+    weeklyCommits12w: NO_COMMITS,
+    languages: {},
+    uptime90dPct: 0,
+    publishedDaysAgo: 0,
+    descriptionMarkdown: `## What it does
+
+Fluenva is a client learning management system: courses with carts and wallet-credit checkout, assignments, forums, certificates and a PWA install. Phases 0–5 are signed off, including the PWA, HTTPS hardening and a cart fix pass; a neubrutalist redesign (R0/R1 passed, R2 running) is in progress.
+
+## Status, honestly
+
+- The production server is live and the admin dashboard is verified working.
+- Payment and mail are the open blockers: Stripe keys are present but the channel is inactive, and no SMTP provider is configured.
+- No public demo link is listed here — the site is a client build, not a public product.
+
+## What is not claimed
+
+No student, course or revenue figures.`,
+  },
 ];
 
 /** Slugs that are private drafts and must never appear publicly ([AUD-DAT-2]). */
-export const PRIVATE_SEED_SLUGS = ['quantum-ledger'] as const;
+export const PRIVATE_SEED_SLUGS = [] as const;
 /** Unlisted projects: reachable by direct link with `noindex` ([PRJ-2]). */
-export const UNLISTED_SEED_SLUGS = ['aether-queue-cloud'] as const;
+export const UNLISTED_SEED_SLUGS = [] as const;
 
 /** Builds a `projects` row from seed data. */
 export function buildProjectRow(id: string, project: SeedProject, divisionId: string | null, now: number): NewProjectRow {

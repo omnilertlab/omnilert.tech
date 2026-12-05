@@ -32,7 +32,7 @@ test.describe("PUB-12: stack explorer filters the public source record", () => {
 
   test("does not promote unsynced records into observatory metrics", async ({ page }) => {
     await page.goto("/tools/stack-explorer");
-    await expect(page.getByRole("link", { name: "Omnilert Lab", exact: true })).toBeVisible();
+    await expect(page.getByRole("link", { name: "OmniLertLab", exact: true })).toBeVisible();
     await expect(page.getByRole("link", { name: /Chronicle DB|Specter Eval|Quantum Ledger/ })).toHaveCount(0);
     await expect(page.getByText(
       /Total stars|Commits \/ 30d|Mean health|Mean uptime|Median stars|Mean commits|Grade distribution|Ranked by health|Health percentile|Stars percentile/i,
@@ -72,8 +72,10 @@ test.describe("PUB-12: stack explorer filters the public source record", () => {
     const html = await response.text();
     expect(html).toContain('data-testid="explorer-aggregates"');
     expect(html).toContain("Published record summary");
-    expect(html).toMatch(/>Projects<\/dt>(?:<!--[\s\S]*?-->)?\s*<dd[^>]*>1<\/dd>/);
-    expect(html).toContain("Omnilert Lab");
+    // AD-80: four seeded projects are in_development (omnilert-lab, foliashop,
+    // metaculus-forecasting, fluenva-lms).
+    expect(html).toMatch(/>Projects<\/dt>(?:<!--[\s\S]*?-->)?\s*<dd[^>]*>4<\/dd>/);
+    expect(html).toContain("OmniLertLab");
     expect(html).not.toContain("Chronicle DB");
   });
 

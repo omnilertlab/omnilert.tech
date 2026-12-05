@@ -404,7 +404,7 @@ requirements:
     evidence: 'evidence/verify-fast.log'
     last_run: '2026-11-28T09:42:03.167Z'
   - id: CMP-2
-    text: '- [CMP-2] `THIRD_PARTY.md` & License Audit (`pnpm license:audit`): Lists every npm dependency, self-hosted font (`Geist`), and icon set (`Lucide`) with its SPDX license; fails if any copyleft (`GPL`/`AGPL`) dependency...'
+    text: '- [CMP-2] `THIRD_PARTY.md` & License Audit (`pnpm license:audit`): Lists every npm dependency, self-hosted font (`Space Grotesk Variable`, `JetBrains Mono Variable`), and icon set (`Lucide`) with its SPDX license; fails if any copyleft (`GPL`/`AGPL`) dependency is present.'
     phase: P10
     verifier: 'tests/unit/tooling.test.ts'
     status: PASS
@@ -579,21 +579,21 @@ requirements:
     evidence: 'evidence/verify-browser.log'
     last_run: '2026-10-26T22:33:31.647Z'
   - id: DSN-2
-    text: '- [DSN-2] Semantic HSL Color Tokens (`src/app/globals.css`): Define `:root` (Light) and `.dark` (Dark) CSS variables (`--background`, `--surface`, `--surface-subtle`, `--foreground`, `--muted-foreground`, `--border`, ...'
+    text: '- [DSN-2] Semantic HSL Color Tokens (`src/app/globals.css`): Dark-only `:root` holds the dark tokens (`--background`, `--surface`, `--surface-subtle`, `--foreground`, `--muted-foreground`, `--border`, `--border-strong`, `--accent`, `--ring`, `--status-*`) on a Void `#000000` canvas; there is no `.dark` block and no light theme (AD-80).'
     phase: P7
     verifier: 'tests/e2e/public-and-admin.spec.ts'
     status: PASS
     evidence: 'evidence/verify-browser.log'
     last_run: '2026-10-26T22:33:31.647Z'
   - id: DSN-3
-    text: '- [DSN-3] Project-Scoped Accent Isolation: Per-project `accent_hex` is applied via scoped `--project-accent` inline CSS variables on project cards/headers and contrast-clamped for light and dark themes.'
+    text: '- [DSN-3] Single Crimson Signal (AD-80): the studio accent `#fc1c46` is the only chromatic object — one primary action per view plus the logo mark. No per-project accent colours are rendered on public surfaces; `accent_hex` remains a stored studio setting only.'
     phase: P7
     verifier: 'tests/e2e/public-and-admin.spec.ts'
     status: PASS
     evidence: 'evidence/verify-browser.log'
     last_run: '2026-10-26T22:33:31.647Z'
   - id: DSN-4
-    text: '- [DSN-4] Typography: Self-hosted `Geist Sans` (`--font-sans`, weights `400, 500, 600, 700`) and `Geist Mono` (`--font-mono`, weights `400, 500, 600`). Mandatory `tabular-nums` on all metrics, counts, dates, versions,...'
+    text: '- [DSN-4] Typography: Self-hosted `Space Grotesk Variable` (`--font-sans`) and `JetBrains Mono Variable` (`--font-mono`) via `@fontsource-variable`, vendored with no CDN. Mandatory `tabular-nums` on all metrics, counts, dates, versions, and tabular data.'
     phase: P7
     verifier: 'tests/e2e/public-and-admin.spec.ts'
     status: PASS
@@ -628,7 +628,7 @@ requirements:
     evidence: 'evidence/verify-browser.log'
     last_run: '2026-10-26T22:33:31.647Z'
   - id: DSN-9
-    text: '- [DSN-9] Zero-FOUC Theme Switching via `next-themes`.'
+    text: '- [DSN-9] Dark-only, zero-FOUC theme via `next-themes` (AD-80): `forcedTheme="dark"` with the AD-79 CSP nonce on the pre-paint script. No theme toggle, no stored choice, no light theme.'
     phase: P7
     verifier: 'tests/e2e/public-and-admin.spec.ts'
     status: PASS
@@ -810,7 +810,7 @@ requirements:
     evidence: 'evidence/verify-fast.log'
     last_run: '2026-11-28T09:42:03.167Z'
   - id: PRJ-16
-    text: '- [PRJ-16] Seeded 8-Project Portfolio (`src/lib/seed/sample-projects.ts`): Seed the 8 realistic projects (`vaulthouse`, `chronicle-db`, `specter-eval`, `lattice-ui`, `edge-pulse`, `wireframe-mcp`, `aether-queue` [unli...'
+    text: '- [PRJ-16] Seeded 8-Project Portfolio (`src/lib/seed/sample-projects.ts`): Seed the 8 real projects (`omnilert-lab`, `edge-apis`, `mcp-trust-ledger`, `apify-actors`, `foliashop`, `qbx-toolkit`, `metaculus-forecasting`, `fluenva-lms`), all public at seed time across 6 divisions. No demo projects, docs, releases, roadmap items or relationships are seeded (AD-80).'
     phase: P3
     verifier: 'tests/integration/projects-crud.test.ts'
     status: PASS
@@ -936,7 +936,7 @@ requirements:
     evidence: 'evidence/verify-browser.log'
     last_run: '2026-10-26T15:10:45.713Z'
   - id: PUB-2
-    text: '- [PUB-2] Studio Hub Homepage (`/`): Architectural hero with live `StudioPulse` telemetry (total public projects, live systems, total stars, 30d commits, mean health score, 12-week sparkline), Division Bento cards, fi...'
+    text: '- [PUB-2] Studio Hub Homepage (`/`): Monumental display headline, one crimson primary action, public source ledger with verified repository links, inspect-work links and a releases/roadmap preview. No telemetry, no aggregate metrics, no founder credit on the page (AD-80, D12).'
     phase: P7
     verifier: 'tests/e2e/public-and-admin.spec.ts'
     status: PASS
