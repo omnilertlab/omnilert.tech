@@ -1463,3 +1463,130 @@ passed through `pnpm test:e2e:admin -- <spec>` — that invocation ran all
 48 tests (kept as the full-admin proof); spec-only runs used
 `pnpm exec playwright test --config playwright.admin.config.ts <spec>`
 directly, which filtered correctly.
+
+## AD-84: SEO for Mehrshad Hamavandy — entity graph, About as the ranking candidate (5 Dec 2026)
+
+Branch `seo-mehrshad` (PR to come, parent pushes). Base: remote main
+`3cbfc48f` (PR #8 merge), verified byte-identical before any change (733
+blobs, 0 missing, 0 mismatched). Skills: `seo`, `ai-seo` plus `seo-audit`
+and `schema` from the skill index (no omnilert-tech project file exists);
+no listed skill was missing, no silent substitution.
+
+**Baseline (web search, 5 Dec 2026).** `"Mehrshad Hamavandy"` top 6 are ALL
+the Iranian pop-singer namesake (@mehrshadmusic, 530K followers) — zero for
+the developer, zero for omnilert.tech. `site:omnilert.tech` returns nothing
+in the search tool's index (tool index, not Google's; site is 3 days old).
+`OmniLertLab omnilert.tech` returns third-party MCP directories only. The
+bare name is a long game; the near-term targets are qualified queries and
+owning the /about entity page. Full baseline in
+`~/workspace/omnilert-tech-redesign/seo-mehrshad-research.md`.
+
+**Audit (source + live HTML, 5 Dec).** PageSpeed SEO already 100/100.
+Homepage: title names him, 26 mentions in total HTML, **0 in visible body
+text** (founder rule working as designed). /about: 200, H1 = name, 32
+mentions. Person JSON-LD gaps: `url` pointed at GitHub, not /about; sameAs
+was `[GitHub, omnilert.tech/]` (omnilert.tech is the org's site, not a
+person profile; LinkedIn missing); no worksFor, no knowsAbout. About
+content was thin (bio + "How I work" + CTA), one outbound link (GitHub),
+no LinkedIn link. Sitemap /about priority 0.7. llms.txt had no founder
+mention. No noindex on public pages; robots/sitemap correct; OG image
+renders name + role. AD-82/83 did not hide About copy from crawlers.
+
+**Changes (all facts verified live 5 Dec via LinkedIn + GitHub; founder
+rule still binding — no visible name added to homepage body, project pages
+or footer).**
+- `src/lib/seed/studio-profile.ts`: `founderSameAs` →
+  `[https://www.linkedin.com/in/mehrshud, https://github.com/omnilertlab]`
+  (LinkedIn in, omnilert.tech out); `socialLinks` += LinkedIn Company Page
+  `https://www.linkedin.com/company/omnilertlab` (Organization sameAs only,
+  no visible surface); RSS entry REMOVED (see RSS fix below).
+- `src/lib/seo.ts` `buildSiteGraph`: Person `url` → `/about`; +
+  `worksFor` → Organization; + `knowsAbout` (6 verified expertise items).
+  No `image` (no site-hosted portrait; hotlinking LinkedIn CDN is fragile).
+- `src/app/(public)/about/page.tsx`: LinkedIn profile button (URL derived
+  from `founderSameAs` by hostname, never hard-coded); new "Background"
+  section with what the lab builds + verified career timeline (Founder
+  OmniLertLab Sep 2026–Present · Greater London; Envato Web Developer May
+  2019 – ended (end date unstated — Yuto confirmed 5 Dec the role is finished
+  but gave no date; an earlier draft stated "Sep 2025" with no source, which
+  the parent corrected before push);
+  AvidaCo CEO Feb 2020–Jul 2026; Snappfood Feb 2018–Jan 2019; FaraDars Apr
+  2015–Sep 2018). Wording avoids "Founded YYYY" (e2e guard).
+- `src/app/sitemap.ts`: /about priority 0.7 → 0.8.
+- `src/app/llms.txt/route.ts`, `src/app/llms-full.txt/route.ts`: founder
+  line "Founded by Mehrshad Hamavandy — founder profile: /about."
+- Tests: `tests/unit/seo.test.ts` (Person sameAs/worksFor/knowsAbout
+  assertions; seed `founderSameAs` test; RSS regression test — seed must
+  parse under `socialLinksSchema` and Organization sameAs must be GitHub +
+  LinkedIn company); `tests/integration/founder-content-truth.test.ts`
+  line 96 updated to the new sameAs (deliberate seed change);
+  `tests/e2e/public-redesign.spec.ts` founder describe extended (metadata +
+  Person JSON-LD + Organization sameAs assertions; Background facts).
+
+**RSS fix (found by the gate, not the audit).** Served Organization sameAs
+was EMPTY even on a fresh DB: the old seed's socialLinks held a relative
+RSS entry `{ url: '/changelog' }`, and `socialLinksSchema` requires
+`z.string().url()` — so `parseJsonColumn` rejected the WHOLE array and
+`getStudioProfile()` returned `socialLinks: []`. `uniqueHttpsUrls` (which
+would have filtered the relative URL) never saw the list. The unit test
+never caught it: its fixture bypasses the DB parse. Fix: RSS entry removed
+(socialLinks is profiles-only, feeds nothing visible; changelog reachable
+via nav). Regression tests added at both tiers (see above).
+
+**Gate incidents (all recorded in the research notes).**
+1. Stale-DB: the first public shard failed the new founder test 3x because
+   `.data-e2e` was seeded pre-AD-84 and `seedStudioDatabase` deliberately
+   never overwrites an existing siteSettings row (admin edits must survive
+   re-seed). Fix: wipe e2e data dirs before gate runs when the seed changes
+   (extends AD-82's `.data-e2e-admin` rule to `.data-e2e`). Production is
+   unaffected (Vercel SQLite re-seeds fresh per instance).
+2. Orphan server: the ad84c re-run still failed — a `next-server` (pid
+   39594, born from a manual curl check whose `kill $SRV` killed only the
+   pnpm wrapper) still held port 3210; the shard's own server died with
+   EADDRINUSE, its readiness curl passed against the orphan, and the suite
+   ran against the orphan's stale build + deleted-DB inode. `pnpm
+   hygiene:ps` did not flag it. Killed by hand; shard scripts now fail fast
+   on EADDRINUSE in the server log and pkill the server child (port-scoped)
+   on teardown. Lesson: a passing readiness curl proves nothing about
+   WHICH server answered.
+3. `.next` clobber: `next dev` (admin shard) overwrites `.next` and removes
+   BUILD_ID, so a later `next start` fails with "no production build". Rule:
+   `pnpm build` immediately before any `next start` run; public (prod)
+   shard before admin (dev) shard.
+4. Environment: pnpm vanished from PATH mid-gate (VM reset; also SIGTERM'd
+   one shard run). Reinstalled `pnpm@12.11.2` (`npm install -g`); node_modules
+   and Playwright browsers survived. Also: `pkill -f "next start -p 3210"`
+   matches the calling shell's own command line if the pattern appears in
+   it literally — it self-killed one check (files were already fetched, no
+   data lost). Use a bracketed pattern or pid-from-`ss` for teardown kills.
+
+**Verification (final tree; no source file changed after the 15:15Z
+verify:fast).** `pnpm verify:fast` exit 0 (49 files, 811 tests,
+`req:check` 178/178 PASS;
+`evidence/verify-fast-ad84-final-20261205T1515Z.log`). `pnpm build` exit 0,
+First Load JS shared still 102 kB (no regression;
+`evidence/build-ad84-final4-20261205T1619Z.log`). Public shard on a fresh
+DB against its own server (EADDRINUSE-guarded): 334/334 (a11y 70/70,
+public-redesign 87/87; `evidence/e2e-public-*-ad84d.log/.json`). Admin
+shard on a fresh DB: 48/48 (`evidence/e2e-admin-*-ad84d.log/.json`).
+Served-HTML proof (final tree, fresh DB, own prod server): /about and /
+both serve Person `url` /about, sameAs `[LinkedIn, GitHub]`, worksFor,
+all 6 knowsAbout, and Organization sameAs `[GitHub, LinkedIn company
+page]`; LinkedIn profile button renders. Evidence logs under `evidence/`
+(`verify-fast-ad84-20261205T1430Z` superseded by the final 1515Z run;
+`e2e-*-ad84/ad84b/ad84c` runs retained as the stale-DB / orphan incident
+record).
+
+**Deliberately NOT done.** No visible name on homepage body / projects /
+footer (founder rule; audit did not conclude the homepage body needs one —
+recorded as a user decision if a future ranking push wants it). No Person
+`image`. No FAQPage/HowTo/Article schema (FAQ rich results retired May
+2026; HowTo Sep 2023; no matching visible content). No hreflang (EN-only).
+No Search Console / Bing submission (no access; parent owns it). No
+third-party presence work (Wikipedia/Reddit) — the long-term authority
+lever against the musician namesake. Post-deploy re-check (live search +
+PageSpeed SEO) is the parent's job after merge — no ranking claims made
+pre-deploy. Follow-up noted, not implemented: LinkedIn About (verified
+5 Dec, MEMORY.md update) also lists CCNA/CCNP certification + CCNA
+Wireless instructor — a possible `knowsAbout` addition for a later pass,
+parent's call; it arrived after the gate ran.
