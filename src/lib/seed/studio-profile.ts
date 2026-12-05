@@ -21,7 +21,10 @@ export const STUDIO_PROFILE = {
   founderBio:
     'Mehrshad Hamavandy founded OmniLertLab and builds its software platform. The work focuses on clear interfaces, durable data models, accessible systems and source code that explains its decisions.',
   founderProfileUrl: 'https://github.com/omnilertlab',
-  founderSameAs: ['https://github.com/omnilertlab', 'https://omnilert.tech'],
+  // AD-84: Person sameAs carries the two verified founder profiles only.
+  // LinkedIn was missing; omnilert.tech is the lab's own site, not a profile
+  // of the person, so it does not belong here.
+  founderSameAs: ['https://www.linkedin.com/in/mehrshud', 'https://github.com/omnilertlab'],
   primaryDomain: 'omnilert.tech',
   supportEmail: 'hi@omnilert.tech',
   accentHex: '#fc1c46',
@@ -30,7 +33,14 @@ export const STUDIO_PROFILE = {
   policyEffectiveDate: '2026-11-28',
   socialLinks: [
     { label: 'GitHub', url: 'https://github.com/omnilertlab', kind: 'github' },
-    { label: 'RSS', url: '/changelog', kind: 'rss' },
+    // AD-84: the LinkedIn Company Page (created + finished 5 Dec 2026,
+    // verified live) feeds Organization sameAs. socialLinks is not rendered
+    // in any public UI surface; this changes JSON-LD only.
+    { label: 'LinkedIn', url: 'https://www.linkedin.com/company/omnilertlab', kind: 'linkedin' },
+    // No RSS entry: the old relative '/changelog' URL failed
+    // socialLinksSchema (z.string().url()), so parseJsonColumn fell back to
+    // [] and the Organization silently lost ALL of sameAs — including GitHub.
+    // socialLinks is profiles-only; the changelog is reachable via nav.
   ],
   featureFlags: {
     publicSiteEnabled: true,

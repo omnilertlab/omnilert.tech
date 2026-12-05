@@ -146,13 +146,27 @@ export function buildSiteGraph(studio: StudioProfile, baseUrl: string): JsonLdGr
   const founderProfiles = uniqueHttpsUrls(studio.founderSameAs);
   const organizationProfiles = uniqueHttpsUrls(studio.socialLinks.map((link) => link.url));
 
+  // AD-84: the Person's canonical URL is the /about profile page, not an
+  // external profile. sameAs carries the verified external profiles (LinkedIn
+  // + GitHub, from the seed); worksFor ties the founder to the Organization;
+  // knowsAbout lists only verified expertise (LinkedIn headline + what the
+  // lab builds). No image: no site-hosted founder portrait exists.
   const person: JsonLdNode = {
     '@type': 'Person',
     '@id': founderId,
     name: studio.founderName,
-    url: studio.founderProfileUrl,
+    url: profileId,
     description: studio.founderBio,
     jobTitle: studio.founderRole,
+    worksFor: { '@id': organizationId },
+    knowsAbout: [
+      'Full-stack software development',
+      'Cisco wireless and security',
+      'Developer APIs',
+      'Model Context Protocol (MCP) servers',
+      'Apify Actors',
+      'Minecraft and FiveM game-server software',
+    ],
     ...(founderProfiles.length > 0 ? { sameAs: founderProfiles } : {}),
   };
   const profilePage: JsonLdNode = {

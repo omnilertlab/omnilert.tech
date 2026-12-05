@@ -33,7 +33,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   };
 
   add("/", { changeFrequency: "daily", priority: 1 });
-  add("/about", { changeFrequency: "monthly", priority: 0.7 });
+  // AD-84: /about is the primary entity page for the founder name.
+  add("/about", { changeFrequency: "monthly", priority: 0.8 });
   add("/projects", { changeFrequency: "weekly", priority: 0.9 });
   add("/ecosystem", { changeFrequency: "weekly", priority: 0.6 });
   add("/status", { changeFrequency: "daily", priority: 0.5 });
