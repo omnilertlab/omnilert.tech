@@ -1130,3 +1130,104 @@ production build on a fresh seed — `/`, `/projects`, `/about` at 390px and
 void canvas, monumental Frost display type, one crimson pill per view,
 hairline rules, pill filters, mono numerals all read as the lock specifies.
 Founder appears only on About (D12). No visual defects found.
+
+## AD-81: Motion, README, security headers, performance (5 Dec 2026)
+
+Four workstreams in one branch (`motion-perf-sec`), extending the AD-80
+ThoughtLab lock — nothing in the lock changed (void canvas, Frost/Ash type,
+Crimson CTA-only, no shadows/gradients/second accent, Space Grotesk +
+JetBrains Mono vendored, dark-only, token-only colours).
+
+**Motion — research first, zero new dependencies.** Research doc
+`~/workspace/omnilert-tech-redesign/motion-research.md` (Aceternity,
+React Bits, Linear/Raycast/Vercel/Stripe patterns; Aceternity pages are
+JS-gated so its internals are cited from published secondary sources).
+Shipped, all CSS keyframes/transitions + IntersectionObserver + one ~30-line
+rAF hook: hero word-by-word fade-rise, scroll reveals (once, 60–70 ms
+stagger), menu overlay motion (line-masked link rise, hamburger→×, 180 ms
+close), crimson pill hover (translateY/scale + arrow shift where arrows
+exist), ledger-row hover (Crimson bar scaleX + 4 px name shift), stat
+count-ups (count mode only), header docked hairline (never hides),
+scroll-progress Crimson hairline on docs/changelog. Route transitions
+DEFERRED to v2 — the only pattern that genuinely needs Motion/
+AnimatePresence; v1 keeps instant navigation. Rejected: every GSAP-built
+component (banned by repo rules), every three.js/WebGL effect (banned),
+every gradient/shadow-dependent effect (off-lock), gimmicks (typewriter,
+flip words, glitch, cursor effects). transform/opacity only;
+`prefers-reduced-motion` kills all of it (verified by the reduced-motion e2e
+project). Bundle delta (production builds): every route flat or +1 kB First
+Load except `/about` (+7 kB — chunk re-attribution, page JS +0.7 kB only);
+CSS +~5.0 kB source; shared JS 103 → 102 kB. One real bug found by e2e and
+fixed: wrapping ledger rows in `Reveal` shifted `getBoundingClientRect`
+~2.8 px mid-entrance — the `<article>` now stays un-animated and only its
+inner content fades+rises.
+
+**README rewritten from scratch** (supersedes open PR #3 `readme-refresh`,
+conflicted — parent closes #3 after this merges): story, live site
+https://omnilert.tech (the only site URL — never a vercel.app URL), the 8
+real products with honest statuses, stack, ThoughtLab brand/design,
+zero-env dev, scripts, deployment, config, verification, security posture,
+agent surfaces, contributing. The repo carries **no LICENSE file** and
+`package.json` has no `license` field — the README says so plainly instead
+of inventing one; Yuto must pick a license if reuse is intended.
+
+**Security headers.** (a) `frame-src 'none'` added to `BASE_CSP` and both
+`documentCsp` variants in `src/lib/security/headers.ts` (no iframes exist in
+the app). (b) 404 gap FIXED — root cause: `next.config.ts` `headers()` set
+the static set on `/:path*`, but the CSP lives only in `src/middleware.ts`,
+whose matcher was an explicit allow-list of known routes, so unknown URLs
+never ran the middleware and their 404s carried no CSP (and no
+`X-DNS-Prefetch-Control` / `Cross-Origin-Resource-Policy` / full
+`Permissions-Policy`). Fix: one catch-all matcher entry (Next.js
+negative-lookahead form) excluding `_next/static`, `_next/image`, `/api/`,
+favicon and file-extension URLs. Verified by local production build + curl:
+404s (`/does-not-exist-12345`, nested `/projects/does-not-exist-12345`) and
+`/` 200 now carry the identical header set. (c) react + react-dom
+19.0.0 → **19.3.1** (latest 19.x); next 15.5.28 → **15.5.29** (release notes
+are only 3 moderate security fixes, pure patch, no breaking changes).
+Residual uniform gaps, deliberately left: `X-DNS-Prefetch-Control` and
+`Cross-Origin-Resource-Policy` are absent on ALL responses (they exist only
+in `securityHeaders()`, used by route handlers), and `next.config.ts`
+`Permissions-Policy` omits `payment=()` and `usb=()` — unifying them
+site-wide risks duplicate-header semantics, so it stays a follow-up.
+Dashboard items for Yuto (not code): Cloudflare proxy/WAF (currently
+DNS-only; Vercel firewall is paid) and DNSSEC. PCI DSS 6.4 does not apply
+(the site takes no card payments). The scanner's "React e.ln.n" was a
+misread — actual version was 19.0.0, now 19.3.1.
+
+**Performance — two fixable GTmetrix gaps fixed; no 100 claimed.**
+Baseline GTmetrix (4 Dec, new design): 99% / 97%, LCP 832 ms, TBT 0 ms,
+CLS 0, 1.2 s, 219 KB, 20 requests. (1) bfcache FIXED: both failure reasons
+were `Cache-Control: no-store` (document + RSC payloads); public document
+pages now send `private, no-cache, max-age=0, must-revalidate` (20 routes
+enumerated in `next.config.ts`, mirroring the middleware matcher) — still
+revalidates, only lets the browser keep the live page in bfcache; verified
+by curl (static assets stay `immutable`, `/admin/login` and `/api/health`
+stay `no-store`). Static-ifying pages was investigated and rejected as
+unsafe: the root layout reads `headers()` for the per-request nonce CSP
+(AD-79) — static HTML cannot carry a per-request nonce. (2)
+Render-blocking IMPROVED, not eliminated: Space Grotesk latin woff2
+preloaded (Mono deliberately not preloaded — it is on no page's LCP path
+and preloading it grew `/about` 186 → 226 KiB); longest critical chain
+3 → 2 (document → CSS only). Full elimination is impossible: the 9 KB CSS
+is required and inlining is blocked by the strict CSP (`style-src 'self'`).
+(3) JS execution / long tasks: NO material change — 7 long tasks remain
+(55–124 ms, framework hydration/parse), `unused-javascript` clean,
+First Load JS unchanged at 120.1 KB. (4) DOM size 254 (GTmetrix) is 137
+locally — not a problem. (5) Legacy JS 11.4 KB NOT fixable in Next 15.5.29
+— it is Next's own unconditional polyfill module; `legacyBrowsers: false`
+is unrecognized in 15.5 and modern browserslist targets left chunk 133
+byte-identical (both tried and reverted). Local Lighthouse (12.8.0,
+desktop, production build) is noise-dominated on this shared 1.5-CPU VM
+(`/` 97 → 98/99, `/about` 100 → 99/85\*, `/projects` 99 → 86\*/95; \* = single-run
+TBT spikes, adjacent runs 95–99) — the honest reading is no reliable
+perf-score or LCP/TBT gain measurable locally beyond the two deterministic
+structural wins (bfcache PASS everywhere, render-blocking roughly halved).
+A GTmetrix re-test on the live deployment is needed for any 100 claim.
+
+**Process note:** four workers ran concurrently in one tree; the motion
+worker's full 7-project e2e run (104 passed / 47 failed) was unreliable —
+failures were JS-dependent tests across untouched routes while another
+worker rebuilt `.next` mid-flight, and all passed in isolated re-runs.
+The full `verify:browser` suite was therefore re-run in a quiet tree as
+the final gate (see STATE.json lastVerify).
