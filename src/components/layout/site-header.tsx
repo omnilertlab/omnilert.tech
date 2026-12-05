@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
@@ -110,7 +110,10 @@ export function SiteHeader({ studioName, tagline, supportEmail, nav, className }
           </Link>
         </div>
 
-        <p className="hidden max-w-64 justify-self-center truncate text-sm text-muted-foreground lg:block xl:max-w-md">{tagline}</p>
+        {/* Short seed tagline fits the centre column at every width it shows
+            (AD-82): the 105-char tagline truncated with an ellipsis at 1920px.
+            truncate + min-w-0 stay as a safety net, never as the plan. */}
+        <p className="hidden min-w-0 justify-self-center truncate text-sm text-muted-foreground lg:block">{tagline}</p>
 
         <div className="flex flex-1 items-center justify-end gap-2">
           <Link href={"mailto:" + supportEmail} className={buttonStyles("primary", "sm")}>
@@ -179,12 +182,12 @@ export function SiteHeader({ studioName, tagline, supportEmail, nav, className }
                     <span
                       aria-hidden="true"
                       className="menu-link-index shrink-0 font-mono text-xs text-graphite-text"
-                      style={{ "--i": index } as CSSProperties}
+                      data-i={index}
                     >
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <span className="menu-link-mask">
-                      <span className="menu-link-inner" style={{ "--i": index } as CSSProperties}>
+                      <span className="menu-link-inner" data-i={index}>
                         {item.label}
                       </span>
                     </span>

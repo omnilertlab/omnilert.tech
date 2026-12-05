@@ -1,0 +1,7 @@
+pill before: rgb(252, 29, 70) / rgb(0, 0, 0) | after hover: rgb(255, 255, 255) / rgb(0, 0, 0)
+mid-transition (~120ms): {"mainOpacity":"1","h1":"Projects"}
+settled: {"h1":"Projects","entered":"true","vtSupported":true}
+desktop card bar: {"barLeft":"-2px","barWidth":"2px","barRightEdge":148,"textLeft":148}
+mobile card bar: {"barLeft":"-2px","barRightEdge":24,"textLeft":24}
+tagline 1920: {"text":"Independent software lab — production-minded web platforms, APIs and tools, documented in the open.","overflow":0}
+pageerrors/console errors during visual check: none

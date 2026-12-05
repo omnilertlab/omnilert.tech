@@ -23,6 +23,7 @@ export function ProjectSubnav({ items }: { items: SubnavItem[] }) {
   const [focusIndex, setFocusIndex] = useState(0);
   const [indicator, setIndicator] = useState({ x: 0, scale: 0, ready: false });
   const listRef = useRef<HTMLUListElement | null>(null);
+  const indicatorRef = useRef<HTMLLIElement | null>(null);
   // AD-80: a clicked tab is authoritative. The scroll-spy recomputes from
   // section geometry on scroll, and on a short page (empty docs/releases/
   // roadmap/ecosystem sections) the target section can never scroll up to the
@@ -49,6 +50,18 @@ export function ProjectSubnav({ items }: { items: SubnavItem[] }) {
     for (const link of links) observer.observe(link);
     return () => observer.disconnect();
   }, [active, items]);
+
+  // The indicator position is dynamic (measured pixels), so no data attribute
+  // can carry it. It is applied through the CSSOM in an effect (AD-82): a
+  // React style prop would render an inline style attribute, which the
+  // production CSP (style-src 'self') blocks and logs as a console error.
+  // CSSOM writes are not governed by CSP. The class defaults to hidden.
+  useLayoutEffect(() => {
+    const node = indicatorRef.current;
+    if (!node) return;
+    node.style.transform = `translate3d(${indicator.x}px, 0, 0) scaleX(${indicator.scale})`;
+    node.style.visibility = indicator.ready ? "visible" : "hidden";
+  }, [indicator]);
 
   useEffect(() => {
     const sections = items
@@ -124,10 +137,7 @@ export function ProjectSubnav({ items }: { items: SubnavItem[] }) {
           aria-hidden="true"
           data-testid="project-section-indicator"
           className="project-section-indicator"
-          style={{
-            transform: `translate3d(${indicator.x}px, 0, 0) scaleX(${indicator.scale})`,
-            visibility: indicator.ready ? "visible" : "hidden",
-          }}
+          ref={indicatorRef}
         />
         {items.map((item, index) => (
           <li key={item.id} role="presentation">

@@ -1,1 +1,23 @@
-{"blockers":[],"commitHash":"629cef8","counts":{"blockedOwner":0,"fail":0,"pass":178,"todo":0},"currentTask":"Phase complete: motion (zero new deps), README rewrite, security headers (frame-src + 404 gap fixed, react 19.3.1, next 15.5.29), performance (bfcache fixed, render-blocking improved; no 100 claim). Gates green; final report to parent next","lastVerifyAppliesTo":"Motion + README + security + performance (AD-81): verify:fast 178/178 PASS, build exit 0, verify:browser public 310/310 PASS (incl. a11y spec 70/70 all viewports + reduced-motion), admin 48/48 PASS (run separately after the combined run's admin leg was SIGTERMed at 965s by the runtime, not by a failure); Lighthouse local before/after in evidence/","lastVerifyStatus":"PASS","lastVerifyTier":"verify:browser","lastVerifyTimestamp":"2026-12-05T07:46:47.000Z","nextActions":["Parent owns push + PR (branch motion-perf-sec); close PR #3 (readme-refresh, superseded) after merge","GTmetrix re-test on the live deployment is needed for any Performance/Structure 100 claim","Yuto dashboard items: Cloudflare proxy/WAF, DNSSEC; pick a repo LICENSE (none exists)"],"phase":"Motion, README, security headers, performance (AD-81)"}
+{
+ "blockers": [],
+ "commitHash": "629cef8",
+ "counts": {
+  "blockedOwner": 0,
+  "fail": 0,
+  "pass": 178,
+  "todo": 0
+ },
+ "currentTask": "AD-82 polish complete: Best Practices console errors 136 -> 0 (inline styles + next-themes), red-line bar moved outside the row, View Transitions route crossfade, pill hover invert, tagline/badge fixes. Gates green; final report to parent next",
+ "lastVerifyAppliesTo": "AD-82 polish (branch polish-bp100): verify:fast 809/809 PASS, build exit 0, console probe 0 errors both viewports, public e2e 328/328 PASS (sharded by spec file; full single-process verify:browser exceeds the ~20-min exec cap), admin 48/48 PASS on a fresh .data-e2e-admin (see AD-82 for the polluted-DB episode)",
+ "lastVerifyStatus": "PASS",
+ "lastVerifyTier": "verify:browser",
+ "lastVerifyTimestamp": "2026-12-05T10:22:16.000Z",
+ "nextActions": [
+  "Parent owns push + PR (branch polish-bp100)",
+  "PSI re-test via the web UI after deploy for the Best Practices 100 claim (PSI API is 429 from the VM)",
+  "Wipe .data-e2e-admin before gate runs (shared dev DB accumulates test projects; see AD-82)",
+  "Yuto dashboard items: Cloudflare proxy/WAF, DNSSEC; pick a repo LICENSE (none exists)",
+  "GTmetrix re-test on the live deployment is needed for any Performance/Structure 100 claim"
+ ],
+ "phase": "Best Practices 92->100, red-line fix, View Transitions, pill hovers (AD-82)"
+}
