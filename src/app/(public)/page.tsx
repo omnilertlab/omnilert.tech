@@ -1,6 +1,8 @@
+import { Fragment, type CSSProperties } from "react";
 import Link from "next/link";
 import { ProjectLedger } from "@/components/project-ledger";
 import { ReleaseRoadmap, type RoadmapPreview } from "@/components/release-roadmap";
+import { Reveal } from "@/components/reveal";
 import { buttonStyles } from "@/components/ui/button";
 import { Container } from "@/components/ui/section";
 import { getPublicChangelog, getPublicRoadmapForProjects, listPublicProjects } from "@/lib/content/projects";
@@ -50,12 +52,24 @@ export default async function HomePage() {
       <section className="border-b border-border">
         <Container className="py-20 md:py-28 xl:py-32">
           <div data-editorial-hero-item className="max-w-5xl">
-            <p className="text-sm font-medium uppercase tracking-widest text-muted-foreground">Independent software lab</p>
-            <h1 className="mt-6 text-balance text-display font-bold uppercase tracking-tight text-foreground">
-              {studio.heroHeadline}
+            <p className="hero-fade text-sm font-medium uppercase tracking-widest text-muted-foreground">Independent software lab</p>
+            <h1
+              className="mt-6 text-balance text-display font-bold uppercase tracking-tight text-foreground"
+              aria-label={studio.heroHeadline}
+            >
+              {studio.heroHeadline.split(" ").map((word, index, words) => (
+                <Fragment key={word + "-" + index}>
+                  <span aria-hidden="true" className="hero-word" style={{ "--i": index } as CSSProperties}>
+                    {word}
+                  </span>
+                  {index < words.length - 1 ? " " : null}
+                </Fragment>
+              ))}
             </h1>
-            <p className="mt-8 max-w-2xl text-lead text-muted-foreground">{studio.heroSubheadline}</p>
-            <div className="mt-10 flex flex-wrap gap-3">
+            <p className="hero-fade mt-8 max-w-2xl text-lead text-muted-foreground" style={{ "--hero-delay": "350ms" } as CSSProperties}>
+              {studio.heroSubheadline}
+            </p>
+            <div className="hero-fade mt-10 flex flex-wrap gap-3" style={{ "--hero-delay": "550ms" } as CSSProperties}>
               <Link href="/projects" className={buttonStyles("primary")}>View work</Link>
               <Link href="/about" className={buttonStyles("ghost")}>About the lab</Link>
             </div>
@@ -65,16 +79,18 @@ export default async function HomePage() {
 
       <section aria-labelledby="project-ledger-heading">
         <Container className="py-14 md:py-20 xl:py-24">
-          <div className="grid gap-5 md:grid-cols-12 md:items-end">
-            <div className="md:col-span-7">
-              <h2 id="project-ledger-heading" className="text-balance text-display-sm font-bold tracking-tight text-foreground">
-                Public work, with its sources.
-              </h2>
+          <Reveal>
+            <div className="grid gap-5 md:grid-cols-12 md:items-end">
+              <div className="md:col-span-7">
+                <h2 id="project-ledger-heading" className="text-balance text-display-sm font-bold tracking-tight text-foreground">
+                  Public work, with its sources.
+                </h2>
+              </div>
+              <p className="max-w-prose text-base leading-7 text-muted-foreground md:col-span-5">
+                Each entry links to the repository or published project notes. Source-backed drafts stay private until they are reviewed.
+              </p>
             </div>
-            <p className="max-w-prose text-base leading-7 text-muted-foreground md:col-span-5">
-              Each entry links to the repository or published project notes. Source-backed drafts stay private until they are reviewed.
-            </p>
-          </div>
+          </Reveal>
           <div className="mt-10">
             <ProjectLedger projects={projects} />
           </div>
@@ -83,41 +99,45 @@ export default async function HomePage() {
 
       <section aria-labelledby="inspect-work-heading" className="border-y border-border">
         <Container className="py-14 md:py-20">
-          <div className="grid gap-8 md:grid-cols-12">
-            <div className="md:col-span-5">
-              <h2 id="inspect-work-heading" className="text-heading-sm font-semibold tracking-tight text-foreground md:text-heading">
-                Inspect the work
-              </h2>
-              <p className="mt-4 max-w-prose text-base leading-7 text-muted-foreground">
-                Explore the engineering record and compare the technologies behind each public project.
-              </p>
+          <Reveal>
+            <div className="grid gap-8 md:grid-cols-12">
+              <div className="md:col-span-5">
+                <h2 id="inspect-work-heading" className="text-heading-sm font-semibold tracking-tight text-foreground md:text-heading">
+                  Inspect the work
+                </h2>
+                <p className="mt-4 max-w-prose text-base leading-7 text-muted-foreground">
+                  Explore the engineering record and compare the technologies behind each public project.
+                </p>
+              </div>
+              <div className="border-t border-border md:col-span-7">
+                {inspectionLinks.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className="group flex min-h-24 items-center justify-between gap-6 border-b border-border py-5"
+                  >
+                    <span>
+                      <span className="block text-base font-medium text-foreground">{item.title}</span>
+                      <span className="mt-1 block text-base leading-7 text-muted-foreground">{item.detail}</span>
+                    </span>
+                    <span aria-hidden="true" className="text-xl text-muted-foreground transition duration-base ease-micro group-hover:translate-x-1 group-hover:text-frost">↗</span>
+                  </Link>
+                ))}
+              </div>
             </div>
-            <div className="border-t border-border md:col-span-7">
-              {inspectionLinks.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="group flex min-h-24 items-center justify-between gap-6 border-b border-border py-5"
-                >
-                  <span>
-                    <span className="block text-base font-medium text-foreground">{item.title}</span>
-                    <span className="mt-1 block text-base leading-7 text-muted-foreground">{item.detail}</span>
-                  </span>
-                  <span aria-hidden="true" className="text-xl text-muted-foreground transition-colors group-hover:text-frost">↗</span>
-                </Link>
-              ))}
-            </div>
-          </div>
+          </Reveal>
         </Container>
       </section>
 
       {(releasesEnabled || roadmapEnabled) ? (
-        <ReleaseRoadmap
-          releases={releases}
-          roadmap={roadmapPreview}
-          releasesEnabled={releasesEnabled}
-          roadmapEnabled={roadmapEnabled}
-        />
+        <Reveal>
+          <ReleaseRoadmap
+            releases={releases}
+            roadmap={roadmapPreview}
+            releasesEnabled={releasesEnabled}
+            roadmapEnabled={roadmapEnabled}
+          />
+        </Reveal>
       ) : null}
     </>
   );

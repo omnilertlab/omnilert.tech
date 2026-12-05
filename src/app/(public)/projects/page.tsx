@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EmptyState, Section, SectionHeading, buttonStyles } from "@/components/ui";
 import { ProjectDirectory } from "@/components/project-directory";
+import { Reveal } from "@/components/reveal";
 import { CompareMatrix } from "@/components/compare-matrix";
 import { cn } from "@/lib/utils";
 import { listPublicProjects, type ProjectFilters } from "@/lib/content/projects";
@@ -47,25 +48,27 @@ export default async function ProjectsPage({ searchParams }: PageProps) {
 
   return (
     <Section className="pt-14 md:pt-20">
-      <SectionHeading
-        level={1}
-        eyebrow="Public work"
-        title={activeDivision ? activeDivision.name : "Projects"}
-        description={activeDivision?.description ?? "A source-led record of public projects and the engineering evidence attached to them."}
-      />
+      <Reveal>
+        <SectionHeading
+          level={1}
+          eyebrow="Public work"
+          title={activeDivision ? activeDivision.name : "Projects"}
+          description={activeDivision?.description ?? "A source-led record of public projects and the engineering evidence attached to them."}
+        />
+      </Reveal>
 
       <div className="mt-4 flex flex-wrap items-center gap-3 text-sm">
         <span className="text-muted-foreground">Export:</span>
-        <a href="/projects.csv" className="inline-flex min-h-11 items-center text-muted-foreground underline-offset-4 hover:text-foreground hover:underline" download>CSV</a>
-        <a href="/projects.json" className="inline-flex min-h-11 items-center text-muted-foreground underline-offset-4 hover:text-foreground hover:underline" download>JSON</a>
-        <a href="/projects.md" className="inline-flex min-h-11 items-center text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">Markdown</a>
+        <a href="/projects.csv" className="ghost-underline inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground" download>CSV</a>
+        <a href="/projects.json" className="ghost-underline inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground" download>JSON</a>
+        <a href="/projects.md" className="ghost-underline inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground">Markdown</a>
       </div>
 
       <nav aria-label="Filter by division" className="mt-8 flex flex-wrap gap-2">
         <Link
           href="/projects"
           className={cn(
-            "inline-flex min-h-11 items-center rounded-full border px-4 text-sm transition-colors",
+            "inline-flex min-h-11 items-center rounded-full border px-4 text-sm transition-colors duration-200 ease-micro",
             params.division ? "border-border text-muted-foreground hover:text-foreground" : "border-frost bg-frost text-void",
           )}
         >
@@ -76,7 +79,7 @@ export default async function ProjectsPage({ searchParams }: PageProps) {
             key={division.id}
             href={"/projects?division=" + division.slug}
             className={cn(
-              "inline-flex min-h-11 items-center rounded-full border px-4 text-sm transition-colors",
+              "inline-flex min-h-11 items-center rounded-full border px-4 text-sm transition-colors duration-200 ease-micro",
               params.division === division.slug
                 ? "border-frost bg-frost text-void"
                 : "border-border text-muted-foreground hover:text-foreground",

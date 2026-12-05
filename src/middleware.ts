@@ -28,6 +28,14 @@ export const config = {
   // twin ([AGT-5]), and every remaining rendered document route (they all need
   // the nonce CSP). Static assets, image routes and the markdown twins carry no
   // scripts, so they stay outside the matcher.
+  //
+  // The catch-all at the end covers every other rendered path INCLUDING unknown
+  // paths: without it an unmatched URL never ran the middleware, so its 404
+  // response carried no CSP at all ([SEC-1] 404 gap). It excludes the static
+  // asset prefixes, all /api/ routes (covered above, or intentionally
+  // middleware-free - /api/health is the dev-server readiness probe), the
+  // favicon, and file-extension URLs, so those keep the previous behaviour.
+  // Negative lookahead is the documented Next.js matcher form.
   matcher: [
     '/',
     '/about',
@@ -51,6 +59,7 @@ export const config = {
     // Path-to-regexp's :path* does not match through a dot, so the guide twins
     // need their own entry ([PUB-15]).
     '/docs/:slug.md',
+    '/((?!_next/static|_next/image|api/|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|avif|ico|css|js|map|txt|xml|json|webmanifest)).*)',
   ],
 };
 

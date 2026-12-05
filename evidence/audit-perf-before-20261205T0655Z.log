@@ -1,0 +1,18 @@
+$ tsx tools/audit-perf.ts
+=== audit:perf 2026-12-05T06:50:52.598Z ===
+ok   first-load JS 120.1 KB <= 165 KB (worst route /)
+ok   response p95 82ms <= 400ms
+ok   / LCP 344ms CLS 0.000
+ok   /projects LCP 136ms CLS 0.000
+ok   /projects/mcp-trust-ledger LCP 232ms CLS 0.000
+ok   /changelog LCP 52ms CLS 0.000
+ok   /roadmap LCP 120ms CLS 0.000
+ok   /docs LCP 92ms CLS 0.000
+ok   /status LCP 104ms CLS 0.000
+ok   /tools/stack-explorer LCP 104ms CLS 0.000
+ok   interaction latency 12ms <= 200ms
+ok   DOM soak 500 loads: 149 -> peak 154 nodes
+
+=== audit:perf OK 2026-12-05T06:52:49.462Z ===
+
+audit:perf OK (log: evidence/audit/perf.log)

@@ -1,0 +1,9 @@
+[WebServer]    ▲ Next.js 15.5.29
+[WebServer]    - Local:        http://localhost:3219
+[WebServer]    - Network:      http://198.19.0.2:3219
+[WebServer] 
+[WebServer]  ✓ Starting...
+[WebServer] [Error: Could not find a production build in the '.next' directory. Try building your app with 'next build' before starting the production server. https://nextjs.org/docs/messages/production-start-no-build-id]
+Error: Process from config.webServer was not able to start. Exit code: 1
+
+E2E_EXIT=1
