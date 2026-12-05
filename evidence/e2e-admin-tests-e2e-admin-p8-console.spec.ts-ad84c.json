@@ -1,0 +1,313 @@
+{
+  "config": {
+    "argv": [
+      "/usr/bin/node",
+      "/home/hatch/workspace/omnilert-tech-preview-check/node_modules/.pnpm/@playwright+test@1.64.1/node_modules/@playwright/test/cli.js",
+      "test",
+      "--config",
+      "playwright.admin.config.ts",
+      "tests/e2e-admin/p8-console.spec.ts"
+    ],
+    "configFile": "/home/hatch/workspace/omnilert-tech-preview-check/playwright.admin.config.ts",
+    "rootDir": "/home/hatch/workspace/omnilert-tech-preview-check",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/hatch/workspace/omnilert-tech-preview-check/test-results",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "admin-desktop",
+        "name": "admin-desktop",
+        "testDir": "/home/hatch/workspace/omnilert-tech-preview-check",
+        "testIgnore": [],
+        "testMatch": [
+          "tests/e2e-admin/**/*.spec.ts",
+          "tests/e2e/public-and-admin.spec.ts"
+        ],
+        "timeout": 240000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/hatch/workspace/omnilert-tech-preview-check/test-results",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "admin-desktop",
+        "testDir": "/home/hatch/workspace/omnilert-tech-preview-check",
+        "snapshotDir": "/home/hatch/workspace/omnilert-tech-preview-check",
+        "testIgnore": [],
+        "testMatch": [
+          "tests/e2e-admin/**/*.spec.ts",
+          "tests/e2e/public-and-admin.spec.ts"
+        ],
+        "timeout": 240000,
+        "use": {
+          "baseURL": "http://127.0.0.1:3211",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "off",
+          "colorScheme": "dark",
+          "reducedMotion": "reduce",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "admin-desktop"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-results/playwright-admin-report.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "tests/e2e-admin/p8-console.spec.ts",
+      "file": "tests/e2e-admin/p8-console.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "P8 console surfaces",
+          "file": "tests/e2e-admin/p8-console.spec.ts",
+          "line": 44,
+          "column": 6,
+          "specs": [
+            {
+              "title": "ADM-10 roadmap: board renders and creating a milestone really persists",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "admin-desktop",
+                  "projectName": "admin-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 20248,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T15:32:40.215Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4b794249881fed61d25f-dc2d25ad14a92e68f31f",
+              "file": "tests/e2e-admin/p8-console.spec.ts",
+              "line": 45,
+              "column": 3
+            },
+            {
+              "title": "ADM-10 roadmap: a shipped milestone converts into a release draft",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "admin-desktop",
+                  "projectName": "admin-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 12004,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T15:33:00.969Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4b794249881fed61d25f-f247972273e70225756b",
+              "file": "tests/e2e-admin/p8-console.spec.ts",
+              "line": 67,
+              "column": 3
+            },
+            {
+              "title": "ADM-9 revisions: an edit creates a revision, the diff names the change, and restore reverts it",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "admin-desktop",
+                  "projectName": "admin-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 20548,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T15:33:12.992Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4b794249881fed61d25f-c09f1f751d59f4089d9e",
+              "file": "tests/e2e-admin/p8-console.spec.ts",
+              "line": 102,
+              "column": 3
+            },
+            {
+              "title": "ADM-17 webhooks: registering an endpoint really persists and both delivery logs render",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "admin-desktop",
+                  "projectName": "admin-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5479,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T15:33:33.552Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4b794249881fed61d25f-b4e37e851b50a56b98f2",
+              "file": "tests/e2e-admin/p8-console.spec.ts",
+              "line": 140,
+              "column": 3
+            },
+            {
+              "title": "ADM-6 bulk bar: shift-range selection drives the toolbar and a batch write persists",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "admin-desktop",
+                  "projectName": "admin-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6543,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T15:33:39.043Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4b794249881fed61d25f-e2ea2e8ac0685d4e1e6f",
+              "file": "tests/e2e-admin/p8-console.spec.ts",
+              "line": 160,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-05T15:32:39.146Z",
+    "duration": 66597.06300000001,
+    "expected": 5,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

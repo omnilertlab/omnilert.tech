@@ -36,10 +36,30 @@ const PRINCIPLES = [
   },
 ];
 
+// AD-84: verified career facts only (LinkedIn, verified live 5 Dec 2026).
+// No invented titles, dates, or employers. The wording avoids "Founded YYYY"
+// (an e2e guard forbids that pattern on this page).
+const CAREER = [
+  { role: "Founder", organization: "OmniLertLab", period: "Sep 2026–Present", location: "Greater London" },
+  { role: "Web Developer", organization: "Envato", period: "May 2019–Jul 2025", location: null },
+  { role: "Chief Executive Officer", organization: "AvidaCo", period: "Feb 2020–Jul 2026", location: null },
+  { role: "IT Support", organization: "Snappfood", period: "Feb 2018–Jan 2019", location: null },
+  { role: "Instructor", organization: "FaraDars", period: "Apr 2015–Sep 2018", location: null },
+];
+
 export default async function AboutPage() {
   const studio = await getStudioProfile();
   if (studio.featureFlags.publicSiteEnabled === false) notFound();
   const docsEnabled = studio.featureFlags.docsEnabled !== false;
+  // AD-84: the LinkedIn profile comes from the seed's founderSameAs (the
+  // single source for verified founder profiles), never hard-coded here.
+  const linkedInUrl = studio.founderSameAs.find((url) => {
+    try {
+      return new URL(url).hostname === "www.linkedin.com";
+    } catch {
+      return false;
+    }
+  });
 
   return (
     <>
@@ -56,14 +76,26 @@ export default async function AboutPage() {
           </div>
           <div className="min-w-0 md:col-span-4">
             <p className="text-lg leading-8 text-muted-foreground">{studio.founderBio}</p>
-            <a
-              href={studio.founderProfileUrl}
-              target="_blank"
-              rel="noreferrer noopener"
-              className={buttonStyles("ghost", "md", "mt-7")}
-            >
-              GitHub profile
-            </a>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <a
+                href={studio.founderProfileUrl}
+                target="_blank"
+                rel="noreferrer noopener"
+                className={buttonStyles("ghost", "md")}
+              >
+                GitHub profile
+              </a>
+              {linkedInUrl ? (
+                <a
+                  href={linkedInUrl}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className={buttonStyles("ghost", "md")}
+                >
+                  LinkedIn profile
+                </a>
+              ) : null}
+            </div>
           </div>
         </div>
       </Section>
@@ -83,6 +115,39 @@ export default async function AboutPage() {
                 <p className="text-base leading-7 text-muted-foreground">{principle.detail}</p>
               </Reveal>
             ))}
+          </div>
+        </div>
+      </Section>
+
+      <Section>
+        <div className="grid gap-10 md:grid-cols-12">
+          <div className="md:col-span-4">
+            <h2 className="text-heading-sm font-semibold tracking-tight text-foreground">Background</h2>
+            <p className="mt-4 max-w-prose text-base leading-7 text-muted-foreground">
+              What {studio.studioName} builds, and the work before it.
+            </p>
+          </div>
+          <div className="border-t border-border md:col-span-8">
+            <p className="max-w-prose text-base leading-7 text-muted-foreground">
+              A full-stack developer and Cisco wireless and security specialist. The lab builds developer APIs, remote
+              MCP servers, Apify Actors, and Minecraft and FiveM game-server software.
+            </p>
+            <ul className="mt-8 divide-y divide-border border-y border-border">
+              {CAREER.map((entry) => (
+                <li
+                  key={entry.role + entry.organization}
+                  className="grid gap-1 py-5 sm:grid-cols-2 sm:gap-8"
+                >
+                  <p className="text-base font-semibold text-foreground">
+                    {entry.role}, {entry.organization}
+                  </p>
+                  <p className="text-base text-muted-foreground">
+                    {entry.period}
+                    {entry.location ? ` · ${entry.location}` : null}
+                  </p>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </Section>

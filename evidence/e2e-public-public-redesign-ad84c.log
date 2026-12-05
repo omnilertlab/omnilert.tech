@@ -1,0 +1,280 @@
+
+Running 87 tests using 1 worker
+
+  ✓   1 [mobile-360] › tests/e2e/public-redesign.spec.ts:21:3 › founder-led public shell › exposes the semantic design system, Space Grotesk type and visible keyboard focus (838ms)
+  ✓   2 [mobile-360] › tests/e2e/public-redesign.spec.ts:48:3 › founder-led public shell › is dark-only with no theme toggle (818ms)
+  ✓   3 [mobile-360] › tests/e2e/public-redesign.spec.ts:60:3 › founder-led public shell › uses a lightweight search route instead of a global command palette (855ms)
+  ✓   4 [mobile-360] › tests/e2e/public-redesign.spec.ts:72:3 › founder-led public shell › opens mobile navigation as a dismissible dialog with full-size controls (654ms)
+  ✓   5 [mobile-360] › tests/e2e/public-redesign.spec.ts:90:3 › founder-led public shell › keeps public controls at least 44px through the tablet boundary (1.1s)
+  ✓   6 [mobile-360] › tests/e2e/public-redesign.spec.ts:128:3 › founder-led public shell › copies a project Markdown URL without navigating away (718ms)
+  ✓   7 [mobile-360] › tests/e2e/public-redesign.spec.ts:139:3 › founder-led public shell › keeps substantive public paragraphs at 16px or larger (3.8s)
+  ✓   8 [mobile-360] › tests/e2e/public-redesign.spec.ts:167:3 › founder-led public shell › declares a solid fallback for approved blurred surfaces (752ms)
+  ✓   9 [mobile-360] › tests/e2e/public-redesign.spec.ts:185:3 › founder-led public shell › keeps every core viewport free of horizontal overflow (1.1s)
+  ✓  10 [mobile-360] › tests/e2e/public-redesign.spec.ts:202:3 › editorial motion system › uses one opacity-only editorial entrance without decorative travel (627ms)
+  ✓  11 [mobile-360] › tests/e2e/public-redesign.spec.ts:216:3 › editorial motion system › draws the project source rule without shifting the ledger (773ms)
+  ✓  12 [mobile-360] › tests/e2e/public-redesign.spec.ts:239:3 › editorial motion system › aligns the project section indicator with the selected tab (706ms)
+  ✓  13 [mobile-360] › tests/e2e/public-redesign.spec.ts:254:3 › editorial motion system › cross-fades directory views and removes the animation for reduced motion (942ms)
+  ✓  14 [mobile-360] › tests/e2e/public-redesign.spec.ts:269:3 › editorial motion system › fades the mobile dialog without translating the panel (908ms)
+  ✓  15 [mobile-360] › tests/e2e/public-redesign.spec.ts:282:3 › editorial motion system › keeps release and roadmap surfaces flat instead of card-like (484ms)
+  ✓  16 [mobile-360] › tests/e2e/public-redesign.spec.ts:291:3 › truthful project records › provides a rendered social image for the site and project pages (1.1s)
+  ✓  17 [mobile-360] › tests/e2e/public-redesign.spec.ts:315:3 › truthful project records › does not serve deleted demo projects (539ms)
+  ✓  18 [mobile-360] › tests/e2e/public-redesign.spec.ts:320:3 › truthful project records › references the root founder entity from project structured data (491ms)
+  ✓  19 [mobile-360] › tests/e2e/public-redesign.spec.ts:329:3 › truthful project records › shows only publication and source records in the stack explorer (497ms)
+  ✓  20 [mobile-360] › tests/e2e/public-redesign.spec.ts:338:3 › truthful project records › does not present unsynced popularity, uptime or derived health as project evidence (995ms)
+  ✓  21 [mobile-360] › tests/e2e/public-redesign.spec.ts:354:3 › founder page › attributes the work to Mehrshad Hamavandy without invented history or divisions (456ms)
+  ✘  22 [mobile-360] › tests/e2e/public-redesign.spec.ts:366:3 › founder page › serves the founder name in metadata and links the verified profiles (572ms)
+  ✘  23 [mobile-360] › tests/e2e/public-redesign.spec.ts:366:3 › founder page › serves the founder name in metadata and links the verified profiles (retry #1) (760ms)
+  ✓  24 [mobile-360] › tests/e2e/public-redesign.spec.ts:404:3 › founder page › shows the verified background without invented history (676ms)
+  ✓  25 [mobile-360] › tests/e2e/public-redesign.spec.ts:422:3 › founder-led homepage › presents the public work as a source ledger without naming the founder (642ms)
+  ✓  26 [mobile-360] › tests/e2e/public-redesign.spec.ts:432:3 › founder-led homepage › does not invent popularity, uptime, health or aggregate activity (564ms)
+  ✓  27 [mobile-360] › tests/e2e/public-redesign.spec.ts:443:3 › founder-led homepage › does not poll public activity in the background (464ms)
+  ✓  28 [mobile-360] › tests/e2e/public-redesign.spec.ts:455:3 › founder-led homepage › exposes verified repository links with safe external behavior (547ms)
+  ✓  29 [mobile-360] › tests/e2e/public-redesign.spec.ts:465:3 › founder-led homepage › meets automated WCAG A/AA checks in the dark-only theme (1.6s)
+  ✓  30 [mobile-360] › tests/e2e/public-redesign.spec.ts:477:3 › founder-led homepage › respects reduced motion without decorative homepage animation (529ms)
+  ✓  31 [tablet-768] › tests/e2e/public-redesign.spec.ts:21:3 › founder-led public shell › exposes the semantic design system, Space Grotesk type and visible keyboard focus (887ms)
+  ✓  32 [tablet-768] › tests/e2e/public-redesign.spec.ts:48:3 › founder-led public shell › is dark-only with no theme toggle (914ms)
+  ✓  33 [tablet-768] › tests/e2e/public-redesign.spec.ts:60:3 › founder-led public shell › uses a lightweight search route instead of a global command palette (923ms)
+  ✓  34 [tablet-768] › tests/e2e/public-redesign.spec.ts:72:3 › founder-led public shell › opens mobile navigation as a dismissible dialog with full-size controls (703ms)
+  ✓  35 [tablet-768] › tests/e2e/public-redesign.spec.ts:90:3 › founder-led public shell › keeps public controls at least 44px through the tablet boundary (1.3s)
+  ✓  36 [tablet-768] › tests/e2e/public-redesign.spec.ts:128:3 › founder-led public shell › copies a project Markdown URL without navigating away (713ms)
+  ✓  37 [tablet-768] › tests/e2e/public-redesign.spec.ts:139:3 › founder-led public shell › keeps substantive public paragraphs at 16px or larger (4.4s)
+  ✓  38 [tablet-768] › tests/e2e/public-redesign.spec.ts:167:3 › founder-led public shell › declares a solid fallback for approved blurred surfaces (912ms)
+  ✓  39 [tablet-768] › tests/e2e/public-redesign.spec.ts:185:3 › founder-led public shell › keeps every core viewport free of horizontal overflow (1.2s)
+  ✓  40 [tablet-768] › tests/e2e/public-redesign.spec.ts:202:3 › editorial motion system › uses one opacity-only editorial entrance without decorative travel (934ms)
+  ✓  41 [tablet-768] › tests/e2e/public-redesign.spec.ts:216:3 › editorial motion system › draws the project source rule without shifting the ledger (1.0s)
+  ✓  42 [tablet-768] › tests/e2e/public-redesign.spec.ts:239:3 › editorial motion system › aligns the project section indicator with the selected tab (757ms)
+  ✓  43 [tablet-768] › tests/e2e/public-redesign.spec.ts:254:3 › editorial motion system › cross-fades directory views and removes the animation for reduced motion (1.2s)
+  ✓  44 [tablet-768] › tests/e2e/public-redesign.spec.ts:269:3 › editorial motion system › fades the mobile dialog without translating the panel (948ms)
+  ✓  45 [tablet-768] › tests/e2e/public-redesign.spec.ts:282:3 › editorial motion system › keeps release and roadmap surfaces flat instead of card-like (567ms)
+  ✓  46 [tablet-768] › tests/e2e/public-redesign.spec.ts:291:3 › truthful project records › provides a rendered social image for the site and project pages (955ms)
+  ✓  47 [tablet-768] › tests/e2e/public-redesign.spec.ts:315:3 › truthful project records › does not serve deleted demo projects (509ms)
+  ✓  48 [tablet-768] › tests/e2e/public-redesign.spec.ts:320:3 › truthful project records › references the root founder entity from project structured data (601ms)
+  ✓  49 [tablet-768] › tests/e2e/public-redesign.spec.ts:329:3 › truthful project records › shows only publication and source records in the stack explorer (625ms)
+  ✓  50 [tablet-768] › tests/e2e/public-redesign.spec.ts:338:3 › truthful project records › does not present unsynced popularity, uptime or derived health as project evidence (1.3s)
+  ✓  51 [tablet-768] › tests/e2e/public-redesign.spec.ts:354:3 › founder page › attributes the work to Mehrshad Hamavandy without invented history or divisions (603ms)
+  ✘  52 [tablet-768] › tests/e2e/public-redesign.spec.ts:366:3 › founder page › serves the founder name in metadata and links the verified profiles (642ms)
+  ✘  53 [tablet-768] › tests/e2e/public-redesign.spec.ts:366:3 › founder page › serves the founder name in metadata and links the verified profiles (retry #1) (831ms)
+  ✓  54 [tablet-768] › tests/e2e/public-redesign.spec.ts:404:3 › founder page › shows the verified background without invented history (720ms)
+  ✓  55 [tablet-768] › tests/e2e/public-redesign.spec.ts:422:3 › founder-led homepage › presents the public work as a source ledger without naming the founder (858ms)
+  ✓  56 [tablet-768] › tests/e2e/public-redesign.spec.ts:432:3 › founder-led homepage › does not invent popularity, uptime, health or aggregate activity (948ms)
+  ✓  57 [tablet-768] › tests/e2e/public-redesign.spec.ts:443:3 › founder-led homepage › does not poll public activity in the background (589ms)
+  ✓  58 [tablet-768] › tests/e2e/public-redesign.spec.ts:455:3 › founder-led homepage › exposes verified repository links with safe external behavior (591ms)
+  ✓  59 [tablet-768] › tests/e2e/public-redesign.spec.ts:465:3 › founder-led homepage › meets automated WCAG A/AA checks in the dark-only theme (2.1s)
+  ✓  60 [tablet-768] › tests/e2e/public-redesign.spec.ts:477:3 › founder-led homepage › respects reduced motion without decorative homepage animation (595ms)
+  ✓  61 [desktop-1440] › tests/e2e/public-redesign.spec.ts:21:3 › founder-led public shell › exposes the semantic design system, Space Grotesk type and visible keyboard focus (1.2s)
+  ✓  62 [desktop-1440] › tests/e2e/public-redesign.spec.ts:48:3 › founder-led public shell › is dark-only with no theme toggle (982ms)
+  ✓  63 [desktop-1440] › tests/e2e/public-redesign.spec.ts:60:3 › founder-led public shell › uses a lightweight search route instead of a global command palette (982ms)
+  ✓  64 [desktop-1440] › tests/e2e/public-redesign.spec.ts:72:3 › founder-led public shell › opens mobile navigation as a dismissible dialog with full-size controls (863ms)
+  ✓  65 [desktop-1440] › tests/e2e/public-redesign.spec.ts:90:3 › founder-led public shell › keeps public controls at least 44px through the tablet boundary (1.2s)
+  ✓  66 [desktop-1440] › tests/e2e/public-redesign.spec.ts:128:3 › founder-led public shell › copies a project Markdown URL without navigating away (774ms)
+  ✓  67 [desktop-1440] › tests/e2e/public-redesign.spec.ts:139:3 › founder-led public shell › keeps substantive public paragraphs at 16px or larger (4.5s)
+  ✓  68 [desktop-1440] › tests/e2e/public-redesign.spec.ts:167:3 › founder-led public shell › declares a solid fallback for approved blurred surfaces (977ms)
+  ✓  69 [desktop-1440] › tests/e2e/public-redesign.spec.ts:185:3 › founder-led public shell › keeps every core viewport free of horizontal overflow (1.2s)
+  ✓  70 [desktop-1440] › tests/e2e/public-redesign.spec.ts:202:3 › editorial motion system › uses one opacity-only editorial entrance without decorative travel (820ms)
+  ✓  71 [desktop-1440] › tests/e2e/public-redesign.spec.ts:216:3 › editorial motion system › draws the project source rule without shifting the ledger (1.0s)
+  ✓  72 [desktop-1440] › tests/e2e/public-redesign.spec.ts:239:3 › editorial motion system › aligns the project section indicator with the selected tab (916ms)
+  ✓  73 [desktop-1440] › tests/e2e/public-redesign.spec.ts:254:3 › editorial motion system › cross-fades directory views and removes the animation for reduced motion (1.3s)
+  ✓  74 [desktop-1440] › tests/e2e/public-redesign.spec.ts:269:3 › editorial motion system › fades the mobile dialog without translating the panel (1.1s)
+  ✓  75 [desktop-1440] › tests/e2e/public-redesign.spec.ts:282:3 › editorial motion system › keeps release and roadmap surfaces flat instead of card-like (588ms)
+  ✓  76 [desktop-1440] › tests/e2e/public-redesign.spec.ts:291:3 › truthful project records › provides a rendered social image for the site and project pages (1.1s)
+  ✓  77 [desktop-1440] › tests/e2e/public-redesign.spec.ts:315:3 › truthful project records › does not serve deleted demo projects (503ms)
+  ✓  78 [desktop-1440] › tests/e2e/public-redesign.spec.ts:320:3 › truthful project records › references the root founder entity from project structured data (644ms)
+  ✓  79 [desktop-1440] › tests/e2e/public-redesign.spec.ts:329:3 › truthful project records › shows only publication and source records in the stack explorer (684ms)
+  ✓  80 [desktop-1440] › tests/e2e/public-redesign.spec.ts:338:3 › truthful project records › does not present unsynced popularity, uptime or derived health as project evidence (1.0s)
+  ✓  81 [desktop-1440] › tests/e2e/public-redesign.spec.ts:354:3 › founder page › attributes the work to Mehrshad Hamavandy without invented history or divisions (570ms)
+  ✘  82 [desktop-1440] › tests/e2e/public-redesign.spec.ts:366:3 › founder page › serves the founder name in metadata and links the verified profiles (613ms)
+  ✘  83 [desktop-1440] › tests/e2e/public-redesign.spec.ts:366:3 › founder page › serves the founder name in metadata and links the verified profiles (retry #1) (786ms)
+  ✓  84 [desktop-1440] › tests/e2e/public-redesign.spec.ts:404:3 › founder page › shows the verified background without invented history (705ms)
+  ✓  85 [desktop-1440] › tests/e2e/public-redesign.spec.ts:422:3 › founder-led homepage › presents the public work as a source ledger without naming the founder (795ms)
+  ✓  86 [desktop-1440] › tests/e2e/public-redesign.spec.ts:432:3 › founder-led homepage › does not invent popularity, uptime, health or aggregate activity (713ms)
+  ✓  87 [desktop-1440] › tests/e2e/public-redesign.spec.ts:443:3 › founder-led homepage › does not poll public activity in the background (562ms)
+  ✓  88 [desktop-1440] › tests/e2e/public-redesign.spec.ts:455:3 › founder-led homepage › exposes verified repository links with safe external behavior (681ms)
+  ✓  89 [desktop-1440] › tests/e2e/public-redesign.spec.ts:465:3 › founder-led homepage › meets automated WCAG A/AA checks in the dark-only theme (1.6s)
+  ✓  90 [desktop-1440] › tests/e2e/public-redesign.spec.ts:477:3 › founder-led homepage › respects reduced motion without decorative homepage animation (565ms)
+
+
+  1) [mobile-360] › tests/e2e/public-redesign.spec.ts:366:3 › founder page › serves the founder name in metadata and links the verified profiles 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    Expected: ArrayContaining ["https://github.com/omnilertlab", "https://www.linkedin.com/company/omnilertlab"]
+    Received: undefined
+
+      394 |     // layer, so the served Organization silently had no sameAs at all.
+      395 |     const organization = graph.find((node) => node?.["@type"] === "Organization");
+    > 396 |     expect(organization?.sameAs).toEqual(
+          |                                  ^
+      397 |       expect.arrayContaining([
+      398 |         "https://github.com/omnilertlab",
+      399 |         "https://www.linkedin.com/company/omnilertlab",
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts:396:34
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-mobile-360/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-mobile-360/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-mobile-360/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-mobile-360/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    Expected: ArrayContaining ["https://github.com/omnilertlab", "https://www.linkedin.com/company/omnilertlab"]
+    Received: undefined
+
+      394 |     // layer, so the served Organization silently had no sameAs at all.
+      395 |     const organization = graph.find((node) => node?.["@type"] === "Organization");
+    > 396 |     expect(organization?.sameAs).toEqual(
+          |                                  ^
+      397 |       expect.arrayContaining([
+      398 |         "https://github.com/omnilertlab",
+      399 |         "https://www.linkedin.com/company/omnilertlab",
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts:396:34
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-mobile-360-retry1/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-mobile-360-retry1/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-mobile-360-retry1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-mobile-360-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [tablet-768] › tests/e2e/public-redesign.spec.ts:366:3 › founder page › serves the founder name in metadata and links the verified profiles 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    Expected: ArrayContaining ["https://github.com/omnilertlab", "https://www.linkedin.com/company/omnilertlab"]
+    Received: undefined
+
+      394 |     // layer, so the served Organization silently had no sameAs at all.
+      395 |     const organization = graph.find((node) => node?.["@type"] === "Organization");
+    > 396 |     expect(organization?.sameAs).toEqual(
+          |                                  ^
+      397 |       expect.arrayContaining([
+      398 |         "https://github.com/omnilertlab",
+      399 |         "https://www.linkedin.com/company/omnilertlab",
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts:396:34
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-tablet-768/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-tablet-768/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-tablet-768/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-tablet-768/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    Expected: ArrayContaining ["https://github.com/omnilertlab", "https://www.linkedin.com/company/omnilertlab"]
+    Received: undefined
+
+      394 |     // layer, so the served Organization silently had no sameAs at all.
+      395 |     const organization = graph.find((node) => node?.["@type"] === "Organization");
+    > 396 |     expect(organization?.sameAs).toEqual(
+          |                                  ^
+      397 |       expect.arrayContaining([
+      398 |         "https://github.com/omnilertlab",
+      399 |         "https://www.linkedin.com/company/omnilertlab",
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts:396:34
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-tablet-768-retry1/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-tablet-768-retry1/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-tablet-768-retry1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-tablet-768-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [desktop-1440] › tests/e2e/public-redesign.spec.ts:366:3 › founder page › serves the founder name in metadata and links the verified profiles 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    Expected: ArrayContaining ["https://github.com/omnilertlab", "https://www.linkedin.com/company/omnilertlab"]
+    Received: undefined
+
+      394 |     // layer, so the served Organization silently had no sameAs at all.
+      395 |     const organization = graph.find((node) => node?.["@type"] === "Organization");
+    > 396 |     expect(organization?.sameAs).toEqual(
+          |                                  ^
+      397 |       expect.arrayContaining([
+      398 |         "https://github.com/omnilertlab",
+      399 |         "https://www.linkedin.com/company/omnilertlab",
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts:396:34
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-desktop-1440/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-desktop-1440/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-desktop-1440/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-desktop-1440/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    Expected: ArrayContaining ["https://github.com/omnilertlab", "https://www.linkedin.com/company/omnilertlab"]
+    Received: undefined
+
+      394 |     // layer, so the served Organization silently had no sameAs at all.
+      395 |     const organization = graph.find((node) => node?.["@type"] === "Organization");
+    > 396 |     expect(organization?.sameAs).toEqual(
+          |                                  ^
+      397 |       expect.arrayContaining([
+      398 |         "https://github.com/omnilertlab",
+      399 |         "https://www.linkedin.com/company/omnilertlab",
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts:396:34
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-desktop-1440-retry1/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-desktop-1440-retry1/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-desktop-1440-retry1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-desktop-1440-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    [mobile-360] › tests/e2e/public-redesign.spec.ts:366:3 › founder page › serves the founder name in metadata and links the verified profiles 
+    [tablet-768] › tests/e2e/public-redesign.spec.ts:366:3 › founder page › serves the founder name in metadata and links the verified profiles 
+    [desktop-1440] › tests/e2e/public-redesign.spec.ts:366:3 › founder page › serves the founder name in metadata and links the verified profiles 
+  84 passed (1.6m)

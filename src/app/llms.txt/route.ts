@@ -20,6 +20,10 @@ async function build(): Promise<string> {
     "",
     studio.heroSubheadline,
     "",
+    // AD-84: the founder line gives AI engines the entity anchor for the
+    // name; the full profile lives at /about.
+    "Founded by " + studio.founderName + " — founder profile: /about.",
+    "",
     "## Agent interfaces",
     "",
     "- /projects.md - every public project as markdown",

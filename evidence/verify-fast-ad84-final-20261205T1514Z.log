@@ -1,0 +1,9 @@
+$ tsx tools/verify-fast.ts
+
+> typecheck
+tests/unit/seo.test.ts(247,20): error TS4104: The type 'readonly [{ readonly label: "GitHub"; readonly url: "https://github.com/omnilertlab"; readonly kind: "github"; }, { readonly label: "LinkedIn"; readonly url: "https://www.linkedin.com/company/omnilertlab"; readonly kind: "linkedin"; }]' is 'readonly' and cannot be assigned to the mutable type '{ label: string; url: string; kind?: string | undefined; }[]'.
+$ tsc --noEmit
+[ELIFECYCLE] Command failed with exit code 2.
+
+verify:fast FAIL - typecheck (log: evidence/verify-fast.log)
+[ELIFECYCLE] Command failed with exit code 1.

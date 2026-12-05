@@ -1,0 +1,322 @@
+
+Running 87 tests using 1 worker
+
+  ✓   1 [mobile-360] › tests/e2e/public-redesign.spec.ts:21:3 › founder-led public shell › exposes the semantic design system, Space Grotesk type and visible keyboard focus (881ms)
+  ✓   2 [mobile-360] › tests/e2e/public-redesign.spec.ts:48:3 › founder-led public shell › is dark-only with no theme toggle (925ms)
+  ✓   3 [mobile-360] › tests/e2e/public-redesign.spec.ts:60:3 › founder-led public shell › uses a lightweight search route instead of a global command palette (1.1s)
+  ✓   4 [mobile-360] › tests/e2e/public-redesign.spec.ts:72:3 › founder-led public shell › opens mobile navigation as a dismissible dialog with full-size controls (807ms)
+  ✓   5 [mobile-360] › tests/e2e/public-redesign.spec.ts:90:3 › founder-led public shell › keeps public controls at least 44px through the tablet boundary (1.5s)
+  ✓   6 [mobile-360] › tests/e2e/public-redesign.spec.ts:128:3 › founder-led public shell › copies a project Markdown URL without navigating away (896ms)
+  ✓   7 [mobile-360] › tests/e2e/public-redesign.spec.ts:139:3 › founder-led public shell › keeps substantive public paragraphs at 16px or larger (4.2s)
+  ✓   8 [mobile-360] › tests/e2e/public-redesign.spec.ts:167:3 › founder-led public shell › declares a solid fallback for approved blurred surfaces (924ms)
+  ✓   9 [mobile-360] › tests/e2e/public-redesign.spec.ts:185:3 › founder-led public shell › keeps every core viewport free of horizontal overflow (1.5s)
+  ✓  10 [mobile-360] › tests/e2e/public-redesign.spec.ts:202:3 › editorial motion system › uses one opacity-only editorial entrance without decorative travel (661ms)
+  ✓  11 [mobile-360] › tests/e2e/public-redesign.spec.ts:216:3 › editorial motion system › draws the project source rule without shifting the ledger (752ms)
+  ✓  12 [mobile-360] › tests/e2e/public-redesign.spec.ts:239:3 › editorial motion system › aligns the project section indicator with the selected tab (694ms)
+  ✓  13 [mobile-360] › tests/e2e/public-redesign.spec.ts:254:3 › editorial motion system › cross-fades directory views and removes the animation for reduced motion (1.1s)
+  ✓  14 [mobile-360] › tests/e2e/public-redesign.spec.ts:269:3 › editorial motion system › fades the mobile dialog without translating the panel (1.2s)
+  ✓  15 [mobile-360] › tests/e2e/public-redesign.spec.ts:282:3 › editorial motion system › keeps release and roadmap surfaces flat instead of card-like (639ms)
+  ✓  16 [mobile-360] › tests/e2e/public-redesign.spec.ts:291:3 › truthful project records › provides a rendered social image for the site and project pages (1.5s)
+  ✓  17 [mobile-360] › tests/e2e/public-redesign.spec.ts:315:3 › truthful project records › does not serve deleted demo projects (532ms)
+  ✓  18 [mobile-360] › tests/e2e/public-redesign.spec.ts:320:3 › truthful project records › references the root founder entity from project structured data (560ms)
+  ✓  19 [mobile-360] › tests/e2e/public-redesign.spec.ts:329:3 › truthful project records › shows only publication and source records in the stack explorer (652ms)
+  ✓  20 [mobile-360] › tests/e2e/public-redesign.spec.ts:338:3 › truthful project records › does not present unsynced popularity, uptime or derived health as project evidence (1.3s)
+  ✓  21 [mobile-360] › tests/e2e/public-redesign.spec.ts:354:3 › founder page › attributes the work to Mehrshad Hamavandy without invented history or divisions (483ms)
+  ✘  22 [mobile-360] › tests/e2e/public-redesign.spec.ts:366:3 › founder page › serves the founder name in metadata and links the verified profiles (10.7s)
+  ✘  23 [mobile-360] › tests/e2e/public-redesign.spec.ts:366:3 › founder page › serves the founder name in metadata and links the verified profiles (retry #1) (10.7s)
+  ✓  24 [mobile-360] › tests/e2e/public-redesign.spec.ts:394:3 › founder page › shows the verified background without invented history (702ms)
+  ✓  25 [mobile-360] › tests/e2e/public-redesign.spec.ts:412:3 › founder-led homepage › presents the public work as a source ledger without naming the founder (632ms)
+  ✓  26 [mobile-360] › tests/e2e/public-redesign.spec.ts:422:3 › founder-led homepage › does not invent popularity, uptime, health or aggregate activity (643ms)
+  ✓  27 [mobile-360] › tests/e2e/public-redesign.spec.ts:433:3 › founder-led homepage › does not poll public activity in the background (570ms)
+  ✓  28 [mobile-360] › tests/e2e/public-redesign.spec.ts:445:3 › founder-led homepage › exposes verified repository links with safe external behavior (750ms)
+  ✓  29 [mobile-360] › tests/e2e/public-redesign.spec.ts:455:3 › founder-led homepage › meets automated WCAG A/AA checks in the dark-only theme (1.9s)
+  ✓  30 [mobile-360] › tests/e2e/public-redesign.spec.ts:467:3 › founder-led homepage › respects reduced motion without decorative homepage animation (553ms)
+  ✓  31 [tablet-768] › tests/e2e/public-redesign.spec.ts:21:3 › founder-led public shell › exposes the semantic design system, Space Grotesk type and visible keyboard focus (866ms)
+  ✓  32 [tablet-768] › tests/e2e/public-redesign.spec.ts:48:3 › founder-led public shell › is dark-only with no theme toggle (948ms)
+  ✓  33 [tablet-768] › tests/e2e/public-redesign.spec.ts:60:3 › founder-led public shell › uses a lightweight search route instead of a global command palette (1.3s)
+  ✓  34 [tablet-768] › tests/e2e/public-redesign.spec.ts:72:3 › founder-led public shell › opens mobile navigation as a dismissible dialog with full-size controls (765ms)
+  ✓  35 [tablet-768] › tests/e2e/public-redesign.spec.ts:90:3 › founder-led public shell › keeps public controls at least 44px through the tablet boundary (1.3s)
+  ✓  36 [tablet-768] › tests/e2e/public-redesign.spec.ts:128:3 › founder-led public shell › copies a project Markdown URL without navigating away (832ms)
+  ✓  37 [tablet-768] › tests/e2e/public-redesign.spec.ts:139:3 › founder-led public shell › keeps substantive public paragraphs at 16px or larger (4.4s)
+  ✓  38 [tablet-768] › tests/e2e/public-redesign.spec.ts:167:3 › founder-led public shell › declares a solid fallback for approved blurred surfaces (855ms)
+  ✓  39 [tablet-768] › tests/e2e/public-redesign.spec.ts:185:3 › founder-led public shell › keeps every core viewport free of horizontal overflow (1.6s)
+  ✓  40 [tablet-768] › tests/e2e/public-redesign.spec.ts:202:3 › editorial motion system › uses one opacity-only editorial entrance without decorative travel (861ms)
+  ✓  41 [tablet-768] › tests/e2e/public-redesign.spec.ts:216:3 › editorial motion system › draws the project source rule without shifting the ledger (1.1s)
+  ✓  42 [tablet-768] › tests/e2e/public-redesign.spec.ts:239:3 › editorial motion system › aligns the project section indicator with the selected tab (804ms)
+  ✓  43 [tablet-768] › tests/e2e/public-redesign.spec.ts:254:3 › editorial motion system › cross-fades directory views and removes the animation for reduced motion (1.3s)
+  ✓  44 [tablet-768] › tests/e2e/public-redesign.spec.ts:269:3 › editorial motion system › fades the mobile dialog without translating the panel (1.0s)
+  ✓  45 [tablet-768] › tests/e2e/public-redesign.spec.ts:282:3 › editorial motion system › keeps release and roadmap surfaces flat instead of card-like (557ms)
+  ✓  46 [tablet-768] › tests/e2e/public-redesign.spec.ts:291:3 › truthful project records › provides a rendered social image for the site and project pages (1.3s)
+  ✓  47 [tablet-768] › tests/e2e/public-redesign.spec.ts:315:3 › truthful project records › does not serve deleted demo projects (628ms)
+  ✓  48 [tablet-768] › tests/e2e/public-redesign.spec.ts:320:3 › truthful project records › references the root founder entity from project structured data (708ms)
+  ✓  49 [tablet-768] › tests/e2e/public-redesign.spec.ts:329:3 › truthful project records › shows only publication and source records in the stack explorer (643ms)
+  ✓  50 [tablet-768] › tests/e2e/public-redesign.spec.ts:338:3 › truthful project records › does not present unsynced popularity, uptime or derived health as project evidence (1.2s)
+  ✓  51 [tablet-768] › tests/e2e/public-redesign.spec.ts:354:3 › founder page › attributes the work to Mehrshad Hamavandy without invented history or divisions (472ms)
+  ✘  52 [tablet-768] › tests/e2e/public-redesign.spec.ts:366:3 › founder page › serves the founder name in metadata and links the verified profiles (10.6s)
+  ✘  53 [tablet-768] › tests/e2e/public-redesign.spec.ts:366:3 › founder page › serves the founder name in metadata and links the verified profiles (retry #1) (10.7s)
+  ✓  54 [tablet-768] › tests/e2e/public-redesign.spec.ts:394:3 › founder page › shows the verified background without invented history (817ms)
+  ✓  55 [tablet-768] › tests/e2e/public-redesign.spec.ts:412:3 › founder-led homepage › presents the public work as a source ledger without naming the founder (687ms)
+  ✓  56 [tablet-768] › tests/e2e/public-redesign.spec.ts:422:3 › founder-led homepage › does not invent popularity, uptime, health or aggregate activity (840ms)
+  ✓  57 [tablet-768] › tests/e2e/public-redesign.spec.ts:433:3 › founder-led homepage › does not poll public activity in the background (606ms)
+  ✓  58 [tablet-768] › tests/e2e/public-redesign.spec.ts:445:3 › founder-led homepage › exposes verified repository links with safe external behavior (627ms)
+  ✓  59 [tablet-768] › tests/e2e/public-redesign.spec.ts:455:3 › founder-led homepage › meets automated WCAG A/AA checks in the dark-only theme (1.6s)
+  ✓  60 [tablet-768] › tests/e2e/public-redesign.spec.ts:467:3 › founder-led homepage › respects reduced motion without decorative homepage animation (572ms)
+  ✓  61 [desktop-1440] › tests/e2e/public-redesign.spec.ts:21:3 › founder-led public shell › exposes the semantic design system, Space Grotesk type and visible keyboard focus (882ms)
+  ✓  62 [desktop-1440] › tests/e2e/public-redesign.spec.ts:48:3 › founder-led public shell › is dark-only with no theme toggle (906ms)
+  ✓  63 [desktop-1440] › tests/e2e/public-redesign.spec.ts:60:3 › founder-led public shell › uses a lightweight search route instead of a global command palette (916ms)
+  ✓  64 [desktop-1440] › tests/e2e/public-redesign.spec.ts:72:3 › founder-led public shell › opens mobile navigation as a dismissible dialog with full-size controls (884ms)
+  ✓  65 [desktop-1440] › tests/e2e/public-redesign.spec.ts:90:3 › founder-led public shell › keeps public controls at least 44px through the tablet boundary (1.3s)
+  ✓  66 [desktop-1440] › tests/e2e/public-redesign.spec.ts:128:3 › founder-led public shell › copies a project Markdown URL without navigating away (783ms)
+  ✓  67 [desktop-1440] › tests/e2e/public-redesign.spec.ts:139:3 › founder-led public shell › keeps substantive public paragraphs at 16px or larger (5.0s)
+  ✓  68 [desktop-1440] › tests/e2e/public-redesign.spec.ts:167:3 › founder-led public shell › declares a solid fallback for approved blurred surfaces (1.1s)
+  ✓  69 [desktop-1440] › tests/e2e/public-redesign.spec.ts:185:3 › founder-led public shell › keeps every core viewport free of horizontal overflow (1.4s)
+  ✓  70 [desktop-1440] › tests/e2e/public-redesign.spec.ts:202:3 › editorial motion system › uses one opacity-only editorial entrance without decorative travel (753ms)
+  ✓  71 [desktop-1440] › tests/e2e/public-redesign.spec.ts:216:3 › editorial motion system › draws the project source rule without shifting the ledger (1.0s)
+  ✓  72 [desktop-1440] › tests/e2e/public-redesign.spec.ts:239:3 › editorial motion system › aligns the project section indicator with the selected tab (881ms)
+  ✓  73 [desktop-1440] › tests/e2e/public-redesign.spec.ts:254:3 › editorial motion system › cross-fades directory views and removes the animation for reduced motion (1.5s)
+  ✓  74 [desktop-1440] › tests/e2e/public-redesign.spec.ts:269:3 › editorial motion system › fades the mobile dialog without translating the panel (973ms)
+  ✓  75 [desktop-1440] › tests/e2e/public-redesign.spec.ts:282:3 › editorial motion system › keeps release and roadmap surfaces flat instead of card-like (625ms)
+  ✓  76 [desktop-1440] › tests/e2e/public-redesign.spec.ts:291:3 › truthful project records › provides a rendered social image for the site and project pages (1.1s)
+  ✓  77 [desktop-1440] › tests/e2e/public-redesign.spec.ts:315:3 › truthful project records › does not serve deleted demo projects (469ms)
+  ✓  78 [desktop-1440] › tests/e2e/public-redesign.spec.ts:320:3 › truthful project records › references the root founder entity from project structured data (780ms)
+  ✓  79 [desktop-1440] › tests/e2e/public-redesign.spec.ts:329:3 › truthful project records › shows only publication and source records in the stack explorer (828ms)
+  ✓  80 [desktop-1440] › tests/e2e/public-redesign.spec.ts:338:3 › truthful project records › does not present unsynced popularity, uptime or derived health as project evidence (1.2s)
+  ✓  81 [desktop-1440] › tests/e2e/public-redesign.spec.ts:354:3 › founder page › attributes the work to Mehrshad Hamavandy without invented history or divisions (611ms)
+  ✘  82 [desktop-1440] › tests/e2e/public-redesign.spec.ts:366:3 › founder page › serves the founder name in metadata and links the verified profiles (10.7s)
+  ✘  83 [desktop-1440] › tests/e2e/public-redesign.spec.ts:366:3 › founder page › serves the founder name in metadata and links the verified profiles (retry #1) (10.8s)
+  ✓  84 [desktop-1440] › tests/e2e/public-redesign.spec.ts:394:3 › founder page › shows the verified background without invented history (843ms)
+  ✓  85 [desktop-1440] › tests/e2e/public-redesign.spec.ts:412:3 › founder-led homepage › presents the public work as a source ledger without naming the founder (693ms)
+  ✓  86 [desktop-1440] › tests/e2e/public-redesign.spec.ts:422:3 › founder-led homepage › does not invent popularity, uptime, health or aggregate activity (1.0s)
+  ✓  87 [desktop-1440] › tests/e2e/public-redesign.spec.ts:433:3 › founder-led homepage › does not poll public activity in the background (696ms)
+  ✓  88 [desktop-1440] › tests/e2e/public-redesign.spec.ts:445:3 › founder-led homepage › exposes verified repository links with safe external behavior (684ms)
+  ✓  89 [desktop-1440] › tests/e2e/public-redesign.spec.ts:455:3 › founder-led homepage › meets automated WCAG A/AA checks in the dark-only theme (1.8s)
+  ✓  90 [desktop-1440] › tests/e2e/public-redesign.spec.ts:467:3 › founder-led homepage › respects reduced motion without decorative homepage animation (588ms)
+
+
+  1) [mobile-360] › tests/e2e/public-redesign.spec.ts:366:3 › founder page › serves the founder name in metadata and links the verified profiles 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: getByRole('link', { name: 'LinkedIn profile' })
+    Expected: "https://www.linkedin.com/in/mehrshud"
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAttribute" getByRole('link', { name: 'LinkedIn profile' }) with timeout 10000ms
+      - waiting for getByRole('link', { name: 'LinkedIn profile' })
+
+
+      370 |     await expect(page.getByRole("heading", { level: 1, name: "Mehrshad Hamavandy" })).toBeVisible();
+      371 |     await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /Mehrshad Hamavandy/);
+    > 372 |     await expect(page.getByRole("link", { name: "LinkedIn profile" })).toHaveAttribute(
+          |                                                                        ^
+      373 |       "href",
+      374 |       "https://www.linkedin.com/in/mehrshud",
+      375 |     );
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts:372:72
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-mobile-360/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-mobile-360/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-mobile-360/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-mobile-360/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: getByRole('link', { name: 'LinkedIn profile' })
+    Expected: "https://www.linkedin.com/in/mehrshud"
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAttribute" getByRole('link', { name: 'LinkedIn profile' }) with timeout 10000ms
+      - waiting for getByRole('link', { name: 'LinkedIn profile' })
+
+
+      370 |     await expect(page.getByRole("heading", { level: 1, name: "Mehrshad Hamavandy" })).toBeVisible();
+      371 |     await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /Mehrshad Hamavandy/);
+    > 372 |     await expect(page.getByRole("link", { name: "LinkedIn profile" })).toHaveAttribute(
+          |                                                                        ^
+      373 |       "href",
+      374 |       "https://www.linkedin.com/in/mehrshud",
+      375 |     );
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts:372:72
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-mobile-360-retry1/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-mobile-360-retry1/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-mobile-360-retry1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-mobile-360-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [tablet-768] › tests/e2e/public-redesign.spec.ts:366:3 › founder page › serves the founder name in metadata and links the verified profiles 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: getByRole('link', { name: 'LinkedIn profile' })
+    Expected: "https://www.linkedin.com/in/mehrshud"
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAttribute" getByRole('link', { name: 'LinkedIn profile' }) with timeout 10000ms
+      - waiting for getByRole('link', { name: 'LinkedIn profile' })
+
+
+      370 |     await expect(page.getByRole("heading", { level: 1, name: "Mehrshad Hamavandy" })).toBeVisible();
+      371 |     await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /Mehrshad Hamavandy/);
+    > 372 |     await expect(page.getByRole("link", { name: "LinkedIn profile" })).toHaveAttribute(
+          |                                                                        ^
+      373 |       "href",
+      374 |       "https://www.linkedin.com/in/mehrshud",
+      375 |     );
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts:372:72
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-tablet-768/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-tablet-768/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-tablet-768/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-tablet-768/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: getByRole('link', { name: 'LinkedIn profile' })
+    Expected: "https://www.linkedin.com/in/mehrshud"
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAttribute" getByRole('link', { name: 'LinkedIn profile' }) with timeout 10000ms
+      - waiting for getByRole('link', { name: 'LinkedIn profile' })
+
+
+      370 |     await expect(page.getByRole("heading", { level: 1, name: "Mehrshad Hamavandy" })).toBeVisible();
+      371 |     await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /Mehrshad Hamavandy/);
+    > 372 |     await expect(page.getByRole("link", { name: "LinkedIn profile" })).toHaveAttribute(
+          |                                                                        ^
+      373 |       "href",
+      374 |       "https://www.linkedin.com/in/mehrshud",
+      375 |     );
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts:372:72
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-tablet-768-retry1/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-tablet-768-retry1/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-tablet-768-retry1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-tablet-768-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [desktop-1440] › tests/e2e/public-redesign.spec.ts:366:3 › founder page › serves the founder name in metadata and links the verified profiles 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: getByRole('link', { name: 'LinkedIn profile' })
+    Expected: "https://www.linkedin.com/in/mehrshud"
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAttribute" getByRole('link', { name: 'LinkedIn profile' }) with timeout 10000ms
+      - waiting for getByRole('link', { name: 'LinkedIn profile' })
+
+
+      370 |     await expect(page.getByRole("heading", { level: 1, name: "Mehrshad Hamavandy" })).toBeVisible();
+      371 |     await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /Mehrshad Hamavandy/);
+    > 372 |     await expect(page.getByRole("link", { name: "LinkedIn profile" })).toHaveAttribute(
+          |                                                                        ^
+      373 |       "href",
+      374 |       "https://www.linkedin.com/in/mehrshud",
+      375 |     );
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts:372:72
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-desktop-1440/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-desktop-1440/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-desktop-1440/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-desktop-1440/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: getByRole('link', { name: 'LinkedIn profile' })
+    Expected: "https://www.linkedin.com/in/mehrshud"
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAttribute" getByRole('link', { name: 'LinkedIn profile' }) with timeout 10000ms
+      - waiting for getByRole('link', { name: 'LinkedIn profile' })
+
+
+      370 |     await expect(page.getByRole("heading", { level: 1, name: "Mehrshad Hamavandy" })).toBeVisible();
+      371 |     await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /Mehrshad Hamavandy/);
+    > 372 |     await expect(page.getByRole("link", { name: "LinkedIn profile" })).toHaveAttribute(
+          |                                                                        ^
+      373 |       "href",
+      374 |       "https://www.linkedin.com/in/mehrshud",
+      375 |     );
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts:372:72
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-desktop-1440-retry1/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-desktop-1440-retry1/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-desktop-1440-retry1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-desktop-1440-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    [mobile-360] › tests/e2e/public-redesign.spec.ts:366:3 › founder page › serves the founder name in metadata and links the verified profiles 
+    [tablet-768] › tests/e2e/public-redesign.spec.ts:366:3 › founder page › serves the founder name in metadata and links the verified profiles 
+    [desktop-1440] › tests/e2e/public-redesign.spec.ts:366:3 › founder page › serves the founder name in metadata and links the verified profiles 
+  84 passed (2.7m)

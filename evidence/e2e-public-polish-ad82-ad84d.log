@@ -1,0 +1,23 @@
+
+Running 18 tests using 1 worker
+
+  ✓   1 [mobile-360] › tests/e2e/polish-ad82.spec.ts:14:3 › AD-82 console-clean public surfaces › public routes render with no console errors, warnings excluded (3.4s)
+  ✓   2 [mobile-360] › tests/e2e/polish-ad82.spec.ts:28:3 › AD-82 console-clean public surfaces › directory interactions and client-side navigation stay console-clean (1.2s)
+  ✓   3 [mobile-360] › tests/e2e/polish-ad82.spec.ts:54:3 › AD-82 console-clean public surfaces › ledger hover bar sits outside the row and never covers text (1.9s)
+  ✓   4 [mobile-360] › tests/e2e/polish-ad82.spec.ts:74:3 › AD-82 console-clean public surfaces › primary pill hover inverts to frost on void (619ms)
+  ✓   5 [mobile-360] › tests/e2e/polish-ad82.spec.ts:92:3 › AD-82 console-clean public surfaces › header tagline is fully visible and status badges never wrap (642ms)
+  ✓   6 [mobile-360] › tests/e2e/polish-ad82.spec.ts:104:3 › AD-82 console-clean public surfaces › client-side navigation uses the View Transition API where supported (784ms)
+  ✓   7 [tablet-768] › tests/e2e/polish-ad82.spec.ts:14:3 › AD-82 console-clean public surfaces › public routes render with no console errors, warnings excluded (3.2s)
+  ✓   8 [tablet-768] › tests/e2e/polish-ad82.spec.ts:28:3 › AD-82 console-clean public surfaces › directory interactions and client-side navigation stay console-clean (1.5s)
+  ✓   9 [tablet-768] › tests/e2e/polish-ad82.spec.ts:54:3 › AD-82 console-clean public surfaces › ledger hover bar sits outside the row and never covers text (1.5s)
+  ✓  10 [tablet-768] › tests/e2e/polish-ad82.spec.ts:74:3 › AD-82 console-clean public surfaces › primary pill hover inverts to frost on void (695ms)
+  ✓  11 [tablet-768] › tests/e2e/polish-ad82.spec.ts:92:3 › AD-82 console-clean public surfaces › header tagline is fully visible and status badges never wrap (758ms)
+  ✓  12 [tablet-768] › tests/e2e/polish-ad82.spec.ts:104:3 › AD-82 console-clean public surfaces › client-side navigation uses the View Transition API where supported (918ms)
+  ✓  13 [desktop-1440] › tests/e2e/polish-ad82.spec.ts:14:3 › AD-82 console-clean public surfaces › public routes render with no console errors, warnings excluded (3.3s)
+  ✓  14 [desktop-1440] › tests/e2e/polish-ad82.spec.ts:28:3 › AD-82 console-clean public surfaces › directory interactions and client-side navigation stay console-clean (1.2s)
+  ✓  15 [desktop-1440] › tests/e2e/polish-ad82.spec.ts:54:3 › AD-82 console-clean public surfaces › ledger hover bar sits outside the row and never covers text (1.7s)
+  ✓  16 [desktop-1440] › tests/e2e/polish-ad82.spec.ts:74:3 › AD-82 console-clean public surfaces › primary pill hover inverts to frost on void (785ms)
+  ✓  17 [desktop-1440] › tests/e2e/polish-ad82.spec.ts:92:3 › AD-82 console-clean public surfaces › header tagline is fully visible and status badges never wrap (883ms)
+  ✓  18 [desktop-1440] › tests/e2e/polish-ad82.spec.ts:104:3 › AD-82 console-clean public surfaces › client-side navigation uses the View Transition API where supported (932ms)
+
+  18 passed (28.7s)
