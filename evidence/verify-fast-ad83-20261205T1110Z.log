@@ -1,0 +1,604 @@
+$ tsx tools/verify-fast.ts
+
+> typecheck
+$ tsc --noEmit
+
+> lint
+
+/home/hatch/workspace/omnilert-tech-preview-check/src/components/layout/site-header.tsx
+  108:13  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  154:15  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/home/hatch/workspace/omnilert-tech-preview-check/src/lib/seed/docs.ts
+  26:10  warning  'body' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+✖ 3 problems (0 errors, 3 warnings)
+
+$ eslint .
+
+> test
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.5 [39m[90m/home/hatch/workspace/omnilert-tech-preview-check[39m
+      [2mCoverage enabled with [22m[33mv8[39m
+
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/rbac-and-scopes.test.ts [2m([22m[2m42 tests[22m[2m)[22m[33m 19150[2mms[22m[39m
+   [32m✓[39m SEC-2: session lifecycle [2m(7)[22m
+     [33m[2m✓[22m[39m issues an opaque token and stores only its HMAC[33m 4206[2mms[22m[39m
+     [33m[2m✓[22m[39m resolves a valid token to an identity and rejects garbage[33m 447[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses an expired session and one belonging to a disabled user[33m 647[2mms[22m[39m
+     [33m[2m✓[22m[39m rotates on demand and invalidates the presented token[33m 480[2mms[22m[39m
+     [33m[2m✓[22m[39m revokes one session, then all sessions for a user[33m 1286[2mms[22m[39m
+     [33m[2m✓[22m[39m purges dead session rows without touching live ones[33m 567[2mms[22m[39m
+   [32m✓[39m SEC-2: password login [2m(5)[22m
+     [33m[2m✓[22m[39m accepts the right password and refuses the wrong one[33m 706[2mms[22m[39m
+     [33m[2m✓[22m[39m reports totp_required when the second factor is enrolled[33m 626[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses a disabled account and stamps lastLoginAt on success[33m 627[2mms[22m[39m
+     [33m[2m✓[22m[39m never stores the plaintext password[33m 342[2mms[22m[39m
+   [32m✓[39m SEC-7/SEC-2: TOTP secrets are encrypted at rest [2m(5)[22m
+     [33m[2m✓[22m[39m issues eight recovery codes, each usable exactly once[33m 588[2mms[22m[39m
+   [32m✓[39m SEC-10/ADM-18: API tokens and scopes [2m(6)[22m
+     [33m[2m✓[22m[39m stores only a hash and a readable prefix[33m 433[2mms[22m[39m
+     [33m[2m✓[22m[39m [ADM-16] records the project allow-list and per-token rate limit it was created with[33m 447[2mms[22m[39m
+     [33m[2m✓[22m[39m requires review unless the token carries auto_apply[33m 677[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses a revoked or expired token[33m 544[2mms[22m[39m
+   [32m✓[39m ADM-18: the proposals queue [2m(9)[22m
+     [33m[2m✓[22m[39m queues a contributor mutation instead of applying it[33m 345[2mms[22m[39m
+     [33m[2m✓[22m[39m forces even an owner token through review without auto_apply[33m 360[2mms[22m[39m
+     [33m[2m✓[22m[39m approves a proposal and actually mutates the target entity[33m 317[2mms[22m[39m
+     [33m[2m✓[22m[39m dispatches through the registered applier for a non-update verb[33m 306[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses to approve when no applier is registered and leaves the row pending[33m 483[2mms[22m[39m
+     [33m[2m✓[22m[39m rejects a proposal without applying it, and refuses a second review[33m 319[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses review from a role without proposal.review[33m 362[2mms[22m[39m
+     [33m[2m✓[22m[39m leaves the proposal pending when the approved apply throws[33m 396[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/projects-crud.test.ts [2m([22m[2m35 tests[22m[2m)[22m[33m 17010[2mms[22m[39m
+   [32m✓[39m PRJ-10: created rows, derived metrics and custom KPI tiles [2m(5)[22m
+     [33m[2m✓[22m[39m exposes the stored custom KPI tiles through the public content layer[33m 769[2mms[22m[39m
+     [33m[2m✓[22m[39m computes the deterministic health score and grade from the stored row[33m 580[2mms[22m[39m
+   [32m✓[39m read and list: visibility filtering ([PRJ-2]) [2m(3)[22m
+     [33m[2m✓[22m[39m hides soft-deleted rows from reads, slug resolution and listings until asked[33m 364[2mms[22m[39m
+     [33m[2m✓[22m[39m lists only public, live rows by default and widens for the admin filter[33m 1120[2mms[22m[39m
+     [33m[2m✓[22m[39m requires public, published and not-deleted for the public content layer[33m 486[2mms[22m[39m
+   [32m✓[39m public project logo projection [2m(7)[22m
+     [33m[2m✓[22m[39m projects an opaque same-origin logo URL without private metadata[33m 479[2mms[22m[39m
+     [33m[2m✓[22m[39m serves safe SVG bytes through the opaque route without redirecting to storage[33m 635[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses unsafe stored SVG bytes through the public logo route[33m 433[2mms[22m[39m
+     [33m[2m✓[22m[39m returns null for absent, dangling, unsafe and disallowed logo assets[33m 1068[2mms[22m[39m
+     [33m[2m✓[22m[39m returns 404 when a safe logo row has no stored object[33m 474[2mms[22m[39m
+     [33m[2m✓[22m[39m uses the project name when a legacy logo asset has blank alt text[33m 629[2mms[22m[39m
+     [33m[2m✓[22m[39m never exposes logos belonging to private, unlisted, unpublished or deleted projects[33m 1218[2mms[22m[39m
+   [32m✓[39m archive and unarchive ([PRJ-1], [PRJ-2]) [2m(1)[22m
+     [33m[2m✓[22m[39m archives a project out of the working list and unarchives it back to live[33m 569[2mms[22m[39m
+   [32m✓[39m delete semantics: trash, restore, permanent purge ([PRJ-1], [PRJ-2]) [2m(1)[22m
+     [33m[2m✓[22m[39m moves a project to Trash, restores it, then purges it with its children[33m 823[2mms[22m[39m
+   [32m✓[39m PRJ-15: atomic bulk actions [2m(2)[22m
+     [33m[2m✓[22m[39m commits the whole batch when every row is valid[33m 439[2mms[22m[39m
+   [32m✓[39m PRJ-14: one-click cloning [2m(1)[22m
+     [33m[2m✓[22m[39m clones structure, stack, demo spec and pricing into a fresh unpublished project[33m 317[2mms[22m[39m
+   [32m✓[39m PRJ-11: data-driven demo specs [2m(2)[22m
+     [33m[2m✓[22m[39m round-trips terminal, api and config specs through the public content layer[33m 409[2mms[22m[39m
+   [32m✓[39m PRJ-12: pricing models and encrypted waitlists [2m(2)[22m
+     [33m[2m✓[22m[39m accepts exactly the six documented pricing models[33m 615[2mms[22m[39m
+     [33m[2m✓[22m[39m stores waitlist addresses encrypted under a blind index with a double opt-in[33m 439[2mms[22m[39m
+   [32m✓[39m PRJ-13: field-level GitHub sync locks [2m(1)[22m
+     [33m[2m✓[22m[39m updates unlocked fields, preserves locked ones and records the sync[33m 314[2mms[22m[39m
+   [32m✓[39m PRJ-17: CSV export of the public portfolio [2m(1)[22m
+     [33m[2m✓[22m[39m exports only public rows and neutralises spreadsheet formulas[33m 464[2mms[22m[39m
+   [32m✓[39m REL-5: edges to non-public projects on public views [2m(1)[22m
+     [33m[2m✓[22m[39m suppresses a relationship whose target is private, archived or deleted[33m 389[2mms[22m[39m
+   [32m✓[39m batched public portfolio reads [2m(2)[22m
+     [33m[2m✓[22m[39m matches single-project roadmap reads, including visibility and ordering[33m 486[2mms[22m[39m
+     [33m[2m✓[22m[39m matches single-project relationship reads and suppresses hidden targets and edges[33m 860[2mms[22m[39m
+   [32m✓[39m PRJ-18: portfolio stack and publication-record explorer [2m(1)[22m
+     [33m[2m✓[22m[39m aggregates and filters exactly the rows the public directory lists[33m 322[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/db-schema.test.ts [2m([22m[2m27 tests[22m[2m)[22m[33m 81416[2mms[22m[39m
+   [32m✓[39m DB-1: schema and migrations [2m(5)[22m
+     [33m[2m✓[22m[39m applies migrations once and records them in __migrations[33m 5464[2mms[22m[39m
+     [33m[2m✓[22m[39m enables foreign keys and WAL via the documented pragmas[33m 5344[2mms[22m[39m
+   [32m✓[39m DB-2: idempotent seed [2m(5)[22m
+     [33m[2m✓[22m[39m seeds the documented portfolio then reports a no-op re-run[33m 3551[2mms[22m[39m
+     [33m[2m✓[22m[39m bootstraps migrations and seed on first read, then stays a no-op[33m 4724[2mms[22m[39m
+     [33m[2m✓[22m[39m stores exactly one site settings row with the seeded domain[33m 3394[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps private and unlisted seeds out of the public set[33m 5088[2mms[22m[39m
+     [33m[2m✓[22m[39m spreads seed content across the projects so pages can render[33m 3665[2mms[22m[39m
+   [32m✓[39m DB-3/DB-4: rows and JSON payloads survive a round trip [2m(4)[22m
+     [33m[2m✓[22m[39m round-trips every *_json column through JSON.parse[33m 4465[2mms[22m[39m
+     [33m[2m✓[22m[39m tolerates corrupt JSON without throwing[33m 4168[2mms[22m[39m
+     [33m[2m✓[22m[39m scripts the relationships consistently[33m 3604[2mms[22m[39m
+   [32m✓[39m DB-5: cascade deletes and transactions [2m(4)[22m
+     [33m[2m✓[22m[39m deletes child rows when a project is removed[33m 4389[2mms[22m[39m
+     [33m[2m✓[22m[39m nulls the division reference instead of deleting the project[33m 5488[2mms[22m[39m
+     [33m[2m✓[22m[39m rolls a transaction back when the callback throws[33m 5490[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps media assets when their project is deleted[33m 4185[2mms[22m[39m
+   [32m✓[39m DB-3: strict JSON column validation [2m(6)[22m
+     [33m[2m✓[22m[39m parses whole rows without mutating non-JSON fields[33m 4347[2mms[22m[39m
+     [33m[2m✓[22m[39m degrades a corrupted row to defaults instead of throwing[33m 4320[2mms[22m[39m
+   [32m✓[39m BRAND requirements ([BRAND-1]–[BRAND-4]) [2m(3)[22m
+     [33m[2m✓[22m[39m [BRAND-1]/[BRAND-2] seeds the default white-label studio profile[33m 4954[2mms[22m[39m
+     [33m[2m✓[22m[39m [BRAND-3] allows white-label updates without touching code[33m 4741[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/public-surfaces.test.ts [2m([22m[2m39 tests[22m[2m)[22m[33m 3303[2mms[22m[39m
+   [32m✓[39m PUB-13: the status page only claims what it can measure [2m(11)[22m
+     [33m[2m✓[22m[39m probes the real database, KV and blob drivers[33m 351[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/gdpr-data-rights.test.ts [2m([22m[2m36 tests[22m[2m)[22m[33m 10048[2mms[22m[39m
+   [32m✓[39m PRIV-3: waitlist keeps no readable address at rest [2m(3)[22m
+     [33m[2m✓[22m[39m confirms exactly once from the emailed token, then unsubscribes[33m 378[2mms[22m[39m
+   [32m✓[39m PRIV-4: export and erasure need the holder of the address [2m(5)[22m
+     [33m[2m✓[22m[39m exports only rows the blind index matches[33m 644[2mms[22m[39m
+     [33m[2m✓[22m[39m erases every row for the address and records the erasure[33m 448[2mms[22m[39m
+     [33m[2m✓[22m[39m emails an erasure confirmation page and deletes only after explicit confirmation[33m 432[2mms[22m[39m
+     [33m[2m✓[22m[39m never allows an export token to erase records[33m 314[2mms[22m[39m
+   [32m✓[39m PRIV-3 route: signup, rate limit and no echo [2m(2)[22m
+     [33m[2m✓[22m[39m answers 202 with no address in the body and rate-limits after ten tries[33m 1042[2mms[22m[39m
+     [33m[2m✓[22m[39m rejects a body without consent or with an invalid address[33m 459[2mms[22m[39m
+   [32m✓[39m MED-3, MED-4, MED-5: media registration, deduplication and reference tracking [2m(3)[22m
+     [33m[2m✓[22m[39m [MED-5] prevents deletion of media assets referenced by projects[33m 364[2mms[22m[39m
+   [32m✓[39m OPS-1 and PRIV-2: health and anonymous counters [2m(7)[22m
+     [33m[2m✓[22m[39m counts pageviews into a daily rollup with no visitor identity[33m 310[2mms[22m[39m
+     [33m[2m✓[22m[39m counts only published projects and releases in the public pulse[33m 586[2mms[22m[39m
+     [33m[2m✓[22m[39m serves pulse and search-index without leaking private fields[33m 415[2mms[22m[39m
+     [33m[2m✓[22m[39m accepts a telemetry pageview and refuses a hostile path[33m 303[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/policy-truth.test.ts [2m([22m[2m19 tests[22m[2m)[22m[33m 5641[2mms[22m[39m
+   [32m✓[39m policy version and effective date are persisted settings [2m(9)[22m
+     [33m[2m✓[22m[39m validates, persists and audits policy metadata edits[33m 408[2mms[22m[39m
+     [33m[2m✓[22m[39m backfills existing rows with migration 0008 without reusing updated_at[33m 5222[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/csrf-protection.test.ts [2m([22m[2m25 tests[22m[2m)[22m[33m 9101[2mms[22m[39m
+   [32m✓[39m SEC-4: CSRF reject matrix on the real login handler [2m(6)[22m
+     [33m[2m✓[22m[39m rejects a request with no Origin and no Referer[33m 369[2mms[22m[39m
+   [32m✓[39m SEC-2: login handler issues HttpOnly SameSite=Lax cookies [2m(4)[22m
+     [33m[2m✓[22m[39m sets foundry_session (HttpOnly) and foundry_csrf (script readable) on success[33m 558[2mms[22m[39m
+     [33m[2m✓[22m[39m does not issue a session cookie when TOTP is still required[33m 555[2mms[22m[39m
+     [33m[2m✓[22m[39m answers 401 identically for an unknown account and a wrong password[33m 532[2mms[22m[39m
+   [32m✓[39m SEC-2: logout revokes the session and clears cookies [2m(2)[22m
+     [33m[2m✓[22m[39m revokes the row, clears both cookies, and refuses a CSRF-less call[33m 347[2mms[22m[39m
+   [32m✓[39m SEC-2/SEC-3: magic-link single use [2m(3)[22m
+     [33m[2m✓[22m[39m always answers 202, with no account enumeration[33m 370[2mms[22m[39m
+     [33m[2m✓[22m[39m consumes the token once and 401s the replay[33m 387[2mms[22m[39m
+   [32m✓[39m SEC-3/ADM-18: proposal review over HTTP enforces role AND token scope [2m(6)[22m
+     [33m[2m✓[22m[39m approves over the cookie path and the entity really changes[33m 606[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses a cookie reviewer whose role cannot review (403) and a CSRF-less call (403)[33m 435[2mms[22m[39m
+     [33m[2m✓[22m[39m enforces the token scope: a bearer without proposals:review gets 403[33m 418[2mms[22m[39m
+     [33m[2m✓[22m[39m accepts a bearer token that carries proposals:review, with no CSRF header[33m 517[2mms[22m[39m
+     [33m[2m✓[22m[39m returns 401 for an anonymous caller and 409 for a second review[33m 665[2mms[22m[39m
+     [33m[2m✓[22m[39m rejects a proposal over the token path without touching the entity[33m 458[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/services-projects.test.ts [2m([22m[2m30 tests[22m[2m)[22m[33m 8085[2mms[22m[39m
+   [32m✓[39m PRJ-2: read, update, clone, delete and restore [2m(7)[22m
+     [33m[2m✓[22m[39m hides soft-deleted projects from the default read paths[33m 325[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses to update a soft-deleted project until it is restored[33m 351[2mms[22m[39m
+     [33m[2m✓[22m[39m deep-clones docs and roadmap but not published state[33m 321[2mms[22m[39m
+     [33m[2m✓[22m[39m purges a soft-deleted project and cascades to children[33m 388[2mms[22m[39m
+     [33m[2m✓[22m[39m reorders projects in one transaction[33m 323[2mms[22m[39m
+   [32m✓[39m PRJ-5: revision history is append-only [2m(3)[22m
+     [33m[2m✓[22m[39m restores an old revision as a NEW revision without rewriting history[33m 308[2mms[22m[39m
+   [32m✓[39m PRJ-6: publishing is atomic and creates slug redirects [2m(5)[22m
+     [33m[2m✓[22m[39m publishes in one transaction with revision, audit and redirect[33m 397[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses to publish a private project or a soft-deleted one[33m 344[2mms[22m[39m
+   [32m✓[39m PRJ-6: scheduled publishing worker [2m(3)[22m
+     [33m[2m✓[22m[39m publishes only projects whose schedule is due and public[33m 433[2mms[22m[39m
+   [32m✓[39m DB-5: every mutation is audited in the same transaction [2m(2)[22m
+     [33m[2m✓[22m[39m writes one audit row per mutation of a project[33m 347[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/services-releases-roadmap.test.ts [2m([22m[2m24 tests[22m[2m)[22m[33m 8414[2mms[22m[39m
+   [32m✓[39m PRJ-8: release CRUD [2m(8)[22m
+     [33m[2m✓[22m[39m creates a release with categorised bullets and derives the body[33m 357[2mms[22m[39m
+     [33m[2m✓[22m[39m rejects an invalid semantic version[33m 408[2mms[22m[39m
+     [33m[2m✓[22m[39m rejects a duplicate version in the same project[33m 428[2mms[22m[39m
+     [33m[2m✓[22m[39m updates categories without dropping untouched ones[33m 327[2mms[22m[39m
+     [33m[2m✓[22m[39m publishes and lists releases newest first[33m 419[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses to delete a published release[33m 375[2mms[22m[39m
+   [32m✓[39m PRJ-9: roadmap milestones [2m(9)[22m
+     [33m[2m✓[22m[39m creates a milestone with a quarter label and priority[33m 312[2mms[22m[39m
+     [33m[2m✓[22m[39m stamps shippedAt exactly once when a milestone ships[33m 497[2mms[22m[39m
+     [33m[2m✓[22m[39m toggles the public flag and filters the public timeline[33m 393[2mms[22m[39m
+     [33m[2m✓[22m[39m groups milestones by quarter[33m 345[2mms[22m[39m
+     [33m[2m✓[22m[39m deletes a milestone and audits it[33m 446[2mms[22m[39m
+     [33m[2m✓[22m[39m converts a roadmap item into a release draft in one transaction[33m 365[2mms[22m[39m
+     [33m[2m✓[22m[39m rejects a conversion that would duplicate a version[33m 331[2mms[22m[39m
+     [33m[2m✓[22m[39m rolls the conversion back completely when it fails[33m 342[2mms[22m[39m
+   [32m✓[39m PRJ-15: site settings and feature-flag tiers [2m(7)[22m
+     [33m[2m✓[22m[39m persists an explicit flag change[33m 312[2mms[22m[39m
+     [33m[2m✓[22m[39m survives corrupt feature-flag JSON by falling back to tier defaults[33m 347[2mms[22m[39m
+     [33m[2m✓[22m[39m leaves unrelated milestone rows untouched when one is updated[33m 512[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/webhooks-security.test.ts [2m([22m[2m15 tests[22m[2m)[22m[33m 5268[2mms[22m[39m
+   [32m✓[39m WHK-1: GitHub hook refuses what it cannot verify [2m(7)[22m
+     [33m[2m✓[22m[39m answers 401 for a missing signature and mutates nothing[33m 325[2mms[22m[39m
+     [33m[2m✓[22m[39m answers 401 for a forged signature[33m 415[2mms[22m[39m
+     [33m[2m✓[22m[39m accepts a signed ping, then answers a replay with 200 and no second effect[33m 467[2mms[22m[39m
+   [32m✓[39m WHK-2: signed deploy hook [2m(2)[22m
+     [33m[2m✓[22m[39m accepts a fresh signed deploy and rejects the replay[33m 367[2mms[22m[39m
+   [32m✓[39m WHK-3/WHK-5: outbound fan-out, signing and retry ladder [2m(5)[22m
+     [33m[2m✓[22m[39m signs the payload, records a failed attempt and then delivers on retry[33m 500[2mms[22m[39m
+     [33m[2m✓[22m[39m parks a delivery after the last ladder rung instead of retrying forever[33m 863[2mms[22m[39m
+     [33m[2m✓[22m[39m is exactly-once per idempotency key[33m 470[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses to send to a private address and records why[33m 316[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/ai-copilot-and-cache.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 3774[2mms[22m[39m
+   [32m✓[39m zero-env copilot [2m(4)[22m
+     [33m[2m✓[22m[39m answers all four jobs offline with schema-valid output and records every run[33m 563[2mms[22m[39m
+   [32m✓[39m structured output repair and fallback [2m(4)[22m
+     [33m[2m✓[22m[39m repairs malformed JSON once and records the repair[33m 379[2mms[22m[39m
+   [32m✓[39m ai_runs ledger [2m(2)[22m
+     [33m[2m✓[22m[39m lists runs newest-first and scopes them to a project[33m 333[2mms[22m[39m
+     [33m[2m✓[22m[39m writes exactly one audit row per AI decision[33m 303[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/mcp-and-openapi.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 6067[2mms[22m[39m
+   [32m✓[39m AGT-7: MCP discovery and protocol [2m(8)[22m
+     [33m[2m✓[22m[39m publishes a discovery document listing the four tools[33m 408[2mms[22m[39m
+     [33m[2m✓[22m[39m initializes, lists tools and calls list_projects[33m 646[2mms[22m[39m
+     [33m[2m✓[22m[39m answers -32601 for an unknown method and -32602 for malformed params[33m 693[2mms[22m[39m
+     [33m[2m✓[22m[39m returns a JSON-RPC error, not a 500, when a tool fails[33m 594[2mms[22m[39m
+     [33m[2m✓[22m[39m answers a parse error for a body that is not JSON and unauthorized without a token[33m 510[2mms[22m[39m
+     [33m[2m✓[22m[39m rejects a token without the read:projects scope[33m 488[2mms[22m[39m
+     [33m[2m✓[22m[39m narrows every tool result with the token project allow-list[33m 561[2mms[22m[39m
+     [33m[2m✓[22m[39m answers a notification with 202 and no body[33m 661[2mms[22m[39m
+   [32m✓[39m AGT-11: the OpenAPI document cannot drift [2m(4)[22m
+     [33m[2m✓[22m[39m renders a valid OpenAPI 3.1 document[33m 351[2mms[22m[39m
+     [33m[2m✓[22m[39m documents only paths that exist on disk[33m 379[2mms[22m[39m
+     [33m[2m✓[22m[39m documents every route file under src/app/api[33m 355[2mms[22m[39m
+     [33m[2m✓[22m[39m serves the document from /api/openapi.json with a strong ETag[33m 420[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/founder-content-truth.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 10617[2mms[22m[39m
+   [32m✓[39m stored source links survive the public contract [2m(2)[22m
+     [33m[2m✓[22m[39m normalizes legacy url links to href without dropping repository evidence[33m 316[2mms[22m[39m
+   [32m✓[39m migration 0006 repairs existing databases [2m(2)[22m
+     [33m[2m✓[22m[39m adds the real flagship to a populated legacy database without overwriting operator edits[33m 3795[2mms[22m[39m
+     [33m[2m✓[22m[39m adds founder fields and backfills known fictional projects as demo[33m 4017[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/services-documents.test.ts [2m([22m[2m15 tests[22m[2m)[22m[33m 4798[2mms[22m[39m
+   [32m✓[39m PRJ-7: document CRUD [2m(8)[22m
+     [33m[2m✓[22m[39m rejects a duplicate slug inside the same project but allows it elsewhere[33m 384[2mms[22m[39m
+     [33m[2m✓[22m[39m updates a doc and recomputes the token estimate[33m 326[2mms[22m[39m
+     [33m[2m✓[22m[39m rejects an update that collides with a sibling slug[33m 302[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses to delete an unknown doc[33m 308[2mms[22m[39m
+   [32m✓[39m PRJ-7: publishing and ordering [2m(7)[22m
+     [33m[2m✓[22m[39m toggles publish state and counts published docs for health[33m 361[2mms[22m[39m
+     [33m[2m✓[22m[39m lists only published docs when asked[33m 341[2mms[22m[39m
+     [33m[2m✓[22m[39m reorders docs and returns the doc tree in sort order[33m 302[2mms[22m[39m
+     [33m[2m✓[22m[39m aggregates totals, published counts and token sums[33m 403[2mms[22m[39m
+     [33m[2m✓[22m[39m invalidates the docs tag on every write[33m 411[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps the body and token estimate consistent across a rename[33m 418[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/fresh-boot.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 47898[2mms[22m[39m
+   [32m✓[39m DB-2: a fresh data directory bootstraps [2m(7)[22m
+     [33m[2m✓[22m[39m creates the schema, seeds the studio and records every migration once[33m 4165[2mms[22m[39m
+     [33m[2m✓[22m[39m survives concurrent first requests: one row per migration, no throw[33m 3352[2mms[22m[39m
+     [33m[2m✓[22m[39m renders the homepage data as the very first request on an empty database[33m 3864[2mms[22m[39m
+     [33m[2m✓[22m[39m answers the dev quick-login as the very first request, before any page load[33m 4533[2mms[22m[39m
+     [33m[2m✓[22m[39m answers /api/auth/session as the very first request[33m 4345[2mms[22m[39m
+     [33m[2m✓[22m[39m answers the admin review route as the very first request without a 500[33m 4677[2mms[22m[39m
+     [33m[2m✓[22m[39m seeds the owner at the configured ADMIN_EMAIL with no option passed[33m 4428[2mms[22m[39m
+   [32m✓[39m DB-2: an existing database upgrades [2m(3)[22m
+     [33m[2m✓[22m[39m applies a pre-P4 database and repairs the missing column from 0001[33m 4784[2mms[22m[39m
+     [33m[2m✓[22m[39m ends at the schema shape even when 0000 runs alone first[33m 4979[2mms[22m[39m
+     [33m[2m✓[22m[39m is idempotent on a database that is already current[33m 4559[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/github-import.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 796[2mms[22m[39m
+   [32m✓[39m reviewed GitHub imports [2m(3)[22m
+     [33m[2m✓[22m[39m creates a private concept with real source metadata, a revision and an audit row[33m 312[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/seed-consistency.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 9708[2mms[22m[39m
+   [32m✓[39m PUB-1/PUB-6: the seed cannot silently change what /projects lists [2m(7)[22m
+     [33m[2m✓[22m[39m lists exactly the public rows the seed created, with the same slugs[33m 4341[2mms[22m[39m
+     [33m[2m✓[22m[39m pins the rows the seed actually created against the seed declaration[33m 4110[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/seo-routes.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 3434[2mms[22m[39m
+   [32m✓[39m SEO public origin fallback [2m(1)[22m
+     [33m[2m✓[22m[39m uses the persisted primary domain instead of localhost when APP_BASE_URL is unset[33m 820[2mms[22m[39m
+   [32m✓[39m SEO sitemap [2m(1)[22m
+     [33m[2m✓[22m[39m lists absolute public routes, divisions and published docs without private or demo leakage[33m 780[2mms[22m[39m
+   [32m✓[39m SEO robots [2m(1)[22m
+     [33m[2m✓[22m[39m uses the configured sitemap origin and blocks admin, API and private tools[33m 935[2mms[22m[39m
+   [32m✓[39m RSS changelog feed [2m(1)[22m
+     [33m[2m✓[22m[39m uses published real releases, founder identity, escaped XML and absolute canonical links[33m 899[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/public-record-surfaces.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 1606[2mms[22m[39m
+   [32m✓[39m truthful public record surfaces [2m(4)[22m
+     [33m[2m✓[22m[39m keeps unpublished projects out of addressable agent records[33m 376[2mms[22m[39m
+     [33m[2m✓[22m[39m omits demo fixtures and derived health from the project index[33m 327[2mms[22m[39m
+     [33m[2m✓[22m[39m serves source and publication records without synthetic project scores[33m 421[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/agent-write-contract.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 3114[2mms[22m[39m
+   [32m✓[39m [AGT-10] Idempotency-Key makes a retry free [2m(4)[22m
+     [33m[2m✓[22m[39m scopes the key to the actor: another token may use the same string[33m 377[2mms[22m[39m
+   [32m✓[39m [AGT-10] ?propose=true stages into pending_proposals [2m(5)[22m
+     [33m[2m✓[22m[39m replays a staged proposal instead of filing a second one for the same key[33m 381[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/middleware-in-path.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 36621[2mms[22m[39m
+   [32m✓[39m SEC-3/SEC-4: guards and CSRF are enforced over HTTP [2m(7)[22m
+     [33m[2m✓[22m[39m redirects an anonymous GET /admin to the login page with the return path[33m 1847[2mms[22m[39m
+     [33m[2m✓[22m[39m separates server-action POSTs from plain cross-site posts[33m 4474[2mms[22m[39m
+     [33m[2m✓[22m[39m lets a plain public GET through the middleware without a CSRF rejection[33m 15868[2mms[22m[39m
+     [33m[2m✓[22m[39m serves a 404 with the full security-header set, including the CSP ([SEC-1])[33m 1416[2mms[22m[39m
+     [33m[2m✓[22m[39m rewrites a public page to its markdown twin only because the middleware runs[33m 2132[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/agent-surfaces.test.ts [2m([22m[2m34 tests[22m[2m)[22m[33m 23670[2mms[22m[39m
+   [32m✓[39m [AGT-5] Accept: text/markdown is negotiated over real HTTP [2m(4)[22m
+     [33m[2m✓[22m[39m serves markdown to an agent and HTML to a browser on the same URL[33m 6798[2mms[22m[39m
+     [33m[2m✓[22m[39m honours the X-Agent-Client header as well as the Accept media type[33m 2413[2mms[22m[39m
+     [33m[2m✓[22m[39m serves the studio root as markdown for an agent[33m 1551[2mms[22m[39m
+     [33m[2m✓[22m[39m negotiates markdown on a single project page[33m 1415[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/public-feature-flags.test.ts [2m([22m[2m28 tests[22m[2m)[22m[33m 13245[2mms[22m[39m
+   [32m✓[39m public feature-flag defaults and navigation [2m(3)[22m
+     [33m[2m✓[22m[39m seeds Tier A flags on and treats only explicit false as disabled[33m 397[2mms[22m[39m
+     [33m[2m✓[22m[39m 404s the public HTML layout when the public site is disabled[33m 396[2mms[22m[39m
+     [33m[2m✓[22m[39m removes disabled docs, roadmap and release links from navigation and footer[33m 483[2mms[22m[39m
+   [32m✓[39m disabled documentation and roadmap surfaces [2m(5)[22m
+     [33m[2m✓[22m[39m 404s every studio documentation reader and its metadata when docs are disabled[33m 452[2mms[22m[39m
+     [33m[2m✓[22m[39m 404s project documentation readers and Markdown twins when docs are disabled[33m 449[2mms[22m[39m
+     [33m[2m✓[22m[39m 404s the roadmap reader and Markdown twin when roadmap is disabled[33m 939[2mms[22m[39m
+     [33m[2m✓[22m[39m filters disabled links from the API reference and homepage while keeping enabled documentation[33m 693[2mms[22m[39m
+     [33m[2m✓[22m[39m removes disabled documentation calls to action from the homepage and about page[33m 382[2mms[22m[39m
+   [32m✓[39m public-site kill switch on machine-readable surfaces [2m(1)[22m
+     [33m[2m✓[22m[39m returns 404 without project data from exports, feeds and agent resources[33m 837[2mms[22m[39m
+   [32m✓[39m agent directories honour disabled content flags [2m(1)[22m
+     [33m[2m✓[22m[39m omits disabled docs, releases, roadmap and demo records from agent bundles[33m 436[2mms[22m[39m
+   [32m✓[39m disabled content in project exports and discovery [2m(5)[22m
+     [33m[2m✓[22m[39m omits disabled documentation and release projections from project machine surfaces[33m 508[2mms[22m[39m
+     [33m[2m✓[22m[39m does not read disabled guides or project docs when building the sitemap[33m 392[2mms[22m[39m
+     [33m[2m✓[22m[39m blocks search-engine crawling when the public site is disabled[33m 528[2mms[22m[39m
+   [32m✓[39m truthful project exports [2m(1)[22m
+     [33m[2m✓[22m[39m excludes demos and exports docs, releases and source provenance instead of synthetic scores[33m 448[2mms[22m[39m
+   [32m✓[39m MCP feature flags and demo exclusion [2m(5)[22m
+     [33m[2m✓[22m[39m never lists or searches demo projects even when demo display is enabled[33m 501[2mms[22m[39m
+     [33m[2m✓[22m[39m rejects direct MCP reads of demo projects[33m 375[2mms[22m[39m
+     [33m[2m✓[22m[39m returns explicit MCP errors without data when the public site is disabled[33m 319[2mms[22m[39m
+     [33m[2m✓[22m[39m hides release tools and release projections when releases are disabled[33m 460[2mms[22m[39m
+     [33m[2m✓[22m[39m does not expose derived health or disabled documentation links as MCP evidence[33m 418[2mms[22m[39m
+   [32m✓[39m disabled content stays out of client projections [2m(1)[22m
+     [33m[2m✓[22m[39m omits disabled counts and release data from directory, compare and explorer props[33m 661[2mms[22m[39m
+   [32m✓[39m demo records never enter public machine surfaces [2m(1)[22m
+     [33m[2m✓[22m[39m excludes demos from roadmap, changelog, full agent bundles, search and project-doc twins[33m 502[2mms[22m[39m
+   [32m✓[39m public metadata and social images honor access policy [2m(3)[22m
+     [33m[2m✓[22m[39m 404s social images when the public site is disabled and rejects demo project images[33m 386[2mms[22m[39m
+     [33m[2m✓[22m[39m does not serialize the public entity graph while the public site is disabled[33m 393[2mms[22m[39m
+     [33m[2m✓[22m[39m guards metadata for disabled sections and the public kill switch[33m 567[2mms[22m[39m
+   [32m✓[39m disabled content is not fetched or advertised [2m(2)[22m
+     [33m[2m✓[22m[39m does not fetch disabled homepage or project sections[33m 431[2mms[22m[39m
+     [33m[2m✓[22m[39m removes disabled docs links and demo Markdown controls from project records[33m 304[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/services-cache.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/req-check-controls.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 4265[2mms[22m[39m
+   [32m✓[39m req-check negative controls [2m(6)[22m
+     [33m[2m✓[22m[39m passes on the real registry (control baseline)[33m 1081[2mms[22m[39m
+     [33m[2m✓[22m[39m FAILS when a PASS entry has an empty evidence path[33m 581[2mms[22m[39m
+     [33m[2m✓[22m[39m FAILS when a PASS entry cites an evidence file that does not exist[33m 711[2mms[22m[39m
+     [33m[2m✓[22m[39m FAILS when an entry claims a result from a verifier that does not exist[33m 594[2mms[22m[39m
+     [33m[2m✓[22m[39m does not exempt a TODO entry with a stale verifier path from the existence pass[33m 788[2mms[22m[39m
+     [33m[2m✓[22m[39m FAILS when a PASS entry appears with an empty evidence path under --strict too[33m 506[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/auth-crypto.test.ts [2m([22m[2m22 tests[22m[2m)[22m[33m 1048[2mms[22m[39m
+   [32m✓[39m SEC-2: PBKDF2-HMAC-SHA512 known answers [2m(5)[22m
+     [33m[2m✓[22m[39m verifies the right password, rejects the wrong one, and salts differ[33m 743[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/tooling.test.ts [2m([22m[2m27 tests[22m[2m)[22m[33m 1376[2mms[22m[39m
+   [32m✓[39m CMP-4: legal-gating on commercial flags [2m(2)[22m
+     [33m[2m✓[22m[39m refuses to enable commercial flags without a signed legal review[33m 1358[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/math.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 753[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/db6-math.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 511[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/rate-limit-webhook.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 205[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/blob.test.ts [2m([22m[2m16 tests[22m[2m)[22m[33m 338[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/kv.test.ts [2m([22m[2m19 tests[22m[2m)[22m[33m 353[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/security.test.ts [2m([22m[2m48 tests[22m[2m)[22m[32m 293[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/sanitize.test.ts [2m([22m[2m27 tests[22m[2m)[22m[32m 153[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/config-modes.test.ts [2m([22m[2m21 tests[22m[2m)[22m[32m 285[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/api-guard.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/seo.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/roadmap-status-badge.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/no-inline-styles.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/project-ledger.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/openapi-validity.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/design-lint.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/architecture-diagram.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/rel1-inverse-kinds.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/verify-browser-summary.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/arc-stack.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/webhook-errors.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/stack-explorer-records.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/motion-system.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m49 passed[39m[22m[90m (49)[39m
+[2m      Tests [22m [1m[32m809 passed[39m[22m[90m (809)[39m
+[2m   Start at [22m 11:07:44
+[2m   Duration [22m 353.50s[2m (tests 98%, import 2%)[22m
+
+[34m % [39m[2mCoverage report from [22m[33mv8[39m
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |    51.6 |    49.44 |   63.81 |   54.47 |                   
+ src/lib           |   92.01 |    83.07 |   94.68 |   93.69 |                   
+  api.ts           |   91.04 |    92.45 |   91.66 |   92.98 | 181-184           
+  cache.ts         |   98.41 |    86.84 |    92.3 |     100 | 75,77,122,152-176 
+  config.ts        |   97.59 |    94.33 |     100 |     100 | ...38,140,157,217 
+  env-schema.ts    |     100 |      100 |     100 |     100 |                   
+  env.ts           |   66.66 |       75 |      50 |   66.66 | 20                
+  health.ts        |   93.93 |    85.18 |     100 |   93.33 | 35,88             
+  ids.ts           |   93.33 |     37.5 |      80 |   92.59 | 57-58             
+  math.ts          |   99.17 |    93.61 |     100 |     100 | ...96,402,407-409 
+  mcp.ts           |   76.47 |    66.66 |   95.65 |   78.81 | ...18,327,332,336 
+  media.ts         |    92.3 |    78.66 |     100 |    98.5 | 41                
+  openapi.ts       |   96.42 |    93.93 |     100 |     100 | 117,133           
+  publishing.ts    |    92.3 |    78.26 |     100 |     100 | 51-62,80,116-128  
+  pulse.ts         |     100 |    81.81 |     100 |     100 | 30,44             
+  search.ts        |   95.83 |    66.66 |     100 |     100 | 41-47,75          
+  seo.ts           |     100 |    68.25 |     100 |     100 | ...84-111,136-212 
+  types.ts         |   18.18 |      100 |      20 |      10 | 24-57             
+  utils.ts         |    12.5 |        0 |      50 |   14.28 | 9-22              
+  waitlist.ts      |    93.1 |    78.94 |   91.66 |   94.44 | 235-236,243       
+ src/lib/ai        |   85.89 |    66.42 |   85.39 |   87.78 |                   
+  cost.ts          |    93.1 |    56.25 |   88.88 |    93.1 | 129-130           
+  deterministic.ts |   85.84 |    65.06 |    87.5 |    87.5 | ...58,202,204,224 
+  prompts.ts       |     100 |     87.5 |     100 |     100 | 239,243           
+  providers.ts     |   43.33 |    36.36 |   46.66 |   48.07 | ...34,257,264-265 
+  redact.ts        |    92.3 |    81.25 |     100 |   95.23 | 60                
+  repair.ts        |   97.36 |    89.47 |     100 |   97.29 | 46                
+  run.ts           |   98.82 |    79.71 |     100 |   98.79 | 118               
+ src/lib/api       |   86.91 |    79.77 |   93.75 |   92.22 |                   
+  dry-run.ts       |     100 |      100 |     100 |     100 |                   
+  idempotency.ts   |   97.36 |     87.5 |     100 |   97.05 | 40                
+  route.ts         |   73.46 |    68.29 |   83.33 |   84.21 | 62,68,71,74,89,99 
+  staging.ts       |     100 |     87.5 |     100 |     100 | 57,73             
+ src/lib/auth      |   86.07 |    77.47 |   85.71 |   91.29 |                   
+  csrf.ts          |   97.77 |    97.61 |     100 |   97.14 | 46                
+  current.ts       |   73.01 |     62.5 |      75 |   79.24 | ...63,182,202-203 
+  dev-login.ts     |     100 |      100 |     100 |     100 |                   
+  http.ts          |   94.73 |    55.55 |     100 |     100 | 16-22             
+  magic.ts         |      90 |       85 |     100 |     100 | 74,80-81          
+  password.ts      |   87.17 |    84.61 |     100 |   96.87 | 62                
+  rate-limits.ts   |      90 |      100 |      75 |   88.88 | 56                
+  rbac.ts          |   71.05 |    72.72 |   68.75 |   80.76 | 93-98,179-181     
+  recovery.ts      |      95 |     87.5 |     100 |     100 | 40-50             
+  service.ts       |   77.61 |    73.46 |   69.23 |   83.92 | 79-93,208-209     
+  session.ts       |   87.23 |    70.58 |    90.9 |   92.68 | 66,197-198        
+  tokens.ts        |   79.48 |    61.36 |      90 |   81.25 | 94,173-193        
+  totp.ts          |   98.46 |    96.55 |     100 |     100 | 91                
+ src/lib/blob      |    94.4 |     82.1 |   90.24 |   98.59 |                   
+  index.ts         |     100 |    78.26 |     100 |     100 | 23,40-43          
+  local.ts         |   89.28 |       75 |   84.61 |   97.95 | 67                
+  memory.ts        |   96.42 |      100 |    92.3 |      96 | 61                
+  s3.ts            |   96.82 |    78.94 |   91.66 |     100 | 72,83-90,118-130  
+ src/lib/brand     |   94.28 |       72 |   88.88 |   96.66 |                   
+  fallback-logo.ts |   94.11 |       72 |   88.88 |   96.55 | 68                
+  og-theme.ts      |     100 |      100 |     100 |     100 |                   
+ src/lib/content   |   90.11 |    72.96 |   91.86 |   93.81 |                   
+  ...t-surfaces.ts |     100 |      100 |     100 |     100 |                   
+  architecture.ts  |   98.59 |    76.92 |     100 |     100 | ...,82,96-115,169 
+  guides.ts        |   61.53 |        0 |      50 |   66.66 | 47-54             
+  json.ts          |   66.66 |       75 |     100 |   77.77 | 15,22             
+  ...n-sections.ts |   81.39 |    57.69 |     100 |   86.48 | 93,95-99          
+  projects.ts      |   89.88 |    75.89 |   94.11 |   93.52 | 308-315,324-329   
+  schemas.ts       |   88.88 |     62.5 |      60 |     100 | 48-65             
+  status.ts        |   94.04 |    75.34 |     100 |      96 | 120,140,144       
+  studio.ts        |   94.44 |       50 |     100 |     100 | 53                
+ src/lib/db        |   84.37 |    79.64 |   68.47 |   86.82 |                   
+  bootstrap.ts     |   83.33 |      100 |      75 |   81.81 | 30-31             
+  index.ts         |   93.75 |    65.38 |      90 |   96.15 | 97                
+  json.ts          |   83.92 |    89.28 |      60 |   87.23 | ...,95-99,136-141 
+  migrate.ts       |   83.87 |    77.41 |    92.3 |   90.74 | 135-139           
+  schema.ts        |      75 |      100 |      55 |      75 | ...82,439,459,506 
+  sql-split.ts     |   92.59 |    84.61 |     100 |   95.83 | 39-40             
+ src/lib/email     |   52.63 |       20 |   41.17 |   57.14 |                   
+  index.ts         |    87.5 |       40 |     100 |    87.5 | 41                
+  local-mailbox.ts |   59.09 |    28.57 |   36.36 |      65 | 49,85-95          
+  resend.ts        |       0 |        0 |       0 |       0 | 26-54             
+ src/lib/github    |   70.69 |    57.32 |      80 |   78.16 |                   
+  client.ts        |   52.17 |    53.33 |   66.66 |   59.32 | ...46-152,197-222 
+  import.ts        |    86.2 |       70 |     100 |    87.5 | 26,56,59          
+  sync.ts          |   72.36 |    38.46 |   77.77 |   82.25 | 42,50-62          
+  verify.ts        |    87.8 |    76.31 |     100 |     100 | 54-56,65,67,75-88 
+ src/lib/kv        |   94.73 |    89.71 |   97.22 |   96.02 |                   
+  file.ts          |   95.58 |    94.11 |    92.3 |   98.36 | 74                
+  index.ts         |     100 |    88.23 |     100 |     100 | 41-42             
+  memory.ts        |   97.82 |    93.75 |     100 |     100 | 62,78             
+  upstash.ts       |   86.84 |    79.16 |     100 |   84.84 | 41,50,81-84       
+ src/lib/schemas   |     100 |      100 |     100 |     100 |                   
+  json.ts          |     100 |      100 |     100 |     100 |                   
+ src/lib/security  |   98.17 |    95.03 |     100 |     100 |                   
+  crypto.ts        |     100 |      100 |     100 |     100 |                   
+  headers.ts       |     100 |      100 |     100 |     100 |                   
+  rate-limit.ts    |     100 |      100 |     100 |     100 |                   
+  sanitize-md.ts   |     100 |      100 |     100 |     100 |                   
+  sanitize-svg.ts  |    98.5 |    97.95 |     100 |     100 | 93                
+  ssrf.ts          |   95.76 |    90.78 |     100 |     100 | ...,83,92,117,129 
+  webhook-sig.ts   |     100 |      100 |     100 |     100 |                   
+ src/lib/services  |   88.31 |    73.18 |   94.68 |   94.89 |                   
+  audit.ts         |    87.5 |    83.33 |     100 |   85.71 | 79                
+  batch.ts         |     100 |      100 |     100 |     100 |                   
+  context.ts       |     100 |    85.71 |     100 |     100 | 41                
+  documents.ts     |   95.09 |    79.06 |     100 |     100 | ...51,163-187,255 
+  errors.ts        |     100 |      100 |     100 |     100 |                   
+  media.ts         |   94.11 |    92.85 |     100 |     100 | 85-107            
+  projects.ts      |   87.94 |    74.21 |     100 |   96.59 | ...21,461,526,550 
+  proposals.ts     |   76.84 |    71.05 |      75 |   80.95 | ...14-316,324,328 
+  releases.ts      |   86.25 |    69.23 |     100 |   97.22 | 162-164           
+  revisions.ts     |   93.18 |    76.19 |     100 |    97.5 | 163               
+  roadmap.ts       |   92.18 |    73.52 |     100 |     100 | ...94,107-135,165 
+  schemas.ts       |     100 |      100 |     100 |     100 |                   
+  settings.ts      |   83.75 |    52.27 |   85.71 |    85.5 | ...46,158-161,168 
+  tags.ts          |      75 |      100 |   71.42 |      75 | 19-25             
+  transitions.ts   |      80 |    66.66 |     100 |     100 | 34-40             
+ src/lib/tools     |    98.3 |     87.5 |     100 |     100 |                   
+  ...k-explorer.ts |    98.3 |     87.5 |     100 |     100 | 56,95-98          
+ src/lib/webhooks  |   88.05 |    68.68 |   78.94 |   90.59 |                   
+  errors.ts        |     100 |      100 |     100 |     100 |                   
+  ledger.ts        |   86.84 |    58.97 |   85.71 |   86.11 | 122-130,209       
+  outbound.ts      |   86.07 |     65.9 |   72.72 |    91.3 | ...96,172,219,259 
+ tools             |    0.89 |     1.67 |    1.23 |    0.84 |                   
+  ...-preflight.ts |       0 |        0 |       0 |       0 | 19-90             
+  ...st-quality.ts |       0 |        0 |       0 |       0 | 24-94             
+  audit-a11y.ts    |       0 |        0 |       0 |       0 | 17-94             
+  audit-a2-code.ts |       0 |        0 |       0 |       0 | 24-128            
+  audit-a3-data.ts |       0 |        0 |       0 |       0 | 26-102            
+  ...functional.ts |       0 |        0 |       0 |       0 | 29-112            
+  audit-a5-uix.ts  |       0 |        0 |       0 |       0 | 27-121            
+  audit-a6-a11y.ts |       0 |        0 |       0 |       0 | 7-54              
+  audit-a7-perf.ts |       0 |        0 |       0 |       0 | 8-102             
+  ...8-security.ts |       0 |        0 |       0 |       0 | 8-95              
+  ...on-density.ts |       0 |        0 |       0 |       0 | 16-76             
+  audit-chaos.ts   |       0 |        0 |       0 |       0 | 18-68             
+  audit-check.ts   |       0 |        0 |       0 |       0 | 30-309            
+  ...onsistency.ts |       0 |        0 |       0 |       0 | 31-646            
+  ...t-coverage.ts |       0 |        0 |       0 |       0 | 16-75             
+  audit-crawl.ts   |       0 |        0 |       0 |       0 | 18-102            
+  audit-flaky.ts   |       0 |        0 |       0 |       0 | 15-51             
+  audit-links.ts   |       0 |        0 |       0 |       0 | 13-83             
+  audit-load.ts    |       0 |        0 |       0 |       0 | 17-128            
+  ...t-mutation.ts |       0 |        0 |       0 |       0 | 20-99             
+  audit-perf.ts    |       0 |        0 |       0 |       0 | 22-215            
+  audit-privacy.ts |       0 |        0 |       0 |       0 | 23-134            
+  audit-report.ts  |       0 |        0 |       0 |       0 | 21-260            
+  audit-sbom.ts    |       0 |        0 |       0 |       0 | 19-97             
+  audit-secrets.ts |       0 |        0 |       0 |       0 | 13-42             
+  ...t-security.ts |       0 |        0 |       0 |       0 | 18-82             
+  audit-seo.ts     |       0 |        0 |       0 |       0 | 18-88             
+  ...aceability.ts |       0 |        0 |       0 |       0 | 37-505            
+  bundle-check.ts  |       0 |        0 |       0 |       0 | 8-54              
+  ...nroom-sync.ts |       0 |        0 |       0 |       0 | 7-40              
+  content-scan.ts  |       0 |        0 |       0 |       0 | 7-64              
+  ...rage-check.ts |       0 |        0 |       0 |       0 | 13-56             
+  db-generate.ts   |       0 |        0 |       0 |       0 | 26-216            
+  db-migrate.ts    |       0 |        0 |       0 |       0 | 8-12              
+  db-seed.ts       |       0 |        0 |       0 |       0 | 13-29             
+  design-lint.ts   |   46.37 |    57.14 |    62.5 |   46.29 | 73-113            
+  enrich.ts        |       0 |        0 |       0 |       0 | 26-109            
+  kill-orphans.ts  |       0 |        0 |       0 |       0 | 16-95             
+  license-audit.ts |       0 |        0 |       0 |       0 | 7-79              
+  ...fest-check.ts |       0 |        0 |       0 |       0 | 7-47              
+  report.ts        |       0 |        0 |       0 |       0 | 8-70              
+  req-check.ts     |       0 |        0 |       0 |       0 | 23-142            
+  security-scan.ts |       0 |        0 |       0 |       0 | 7-75              
+  ...fy-browser.ts |       0 |        0 |       0 |       0 | 28-165            
+  verify-fast.ts   |       0 |        0 |       0 |       0 | 8-74              
+  verify-full.ts   |       0 |        0 |       0 |       0 | 23-87             
+  verify-live.ts   |       0 |        0 |       0 |       0 | 21-81             
+  ...k-simulate.ts |       0 |        0 |       0 |       0 | 26-115            
+ tools/lib         |   83.78 |    73.33 |      75 |   81.81 |                   
+  ...ght-report.ts |   83.78 |    73.33 |      75 |   81.81 | 78-87             
+-------------------|---------|----------|---------|---------|-------------------
+$ node --max-old-space-size=4096 node_modules/vitest/vitest.mjs run --coverage
+[90mstderr[2m | tests/unit/kv.test.ts[2m > [22m[2mcreateKv resolution ([CFG-3.2])[2m > [22m[2mfalls back to memory when the data directory is not writable
+[22m[39m[kv] data directory is not writable, falling back to the memory driver
+
+> coverage:check
+PASS  src/lib/math.ts                            branches 93.61%  lines 100.00%
+PASS  src/lib/security/crypto.ts                 branches 100.00%  lines 100.00%
+PASS  src/lib/security/headers.ts                branches 100.00%  lines 100.00%
+PASS  src/lib/security/rate-limit.ts             branches 100.00%  lines 100.00%
+PASS  src/lib/security/sanitize-md.ts            branches 100.00%  lines 100.00%
+PASS  src/lib/security/sanitize-svg.ts           branches 97.95%  lines 100.00%
+PASS  src/lib/security/ssrf.ts                   branches 90.78%  lines 100.00%
+PASS  src/lib/security/webhook-sig.ts            branches 100.00%  lines 100.00%
+
+coverage:check OK - 8 modules at or above 90% branch and line coverage
+$ tsx tools/coverage-check.ts
+
+> design:lint
+design:lint - scanned 260 source file(s)
+design:lint OK
+$ tsx tools/design-lint.ts
+
+> content:scan
+content:scan - scanned 260 file(s)
+content:scan OK
+$ tsx tools/content-scan.ts
+
+> license:audit
+license:audit - 1056 installed package(s) inspected
+  licences: MIT=895, ISC=59, Apache-2.0=43, BSD-2-Clause=21, BlueOak-1.0.0=11, BSD-3-Clause=9, MPL-2.0=3, CC0-1.0=3, OFL-1.1=2, WTFPL=1, CC BY-SA 4.0=1, MIT-0=1
+license:audit OK
+$ tsx tools/license-audit.ts
+
+> req:check
+req:check - 178 requirements (brief tokens: 178), TODO=0 PASS=178 FAIL=0 BLOCKED_OWNER=0
+req:check OK
+$ tsx tools/req-check.ts
+
+> hygiene:ps
+hygiene:ps OK - no project-owned orphan processes
+$ tsx tools/kill-orphans.ts
+
+verify:fast OK (log: evidence/verify-fast.log)
+(node:32687) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)

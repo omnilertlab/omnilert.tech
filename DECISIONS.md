@@ -1405,3 +1405,61 @@ is buttons, not radios (`getByText("table")`, matching the existing
 specs); the VT `data-entered` assertion raced the second render (now
 `toHaveAttribute`, auto-retried); the pill RGB is `rgb(252, 29, 70)`,
 not `28`.
+
+## AD-83: Fix the ADM-10 "Draft release" race that failed PR #8 CI (5 Dec 2026)
+
+Branch `polish-bp100` (PR #8, AD-82). Trigger: CI run 47509616122, job
+`verify:browser` — public suite 328/328, admin suite 47/48. The one
+failure, twice (attempt + retry):
+`tests/e2e-admin/p8-console.spec.ts:67:3` "ADM-10 roadmap: a shipped
+milestone converts into a release draft" — `expect(locator).toBeVisible()`
+failed, "has release" not found after `page.reload()`.
+
+**Root cause (diagnosed in AD-82, confirmed here): a pre-existing timing
+race, not a product regression.** "Draft release" is a React Server Action
+POST via the shared `ActionForm` (`src/components/admin/action-form.tsx`,
+`useTransition`); the click returns as soon as the transition starts. The
+test reloaded immediately, so on a loaded CI runner the reload could land
+before the server action persisted the release (the navigation aborts the
+in-flight POST). The neighbouring test does not race because it waits for
+the created title to appear before reloading. The test file was untouched
+by AD-82; ADM-10 passed on main's CI (PR #7 green) and locally on a fresh
+DB. No product code changed.
+
+**Fix (test-only):** in `tests/e2e-admin/p8-console.spec.ts` the test now
+starts `page.waitForResponse` for the server-action POST (method POST,
+pathname ending `/roadmap`) before the click, awaits it after the click,
+and asserts status 200 before reloading. The 30 s `expect` for
+"has release" and the reload are unchanged — the assertion is not
+weakened, no sleeps were added. Chosen over waiting for the status text
+because the response wait is the precise synchronisation point: the
+action awaits `releaseFromRoadmapItem` before returning, so a 200 means
+the release row is durable in the DB and the reloaded page must show it.
+
+**Verification (fresh `.data-e2e-admin` before every run, per AD-82's
+recommendation).** `pnpm verify:fast` PASS (49 files, 809 tests);
+`pnpm build` exit 0, First Load JS shared still 102 kB; the p8 spec
+`tests/e2e-admin/p8-console.spec.ts` passed 5/5 on three consecutive
+fresh-DB runs (the ADM-10 convert test at 12.4 s, 14.3 s, 20.0 s — the
+spread is the CI-load variance the race fed on); full admin suite
+48/48 PASS (12.5 min). The public suite was NOT re-run: it was 328/328
+in CI on this exact tree and this change touches only the one admin spec
+file, which the public config never loads. Evidence:
+`evidence/verify-fast-ad83-20261205T1110Z.log`,
+`evidence/build-ad83-20261205T1113Z.log`,
+`evidence/admin-p8-ad83-spec1-20261205T1128Z.log`,
+`evidence/admin-p8-ad83-spec2-20261205T1130Z.log`,
+`evidence/admin-p8-ad83-spec3-20261205T1132Z.log`,
+`evidence/admin-full-ad83-20261205T1114Z.log`.
+
+**Process notes.** The first `verify:fast` run failed with 258 test
+failures, all `ENOSPC: no space left on device` copying the template DB
+(`evidence/verify-fast-ad83-20261205T1105Z.log`) — `/tmp` is a 512 MB
+tmpfs at 94% (435 MB is the pnpm store, which must NOT be deleted:
+`node_modules` hard-links into it). Re-ran with `TMPDIR` pointed at a
+scratch dir on the overlay disk (7.3 GB free); all green. Scratch removed
+afterwards. Also: the positional file filter did not take effect when
+passed through `pnpm test:e2e:admin -- <spec>` — that invocation ran all
+48 tests (kept as the full-admin proof); spec-only runs used
+`pnpm exec playwright test --config playwright.admin.config.ts <spec>`
+directly, which filtered correctly.

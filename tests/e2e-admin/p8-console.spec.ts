@@ -81,7 +81,17 @@ test.describe("P8 console surfaces", () => {
     const row = page.locator('[data-testid^="roadmap-row-"]', { hasText: title }).first();
     const version = "1.0." + String(Math.floor(Math.random() * 900) + 100);
     await row.locator('input[name="version"]').fill(version);
+    // The convert is a React Server Action POST: the click returns as soon as
+    // the transition starts, so a reload straight after can land before the
+    // server has persisted the release (CI run 47509616122 failed exactly
+    // there, twice). Wait for the action POST to finish before reloading.
+    const draftResponse = page.waitForResponse(
+      (response) =>
+        response.request().method() === "POST" && new URL(response.url()).pathname.endsWith("/roadmap"),
+    );
     await row.getByRole("button", { name: "Draft release" }).click();
+    const response = await draftResponse;
+    expect(response.status(), "the draft-release action must complete before reload").toBe(200);
 
     // Converting records the release on the milestone, which the row then shows.
     await page.reload();
