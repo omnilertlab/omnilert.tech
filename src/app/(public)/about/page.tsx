@@ -41,7 +41,7 @@ const PRINCIPLES = [
 // (an e2e guard forbids that pattern on this page).
 const CAREER = [
   { role: "Founder", organization: "OmniLertLab", period: "Sep 2026–Present", location: "Greater London" },
-  { role: "Web Developer", organization: "Envato", period: "May 2019 – ended", location: null },
+  { role: "Web Developer", organization: "Envato", period: "May 2019–Jul 2025", location: null },
   { role: "Chief Executive Officer", organization: "AvidaCo", period: "Feb 2020–Jul 2026", location: null },
   { role: "IT Support", organization: "Snappfood", period: "Feb 2018–Jan 2019", location: null },
   { role: "Instructor", organization: "FaraDars", period: "Apr 2015–Sep 2018", location: null },

@@ -1507,9 +1507,8 @@ or footer).**
   from `founderSameAs` by hostname, never hard-coded); new "Background"
   section with what the lab builds + verified career timeline (Founder
   OmniLertLab Sep 2026–Present · Greater London; Envato Web Developer May
-  2019 – ended (end date unstated — Yuto confirmed 5 Dec the role is finished
-  but gave no date; an earlier draft stated "Sep 2025" with no source, which
-  the parent corrected before push);
+  2019–Jul 2025 (Yuto, 5 Dec, in the SEO thread — supersedes the "Sep 2025"
+  note, which had no source, and the "ended, no date" placeholder);
   AvidaCo CEO Feb 2020–Jul 2026; Snappfood Feb 2018–Jan 2019; FaraDars Apr
   2015–Sep 2018). Wording avoids "Founded YYYY" (e2e guard).
 - `src/app/sitemap.ts`: /about priority 0.7 → 0.8.
