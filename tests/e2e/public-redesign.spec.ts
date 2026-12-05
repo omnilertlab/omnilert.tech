@@ -359,6 +359,60 @@ test.describe("founder page", () => {
     await expect(page.getByRole("main").getByText(/Founded\s+\d{4}/i)).toHaveCount(0);
     await expect(page.getByRole("heading", { name: /practices, one operating standard/i })).toHaveCount(0);
   });
+
+  // AD-84: the About page is the ranking candidate for the founder name — it
+  // serves the name in title, H1 and description, links both verified
+  // profiles, and its Person node carries the verified sameAs.
+  test("serves the founder name in metadata and links the verified profiles", async ({ page }) => {
+    const response = await page.goto("/about");
+    expect(response?.status()).toBe(200);
+    await expect(page).toHaveTitle(/Mehrshad Hamavandy/);
+    await expect(page.getByRole("heading", { level: 1, name: "Mehrshad Hamavandy" })).toBeVisible();
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /Mehrshad Hamavandy/);
+    await expect(page.getByRole("link", { name: "LinkedIn profile" })).toHaveAttribute(
+      "href",
+      "https://www.linkedin.com/in/mehrshud",
+    );
+    const nodes = await page.locator('script[type="application/ld+json"]').evaluateAll((scripts) =>
+      scripts.map((script) => JSON.parse(script.textContent ?? "null")),
+    );
+    const graph = (nodes.find((node) => Array.isArray(node?.["@graph"]))?.["@graph"] ?? []) as Record<
+      string,
+      unknown
+    >[];
+    const person = graph.find((node) => node?.["@type"] === "Person");
+    expect(person).toMatchObject({
+      url: expect.stringMatching(/\/about$/),
+      worksFor: { "@id": expect.stringMatching(/\/#organization$/) },
+    });
+    expect(person?.sameAs).toEqual(
+      expect.arrayContaining(["https://www.linkedin.com/in/mehrshud", "https://github.com/omnilertlab"]),
+    );
+    expect(person?.knowsAbout).toEqual(expect.arrayContaining(["Developer APIs", "Apify Actors"]));
+    // AD-84 RSS fix: the Organization node must carry both profiles — the old
+    // relative RSS entry voided the whole socialLinks column at the DB read
+    // layer, so the served Organization silently had no sameAs at all.
+    const organization = graph.find((node) => node?.["@type"] === "Organization");
+    expect(organization?.sameAs).toEqual(
+      expect.arrayContaining([
+        "https://github.com/omnilertlab",
+        "https://www.linkedin.com/company/omnilertlab",
+      ]),
+    );
+  });
+
+  test("shows the verified background without invented history", async ({ page }) => {
+    await page.goto("/about");
+    await expect(page.getByRole("heading", { name: "Background" })).toBeVisible();
+    await expect(page.getByText("Founder, OmniLertLab")).toBeVisible();
+    await expect(page.getByText("Sep 2026–Present · Greater London")).toBeVisible();
+    await expect(page.getByText("Web Developer, Envato")).toBeVisible();
+    await expect(page.getByText("Chief Executive Officer, AvidaCo")).toBeVisible();
+    await expect(page.getByText("Feb 2020–Jul 2026")).toBeVisible();
+    await expect(page.getByText("IT Support, Snappfood")).toBeVisible();
+    await expect(page.getByText("Instructor, FaraDars")).toBeVisible();
+    await expect(page.getByText(/Minecraft and FiveM game-server software/)).toBeVisible();
+  });
 });
 
 test.describe("founder-led homepage", () => {

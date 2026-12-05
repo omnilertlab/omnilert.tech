@@ -1,0 +1,1307 @@
+{
+  "config": {
+    "argv": [
+      "/usr/bin/node",
+      "/home/hatch/workspace/omnilert-tech-preview-check/node_modules/.pnpm/@playwright+test@1.64.1/node_modules/@playwright/test/cli.js",
+      "test",
+      "--config",
+      "playwright.admin.config.ts",
+      "tests/e2e/public-and-admin.spec.ts"
+    ],
+    "configFile": "/home/hatch/workspace/omnilert-tech-preview-check/playwright.admin.config.ts",
+    "rootDir": "/home/hatch/workspace/omnilert-tech-preview-check",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/hatch/workspace/omnilert-tech-preview-check/test-results",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "admin-desktop",
+        "name": "admin-desktop",
+        "testDir": "/home/hatch/workspace/omnilert-tech-preview-check",
+        "testIgnore": [],
+        "testMatch": [
+          "tests/e2e-admin/**/*.spec.ts",
+          "tests/e2e/public-and-admin.spec.ts"
+        ],
+        "timeout": 240000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/hatch/workspace/omnilert-tech-preview-check/test-results",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "admin-desktop",
+        "testDir": "/home/hatch/workspace/omnilert-tech-preview-check",
+        "snapshotDir": "/home/hatch/workspace/omnilert-tech-preview-check",
+        "testIgnore": [],
+        "testMatch": [
+          "tests/e2e-admin/**/*.spec.ts",
+          "tests/e2e/public-and-admin.spec.ts"
+        ],
+        "timeout": 240000,
+        "use": {
+          "baseURL": "http://127.0.0.1:3211",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "off",
+          "colorScheme": "dark",
+          "reducedMotion": "reduce",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "admin-desktop"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-results/playwright-admin-report.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "tests/e2e/public-and-admin.spec.ts",
+      "file": "tests/e2e/public-and-admin.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "public portfolio",
+          "file": "tests/e2e/public-and-admin.spec.ts",
+          "line": 50,
+          "column": 6,
+          "specs": [
+            {
+              "title": "PUB-2 home page presents the source ledger without aggregate telemetry",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "admin-desktop",
+                  "projectName": "admin-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3625,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T15:02:04.977Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4086b30cb3a296b5ea95-9ffbf979e457a77f142f",
+              "file": "tests/e2e/public-and-admin.spec.ts",
+              "line": 54,
+              "column": 3
+            },
+            {
+              "title": "PUB-3 project cards in the directory carry status, stack and division, filtered by division",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "admin-desktop",
+                  "projectName": "admin-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7307,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T15:02:09.032Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4086b30cb3a296b5ea95-83a22efab2057bad2f2b",
+              "file": "tests/e2e/public-and-admin.spec.ts",
+              "line": 76,
+              "column": 3
+            },
+            {
+              "title": "PUB-4 project detail renders architecture and truthful source state without invented content",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "admin-desktop",
+                  "projectName": "admin-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 10279,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T15:02:16.361Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4086b30cb3a296b5ea95-34a5dbb0809df5ca755d",
+              "file": "tests/e2e/public-and-admin.spec.ts",
+              "line": 97,
+              "column": 3
+            },
+            {
+              "title": "PUB-5 project markdown twin answers negotiation and preserves truthful provenance",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "admin-desktop",
+                  "projectName": "admin-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 9236,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T15:02:26.654Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4086b30cb3a296b5ea95-ebf8d9d9812a8b51c9cd",
+              "file": "tests/e2e/public-and-admin.spec.ts",
+              "line": 123,
+              "column": 3
+            },
+            {
+              "title": "PUB-6 the directory switches presentation for comparison",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "admin-desktop",
+                  "projectName": "admin-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2523,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T15:02:35.920Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4086b30cb3a296b5ea95-0cdc78da48b11e6a39da",
+              "file": "tests/e2e/public-and-admin.spec.ts",
+              "line": 141,
+              "column": 3
+            },
+            {
+              "title": "PUB-9 PUB-10 roadmap board and changelog feed exclude demonstration records",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "admin-desktop",
+                  "projectName": "admin-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 11119,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T15:02:38.454Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4086b30cb3a296b5ea95-578a56be5fab7bb030f2",
+              "file": "tests/e2e/public-and-admin.spec.ts",
+              "line": 158,
+              "column": 3
+            },
+            {
+              "title": "PUB-7 division hub hosts the division description and its public source ledger",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "admin-desktop",
+                  "projectName": "admin-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8610,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T15:02:49.593Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4086b30cb3a296b5ea95-52fa2531d84a1fb43c96",
+              "file": "tests/e2e/public-and-admin.spec.ts",
+              "line": 171,
+              "column": 3
+            },
+            {
+              "title": "PUB-14 policy pages and the no-JS search fallback answer without console errors",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "admin-desktop",
+                  "projectName": "admin-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 29159,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T15:02:58.215Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4086b30cb3a296b5ea95-182737c18a16a2aeefef",
+              "file": "tests/e2e/public-and-admin.spec.ts",
+              "line": 183,
+              "column": 3
+            },
+            {
+              "title": "PUB-11 docs index lists the seeded guides and each opens",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "admin-desktop",
+                  "projectName": "admin-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 11571,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T15:03:27.384Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4086b30cb3a296b5ea95-cd0ec0ab2df0bc4cd2f4",
+              "file": "tests/e2e/public-and-admin.spec.ts",
+              "line": 207,
+              "column": 3
+            },
+            {
+              "title": "PUB-12 status page reports every component, including the honest uninstrumented ones",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "admin-desktop",
+                  "projectName": "admin-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3541,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T15:03:38.967Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4086b30cb3a296b5ea95-b21bc1dfbedcdc71369e",
+              "file": "tests/e2e/public-and-admin.spec.ts",
+              "line": 217,
+              "column": 3
+            },
+            {
+              "title": "PUB-13 public search is keyboard-operable without a global command palette",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "admin-desktop",
+                  "projectName": "admin-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8146,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T15:03:42.521Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4086b30cb3a296b5ea95-19d7408f59973ff33b18",
+              "file": "tests/e2e/public-and-admin.spec.ts",
+              "line": 227,
+              "column": 3
+            },
+            {
+              "title": "PUB-15 public routes render with a skip link and no console errors",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "admin-desktop",
+                  "projectName": "admin-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 34559,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T15:03:50.679Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4086b30cb3a296b5ea95-39377db0363c61640997",
+              "file": "tests/e2e/public-and-admin.spec.ts",
+              "line": 244,
+              "column": 3
+            },
+            {
+              "title": "PUB-15 markdown twins answer content negotiation for every public surface",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "admin-desktop",
+                  "projectName": "admin-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 54460,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T15:04:25.253Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4086b30cb3a296b5ea95-c159b938424681c90cb8",
+              "file": "tests/e2e/public-and-admin.spec.ts",
+              "line": 261,
+              "column": 3
+            },
+            {
+              "title": "PUB-8 ecosystem graph keeps a real accessible edge table",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "admin-desktop",
+                  "projectName": "admin-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3098,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T15:05:19.726Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4086b30cb3a296b5ea95-b4706e52b2832431b771",
+              "file": "tests/e2e/public-and-admin.spec.ts",
+              "line": 281,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "admin console",
+          "file": "tests/e2e/public-and-admin.spec.ts",
+          "line": 296,
+          "column": 6,
+          "specs": [
+            {
+              "title": "DSN-1 through DSN-14 Swiss design system tokens, typography, motion, badges and linter",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "admin-desktop",
+                  "projectName": "admin-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 16940,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T15:05:22.838Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4086b30cb3a296b5ea95-f0684d4293d223846a30",
+              "file": "tests/e2e/public-and-admin.spec.ts",
+              "line": 301,
+              "column": 5
+            },
+            {
+              "title": "ADM-1 sidebar collapses from the keyboard and links the whole console",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "admin-desktop",
+                  "projectName": "admin-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 9130,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T15:05:39.792Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4086b30cb3a296b5ea95-f22094f6887139779e48",
+              "file": "tests/e2e/public-and-admin.spec.ts",
+              "line": 348,
+              "column": 3
+            },
+            {
+              "title": "ADM-2 Ctrl+K palette navigates the console",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "admin-desktop",
+                  "projectName": "admin-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8430,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T15:05:48.935Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4086b30cb3a296b5ea95-1cf7b3a3c5a923274a1c",
+              "file": "tests/e2e/public-and-admin.spec.ts",
+              "line": 362,
+              "column": 3
+            },
+            {
+              "title": "ADM-3 keyboard-only navigation: skip link, focus order and shortcuts dialog",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "admin-desktop",
+                  "projectName": "admin-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 13562,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T15:05:57.376Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4086b30cb3a296b5ea95-1c992f054d8707ed476a",
+              "file": "tests/e2e/public-and-admin.spec.ts",
+              "line": 373,
+              "column": 3
+            },
+            {
+              "title": "ADM-12 overview shows live KPIs and the pending review queue",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "admin-desktop",
+                  "projectName": "admin-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2659,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T15:06:10.951Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4086b30cb3a296b5ea95-a95238912b738ba1534b",
+              "file": "tests/e2e/public-and-admin.spec.ts",
+              "line": 397,
+              "column": 3
+            },
+            {
+              "title": "ADM-7 project creation and editing persist through reloads",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "admin-desktop",
+                  "projectName": "admin-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 21164,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T15:06:13.630Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4086b30cb3a296b5ea95-ed353b3ee1903b64aa96",
+              "file": "tests/e2e/public-and-admin.spec.ts",
+              "line": 406,
+              "column": 3
+            },
+            {
+              "title": "ADM-4 ADM-5 multi-view workspace switches to Kanban and allows optimistic inline editing",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "admin-desktop",
+                  "projectName": "admin-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2900,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T15:06:34.809Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4086b30cb3a296b5ea95-2e7ba83a9e6c0fd3ce35",
+              "file": "tests/e2e/public-and-admin.spec.ts",
+              "line": 436,
+              "column": 5
+            },
+            {
+              "title": "ADM-6 bulk visibility change persists for the selected project",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "admin-desktop",
+                  "projectName": "admin-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 10028,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T15:06:37.726Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4086b30cb3a296b5ea95-5163c3fab95f83d1ac5f",
+              "file": "tests/e2e/public-and-admin.spec.ts",
+              "line": 463,
+              "column": 3
+            },
+            {
+              "title": "ADM-7 publish and unpublish flip the public project page",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "admin-desktop",
+                  "projectName": "admin-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 25810,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T15:06:47.766Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4086b30cb3a296b5ea95-1403f1000553397429e8",
+              "file": "tests/e2e/public-and-admin.spec.ts",
+              "line": 485,
+              "column": 3
+            },
+            {
+              "title": "ADM-7 archiving hides the project from the public site but keeps it in the console",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "admin-desktop",
+                  "projectName": "admin-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 32835,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T15:07:13.589Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4086b30cb3a296b5ea95-653d312f66d98d4c9d5f",
+              "file": "tests/e2e/public-and-admin.spec.ts",
+              "line": 513,
+              "column": 3
+            },
+            {
+              "title": "REV-2 REV-3 revision history diffs an edit and restores the previous revision as rollback",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "admin-desktop",
+                  "projectName": "admin-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 41946,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T15:07:46.440Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4086b30cb3a296b5ea95-b489d5c0baa7c6a15f80",
+              "file": "tests/e2e/public-and-admin.spec.ts",
+              "line": 546,
+              "column": 3
+            },
+            {
+              "title": "ADM-8 docs editor creates, edits and publishes a documentation page in the tree",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "admin-desktop",
+                  "projectName": "admin-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 31126,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T15:08:28.403Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4086b30cb3a296b5ea95-dcfa9d1aeddbe03f612d",
+              "file": "tests/e2e/public-and-admin.spec.ts",
+              "line": 579,
+              "column": 5
+            },
+            {
+              "title": "ADM-9 releases manager creates, edits and publishes a release that reaches the changelog",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "admin-desktop",
+                  "projectName": "admin-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 55911,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T15:08:59.555Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4086b30cb3a296b5ea95-6d09c18312a9e425389a",
+              "file": "tests/e2e/public-and-admin.spec.ts",
+              "line": 607,
+              "column": 3
+            },
+            {
+              "title": "ADM-10 milestone created in the console appears on the public roadmap and converts to a release draft",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "admin-desktop",
+                  "projectName": "admin-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 68047,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T15:09:55.490Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4086b30cb3a296b5ea95-d1fdfcd0f53aa2d56fb0",
+              "file": "tests/e2e/public-and-admin.spec.ts",
+              "line": 649,
+              "column": 3
+            },
+            {
+              "title": "ADM-11 proposals raised by an agent are approved and rejected from the console",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "admin-desktop",
+                  "projectName": "admin-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 69428,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T15:11:03.606Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4086b30cb3a296b5ea95-dd2c36e2f1c106222d67",
+              "file": "tests/e2e/public-and-admin.spec.ts",
+              "line": 693,
+              "column": 3
+            },
+            {
+              "title": "ADM-14 every console write appends an audit entry with its before/after snapshot",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "admin-desktop",
+                  "projectName": "admin-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 21099,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T15:12:13.093Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4086b30cb3a296b5ea95-5e3ea2f74435abfbe110",
+              "file": "tests/e2e/public-and-admin.spec.ts",
+              "line": 749,
+              "column": 3
+            },
+            {
+              "title": "ADM-15 settings saved in the console rebrand the public site",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "admin-desktop",
+                  "projectName": "admin-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 24612,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T15:12:34.257Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4086b30cb3a296b5ea95-4687a52aee001e671c6f",
+              "file": "tests/e2e/public-and-admin.spec.ts",
+              "line": 762,
+              "column": 3
+            },
+            {
+              "title": "ADM-16 a token issued in the console is listed with its prefix and can be revoked",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "admin-desktop",
+                  "projectName": "admin-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 9171,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T15:12:58.884Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4086b30cb3a296b5ea95-c903f0548fa0c07671e9",
+              "file": "tests/e2e/public-and-admin.spec.ts",
+              "line": 779,
+              "column": 3
+            },
+            {
+              "title": "ADM-17 a webhook endpoint is registered, listed and can be paused",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "admin-desktop",
+                  "projectName": "admin-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 13610,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T15:13:08.069Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4086b30cb3a296b5ea95-394134bfeee5d88eef34",
+              "file": "tests/e2e/public-and-admin.spec.ts",
+              "line": 805,
+              "column": 3
+            },
+            {
+              "title": "ADM-13 analytics reflects real traffic recorded through the telemetry endpoint",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "admin-desktop",
+                  "projectName": "admin-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 28095,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T15:13:21.695Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4086b30cb3a296b5ea95-214eb4b229cbf8b52af9",
+              "file": "tests/e2e/public-and-admin.spec.ts",
+              "line": 825,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-05T15:02:03.680Z",
+    "duration": 707066.481,
+    "expected": 34,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}
