@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
-import { GeistMono } from "geist/font/mono";
-import { GeistSans } from "geist/font/sans";
+import "@fontsource-variable/space-grotesk";
+import "@fontsource-variable/jetbrains-mono";
 import { Providers } from "@/components/providers";
 import { SkipLink } from "@/components/ui";
 import { getStudioProfile, getPublicBaseUrl } from "@/lib/content/studio";
@@ -22,7 +22,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     : serializeJsonLd(buildSiteGraph(studio, await getPublicBaseUrl()));
 
   return (
-    <html lang={studio.locale} className={`${GeistSans.variable} ${GeistMono.variable}`} suppressHydrationWarning>
+    <html lang={studio.locale} suppressHydrationWarning>
       <body className="bg-background font-sans text-foreground antialiased">
         {structuredData === null ? null : (
           <script type="application/ld+json" nonce={nonce} dangerouslySetInnerHTML={{ __html: structuredData }} />

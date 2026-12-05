@@ -1,0 +1,179 @@
+$ tsx tools/verify-fast.ts
+
+> typecheck
+$ tsc --noEmit
+
+> lint
+
+/home/hatch/workspace/omnilert-tech-preview-check/src/components/layout/site-header.tsx
+  53:11  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  94:15  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+✖ 2 problems (0 errors, 2 warnings)
+
+$ eslint .
+
+> test
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.5 [39m[90m/home/hatch/workspace/omnilert-tech-preview-check[39m
+      [2mCoverage enabled with [22m[33mv8[39m
+
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/agent-surfaces.test.ts [2m([22m[2m34 tests[22m[2m)[22m[33m 39358[2mms[22m[39m
+   [32m✓[39m [AGT-7] the MCP endpoint speaks JSON-RPC 2.0 [2m(4)[22m
+     [33m[2m✓[22m[39m answers discovery on GET without a token[33m 675[2mms[22m[39m
+   [32m✓[39m [AGT-5] Accept: text/markdown is negotiated over real HTTP [2m(4)[22m
+     [33m[2m✓[22m[39m serves markdown to an agent and HTML to a browser on the same URL[33m 14089[2mms[22m[39m
+     [33m[2m✓[22m[39m honours the X-Agent-Client header as well as the Accept media type[33m 571[2mms[22m[39m
+     [33m[2m✓[22m[39m serves the studio root as markdown for an agent[33m 649[2mms[22m[39m
+     [33m[2m✓[22m[39m negotiates markdown on a single project page[33m 671[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/middleware-in-path.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 29867[2mms[22m[39m
+   [32m✓[39m SEC-3/SEC-4: guards and CSRF are enforced over HTTP [2m(6)[22m
+     [33m[2m✓[22m[39m redirects an anonymous GET /admin to the login page with the return path[33m 668[2mms[22m[39m
+     [33m[2m✓[22m[39m separates server-action POSTs from plain cross-site posts[33m 11600[2mms[22m[39m
+     [33m[2m✓[22m[39m lets a plain public GET through the middleware without a CSRF rejection[33m 7083[2mms[22m[39m
+     [33m[2m✓[22m[39m rewrites a public page to its markdown twin only because the middleware runs[33m 2082[2mms[22m[39m
+ [31m❯[39m [30m[45m integration [49m[39m tests/integration/public-feature-flags.test.ts [2m([22m[2m28 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 9097[2mms[22m[39m
+   [31m❯[39m public feature-flag defaults and navigation [2m(3)[22m
+     [33m[2m✓[22m[39m seeds Tier A flags on and treats only explicit false as disabled[33m 2406[2mms[22m[39m
+     [32m✓[39m 404s the public HTML layout when the public site is disabled[32m 113[2mms[22m[39m
+[31m     [31m×[31m removes disabled docs, roadmap and release links from navigation and footer[39m[32m 45[2mms[22m[39m
+   [32m✓[39m disabled documentation and roadmap surfaces [2m(5)[22m
+     [33m[2m✓[22m[39m 404s every studio documentation reader and its metadata when docs are disabled[33m 1709[2mms[22m[39m
+     [32m✓[39m 404s project documentation readers and Markdown twins when docs are disabled[32m 141[2mms[22m[39m
+     [32m✓[39m 404s the roadmap reader and Markdown twin when roadmap is disabled[32m 91[2mms[22m[39m
+     [32m✓[39m filters disabled links from the API reference and homepage while keeping enabled documentation[32m 194[2mms[22m[39m
+     [32m✓[39m removes disabled documentation calls to action from the homepage and about page[32m 109[2mms[22m[39m
+   [32m✓[39m public-site kill switch on machine-readable surfaces [2m(1)[22m
+     [33m[2m✓[22m[39m returns 404 without project data from exports, feeds and agent resources[33m 712[2mms[22m[39m
+   [32m✓[39m agent directories honour disabled content flags [2m(1)[22m
+     [32m✓[39m omits disabled docs, releases, roadmap and demo records from agent bundles[32m 291[2mms[22m[39m
+   [32m✓[39m disabled content in project exports and discovery [2m(5)[22m
+     [32m✓[39m omits disabled documentation and release projections from project machine surfaces[32m 200[2mms[22m[39m
+     [32m✓[39m does not read disabled guides or project docs when building the sitemap[32m 95[2mms[22m[39m
+     [32m✓[39m returns an empty sitemap before reading content when the public site is disabled[32m 72[2mms[22m[39m
+     [32m✓[39m blocks search-engine crawling when the public site is disabled[32m 65[2mms[22m[39m
+     [32m✓[39m omits disabled release and demo-project counts from the public pulse[32m 70[2mms[22m[39m
+   [32m✓[39m truthful project exports [2m(1)[22m
+     [32m✓[39m excludes demos and exports docs, releases and source provenance instead of synthetic scores[32m 175[2mms[22m[39m
+   [32m✓[39m MCP feature flags and demo exclusion [2m(5)[22m
+     [32m✓[39m never lists or searches demo projects even when demo display is enabled[32m 111[2mms[22m[39m
+     [32m✓[39m rejects direct MCP reads of demo projects[32m 103[2mms[22m[39m
+     [32m✓[39m returns explicit MCP errors without data when the public site is disabled[32m 165[2mms[22m[39m
+     [32m✓[39m hides release tools and release projections when releases are disabled[32m 115[2mms[22m[39m
+     [32m✓[39m does not expose derived health or disabled documentation links as MCP evidence[32m 88[2mms[22m[39m
+   [32m✓[39m disabled content stays out of client projections [2m(1)[22m
+     [32m✓[39m omits disabled counts and release data from directory, compare and explorer props[32m 183[2mms[22m[39m
+   [32m✓[39m demo records never enter public machine surfaces [2m(1)[22m
+     [32m✓[39m excludes demos from roadmap, changelog, full agent bundles, search and project-doc twins[32m 215[2mms[22m[39m
+   [32m✓[39m public metadata and social images honor access policy [2m(3)[22m
+     [32m✓[39m 404s social images when the public site is disabled and rejects demo project images[32m 202[2mms[22m[39m
+     [33m[2m✓[22m[39m does not serialize the public entity graph while the public site is disabled[33m 632[2mms[22m[39m
+     [33m[2m✓[22m[39m guards metadata for disabled sections and the public kill switch[33m 587[2mms[22m[39m
+   [32m✓[39m disabled content is not fetched or advertised [2m(2)[22m
+     [32m✓[39m does not fetch disabled homepage or project sections[32m 95[2mms[22m[39m
+     [32m✓[39m removes disabled docs links and demo Markdown controls from project records[32m 111[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/rbac-and-scopes.test.ts [2m([22m[2m42 tests[22m[2m)[22m[33m 4690[2mms[22m[39m
+   [32m✓[39m SEC-2: password login [2m(5)[22m
+     [33m[2m✓[22m[39m accepts the right password and refuses the wrong one[33m 597[2mms[22m[39m
+     [33m[2m✓[22m[39m reports totp_required when the second factor is enrolled[33m 424[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses a disabled account and stamps lastLoginAt on success[33m 610[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/mcp-and-openapi.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 4114[2mms[22m[39m
+   [32m✓[39m AGT-7: MCP discovery and protocol [2m(8)[22m
+     [33m[2m✓[22m[39m publishes a discovery document listing the four tools[33m 366[2mms[22m[39m
+     [33m[2m✓[22m[39m initializes, lists tools and calls list_projects[33m 505[2mms[22m[39m
+     [33m[2m✓[22m[39m answers -32601 for an unknown method and -32602 for malformed params[33m 451[2mms[22m[39m
+     [33m[2m✓[22m[39m returns a JSON-RPC error, not a 500, when a tool fails[33m 667[2mms[22m[39m
+     [33m[2m✓[22m[39m answers a parse error for a body that is not JSON and unauthorized without a token[33m 323[2mms[22m[39m
+     [33m[2m✓[22m[39m narrows every tool result with the token project allow-list[33m 311[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/csrf-protection.test.ts [2m([22m[2m25 tests[22m[2m)[22m[33m 3074[2mms[22m[39m
+   [32m✓[39m SEC-2: login handler issues HttpOnly SameSite=Lax cookies [2m(4)[22m
+     [33m[2m✓[22m[39m sets foundry_session (HttpOnly) and foundry_csrf (script readable) on success[33m 512[2mms[22m[39m
+     [33m[2m✓[22m[39m does not issue a session cookie when TOTP is still required[33m 484[2mms[22m[39m
+     [33m[2m✓[22m[39m answers 401 identically for an unknown account and a wrong password[33m 472[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/projects-crud.test.ts [2m([22m[2m35 tests[22m[2m)[22m[33m 2167[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/db-schema.test.ts [2m([22m[2m27 tests[22m[2m)[22m[33m 1102[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/gdpr-data-rights.test.ts [2m([22m[2m36 tests[22m[2m)[22m[33m 967[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/services-releases-roadmap.test.ts [2m([22m[2m24 tests[22m[2m)[22m[33m 1020[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/fresh-boot.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 841[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/services-projects.test.ts [2m([22m[2m30 tests[22m[2m)[22m[33m 797[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/founder-content-truth.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 585[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/agent-write-contract.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 729[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/webhooks-security.test.ts [2m([22m[2m15 tests[22m[2m)[22m[33m 724[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/public-surfaces.test.ts [2m([22m[2m39 tests[22m[2m)[22m[33m 535[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/public-record-surfaces.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 320[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/services-documents.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 295[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/seo-routes.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 228[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/seed-consistency.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 267[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/ai-copilot-and-cache.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 199[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/policy-truth.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 124[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/github-import.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 67[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/services-cache.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/req-check-controls.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 6395[2mms[22m[39m
+   [32m✓[39m req-check negative controls [2m(6)[22m
+     [33m[2m✓[22m[39m passes on the real registry (control baseline)[33m 1351[2mms[22m[39m
+     [33m[2m✓[22m[39m FAILS when a PASS entry has an empty evidence path[33m 1093[2mms[22m[39m
+     [33m[2m✓[22m[39m FAILS when a PASS entry cites an evidence file that does not exist[33m 1054[2mms[22m[39m
+     [33m[2m✓[22m[39m FAILS when an entry claims a result from a verifier that does not exist[33m 1076[2mms[22m[39m
+     [33m[2m✓[22m[39m does not exempt a TODO entry with a stale verifier path from the existence pass[33m 884[2mms[22m[39m
+     [33m[2m✓[22m[39m FAILS when a PASS entry appears with an empty evidence path under --strict too[33m 933[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/tooling.test.ts [2m([22m[2m27 tests[22m[2m)[22m[33m 2295[2mms[22m[39m
+   [32m✓[39m CMP-4: legal-gating on commercial flags [2m(2)[22m
+     [33m[2m✓[22m[39m refuses to enable commercial flags without a signed legal review[33m 2234[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/auth-crypto.test.ts [2m([22m[2m22 tests[22m[2m)[22m[33m 1565[2mms[22m[39m
+   [32m✓[39m SEC-2: PBKDF2-HMAC-SHA512 known answers [2m(5)[22m
+     [33m[2m✓[22m[39m verifies the right password, rejects the wrong one, and salts differ[33m 1100[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/math.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 1435[2mms[22m[39m
+   [32m✓[39m math: scalar helpers [2m(15)[22m
+     [33m[2m✓[22m[39m movingAverage output length matches input and values stay inside the window range[33m 354[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/security.test.ts [2m([22m[2m48 tests[22m[2m)[22m[33m 653[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/db6-math.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 1074[2mms[22m[39m
+   [32m✓[39m DB-6.5: portfolio aggregates [2m(3)[22m
+     [33m[2m✓[22m[39m property: totals never decrease when a project is added[33m 620[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/blob.test.ts [2m([22m[2m16 tests[22m[2m)[22m[33m 645[2mms[22m[39m
+   [32m✓[39m fallback logo ([BRAND-2]) [2m(4)[22m
+     [33m[2m✓[22m[39m initials/hash helpers behave for edge inputs[33m 361[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/rate-limit-webhook.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 368[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/kv.test.ts [2m([22m[2m19 tests[22m[2m)[22m[33m 459[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/config-modes.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 370[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/sanitize.test.ts [2m([22m[2m27 tests[22m[2m)[22m[32m 288[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/api-guard.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/design-lint.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/seo.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/openapi-validity.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 52[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/project-ledger.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/architecture-diagram.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/verify-browser-summary.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/rel1-inverse-kinds.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/arc-stack.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/stack-explorer-records.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/webhook-errors.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/motion-system.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m46 passed[39m[22m[90m (47)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m803 passed[39m[22m[90m (804)[39m
+[2m   Start at [22m 21:24:12
+[2m   Duration [22m 132.87s[2m (tests 92%, transform 4%, import 4%)[22m
+
+$ node --max-old-space-size=4096 node_modules/vitest/vitest.mjs run --coverage
+[90mstderr[2m | tests/unit/kv.test.ts[2m > [22m[2mcreateKv resolution ([CFG-3.2])[2m > [22m[2mfalls back to memory when the data directory is not writable
+[22m[39m[kv] data directory is not writable, falling back to the memory driver
+
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[45m integration [49m[39m tests/integration/public-feature-flags.test.ts[2m > [22mpublic feature-flag defaults and navigation[2m > [22mremoves disabled docs, roadmap and release links from navigation and footer
+[31m[1mAssertionError[22m: expected undefined to be defined[39m
+[36m [2m❯[22m tests/integration/public-feature-flags.test.ts:[2m135:20[22m[39m
+    [90m133|[39m     const footer = all.find((element) => Array.isArray(element.props.c…
+    [90m134|[39m     expect(header).toBeDefined();
+    [90m135|[39m     expect(footer).toBeDefined();
+    [90m   |[39m                    [31m^[39m
+    [90m136|[39m     const nav = header?.props.nav as { href: string }[];
+    [90m137|[39m     const columns = footer?.props.columns as { links: { href: string }…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+[ELIFECYCLE] Test failed. See above for more details.
+
+verify:fast FAIL - test (log: evidence/verify-fast.log)
+[ELIFECYCLE] Command failed with exit code 1.

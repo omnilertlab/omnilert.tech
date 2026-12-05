@@ -1,0 +1,10 @@
+$ tsx tools/verify-fast.ts
+
+> typecheck
+tests/integration/founder-content-truth.test.ts(62,20): error TS2339: Property 'execute' does not exist on type 'DbClient'.
+tests/integration/public-feature-flags.test.ts(472,22): error TS2339: Property 'execute' does not exist on type 'DbClient'.
+$ tsc --noEmit
+[ELIFECYCLE] Command failed with exit code 2.
+
+verify:fast FAIL - typecheck (log: evidence/verify-fast.log)
+[ELIFECYCLE] Command failed with exit code 1.

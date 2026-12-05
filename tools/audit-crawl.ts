@@ -73,7 +73,7 @@ async function main(): Promise<void> {
     for (const route of publicRoutes) {
       try {
         const rawPath = (route.route ?? route.path ?? '');
-        const pathWithParams = rawPath === '/md/project' ? '/md/project?slug=chronicle-db' : rawPath;
+        const pathWithParams = rawPath === '/md/project' ? '/md/project?slug=mcp-trust-ledger' : rawPath;
         const url = BASE + pathWithParams;
         const res = await fetch(url, { redirect: 'manual' });
         const expected = route.expectedStatus ?? 200;

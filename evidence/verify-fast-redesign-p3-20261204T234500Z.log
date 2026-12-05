@@ -1,0 +1,172 @@
+$ tsx tools/verify-fast.ts
+
+> typecheck
+$ tsc --noEmit
+
+> lint
+
+/home/hatch/workspace/omnilert-tech-preview-check/src/components/layout/site-header.tsx
+  54:13  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  96:15  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/home/hatch/workspace/omnilert-tech-preview-check/src/lib/seed/docs.ts
+  26:10  warning  'body' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+✖ 3 problems (0 errors, 3 warnings)
+
+$ eslint .
+
+> test
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.5 [39m[90m/home/hatch/workspace/omnilert-tech-preview-check[39m
+      [2mCoverage enabled with [22m[33mv8[39m
+
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/middleware-in-path.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 26894[2mms[22m[39m
+   [32m✓[39m SEC-3/SEC-4: guards and CSRF are enforced over HTTP [2m(6)[22m
+     [33m[2m✓[22m[39m redirects an anonymous GET /admin to the login page with the return path[33m 1226[2mms[22m[39m
+     [33m[2m✓[22m[39m separates server-action POSTs from plain cross-site posts[33m 4399[2mms[22m[39m
+     [33m[2m✓[22m[39m lets a plain public GET through the middleware without a CSRF rejection[33m 10415[2mms[22m[39m
+     [33m[2m✓[22m[39m rewrites a public page to its markdown twin only because the middleware runs[33m 2321[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/agent-surfaces.test.ts [2m([22m[2m34 tests[22m[2m)[22m[33m 19772[2mms[22m[39m
+   [32m✓[39m [AGT-5] Accept: text/markdown is negotiated over real HTTP [2m(4)[22m
+     [33m[2m✓[22m[39m serves markdown to an agent and HTML to a browser on the same URL[33m 8248[2mms[22m[39m
+     [33m[2m✓[22m[39m honours the X-Agent-Client header as well as the Accept media type[33m 703[2mms[22m[39m
+     [33m[2m✓[22m[39m serves the studio root as markdown for an agent[33m 752[2mms[22m[39m
+     [33m[2m✓[22m[39m negotiates markdown on a single project page[33m 681[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/public-feature-flags.test.ts [2m([22m[2m28 tests[22m[2m)[22m[33m 6342[2mms[22m[39m
+   [32m✓[39m public feature-flag defaults and navigation [2m(3)[22m
+     [33m[2m✓[22m[39m seeds Tier A flags on and treats only explicit false as disabled[33m 2641[2mms[22m[39m
+   [32m✓[39m disabled documentation and roadmap surfaces [2m(5)[22m
+     [33m[2m✓[22m[39m 404s every studio documentation reader and its metadata when docs are disabled[33m 983[2mms[22m[39m
+   [32m✓[39m public-site kill switch on machine-readable surfaces [2m(1)[22m
+     [33m[2m✓[22m[39m returns 404 without project data from exports, feeds and agent resources[33m 593[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/mcp-and-openapi.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 2435[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/rbac-and-scopes.test.ts [2m([22m[2m42 tests[22m[2m)[22m[33m 3247[2mms[22m[39m
+   [32m✓[39m SEC-2: password login [2m(5)[22m
+     [33m[2m✓[22m[39m accepts the right password and refuses the wrong one[33m 538[2mms[22m[39m
+     [33m[2m✓[22m[39m reports totp_required when the second factor is enrolled[33m 368[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/csrf-protection.test.ts [2m([22m[2m25 tests[22m[2m)[22m[33m 1733[2mms[22m[39m
+   [32m✓[39m SEC-2: login handler issues HttpOnly SameSite=Lax cookies [2m(4)[22m
+     [33m[2m✓[22m[39m sets foundry_session (HttpOnly) and foundry_csrf (script readable) on success[33m 317[2mms[22m[39m
+     [33m[2m✓[22m[39m does not issue a session cookie when TOTP is still required[33m 346[2mms[22m[39m
+     [33m[2m✓[22m[39m answers 401 identically for an unknown account and a wrong password[33m 308[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/projects-crud.test.ts [2m([22m[2m35 tests[22m[2m)[22m[33m 1443[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/db-schema.test.ts [2m([22m[2m27 tests[22m[2m)[22m[33m 826[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/fresh-boot.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 439[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/services-projects.test.ts [2m([22m[2m30 tests[22m[2m)[22m[33m 498[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/gdpr-data-rights.test.ts [2m([22m[2m36 tests[22m[2m)[22m[33m 502[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/services-releases-roadmap.test.ts [2m([22m[2m24 tests[22m[2m)[22m[33m 433[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/agent-write-contract.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 405[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/webhooks-security.test.ts [2m([22m[2m15 tests[22m[2m)[22m[33m 316[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/services-documents.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 206[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/founder-content-truth.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 282[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/public-surfaces.test.ts [2m([22m[2m39 tests[22m[2m)[22m[32m 245[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/public-record-surfaces.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 153[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/seo-routes.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 157[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/ai-copilot-and-cache.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 110[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/seed-consistency.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 80[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/policy-truth.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 59[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/github-import.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/integration/services-cache.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/req-check-controls.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 3325[2mms[22m[39m
+   [32m✓[39m req-check negative controls [2m(6)[22m
+     [33m[2m✓[22m[39m passes on the real registry (control baseline)[33m 625[2mms[22m[39m
+     [33m[2m✓[22m[39m FAILS when a PASS entry has an empty evidence path[33m 500[2mms[22m[39m
+     [33m[2m✓[22m[39m FAILS when a PASS entry cites an evidence file that does not exist[33m 556[2mms[22m[39m
+     [33m[2m✓[22m[39m FAILS when an entry claims a result from a verifier that does not exist[33m 509[2mms[22m[39m
+     [33m[2m✓[22m[39m does not exempt a TODO entry with a stale verifier path from the existence pass[33m 579[2mms[22m[39m
+     [33m[2m✓[22m[39m FAILS when a PASS entry appears with an empty evidence path under --strict too[33m 552[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/auth-crypto.test.ts [2m([22m[2m22 tests[22m[2m)[22m[33m 995[2mms[22m[39m
+   [32m✓[39m SEC-2: PBKDF2-HMAC-SHA512 known answers [2m(5)[22m
+     [33m[2m✓[22m[39m verifies the right password, rejects the wrong one, and salts differ[33m 696[2mms[22m[39m
+ [31m❯[39m [30m[42m unit [49m[39m tests/unit/tooling.test.ts [2m([22m[2m27 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 1197[2mms[22m[39m
+   [31m❯[39m requirements registry [2m(3)[22m
+     [32m✓[39m transcribes every BRIEF.md id token[32m 1[2mms[22m[39m
+     [32m✓[39m uses only valid phases and statuses[32m 4[2mms[22m[39m
+[31m     [31m×[31m declares STATE.json counts consistently[39m[32m 10[2mms[22m[39m
+   [32m✓[39m verification tier wiring [2m(4)[22m
+     [32m✓[39m exposes every script the [VER-3] full chain runs[32m 0[2mms[22m[39m
+     [32m✓[39m keeps the full tier and its alias on the same entry point[32m 0[2mms[22m[39m
+     [32m✓[39m [VER-7] audit:check and audit:report scripts and tools exist[32m 0[2mms[22m[39m
+     [32m✓[39m points every audit script at a tool file that exists[32m 1[2mms[22m[39m
+   [32m✓[39m CMP-4: legal-gating on commercial flags [2m(2)[22m
+     [32m✓[39m ships an unambiguous legal-review template in docs/[32m 1[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses to enable commercial flags without a signed legal review[33m 1173[2mms[22m[39m
+   [32m✓[39m CMP compliance requirements ([CMP-1], [CMP-2], [CMP-3], [CMP-5]) [2m(4)[22m
+     [32m✓[39m [CMP-1] ships /disclosures documenting AI-assisted transparency[32m 1[2mms[22m[39m
+     [32m✓[39m [CMP-2] maintains THIRD_PARTY.md inventory of dependencies[32m 1[2mms[22m[39m
+     [32m✓[39m [CMP-3] verifies content scan tool exists and executes cleanly[32m 0[2mms[22m[39m
+     [32m✓[39m [CMP-5] ships /accessibility statement with honest WCAG 2.2 AA accounting[32m 0[2mms[22m[39m
+   [32m✓[39m CON constraints ([CON-1]–[CON-9]) [2m(5)[22m
+     [32m✓[39m [CON-3] maintains all mandatory build-mode tracking files[32m 1[2mms[22m[39m
+     [32m✓[39m [CON-4] req:check tool exists and registry passes validation[32m 0[2mms[22m[39m
+     [32m✓[39m [CON-6] process hygiene tool exists and cross-platform Node scripts are used[32m 0[2mms[22m[39m
+     [32m✓[39m [CON-7] zero-environment config defaults to local drivers and SQLite[32m 0[2mms[22m[39m
+     [32m✓[39m [CON-8] missing owner credentials fallback cleanly[32m 0[2mms[22m[39m
+   [32m✓[39m OPS operational runbook requirements ([OPS-1]–[OPS-6]) [2m(5)[22m
+     [32m✓[39m [OPS-2] documents secret key generation commands[32m 0[2mms[22m[39m
+     [32m✓[39m [OPS-3] documents cloud service credentials handoff[32m 0[2mms[22m[39m
+     [32m✓[39m [OPS-4] provides container and deployment instructions[32m 0[2mms[22m[39m
+     [32m✓[39m [OPS-5] documents and provides db:backup, db:restore and security:rotate-keys[32m 0[2mms[22m[39m
+     [32m✓[39m [OPS-6] provides numbered copy-pasteable steps in OWNER_TODO and RUNBOOK[32m 1[2mms[22m[39m
+   [32m✓[39m Security and Privacy verification ([SEC-11], [SEC-13], [PRIV-5], [PRIV-6]) [2m(4)[22m
+     [32m✓[39m [SEC-11] security scan tool exists and runs[32m 0[2mms[22m[39m
+     [32m✓[39m [SEC-13] security policies, headers, and CSP are implemented[32m 0[2mms[22m[39m
+     [32m✓[39m [PRIV-5] backup and restore CLI scripts exist[32m 0[2mms[22m[39m
+     [32m✓[39m [PRIV-6] privacy, GDPR export/erasure, and blind indexing are implemented[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/math.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 801[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/db6-math.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 513[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/kv.test.ts [2m([22m[2m19 tests[22m[2m)[22m[33m 312[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/blob.test.ts [2m([22m[2m16 tests[22m[2m)[22m[33m 336[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/security.test.ts [2m([22m[2m48 tests[22m[2m)[22m[33m 331[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/sanitize.test.ts [2m([22m[2m27 tests[22m[2m)[22m[32m 181[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/config-modes.test.ts [2m([22m[2m21 tests[22m[2m)[22m[32m 136[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/rate-limit-webhook.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 216[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/api-guard.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/rel1-inverse-kinds.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/seo.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/openapi-validity.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/design-lint.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/architecture-diagram.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/motion-system.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/project-ledger.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/verify-browser-summary.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/arc-stack.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/stack-explorer-records.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/webhook-errors.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m46 passed[39m[22m[90m (47)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m803 passed[39m[22m[90m (804)[39m
+[2m   Start at [22m 22:01:51
+[2m   Duration [22m 82.61s[2m (tests 95%, import 4%, transform 1%)[22m
+
+$ node --max-old-space-size=4096 node_modules/vitest/vitest.mjs run --coverage
+[90mstderr[2m | tests/unit/kv.test.ts[2m > [22m[2mcreateKv resolution ([CFG-3.2])[2m > [22m[2mfalls back to memory when the data directory is not writable
+[22m[39m[kv] data directory is not writable, falling back to the memory driver
+
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/unit/tooling.test.ts[2m > [22mrequirements registry[2m > [22mdeclares STATE.json counts consistently
+[31m[1mAssertionError[22m: expected 804 to be 178 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 178[39m
+[31m+ 804[39m
+
+[36m [2m❯[22m tests/unit/tooling.test.ts:[2m36:31[22m[39m
+    [90m 34|[39m     const state = JSON.parse(fs.readFileSync(path.join(ROOT, "STATE.js…
+    [90m 35|[39m     expect(state.counts.todo).toBe(requirements.filter((requirement) =…
+    [90m 36|[39m     expect(state.counts.pass).toBe(requirements.filter((requirement) =…
+    [90m   |[39m                               [31m^[39m
+    [90m 37|[39m   });
+    [90m 38|[39m });
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+[ELIFECYCLE] Test failed. See above for more details.
+
+verify:fast FAIL - test (log: evidence/verify-fast.log)
+[ELIFECYCLE] Command failed with exit code 1.

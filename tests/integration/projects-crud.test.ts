@@ -50,7 +50,7 @@ import { getPublicDivisions } from '@/lib/content/studio';
 import * as projectContent from '@/lib/content/projects';
 import { resetBlob, resolveBlob } from '@/lib/blob';
 import { GET as getProjectLogo } from '@/app/api/projects/[slug]/logo/route';
-import { seedStudioDatabase, seededPublicSlugs, SEED_PROJECTS } from '@/lib/seed';
+import { seedStudioDatabase, seededPublicSlugs, SEED_IDS, SEED_PROJECTS } from '@/lib/seed';
 import { computeHealthGrade, computePercentileRank, computeProjectHealthScore, computeVelocityDeltaPct } from '@/lib/math';
 import { lockedFields, syncProjectFromGithub } from '@/lib/github/sync';
 import type { GithubClient, GithubRepo } from '@/lib/github/client';
@@ -896,15 +896,14 @@ describe('PRJ-16: the seeded portfolio', () => {
 
     const slugs = (await listProjects(harness.db, { includePrivate: true, includeDeleted: true })).map((row) => row.slug).sort();
     expect(slugs).toEqual(SEED_PROJECTS.map((project) => project.slug).sort());
-    for (const slug of ['vaulthouse', 'chronicle-db', 'specter-eval', 'lattice-ui', 'edge-pulse', 'wireframe-mcp', 'foundry-blueprint']) {
+    for (const slug of SEED_PROJECTS.map((project) => project.slug)) {
       expect(slugs).toContain(slug);
     }
 
-    const draft = await harness.db.select().from(projects).where(eq(projects.slug, 'quantum-ledger'));
-    // [PRJ-16] names the draft edge case as private and in_development.
-    expect(draft[0]).toMatchObject({ visibility: 'private', status: 'in_development', publishedAt: null });
-    const unlisted = await harness.db.select().from(projects).where(eq(projects.slug, 'aether-queue'));
-    expect(unlisted[0]?.visibility).toBe('unlisted');
+    // AD-80: no private draft or unlisted project is seeded any more — every
+    // seeded project is public, and drafts are created by admins, not seeded.
+    expect(await harness.db.select().from(projects).where(eq(projects.visibility, 'private'))).toHaveLength(0);
+    expect(await harness.db.select().from(projects).where(eq(projects.visibility, 'unlisted'))).toHaveLength(0);
 
     const publicSlugs = seededPublicSlugs();
     expect(publicSlugs).toHaveLength(8);
@@ -954,6 +953,12 @@ describe('PRJ-17: CSV export of the public portfolio', () => {
 describe('REL-2: relationship integrity in the seeded graph', () => {
   it('has no self-links, no duplicate edges and no dependency cycle', async () => {
     await seedStudioDatabase(harness.db, { now: Date.UTC(2026, 0, 1), ownerEmail: 'owner@studio.test' });
+    // AD-80: no relationships are seeded, so the graph is exercised with two
+    // explicit acyclic edges between real projects.
+    await harness.db.insert(projectRelationships).values([
+      { id: 'rel_test_1', sourceProjectId: SEED_IDS.project('apify-actors'), targetProjectId: SEED_IDS.project('edge-apis'), kind: 'depends_on', createdAt: 1 },
+      { id: 'rel_test_2', sourceProjectId: SEED_IDS.project('edge-apis'), targetProjectId: SEED_IDS.project('mcp-trust-ledger'), kind: 'companion_to', createdAt: 1 },
+    ]);
     const edges = await harness.db
       .select({
         sourceId: projectRelationships.sourceProjectId,
@@ -1225,8 +1230,15 @@ describe('PRJ-18: portfolio stack and publication-record explorer', () => {
       ]);
     }
 
-    const language = explorer[0]?.languages[0]?.name ?? 'TypeScript';
-    const filtered = filterProjects(explorer, { languages: [language], divisions: [], statuses: [], query: '' });
+    // AD-80: no language breakdowns are seeded (GitHub linguist percentages
+    // are unverified for these projects), so the language filter is exercised
+    // on the real explorer plus one synthetic entry that carries a language.
+    const language = 'TypeScript';
+    const withLanguage: ExplorerProject[] = [
+      ...explorer,
+      { ...explorer[0]!, slug: 'filter-fixture', languages: [{ name: 'TypeScript', percentage: 100 }] },
+    ];
+    const filtered = filterProjects(withLanguage, { languages: [language], divisions: [], statuses: [], query: '' });
     expect(filtered.length).toBeGreaterThan(0);
     expect(filtered.every((project) => project.languages.some((entry) => entry.name === language))).toBe(true);
     expect(filterProjects(explorer, { languages: [], divisions: [], statuses: ['archived'], query: '' })).toEqual([]);

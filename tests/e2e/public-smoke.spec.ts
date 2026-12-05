@@ -28,15 +28,17 @@ test.describe("public pages render", () => {
       expect(text.length, "h1 should carry real copy on " + path).toBeGreaterThan(3);
       await expect(page.locator("main#main")).toBeVisible();
       await expect(page.locator("header").first()).toBeVisible();
-      const hasNav = await page.locator("nav[aria-label=\"Primary\"]").isVisible();
-      const hasMenu = await page.getByText("Menu", { exact: true }).first().isVisible();
-      expect(hasNav || hasMenu, "navigation affordance should be visible").toBe(true);
+      // AD-80: navigation lives behind the hamburger — the visible affordance
+      // is the "Open navigation menu" button in the header.
+      const hasMenuButton = await page.getByRole("button", { name: "Open navigation menu" }).isVisible();
+      expect(hasMenuButton, "navigation affordance should be visible").toBe(true);
     });
   }
 });
 
-test("private project is not reachable", async ({ page }) => {
-  const response = await page.goto("/projects/quantum-ledger");
+// AD-80: the demo seed projects were deleted; a deleted demo slug must 404.
+test("deleted demo project is not reachable", async ({ page }) => {
+  const response = await page.goto("/projects/edge-pulse");
   expect(response?.status()).toBe(404);
 });
 

@@ -52,6 +52,27 @@ function dropProcessDatabase(): void {
   resetConfigCache();
 }
 
+/**
+ * AD-80: demo projects are no longer seeded, so tests that need one create it
+ * explicitly. The fixture is a public demo-origin row: hidden from public
+ * reads by default, visible only with SHOW_DEMO_CONTENT=true, and never
+ * indexed.
+ */
+async function insertDemoFixture(): Promise<void> {
+  await harness.db.insert(projects).values({
+    id: 'demo_fixture',
+    slug: 'demo-fixture',
+    name: 'Demo Fixture',
+    tagline: 'Demo',
+    summary: 'Demo',
+    contentOrigin: 'demo',
+    visibility: 'public',
+    publishedAt: 1,
+    createdAt: 1,
+    updatedAt: 1,
+  });
+}
+
 beforeEach(async () => {
   harness = await createHarness();
   await seedStudioDatabase(harness.db);
@@ -66,13 +87,13 @@ afterEach(() => {
 describe('founder identity is real, editable and machine-readable', () => {
   it('seeds Mehrshad Hamavandy without inventing an employer or client history', async () => {
     const studio = await getStudioProfile();
-    expect(studio.studioName).toBe('Omnilert Lab');
+    expect(studio.studioName).toBe('OmniLertLab');
     expect(studio.founderName).toBe('Mehrshad Hamavandy');
     expect(studio.founderRole).toBe('Founder & software developer');
-    expect(studio.founderBio).toContain('Omnilert Lab');
+    expect(studio.founderBio).toContain('OmniLertLab');
     expect(studio.founderBio).not.toMatch(/client|testimonial|employer|years of experience/i);
     expect(studio.founderProfileUrl).toBe('https://github.com/omnilertlab');
-    expect(studio.founderSameAs).toEqual(['https://github.com/omnilertlab']);
+    expect(studio.founderSameAs).toEqual(['https://github.com/omnilertlab', 'https://omnilert.tech']);
   });
 
   it('stores flat feature flags and usable SEO defaults instead of silent empty fallbacks', async () => {
@@ -81,7 +102,7 @@ describe('founder identity is real, editable and machine-readable', () => {
     expect(studio.featureFlags.analyticsEnabled).toBe(false);
     expect(studio.featureFlags.showDemoContent).not.toBe(true);
     expect(studio.seoDefaults.title).toContain('Mehrshad Hamavandy');
-    expect(studio.seoDefaults.description).toContain('Omnilert Lab');
+    expect(studio.seoDefaults.description).toContain('OmniLertLab');
   });
 
   it('validates, persists and audits founder profile edits', async () => {
@@ -109,12 +130,17 @@ describe('founder identity is real, editable and machine-readable', () => {
   });
 });
 
-describe('demo content is explicit test data, never the production portfolio', () => {
-  it('marks every fictional seed project as demo and keeps one real public flagship', async () => {
+describe('seeded content is real work, never demo fixtures', () => {
+  // AD-80: the demo seed projects were deleted with their fixtures. Every
+  // seeded project is real work with a manual or GitHub origin; demo rows are
+  // test-only fixtures created explicitly inside a test, never seeded.
+  it('seeds only real projects with manual or GitHub origins', async () => {
     const rows = await harness.db.select({ slug: projects.slug, contentOrigin: projects.contentOrigin }).from(projects);
     const bySlug = new Map(rows.map((row) => [row.slug, row.contentOrigin]));
+    expect(rows).toHaveLength(SEED_PROJECTS.length);
     for (const project of SEED_PROJECTS) {
-      if (project.slug !== REAL_PUBLIC_SLUG) expect(bySlug.get(project.slug), project.slug).toBe('demo');
+      expect(['manual', 'github']).toContain(bySlug.get(project.slug));
+      expect(bySlug.get(project.slug), project.slug).not.toBe('demo');
     }
     expect(bySlug.get(REAL_PUBLIC_SLUG)).toBe('github');
   });
@@ -124,29 +150,31 @@ describe('demo content is explicit test data, never the production portfolio', (
     expect(project?.stack).toEqual(expect.arrayContaining(['Next.js', 'React', 'TypeScript', 'Drizzle ORM', 'LibSQL']));
   });
 
-  it('hides demo rows from every public read by default', async () => {
-    expect((await listPublicProjects()).map((project) => project.slug)).toEqual([REAL_PUBLIC_SLUG]);
+  it('lists every real project from every public read by default', async () => {
+    const expectedSlugs = [...SEED_PROJECTS.map((project) => project.slug)].sort();
+    expect([...(await listPublicProjects()).map((project) => project.slug)].sort()).toEqual(expectedSlugs);
     expect(await getPublicProject('edge-pulse')).toBeNull();
-    expect((await listAddressableProjects()).map((project) => project.slug)).toEqual([REAL_PUBLIC_SLUG]);
+    expect([...(await listAddressableProjects()).map((project) => project.slug)].sort()).toEqual(expectedSlugs);
     expect(await getPublicChangelog()).toEqual([]);
-    expect((await buildSearchIndex(1)).documents.map((document) => document.slug)).toEqual([REAL_PUBLIC_SLUG]);
+    expect([...(await buildSearchIndex(1)).documents.map((document) => document.slug)].sort()).toEqual(expectedSlugs);
     const entries = await sitemap();
     expect(entries.some((entry) => entry.url.includes('/projects/edge-pulse'))).toBe(false);
     expect(entries.some((entry) => entry.url.includes('/projects/' + REAL_PUBLIC_SLUG))).toBe(true);
   });
 
-  it('does not expose a demo project logo or relationship target', async () => {
-    const demo = await harness.db.select().from(projects).where(eq(projects.slug, 'edge-pulse')).limit(1);
+  it('does not expose a demo fixture logo or relationship target', async () => {
+    await insertDemoFixture();
+    const demo = await harness.db.select().from(projects).where(eq(projects.slug, 'demo-fixture')).limit(1);
     const real = await harness.db.select().from(projects).where(eq(projects.slug, REAL_PUBLIC_SLUG)).limit(1);
     expect(demo[0]).toBeDefined();
     expect(real[0]).toBeDefined();
     await harness.db.insert(mediaAssets).values({
       id: 'asset_demo_logo',
-      key: 'logos/edge-pulse.svg',
-      filename: 'edge-pulse.svg',
+      key: 'logos/demo-fixture.svg',
+      filename: 'demo-fixture.svg',
       contentType: 'image/svg+xml',
       checksumSha256: '0'.repeat(64),
-      altText: 'Edge Pulse',
+      altText: 'Demo Fixture',
       projectId: demo[0]!.id,
       createdAt: 1,
     });
@@ -161,24 +189,27 @@ describe('demo content is explicit test data, never the production portfolio', (
       sortOrder: 0,
       createdAt: 1,
     });
-    expect(await getPublicProjectLogoAsset('edge-pulse')).toBeNull();
+    expect(await getPublicProjectLogoAsset('demo-fixture')).toBeNull();
     const relationships = await getPublicRelationshipsForProjects([real[0]!.id]);
     expect(relationships.get(real[0]!.id)).toEqual([]);
   });
 
   it('includes demo rows only after explicit test-mode opt-in', async () => {
+    await insertDemoFixture();
+    expect((await listPublicProjects()).map((project) => project.slug)).not.toContain('demo-fixture');
     process.env.SHOW_DEMO_CONTENT = 'true';
     resetConfigCache();
     const listed = await listPublicProjects();
-    expect(listed.map((project) => project.slug)).toContain('edge-pulse');
+    expect(listed.map((project) => project.slug)).toContain('demo-fixture');
     expect(listed.map((project) => project.slug)).toContain(REAL_PUBLIC_SLUG);
-    expect((await getPublicProject('edge-pulse'))?.slug).toBe('edge-pulse');
+    expect((await getPublicProject('demo-fixture'))?.slug).toBe('demo-fixture');
   });
 
   it('marks opted-in demo project metadata as non-indexable', async () => {
+    await insertDemoFixture();
     process.env.SHOW_DEMO_CONTENT = 'true';
     resetConfigCache();
-    const metadata = await generateProjectMetadata({ params: Promise.resolve({ slug: 'edge-pulse' }) });
+    const metadata = await generateProjectMetadata({ params: Promise.resolve({ slug: 'demo-fixture' }) });
     expect(metadata.robots).toEqual({ index: false, follow: false });
   });
 });

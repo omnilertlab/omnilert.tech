@@ -46,7 +46,7 @@ export default async function AboutPage() {
         <div className="grid gap-10 md:grid-cols-12">
           <div className="min-w-0 md:col-span-8">
             <p className="text-sm font-medium text-muted-foreground">{studio.founderRole}</p>
-            <h1 className="mt-5 text-balance text-4xl font-semibold text-foreground sm:text-5xl md:text-6xl">
+            <h1 className="mt-5 text-balance text-display-sm font-semibold text-foreground">
               {studio.founderName}
             </h1>
           </div>
@@ -56,7 +56,7 @@ export default async function AboutPage() {
               href={studio.founderProfileUrl}
               target="_blank"
               rel="noreferrer noopener"
-              className={buttonStyles("secondary", "md", "mt-7")}
+              className={buttonStyles("ghost", "md", "mt-7")}
             >
               GitHub profile
             </a>
@@ -67,7 +67,7 @@ export default async function AboutPage() {
       <Section>
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-4">
-            <h2 className="text-3xl font-semibold tracking-tight text-foreground">How I work</h2>
+            <h2 className="text-heading-sm font-semibold tracking-tight text-foreground">How I work</h2>
             <p className="mt-4 max-w-prose text-base leading-7 text-muted-foreground">
               {studio.founderName} founded {studio.studioName} as a single-founder engineering workspace for building and documenting software in the open.
             </p>
@@ -83,11 +83,11 @@ export default async function AboutPage() {
         </div>
       </Section>
 
-      <section className="border-y border-border bg-surface">
+      <section className="border-y border-border">
         <Container className="py-14 md:py-20">
           <div className="grid gap-8 md:grid-cols-12 md:items-end">
             <div className="md:col-span-7">
-              <h2 className="text-3xl font-semibold tracking-tight text-foreground">Follow the engineering record</h2>
+              <h2 className="text-heading-sm font-semibold tracking-tight text-foreground">Follow the engineering record</h2>
               <p className="mt-4 max-w-prose text-base leading-7 text-muted-foreground">
                 Public projects and their engineering records are the useful evidence of the work. Unsupported metrics are not used as a substitute for it.
               </p>

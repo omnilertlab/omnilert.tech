@@ -70,7 +70,7 @@ export function CompareMatrix({ projects }: { projects: CompareProject[] }) {
     <section aria-labelledby={uid + "-heading"} className="mt-16">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 id={uid + "-heading"} className="text-2xl font-semibold tracking-tight text-foreground">Compare projects</h2>
+          <h2 id={uid + "-heading"} className="text-heading-sm font-semibold tracking-tight text-foreground">Compare projects</h2>
           <p className="mt-2 max-w-prose text-base leading-7 text-muted-foreground">
             Select up to {MAX_COMPARE} projects to compare their source, status and published records.
           </p>
@@ -93,8 +93,8 @@ export function CompareMatrix({ projects }: { projects: CompareProject[] }) {
               aria-pressed={isSelected}
               aria-describedby={disabled ? uid + "-cap" : undefined}
               className={cn(
-                "min-h-11 rounded-md border px-4 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-                isSelected ? "border-foreground bg-foreground text-background" : "border-border text-muted-foreground hover:text-foreground",
+                "min-h-11 rounded-full border px-4 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+                isSelected ? "border-frost bg-frost text-void" : "border-border text-muted-foreground hover:text-foreground",
                 disabled && "opacity-40",
               )}
             >
@@ -115,7 +115,7 @@ export function CompareMatrix({ projects }: { projects: CompareProject[] }) {
           aria-haspopup="dialog"
           aria-expanded={open}
           onClick={() => setOpen(true)}
-          className="min-h-11 rounded-md border border-foreground bg-foreground px-4 text-sm font-medium text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          className="min-h-11 rounded-full border border-frost bg-frost px-4 text-sm font-medium text-void focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
           Open compare drawer
         </button>
@@ -123,7 +123,7 @@ export function CompareMatrix({ projects }: { projects: CompareProject[] }) {
           <button
             type="button"
             onClick={() => setSelected([])}
-            className="min-h-11 rounded-md border border-border px-4 text-sm font-medium text-muted-foreground hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            className="min-h-11 rounded-full border border-border px-4 text-sm font-medium text-muted-foreground hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             Clear selection
           </button>

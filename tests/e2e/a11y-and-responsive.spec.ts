@@ -11,7 +11,7 @@ import AxeBuilder from "@axe-core/playwright";
  * mouse.
  */
 
-const PUBLIC_ROUTES = ["/", "/projects", "/projects/chronicle-db", "/changelog", "/roadmap", "/docs", "/about", "/status"];
+const PUBLIC_ROUTES = ["/", "/projects", "/projects/mcp-trust-ledger", "/changelog", "/roadmap", "/docs", "/about", "/status"];
 
 test.describe("responsive and accessible public surfaces", () => {
   for (const route of PUBLIC_ROUTES) {

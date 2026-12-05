@@ -1,11 +1,13 @@
 /**
  * Idempotent studio seed ([DB-2], [PRJ-16]).
  *
- * `seedStudioDatabase()` writes the studio profile, four divisions, eight
- * projects plus one private draft, 24 docs, 18 releases, 20 roadmap items and
- * 10 relationships inside a single transaction. It is safe to call repeatedly:
- * existing rows are detected by slug and left untouched, so a re-run never
- * duplicates or overwrites admin edits.
+ * AD-80: `seedStudioDatabase()` writes the studio profile, six divisions and
+ * eight public projects inside a single transaction. No docs, releases, roadmap
+ * items or relationships are seeded — the demo content that used to fill those
+ * tables was deleted with the demo projects, and real content is added only
+ * when real content exists. It is safe to call repeatedly: existing rows are
+ * detected by slug and left untouched, so a re-run never duplicates or
+ * overwrites admin edits.
  */
 import { eq } from 'drizzle-orm';
 import type { DbClient } from '@/lib/db/index';
@@ -21,7 +23,7 @@ import {
 } from '@/lib/db/schema';
 import { SEED_EPOCH, stableId } from '@/lib/ids';
 import { getConfig } from '@/lib/config';
-import { assertDocsMatchProjects, buildDocRows } from '@/lib/seed/docs';
+import { assertDocsMatchProjects, buildDocRows, seededDocCount } from '@/lib/seed/docs';
 import { SEED_GUIDES, buildGuideRows } from '@/lib/seed/guides';
 import { buildRelationshipRows, SEED_RELATIONSHIPS } from '@/lib/seed/relationships';
 import { buildReleaseRows, SEED_RELEASES } from '@/lib/seed/releases';
@@ -67,7 +69,7 @@ export function seedManifest(): SeedSummary {
     siteSettings: 1,
     divisions: SEED_DIVISIONS.length,
     projects: SEED_PROJECTS.length,
-    docs: SEED_PROJECTS.length > 0 ? 24 : 0,
+    docs: seededDocCount() + SEED_GUIDES.length,
     releases: SEED_RELEASES.length,
     roadmapItems: SEED_ROADMAP_ITEMS.length,
     relationships: SEED_RELATIONSHIPS.length,

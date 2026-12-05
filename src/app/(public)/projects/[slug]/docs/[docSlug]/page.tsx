@@ -76,7 +76,7 @@ export default async function ProjectDocPage({ params }: PageProps) {
             <p className="text-xs font-medium uppercase tracking-widest text-muted">{doc.tokenEstimate} tokens</p>
             <CopyButton value={"/projects/" + project.slug + "/docs/" + doc.slug + ".md"} />
           </div>
-          <h1 className="mt-4 text-3xl font-semibold tracking-tight text-ink">{doc.title}</h1>
+          <h1 className="mt-4 text-heading-sm font-semibold tracking-tight text-ink">{doc.title}</h1>
           <p className="mt-3 text-lg text-muted">{doc.summary}</p>
           <div className="mt-8 border-t border-line pt-8">
             <Markdown>{doc.bodyMarkdown}</Markdown>

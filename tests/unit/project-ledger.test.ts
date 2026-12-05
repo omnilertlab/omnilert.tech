@@ -6,7 +6,7 @@ import { ProjectLedger, type LedgerProject } from '@/components/project-ledger';
 function project(overrides: Partial<LedgerProject> = {}): LedgerProject {
   return {
     slug: 'omnilert-lab',
-    name: 'Omnilert Lab',
+    name: 'OmniLertLab',
     tagline: 'The platform behind this site.',
     status: 'in_development',
     stack: ['Next.js', 'TypeScript'],
@@ -25,12 +25,12 @@ describe('ProjectLedger', () => {
   it('renders source links without claiming unsupported popularity, uptime or health', () => {
     const html = renderToStaticMarkup(createElement(ProjectLedger, {
       projects: [project({
-        links: [{ label: 'Repository', href: 'https://github.com/omnilertlab/omnilertlab', kind: 'repo' }],
+        links: [{ label: 'Repository', href: 'https://github.com/omnilertlab/omnilert.tech', kind: 'repo' }],
       })],
     }));
 
     expect(html).toContain('href="/projects/omnilert-lab"');
-    expect(html).toContain('href="https://github.com/omnilertlab/omnilertlab"');
+    expect(html).toContain('href="https://github.com/omnilertlab/omnilert.tech"');
     expect(html).toContain('rel="noreferrer noopener"');
     expect(html).toContain('Source available');
     expect(html).not.toMatch(/Stars|Uptime|Health grade|Commits \/ 30d/i);

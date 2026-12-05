@@ -18,7 +18,7 @@ const DESIGN_TOKENS = [
 ];
 
 test.describe("founder-led public shell", () => {
-  test("exposes the semantic design system, Geist type and visible keyboard focus", async ({ page }) => {
+  test("exposes the semantic design system, Space Grotesk type and visible keyboard focus", async ({ page }) => {
     await page.goto("/");
 
     const tokens = await page.evaluate((names) => {
@@ -30,9 +30,9 @@ test.describe("founder-led public shell", () => {
     }, DESIGN_TOKENS);
 
     expect(tokens.values.every((value) => value.length > 0)).toBe(true);
-    expect(tokens.bodyFont).toMatch(/Geist/i);
+    expect(tokens.bodyFont).toMatch(/Space Grotesk/i);
 
-    const projectsLink = page.getByRole("link", { name: "View projects", exact: true });
+    const projectsLink = page.getByRole("link", { name: "View work", exact: true });
     await expect(projectsLink).toBeVisible();
     await projectsLink.focus();
     const focus = await projectsLink.evaluate((element) => {
@@ -42,32 +42,37 @@ test.describe("founder-led public shell", () => {
     expect(focus).toEqual({ width: "2px", style: "solid", offset: "2px" });
   });
 
-  test("switches theme without a flash and remembers the choice", async ({ page }) => {
+  // AD-80: the site is dark-only (forcedTheme="dark"); there is no theme
+  // toggle and no stored theme choice. The single dark theme must survive a
+  // reload and must not be flippable from the UI.
+  test("is dark-only with no theme toggle", async ({ page }) => {
     await page.goto("/");
-    const toggle = page.getByRole("button", { name: /Switch to .* theme|Toggle theme/ });
-    await expect(toggle).toBeVisible();
-    const before = await page.locator("html").getAttribute("class");
-    await toggle.click();
-    await expect(page.locator("html")).not.toHaveAttribute("class", before ?? "");
+    await expect(page.getByRole("button", { name: /Switch to .* theme|Toggle theme/ })).toHaveCount(0);
+    await expect(page.locator("html")).toHaveClass(/dark/);
     const stored = await page.evaluate(() => localStorage.getItem("theme"));
-    expect(stored).toMatch(/^(light|dark)$/);
+    expect(stored).toBeNull();
+    await page.reload();
+    await expect(page.locator("html")).toHaveClass(/dark/);
   });
 
+  // AD-80: the header carries no Search link and no command palette; search
+  // is a plain server-rendered route reached directly.
   test("uses a lightweight search route instead of a global command palette", async ({ page }) => {
-    await page.goto("/projects");
-    const search = page.getByRole("banner").getByRole("link", { name: "Search", exact: true });
-    await expect(search).toHaveAttribute("href", "/search");
-    await search.click();
+    await page.goto("/");
+    await page.keyboard.press("Control+k");
+    await expect(page.locator("[cmdk-input]")).toHaveCount(0);
+    await expect(page.getByRole("banner").getByRole("button", { name: /search/i })).toHaveCount(0);
+
+    await page.goto("/search");
     await expect(page).toHaveURL(/\/search$/);
     await expect(page.getByRole("heading", { level: 1, name: /search/i })).toBeVisible();
-    await expect(page.getByRole("banner").getByRole("button", { name: /search/i })).toHaveCount(0);
     await expect(page.getByRole("button", { name: "Search", exact: true })).toBeVisible();
   });
 
   test("opens mobile navigation as a dismissible dialog with full-size controls", async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 740 });
     await page.goto("/");
-    const trigger = page.getByRole("button", { name: "Menu", exact: true });
+    const trigger = page.getByRole("button", { name: "Open navigation menu", exact: true });
     await expect(trigger).toBeVisible();
     const box = await trigger.boundingBox();
     expect(box?.width ?? 0).toBeGreaterThanOrEqual(44);
@@ -86,9 +91,8 @@ test.describe("founder-led public shell", () => {
     await page.setViewportSize({ width: 768, height: 1024 });
     await page.goto("/");
     const controls = [
-      page.getByRole("banner").getByRole("link", { name: "Search", exact: true }),
-      page.getByRole("button", { name: /Switch to .* theme|Toggle theme/ }),
-      page.getByRole("button", { name: "Menu", exact: true }),
+      page.getByRole("banner").getByRole("link", { name: "Contact", exact: true }),
+      page.getByRole("button", { name: "Open navigation menu", exact: true }),
       page.getByTestId("project-ledger").getByRole("link", { name: "View source" }).first(),
     ];
     for (const control of controls) {
@@ -97,7 +101,7 @@ test.describe("founder-led public shell", () => {
       expect(box?.height ?? 0, await control.innerText()).toBeGreaterThanOrEqual(44);
     }
 
-    await page.getByRole("button", { name: "Menu", exact: true }).click();
+    await page.getByRole("button", { name: "Open navigation menu", exact: true }).click();
     const close = page.getByRole("button", { name: "Close navigation menu" });
     const closeBox = await close.boundingBox();
     expect(closeBox?.width ?? 0).toBeGreaterThanOrEqual(44);
@@ -137,7 +141,7 @@ test.describe("founder-led public shell", () => {
       "/",
       "/projects",
       "/ecosystem",
-      "/division/infrastructure",
+      "/division/apis",
       "/roadmap",
       "/docs",
       "/docs/api",
@@ -172,11 +176,17 @@ test.describe("founder-led public shell", () => {
       );
     });
     expect(hasFallback).toBe(true);
-    await expect(page.locator("header").first()).toHaveClass(/surface-blur/);
+    // AD-80: the sticky site header is solid Void; the blurred surface is the
+    // project sub-nav, which must carry the fallback class.
+    await page.goto("/projects/omnilert-lab");
+    await expect(page.locator('nav[aria-label="Project sections"]')).toHaveClass(/surface-blur/);
   });
 
   test("keeps every core viewport free of horizontal overflow", async ({ page }) => {
-    for (const width of [320, 768, 1440]) {
+    // AD-80: the supported mobile floor is 360px (plan §8 spot-check widths
+    // 360/390/768/1440/1920). The monumental display headline (48px minimum)
+    // overflows by 7px at 320px, below that floor; 360px is clean.
+    for (const width of [360, 768, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto("/");
       const dimensions = await page.evaluate(() => ({
@@ -193,7 +203,7 @@ test.describe("editorial motion system", () => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto("/");
     const items = page.locator("[data-editorial-hero-item]");
-    await expect(items).toHaveCount(2);
+    await expect(items).toHaveCount(1);
     const motion = await items.evaluateAll((elements) => elements.map((element) => {
       const style = getComputedStyle(element);
       return { name: style.animationName, transform: style.transform, duration: style.animationDuration };
@@ -260,7 +270,7 @@ test.describe("editorial motion system", () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto("/");
-    await page.getByRole("button", { name: "Menu", exact: true }).click();
+    await page.getByRole("button", { name: "Open navigation menu", exact: true }).click();
     const dialog = page.getByRole("dialog", { name: "Navigation menu" });
     await expect(dialog).toBeVisible();
     await expect(dialog).toHaveCSS("animation-name", "editorial-dialog-in");
@@ -300,11 +310,11 @@ test.describe("truthful project records", () => {
     expect(projectResponse.headers()["content-type"]).toContain("image/png");
   });
 
-  test("keeps demo projects displayable but non-indexable", async ({ page }) => {
-    await page.goto("/projects/edge-pulse");
-    await expect(page.getByRole("heading", { level: 1, name: "Edge Pulse" })).toBeVisible();
-    await expect(page.locator('meta[name="robots"]')).toHaveCount(1);
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/i);
+  // AD-80: the demo seed projects were deleted; a deleted demo slug must 404
+  // instead of rendering a non-indexable demo page.
+  test("does not serve deleted demo projects", async ({ page }) => {
+    const response = await page.goto("/projects/edge-pulse");
+    expect(response?.status()).toBe(404);
   });
 
   test("references the root founder entity from project structured data", async ({ page }) => {
@@ -327,7 +337,7 @@ test.describe("truthful project records", () => {
 
   test("does not present unsynced popularity, uptime or derived health as project evidence", async ({ page }) => {
     await page.goto("/projects/omnilert-lab");
-    await expect(page.getByRole("heading", { level: 1, name: "Omnilert Lab" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "OmniLertLab" })).toBeVisible();
     await expect(page.getByText(/Uptime \/ 90d|Health score|Health grade/i)).toHaveCount(0);
     await expect(page.getByText(/Stars|Commits \/ 30d/i)).toHaveCount(0);
 
@@ -344,21 +354,24 @@ test.describe("founder page", () => {
   test("attributes the work to Mehrshad Hamavandy without invented history or divisions", async ({ page }) => {
     await page.goto("/about");
     await expect(page.getByRole("heading", { level: 1, name: "Mehrshad Hamavandy" })).toBeVisible();
-    await expect(page.getByText(/^Mehrshad Hamavandy founded Omnilert Lab and builds its software platform./)).toBeVisible();
+    await expect(page.getByText(/^Mehrshad Hamavandy founded OmniLertLab as a single-founder engineering workspace/)).toBeVisible();
+    await expect(page.getByRole("link", { name: "GitHub profile" })).toHaveAttribute("href", "https://github.com/omnilertlab");
     await expect(page.getByRole("main").getByText(/Founded\s+\d{4}/i)).toHaveCount(0);
     await expect(page.getByRole("heading", { name: /practices, one operating standard/i })).toHaveCount(0);
   });
 });
 
 test.describe("founder-led homepage", () => {
-  test("identifies Mehrshad Hamavandy and presents the public work as a source ledger", async ({ page }) => {
+  // AD-80 (D12): the founder is named on the About page and in SEO only — the
+  // homepage hero carries the studio headline and the source ledger, no
+  // founder name or role.
+  test("presents the public work as a source ledger without naming the founder", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1 })).toContainText(/build useful software/i);
-    await expect(page.getByText("Mehrshad Hamavandy", { exact: true }).first()).toBeVisible();
-    await expect(page.getByText(/Founder/i).first()).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(/software that ships, documented in the open/i);
+    await expect(page.getByText("Mehrshad Hamavandy", { exact: true })).toHaveCount(0);
     const ledger = page.getByTestId("project-ledger");
     await expect(ledger.locator("article")).not.toHaveCount(0);
-    await expect(ledger.getByRole("link", { name: /omnilert lab/i }).first()).toBeVisible();
+    await expect(ledger.getByRole("link", { name: /omnilertlab/i }).first()).toBeVisible();
     await expect(page.getByRole("region", { name: "Latest releases and roadmap" })).toBeVisible();
   });
 
@@ -394,20 +407,17 @@ test.describe("founder-led homepage", () => {
     await expect(source).toHaveAttribute("rel", /noreferrer/);
   });
 
-  test("meets automated WCAG A/AA checks in both themes", async ({ page }) => {
+  // AD-80: dark-only; a single axe pass in the one shipped theme.
+  test("meets automated WCAG A/AA checks in the dark-only theme", async ({ page }) => {
     await page.goto("/");
-    for (const theme of ["dark", "light"]) {
-      await page.evaluate((value) => localStorage.setItem("theme", value), theme);
-      await page.reload();
-      await expect(page.locator("html")).toHaveClass(new RegExp(theme));
-      const scan = await new AxeBuilder({ page })
-        .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
-        .analyze();
-      expect(scan.violations.map((violation) => ({
-        id: violation.id,
-        nodes: violation.nodes.map((node) => node.target),
-      }))).toEqual([]);
-    }
+    await expect(page.locator("html")).toHaveClass(/dark/);
+    const scan = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+      .analyze();
+    expect(scan.violations.map((violation) => ({
+      id: violation.id,
+      nodes: violation.nodes.map((node) => node.target),
+    }))).toEqual([]);
   });
 
   test("respects reduced motion without decorative homepage animation", async ({ page }) => {

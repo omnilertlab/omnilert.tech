@@ -130,15 +130,14 @@ describe('public feature-flag defaults and navigation', () => {
     const tree = await PublicLayout({ children: createElement('span', null, 'public') });
     const all = elements(tree);
     const header = all.find((element) => Array.isArray(element.props.nav));
-    const footer = all.find((element) => Array.isArray(element.props.columns));
     expect(header).toBeDefined();
-    expect(footer).toBeDefined();
     const nav = header?.props.nav as { href: string }[];
-    const columns = footer?.props.columns as { links: { href: string }[] }[];
     expect(nav.map((item) => item.href)).toEqual(['/projects', '/about']);
-    expect(columns.flatMap((column) => column.links.map((link) => link.href))).not.toEqual(
-      expect.arrayContaining(['/docs', '/roadmap', '/changelog']),
-    );
+    // AD-80: the footer is a single quiet line with legal links only; it
+    // never links to docs, roadmap or changelog.
+    const footer = all.find((element) => typeof element.props.supportEmail === 'string');
+    expect(footer).toBeDefined();
+    expect(hrefs(tree)).not.toEqual(expect.arrayContaining(['/docs', '/roadmap', '/changelog']));
   });
 });
 
@@ -398,7 +397,7 @@ describe('disabled content in project exports and discovery', () => {
     expect(response.status).toBe(200);
     const body = await response.json() as Record<string, unknown>;
     expect(body).not.toHaveProperty('releasesPublished');
-    expect(body.projectsPublished).toBe(1);
+    expect(body.projectsPublished).toBe(8);
   });
 });
 
@@ -431,7 +430,7 @@ describe('truthful project exports', () => {
     );
     expect(csv).toContain("'=HYPERLINK");
     expect(csv).toContain('omnilert-lab,');
-    expect(csv).toContain('github,https://github.com/omnilertlab/omnilertlab');
+    expect(csv).toContain('github,https://github.com/omnilertlab/omnilert.tech');
     expect(csv).not.toMatch(/stars|forks|open_issues/i);
     expect(JSON.stringify(payload)).not.toMatch(/stars|forks|openIssues/i);
     for (const slug of demoSlugs()) {
@@ -441,7 +440,7 @@ describe('truthful project exports', () => {
     const founderProject = payload.projects.find((project) => project.slug === 'omnilert-lab');
     expect(founderProject).toMatchObject({
       contentOrigin: 'github',
-      repository: 'https://github.com/omnilertlab/omnilertlab',
+      repository: 'https://github.com/omnilertlab/omnilert.tech',
       githubSyncedAt: null,
     });
     expect(typeof founderProject?.docsCount).toBe('number');
@@ -468,8 +467,22 @@ describe('MCP feature flags and demo exclusion', () => {
   });
 
   it('rejects direct MCP reads of demo projects', async () => {
+    // AD-80: no demo project is seeded any more, so the rejection is exercised
+    // with an explicit demo fixture row.
+    await harness.db.insert(projects).values({
+      id: 'demo_fixture',
+      slug: 'demo-fixture',
+      name: 'Demo Fixture',
+      tagline: 'Demo',
+      summary: 'Demo',
+      contentOrigin: 'demo',
+      visibility: 'public',
+      publishedAt: 1,
+      createdAt: 1,
+      updatedAt: 1,
+    });
     const mcp = await load<typeof import('@/lib/mcp')>('@/lib/mcp');
-    await expect(mcp.callMcpTool(harness.db, access, 'get_project', { slug: 'edge-pulse' })).rejects.toMatchObject({
+    await expect(mcp.callMcpTool(harness.db, access, 'get_project', { slug: 'demo-fixture' })).rejects.toMatchObject({
       code: mcp.JSONRPC_ERRORS.invalid_params,
     });
   });
@@ -490,15 +503,15 @@ describe('MCP feature flags and demo exclusion', () => {
 
   it('hides release tools and release projections when releases are disabled', async () => {
     await setFlags({ releasesEnabled: false, docsEnabled: false });
-    await harness.db.update(projects).set({ contentOrigin: 'manual' }).where(eq(projects.slug, 'edge-pulse'));
+    await harness.db.update(projects).set({ contentOrigin: 'manual' }).where(eq(projects.slug, 'edge-apis'));
     const mcp = await load<typeof import('@/lib/mcp')>('@/lib/mcp');
-    await expect(mcp.callMcpTool(harness.db, access, 'get_changelog', { slug: 'edge-pulse' })).rejects.toMatchObject({
+    await expect(mcp.callMcpTool(harness.db, access, 'get_changelog', { slug: 'edge-apis' })).rejects.toMatchObject({
       code: mcp.JSONRPC_ERRORS.forbidden,
     });
     const tools = await mcp.handleJsonRpc(harness.db, access, { jsonrpc: '2.0', id: 1, method: 'tools/list' });
     const names = ((tools as { result: { tools: { name: string }[] } }).result.tools).map((tool) => tool.name);
     expect(names).not.toContain('get_changelog');
-    const project = await mcp.callMcpTool(harness.db, access, 'get_project', { slug: 'edge-pulse' });
+    const project = await mcp.callMcpTool(harness.db, access, 'get_project', { slug: 'edge-apis' });
     expect(project.structuredContent).not.toHaveProperty('latestRelease');
     expect(project.structuredContent).not.toHaveProperty('releasesCount');
     expect(project.structuredContent).not.toHaveProperty('docsCount');
@@ -666,13 +679,17 @@ describe('disabled content is not fetched or advertised', () => {
     await setFlags({ docsEnabled: false });
     vi.doMock('next/headers', () => ({ headers: async () => new Headers() }));
     const projectPage = await import('@/app/(public)/projects/[slug]/page');
-    const copyModule = await import('@/components/ui/copy-button');
-    const tree = await projectPage.default({ params: Promise.resolve({ slug: 'edge-pulse' }) });
-    expect(hrefs(tree)).not.toContain('/projects/edge-pulse/docs');
-    expect(elements(tree).some((element) => element.type === copyModule.CopyButton)).toBe(false);
+    // AD-80: the page is rendered for a real project now (edge-pulse is gone).
+    // The Markdown control is demo-gated, not docs-gated, so its absence is
+    // asserted on the demo ledger row below, not on this page.
+    const tree = await projectPage.default({ params: Promise.resolve({ slug: 'edge-apis' }) });
+    expect(hrefs(tree)).not.toContain('/projects/edge-apis/docs');
 
-    const metadata = await projectPage.generateMetadata({ params: Promise.resolve({ slug: 'edge-pulse' }) });
-    expect(metadata.alternates).toEqual({ canonical: '/projects/edge-pulse' });
+    const metadata = await projectPage.generateMetadata({ params: Promise.resolve({ slug: 'edge-apis' }) });
+    expect(metadata.alternates).toEqual({
+      canonical: '/projects/edge-apis',
+      types: { 'text/markdown': '/projects/edge-apis.md' },
+    });
 
     const ledgerModule = await import('@/components/project-ledger');
     const ledgerTree = ledgerModule.ProjectLedger({

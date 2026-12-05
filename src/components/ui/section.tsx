@@ -7,12 +7,12 @@ export interface SectionProps {
 }
 
 export function Container({ className, children }: SectionProps) {
-  return <div className={cn("mx-auto w-full max-w-public px-6 md:px-8", className)}>{children}</div>;
+  return <div className={cn("mx-auto w-full max-w-public px-6 lg:px-32", className)}>{children}</div>;
 }
 
 export function Section({ id, className, children }: SectionProps) {
   return (
-    <section id={id} className={cn("py-14 md:py-20 xl:py-24", className)}>
+    <section id={id} className={cn("py-20 md:py-24 xl:py-28", className)}>
       <Container>{children}</Container>
     </section>
   );
@@ -28,10 +28,10 @@ export interface SectionHeadingProps {
 
 export function SectionHeading({ eyebrow, title, description, className, level = 2 }: SectionHeadingProps) {
   const Heading = level === 1 ? "h1" : "h2";
-  const size = level === 1 ? "text-display-sm" : "text-3xl md:text-4xl";
+  const size = level === 1 ? "text-display-sm" : "text-heading-sm md:text-heading";
   return (
     <div className={cn("max-w-3xl", className)}>
-      {eyebrow ? <p className="text-sm font-medium text-muted-foreground">{eyebrow}</p> : null}
+      {eyebrow ? <p className="text-sm font-medium uppercase tracking-widest text-muted-foreground">{eyebrow}</p> : null}
       <Heading className={cn("text-balance font-semibold tracking-tight text-foreground", eyebrow ? "mt-3" : "", size)}>
         {title}
       </Heading>

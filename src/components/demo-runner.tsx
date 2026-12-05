@@ -27,7 +27,7 @@ export function DemoRunner({ spec }: { spec: DemoSpec }) {
         </div>
         {spec.prompt ? (
           <div className="mt-3 text-muted">
-            <span className="text-accent">$</span> {spec.prompt}
+            <span className="text-ink">$</span> {spec.prompt}
           </div>
         ) : null}
         <div className="mt-4 space-y-1 overflow-x-auto rounded bg-canvas p-3">
@@ -36,7 +36,7 @@ export function DemoRunner({ spec }: { spec: DemoSpec }) {
               key={idx}
               className={
                 line.tone === "success"
-                  ? "text-accent"
+                  ? "text-ink"
                   : line.tone === "danger"
                     ? "text-ink"
                     : "text-muted"

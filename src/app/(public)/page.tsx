@@ -48,33 +48,18 @@ export default async function HomePage() {
   return (
     <>
       <section className="border-b border-border">
-        <Container className="grid gap-12 py-14 md:grid-cols-12 md:gap-10 md:py-20 xl:py-24">
-          <div data-editorial-hero-item className="min-w-0 md:col-span-8">
-            <p className="text-base font-medium text-muted-foreground">
-              <span>{studio.founderName}</span> <span className="text-border-strong">/</span> {studio.founderRole}
-            </p>
-            <h1 className="mt-6 max-w-4xl text-balance text-4xl font-semibold text-foreground sm:text-5xl md:text-6xl xl:text-7xl">
+        <Container className="py-20 md:py-28 xl:py-32">
+          <div data-editorial-hero-item className="max-w-5xl">
+            <p className="text-sm font-medium uppercase tracking-widest text-muted-foreground">Independent software lab</p>
+            <h1 className="mt-6 text-balance text-display font-bold uppercase tracking-tight text-foreground">
               {studio.heroHeadline}
             </h1>
-            <p className="mt-7 max-w-2xl text-lg leading-8 text-muted-foreground">{studio.heroSubheadline}</p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Link href="/projects" className={buttonStyles("primary")}>View projects</Link>
-              <Link href="/about" className={buttonStyles("secondary")}>About {studio.founderName}</Link>
+            <p className="mt-8 max-w-2xl text-lead text-muted-foreground">{studio.heroSubheadline}</p>
+            <div className="mt-10 flex flex-wrap gap-3">
+              <Link href="/projects" className={buttonStyles("primary")}>View work</Link>
+              <Link href="/about" className={buttonStyles("ghost")}>About the lab</Link>
             </div>
           </div>
-
-          <aside data-editorial-hero-item aria-labelledby="founder-note-heading" className="min-w-0 border-t border-border pt-6 md:col-span-4 md:border-l md:border-t-0 md:pl-8 md:pt-0">
-            <h2 id="founder-note-heading" className="text-lg font-semibold text-foreground">A note on the work</h2>
-            <p className="mt-4 text-base leading-7 text-muted-foreground">{studio.founderBio}</p>
-            <a
-              href={studio.founderProfileUrl}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="mt-5 inline-flex min-h-11 items-center text-sm font-medium text-foreground underline decoration-border-strong underline-offset-4 hover:decoration-foreground"
-            >
-              Founder profile on GitHub
-            </a>
-          </aside>
         </Container>
       </section>
 
@@ -82,7 +67,7 @@ export default async function HomePage() {
         <Container className="py-14 md:py-20 xl:py-24">
           <div className="grid gap-5 md:grid-cols-12 md:items-end">
             <div className="md:col-span-7">
-              <h2 id="project-ledger-heading" className="text-balance text-3xl font-semibold tracking-tight text-foreground md:text-4xl">
+              <h2 id="project-ledger-heading" className="text-balance text-display-sm font-bold tracking-tight text-foreground">
                 Public work, with its sources.
               </h2>
             </div>
@@ -96,11 +81,11 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      <section aria-labelledby="inspect-work-heading" className="border-y border-border bg-surface">
+      <section aria-labelledby="inspect-work-heading" className="border-y border-border">
         <Container className="py-14 md:py-20">
           <div className="grid gap-8 md:grid-cols-12">
             <div className="md:col-span-5">
-              <h2 id="inspect-work-heading" className="text-3xl font-semibold tracking-tight text-foreground">
+              <h2 id="inspect-work-heading" className="text-heading-sm font-semibold tracking-tight text-foreground md:text-heading">
                 Inspect the work
               </h2>
               <p className="mt-4 max-w-prose text-base leading-7 text-muted-foreground">
@@ -112,13 +97,13 @@ export default async function HomePage() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="flex min-h-24 items-center justify-between gap-6 border-b border-border py-5 hover:bg-surface-subtle"
+                  className="group flex min-h-24 items-center justify-between gap-6 border-b border-border py-5"
                 >
                   <span>
                     <span className="block text-base font-medium text-foreground">{item.title}</span>
                     <span className="mt-1 block text-base leading-7 text-muted-foreground">{item.detail}</span>
                   </span>
-                  <span aria-hidden="true" className="text-xl text-muted-foreground">↗</span>
+                  <span aria-hidden="true" className="text-xl text-muted-foreground transition-colors group-hover:text-frost">↗</span>
                 </Link>
               ))}
             </div>

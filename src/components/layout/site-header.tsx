@@ -1,14 +1,11 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { buttonStyles } from "@/components/ui/button";
 import { Container } from "@/components/ui/section";
-import { Modal } from "@/components/ui/dialog";
-import { ThemeToggle } from "./theme-toggle";
 
 export interface NavItem {
   label: string;
@@ -17,94 +14,125 @@ export interface NavItem {
 
 export interface SiteHeaderProps {
   studioName: string;
+  tagline: string;
+  supportEmail: string;
   nav: NavItem[];
   className?: string;
 }
 
-export function SiteHeader({ studioName, nav, className }: SiteHeaderProps) {
+export function SiteHeader({ studioName, tagline, supportEmail, nav, className }: SiteHeaderProps) {
   const pathname = usePathname();
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const wasOpenRef = useRef(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+    closeButtonRef.current?.focus();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [menuOpen]);
+
+  useEffect(() => {
+    if (!menuOpen && wasOpenRef.current) menuButtonRef.current?.focus();
+    wasOpenRef.current = menuOpen;
+  }, [menuOpen]);
+
   return (
-    <header className={cn("surface-blur sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur", className)}>
-      <Container className="flex h-16 items-center justify-between gap-4">
-        <Link
-          href="/"
-          className="inline-flex min-h-11 min-w-0 items-center gap-3 text-sm font-semibold tracking-tight text-foreground"
-          aria-label={studioName + " home"}
-        >
-          <img src="/icon.svg" alt="" aria-hidden="true" className="size-7 shrink-0 rounded-sm" />
-          <span className="truncate">{studioName}</span>
-        </Link>
-
-        <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
-          {nav.map((item) => {
-            const active = pathname === item.href || pathname.startsWith(item.href + "/");
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={active ? "page" : undefined}
-                className={cn(
-                  "inline-flex min-h-11 items-center rounded-md px-3 text-sm transition-colors duration-fast",
-                  active ? "bg-surface-subtle text-foreground" : "text-muted-foreground hover:text-foreground",
-                )}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
-
-        <div className="flex shrink-0 items-center gap-1">
-          <Link href="/search" className={buttonStyles("ghost", "sm", "px-2 md:px-3")}>
-            Search
+    <header className={cn("sticky top-0 z-40 bg-void", className)}>
+      <Container className="flex h-18 items-center gap-4">
+        <div className="flex flex-1 items-center">
+          <Link
+            href="/"
+            className="inline-flex min-h-11 min-w-0 items-center gap-3 text-sm font-semibold tracking-tight text-foreground"
+            aria-label={studioName + " home"}
+          >
+            <img src="/icon.svg" alt="" aria-hidden="true" className="size-7 shrink-0 rounded-sm" />
+            <span className="truncate">{studioName}</span>
           </Link>
-          <ThemeToggle />
+        </div>
+
+        <p className="hidden max-w-64 justify-self-center truncate text-sm text-muted-foreground lg:block xl:max-w-md">{tagline}</p>
+
+        <div className="flex flex-1 items-center justify-end gap-2">
+          <Link href={"mailto:" + supportEmail} className={buttonStyles("primary", "sm")}>
+            Contact
+          </Link>
           <button
             ref={menuButtonRef}
             type="button"
             onClick={() => setMenuOpen(true)}
-            className={buttonStyles("ghost", "sm", "gap-2 px-2 lg:hidden")}
+            className="inline-flex min-h-11 min-w-11 flex-col items-center justify-center gap-1.5 rounded-none px-3"
             aria-haspopup="dialog"
             aria-expanded={menuOpen}
+            aria-controls="site-menu-overlay"
+            aria-label="Open navigation menu"
           >
-            <Menu aria-hidden="true" className="size-4" />
-            <span>Menu</span>
+            <span aria-hidden="true" className="block h-px w-3.5 bg-frost" />
+            <span aria-hidden="true" className="block h-px w-3.5 bg-frost" />
           </button>
         </div>
       </Container>
 
-      <Modal
-        open={menuOpen}
-        onOpenChange={setMenuOpen}
-        title="Navigation menu"
-        description={"Browse " + studioName + "'s public pages."}
-        closeLabel="Close navigation menu"
-        className="top-16 max-w-md"
-        returnFocusRef={menuButtonRef}
-      >
-        <nav aria-label="Mobile primary" className="min-h-0 flex-1 overflow-y-auto p-3">
-          {nav.map((item) => {
-            const active = pathname === item.href || pathname.startsWith(item.href + "/");
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setMenuOpen(false)}
-                aria-current={active ? "page" : undefined}
-                className={cn(
-                  "flex min-h-12 items-center rounded-md px-4 text-base transition-colors",
-                  active ? "bg-surface-subtle text-foreground" : "text-muted-foreground hover:bg-surface-subtle hover:text-foreground",
-                )}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
-      </Modal>
+      {menuOpen ? (
+        <div
+          id="site-menu-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Navigation menu"
+          data-state="open"
+          className="editorial-dialog-overlay fixed inset-0 z-50 flex flex-col bg-void"
+        >
+          <Container className="flex h-18 shrink-0 items-center justify-between gap-4">
+            <Link
+              href="/"
+              onClick={() => setMenuOpen(false)}
+              className="inline-flex min-h-11 min-w-0 items-center gap-3 text-sm font-semibold tracking-tight text-foreground"
+              aria-label={studioName + " home"}
+            >
+              <img src="/icon.svg" alt="" aria-hidden="true" className="size-7 shrink-0 rounded-sm" />
+              <span className="truncate">{studioName}</span>
+            </Link>
+            <button
+              ref={closeButtonRef}
+              type="button"
+              onClick={() => setMenuOpen(false)}
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-none px-3 text-sm text-muted-foreground transition-colors hover:text-foreground"
+              aria-label="Close navigation menu"
+            >
+              Close
+            </button>
+          </Container>
+          <Container className="flex min-h-0 flex-1 flex-col justify-center">
+            <nav aria-label="Primary" className="flex flex-col">
+              {nav.map((item) => {
+                const active = pathname === item.href || pathname.startsWith(item.href + "/");
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMenuOpen(false)}
+                    aria-current={active ? "page" : undefined}
+                    className={cn(
+                      "flex min-h-12 items-center border-t border-border py-4 text-heading-sm font-medium tracking-tight transition-colors",
+                      active ? "text-frost" : "text-muted-foreground hover:text-frost",
+                    )}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
+            </nav>
+            <p className="mt-12 border-t border-border pt-6 text-xs text-graphite-text">
+              © {new Date().getFullYear()} {studioName} · {supportEmail}
+            </p>
+          </Container>
+        </div>
+      ) : null}
     </header>
   );
 }

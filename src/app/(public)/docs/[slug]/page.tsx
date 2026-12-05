@@ -41,7 +41,7 @@ export default async function GuidePage({ params }: PageProps) {
       <div className="mt-8 grid gap-12 md:grid-cols-12">
         <article className="md:col-span-8">
           <div className="flex items-start justify-between gap-4">
-            <h1 className="text-3xl font-semibold tracking-tight text-ink">{guide.title}</h1>
+            <h1 className="text-heading-sm font-semibold tracking-tight text-ink">{guide.title}</h1>
             <CopyButton value={"/docs/" + guide.slug} />
           </div>
           <p className="mt-3 text-lg text-muted">{guide.summary}</p>

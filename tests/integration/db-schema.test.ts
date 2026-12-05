@@ -135,19 +135,19 @@ describe('DB-2: idempotent seed', () => {
     const first = await seedStudioDatabase(db.db);
     expect(first.seeded).toBe(true);
     expect(first.siteSettings).toBe(1);
-    expect(first.divisions).toBe(4);
-    expect(first.projects).toBe(10);
+    expect(first.divisions).toBe(6);
+    expect(first.projects).toBe(8);
     // Project docs plus the twelve studio guides ([PUB-11]).
     expect(first.docs).toBe(seededDocCount() + SEED_GUIDES.length);
-    expect(first.docs).toBe(37);
-    expect(first.releases).toBe(18);
-    expect(first.roadmapItems).toBe(20);
-    expect(first.relationships).toBe(11);
+    expect(first.docs).toBe(12);
+    expect(first.releases).toBe(0);
+    expect(first.roadmapItems).toBe(0);
+    expect(first.relationships).toBe(0);
     const second = await seedStudioDatabase(db.db);
     expect(second.seeded).toBe(false);
     expect(await needsSeed(db)).toBe(false);
-    expect(await db.db.select().from(projects)).toHaveLength(10);
-    expect(await db.db.select().from(projectDocs)).toHaveLength(37);
+    expect(await db.db.select().from(projects)).toHaveLength(8);
+    expect(await db.db.select().from(projectDocs)).toHaveLength(12);
   });
 
   it('bootstraps migrations and seed on first read, then stays a no-op', async () => {
@@ -156,7 +156,7 @@ describe('DB-2: idempotent seed', () => {
     const first = await ensureDatabaseReady({ handle: db });
     expect(first.migrations.applied.length).toBeGreaterThanOrEqual(1);
     expect(first.seeded?.seeded).toBe(true);
-    expect(first.seeded?.projects).toBe(10);
+    expect(first.seeded?.projects).toBe(8);
     const second = await ensureDatabaseReady({ handle: db });
     expect(second.migrations.applied).toHaveLength(0);
     expect(second.seeded).toBeNull();
@@ -174,6 +174,8 @@ describe('DB-2: idempotent seed', () => {
     expect(rows[0]?.primaryDomain.length).toBeGreaterThan(0);
   });
 
+  // AD-80: the seed declares no private or unlisted projects — every seeded
+  // project is public, and private drafts are created by admins, not seeded.
   it('keeps private and unlisted seeds out of the public set', async () => {
     const db = await freshHandle();
     await seedStudioDatabase(db.db);
@@ -182,10 +184,10 @@ describe('DB-2: idempotent seed', () => {
     expect(publicSlugs).toHaveLength(8);
     for (const slug of PRIVATE_SEED_SLUGS) expect(publicSlugs).not.toContain(slug);
     for (const slug of UNLISTED_SEED_SLUGS) expect(publicSlugs).not.toContain(slug);
-    const privateRows = rows.filter((row) => row.visibility === 'private');
-    expect(privateRows.length).toBe(1);
-    expect(privateRows[0]?.slug).toBe(PRIVATE_SEED_SLUGS[0]);
-    expect(privateRows[0]?.publishedAt).toBeNull();
+    expect(PRIVATE_SEED_SLUGS).toHaveLength(0);
+    expect(UNLISTED_SEED_SLUGS).toHaveLength(0);
+    expect(rows.filter((row) => row.visibility === 'private')).toHaveLength(0);
+    expect(rows.filter((row) => row.visibility === 'unlisted')).toHaveLength(0);
   });
 
   it('spreads seed content across the projects so pages can render', async () => {
@@ -197,8 +199,10 @@ describe('DB-2: idempotent seed', () => {
     // still have to reach every project that ships documentation.
     const projectDocsRows = docs.filter((row) => row.projectId !== null);
     expect(projectDocsRows.length).toBe(docs.length - SEED_GUIDES.length);
-    expect(new Set(projectDocsRows.map((row) => row.projectId)).size).toBe(9);
-    expect(new Set(releases.map((row) => row.projectId)).size).toBe(7);
+    // AD-80: no project docs or releases are seeded — the demo content was
+    // deleted with the demo projects, so both spreads are empty by design.
+    expect(new Set(projectDocsRows.map((row) => row.projectId)).size).toBe(0);
+    expect(new Set(releases.map((row) => row.projectId)).size).toBe(0);
     for (const row of projectDocsRows) {
       expect(row.isPublished).toBe(true);
       expect(row.tokenEstimate).toBeGreaterThan(0);
@@ -226,7 +230,7 @@ describe('DB-3/DB-4: rows and JSON payloads survive a round trip', () => {
   it('tolerates corrupt JSON without throwing', async () => {
     const db = await freshHandle();
     await seedStudioDatabase(db.db);
-    const target = SEED_IDS.project('aether-queue');
+    const target = SEED_IDS.project('mcp-trust-ledger');
     await db.db.update(projects).set({ stackJson: '{not json' }).where(eq(projects.id, target));
     const rows = await db.db.select().from(projects).where(eq(projects.id, target));
     expect(rows[0]?.stackJson).toBe('{not json');
@@ -246,10 +250,10 @@ describe('DB-3/DB-4: rows and JSON payloads survive a round trip', () => {
 
   it('exposes every seed collection through the module surface', () => {
     expect(SEED_GUIDES).toHaveLength(12);
-    expect(SEED_ROADMAP_ITEMS).toHaveLength(20);
-    expect(SEED_RELEASES).toHaveLength(18);
-    expect(SEED_DOCS.length).toBe(25);
-    expect(SEED_COUNTS).toMatchObject({ divisions: 4, projects: 10, guides: 12 });
+    expect(SEED_ROADMAP_ITEMS).toHaveLength(0);
+    expect(SEED_RELEASES).toHaveLength(0);
+    expect(SEED_DOCS.length).toBe(0);
+    expect(SEED_COUNTS).toMatchObject({ divisions: 6, projects: 8, guides: 12 });
   });
 });
 
@@ -257,7 +261,14 @@ describe('DB-5: cascade deletes and transactions', () => {
   it('deletes child rows when a project is removed', async () => {
     const db = await freshHandle();
     await seedStudioDatabase(db.db);
-    const projectId = SEED_IDS.project('aether-queue');
+    const projectId = SEED_IDS.project('mcp-trust-ledger');
+    const otherId = SEED_IDS.project('edge-apis');
+    // AD-80: no child rows are seeded any more, so the cascade is exercised
+    // with rows created in-test for a real seeded project.
+    await db.db.insert(projectDocs).values({ id: 'doc_cascade', projectId, slug: 'cascade-doc', title: 'Cascade doc', bodyMarkdown: '# Cascade doc', createdAt: 1, updatedAt: 1 });
+    await db.db.insert(projectReleases).values({ id: 'rel_cascade', projectId, version: '0.0.1', title: 'Cascade release', releasedAt: 1, createdAt: 1, updatedAt: 1 });
+    await db.db.insert(projectRoadmapItems).values({ id: 'rm_cascade', projectId, title: 'Cascade roadmap item', createdAt: 1, updatedAt: 1 });
+    await db.db.insert(projectRelationships).values({ id: 'edge_cascade', sourceProjectId: projectId, targetProjectId: otherId, createdAt: 1 });
     expect((await db.db.select().from(projectDocs).where(eq(projectDocs.projectId, projectId))).length).toBeGreaterThan(0);
     await db.db.delete(projects).where(eq(projects.id, projectId));
     expect(await db.db.select().from(projectDocs).where(eq(projectDocs.projectId, projectId))).toHaveLength(0);
@@ -272,11 +283,11 @@ describe('DB-5: cascade deletes and transactions', () => {
   it('nulls the division reference instead of deleting the project', async () => {
     const db = await freshHandle();
     await seedStudioDatabase(db.db);
-    const divisionId = SEED_IDS.division('infrastructure');
+    const divisionId = SEED_IDS.division('apis');
     expect((await db.db.select().from(projects).where(eq(projects.divisionId, divisionId))).length).toBeGreaterThan(0);
     await db.db.delete(divisions).where(eq(divisions.id, divisionId));
     expect(await db.db.select().from(projects).where(eq(projects.divisionId, divisionId))).toHaveLength(0);
-    expect(await db.db.select().from(projects)).toHaveLength(10);
+    expect(await db.db.select().from(projects)).toHaveLength(8);
   });
 
   it('rolls a transaction back when the callback throws', async () => {
@@ -295,7 +306,7 @@ describe('DB-5: cascade deletes and transactions', () => {
   it('keeps media assets when their project is deleted', async () => {
     const db = await freshHandle();
     await seedStudioDatabase(db.db);
-    const projectId = SEED_IDS.project('chronicle-db');
+    const projectId = SEED_IDS.project('mcp-trust-ledger');
     await db.db.insert(mediaAssets).values({ id: 'ma_test', projectId, key: 'k/x.png', filename: 'x.png', contentType: 'image/png', byteSize: 12, checksumSha256: 'abc', createdAt: 1 });
     await db.db.delete(projects).where(eq(projects.id, projectId));
     const assets = await db.db.select().from(mediaAssets).where(eq(mediaAssets.id, 'ma_test'));
@@ -348,13 +359,13 @@ describe('DB-3: strict JSON column validation', () => {
   it('degrades a corrupted row to defaults instead of throwing', async () => {
     const db = await freshHandle();
     await seedStudioDatabase(db.db);
-    const target = SEED_IDS.project('lattice-ui');
+    const target = SEED_IDS.project('mcp-trust-ledger');
     await db.db.update(projects).set({ customMetricsJson: '[[[', languagesJson: 'nope' }).where(eq(projects.id, target));
     const rows = await db.db.select().from(projects).where(eq(projects.id, target));
     const parsed = parseRowJsonColumns(rows[0] as Record<string, unknown>);
     expect(parsed.customMetricsJson).toEqual([]);
     expect(parsed.languagesJson).toEqual({});
-    expect(parsed.slug).toBe('lattice-ui');
+    expect(parsed.slug).toBe('mcp-trust-ledger');
   });
 });
 
@@ -365,8 +376,8 @@ describe('BRAND requirements ([BRAND-1]–[BRAND-4])', () => {
     const settings = await db.db.select().from(siteSettings).limit(1);
     expect(settings).toHaveLength(1);
     const row = settings[0];
-    expect(row?.studioName).toBe('Omnilert Lab');
-    expect(row?.primaryDomain).toBe('omnilertlab.com');
+    expect(row?.studioName).toBe('OmniLertLab');
+    expect(row?.primaryDomain).toBe('omnilert.tech');
     expect(row?.accentHex).toBeTruthy();
   });
 

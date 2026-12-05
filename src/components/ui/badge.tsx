@@ -3,12 +3,12 @@ import { cn } from "@/lib/utils";
 export type BadgeTone = "neutral" | "accent" | "success" | "warning" | "danger" | "info";
 
 const TONES: Record<BadgeTone, string> = {
-  neutral: "border-border bg-surface-subtle text-muted-foreground",
-  accent: "border-accent bg-accent text-accent-ink",
-  success: "border-status-ok/40 bg-status-ok/10 text-status-ok",
-  warning: "border-status-warn/40 bg-status-warn/10 text-status-warn",
-  danger: "border-status-danger/40 bg-status-danger/10 text-status-danger",
-  info: "border-status-info/40 bg-status-info/10 text-status-info",
+  neutral: "border-border text-muted-foreground",
+  accent: "border-frost text-frost",
+  success: "border-border text-muted-foreground",
+  warning: "border-border text-muted-foreground",
+  danger: "border-border text-muted-foreground",
+  info: "border-border text-muted-foreground",
 };
 
 export interface BadgeProps {

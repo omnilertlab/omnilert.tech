@@ -1,0 +1,2 @@
+$ tsx tools/report.ts
+report: wrote VERIFICATION_REPORT.md (178 requirements, PASS 178)

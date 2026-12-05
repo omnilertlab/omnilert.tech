@@ -26,7 +26,7 @@ const LOG_FILE = path.join(LOG_DIR, 'privacy.log');
 const PORT = Number(process.env.PRIVACY_PORT ?? 3411);
 const BASE = 'http://127.0.0.1:' + String(PORT);
 
-const ROUTES = ['/', '/projects', '/projects/chronicle-db', '/changelog', '/roadmap', '/docs', '/about', '/status', '/privacy', '/terms', '/accessibility', '/disclosures', '/tools/stack-explorer'];
+const ROUTES = ['/', '/projects', '/projects/mcp-trust-ledger', '/changelog', '/roadmap', '/docs', '/about', '/status', '/privacy', '/terms', '/accessibility', '/disclosures', '/tools/stack-explorer'];
 
 /** Cookies a first-party studio session legitimately sets on first paint. */
 const ESSENTIAL_COOKIES = new Set<string>(['foundry_session', 'foundry_consent', 'foundry_csrf']);

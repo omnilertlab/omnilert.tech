@@ -53,16 +53,20 @@ describe('REL-1: canonical edge kinds', () => {
   });
 
   it('derives inbound edges with the inverse kind', () => {
-    const edges = resolveBidirectionalEdges('chronicle-db');
+    // AD-80: the seed carries no edges, so the derivation is exercised with an
+    // explicit edge set instead of invented seed rows.
+    const edges = resolveBidirectionalEdges('edge-apis', [
+      { sourceSlug: 'apify-actors', targetSlug: 'edge-apis', kind: 'depends_on', label: 'Feeds compliance checks', sortOrder: 0 },
+    ]);
     expect(edges.inbound.length).toBeGreaterThan(0);
     for (const edge of edges.inbound) {
       expect(RELATIONSHIP_KINDS).toContain(edge.kind);
     }
-    // "specter-eval depends_on chronicle-db" is reported to chronicle-db as an
+    // "apify-actors depends_on edge-apis" is reported to edge-apis as an
     // inbound edge of kind `powers` (source stays the page's own project).
-    const fromSpecter = edges.inbound.find((edge) => edge.targetSlug === 'specter-eval');
-    expect(fromSpecter?.kind).toBe('powers');
-    expect(fromSpecter?.sourceSlug).toBe('chronicle-db');
+    const fromApify = edges.inbound.find((edge) => edge.targetSlug === 'apify-actors');
+    expect(fromApify?.kind).toBe('powers');
+    expect(fromApify?.sourceSlug).toBe('edge-apis');
   });
 
   it('never authors a self-link in the seed data', () => {
@@ -72,8 +76,18 @@ describe('REL-1: canonical edge kinds', () => {
     }
   });
 
-  it('covers all six kinds across the seed set', () => {
-    const kinds = new Set(SEED_RELATIONSHIPS.map((relationship) => relationship.kind));
+  it('covers all six kinds across the edge set', () => {
+    // AD-80: the seed carries no edges (no invented relationships), so kind
+    // coverage is proven through the resolver with one explicit edge per kind.
+    expect(SEED_RELATIONSHIPS).toHaveLength(0);
+    const kinds = new Set(
+      (['powers', 'depends_on', 'companion_to', 'succeeded_by', 'shared_core', 'spin_off_of'] as const).map(
+        (kind, index) =>
+          resolveBidirectionalEdges('edge-apis', [
+            { sourceSlug: 'edge-apis', targetSlug: 'apify-actors', kind, label: 'kind ' + index, sortOrder: index },
+          ]).outbound[0]?.kind,
+      ),
+    );
     expect([...kinds].sort()).toEqual([...RELATIONSHIP_KINDS].sort());
   });
 });

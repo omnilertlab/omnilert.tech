@@ -1,0 +1,28 @@
+[WebServer]    ▲ Next.js 15.5.28
+[WebServer]    - Local:        http://localhost:3211
+[WebServer]    - Network:      http://198.19.0.2:3211
+[WebServer] 
+[WebServer]  ✓ Starting...
+[WebServer]  ✓ Ready in 4.2s
+[WebServer]  ○ Compiling /middleware ...
+[WebServer]  ✓ Compiled /middleware in 508ms (116 modules)
+[WebServer]  ○ Compiling / ...
+[WebServer]  ✓ Compiled / in 6.1s (1077 modules)
+[WebServer]  GET / 200 in 8623ms
+
+Running 1 test using 1 worker
+
+[WebServer]  ○ Compiling /api/auth/dev-login ...
+[WebServer]  ✓ Compiled /api/auth/dev-login in 2.9s (1109 modules)
+[WebServer]  POST /api/auth/dev-login 200 in 3368ms
+[WebServer]  ○ Compiling /admin/settings ...
+[WebServer]  ✓ Compiled /admin/settings in 3s (1164 modules)
+[WebServer]  GET /admin/settings 200 in 4162ms
+[WebServer]  ⚠ Cross origin request detected from 127.0.0.1 to /_next/* resource. In a future major version of Next.js, you will need to explicitly configure "allowedDevOrigins" in next.config to allow this.
+[WebServer] Read more: https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins
+[WebServer]  POST /admin/settings 200 in 650ms
+[WebServer]  GET /admin/settings 200 in 407ms
+[WebServer]  GET / 200 in 598ms
+  ✓  1 [admin-desktop] › tests/e2e/public-and-admin.spec.ts:762:3 › admin console › ADM-15 settings saved in the console rebrand the public site (15.0s)
+
+  1 passed (34.1s)

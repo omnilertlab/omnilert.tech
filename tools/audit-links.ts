@@ -16,7 +16,7 @@ const LOG_FILE = path.join(LOG_DIR, 'links.log');
 const PORT = Number(process.env.LINKS_PORT ?? 3418);
 const BASE = 'http://127.0.0.1:' + String(PORT);
 
-const ROUTES = ['/', '/projects', '/projects/chronicle-db', '/changelog', '/roadmap', '/docs', '/about', '/status'];
+const ROUTES = ['/', '/projects', '/projects/mcp-trust-ledger', '/changelog', '/roadmap', '/docs', '/about', '/status'];
 const chunks: string[] = [];
 
 function log(line: string): void { chunks.push(line); console.log(line); }

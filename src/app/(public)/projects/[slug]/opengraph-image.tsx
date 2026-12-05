@@ -43,10 +43,6 @@ export default async function OpenGraphImage({ params }: ImageProps) {
         <div style={{ display: "flex", alignItems: "stretch" }}>
           <div style={{ display: "flex", width: 8, background: OG_THEME.accent }} />
           <div style={{ display: "flex", flexDirection: "column", marginLeft: 36 }}>
-            <div style={{ display: "flex", alignItems: "baseline", fontSize: 26, color: OG_THEME.muted }}>
-              <span>{studio.founderName}</span>
-              <span style={{ marginLeft: 8 }}>/ {studio.founderRole}</span>
-            </div>
             <div style={{ marginTop: 24, fontSize: 82, fontWeight: 600, letterSpacing: -2, lineHeight: 1.05 }}>{name}</div>
             <div style={{ marginTop: 20, maxWidth: 900, fontSize: 30, lineHeight: 1.35, color: OG_THEME.muted }}>{tagline}</div>
           </div>

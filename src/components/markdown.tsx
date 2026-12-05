@@ -6,10 +6,10 @@ import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import { SANITIZE_SCHEMA } from "@/lib/security/sanitize-md";
 
 const components: Components = {
-  h1: ({ children }) => <h1 className="mt-10 text-3xl font-semibold tracking-tight text-ink">{children}</h1>,
+  h1: ({ children }) => <h1 className="mt-10 text-heading-sm font-semibold tracking-tight text-ink">{children}</h1>,
   h2: ({ children }) => <h2 className="mt-10 text-2xl font-semibold tracking-tight text-ink">{children}</h2>,
   h3: ({ children }) => <h3 className="mt-8 text-xl font-semibold tracking-tight text-ink">{children}</h3>,
-  p: ({ children }) => <p className="mt-4 leading-7 text-muted">{children}</p>,
+  p: ({ children }) => <p className="mt-4 leading-relaxed text-muted">{children}</p>,
   a: ({ href, children }) => (
     <a href={href} className="text-ink underline decoration-line underline-offset-4 hover:decoration-ink">
       {children}
@@ -17,7 +17,7 @@ const components: Components = {
   ),
   ul: ({ children }) => <ul className="mt-4 list-disc space-y-2 pl-6 text-muted">{children}</ul>,
   ol: ({ children }) => <ol className="mt-4 list-decimal space-y-2 pl-6 text-muted">{children}</ol>,
-  li: ({ children }) => <li className="leading-7">{children}</li>,
+  li: ({ children }) => <li className="leading-relaxed">{children}</li>,
   blockquote: ({ children }) => (
     <blockquote className="mt-4 border-l-2 border-line pl-4 text-muted">{children}</blockquote>
   ),

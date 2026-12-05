@@ -24,7 +24,7 @@ Python-2.0, Artistic-2.0, Zlib, MIT-0).
 
 | Asset | Source | Licence | Use |
 | --- | --- | --- | --- |
-| Geist Sans / Geist Mono | Vercel (geist package) | SIL Open Font License 1.1 | UI typography |
+| Space Grotesk Variable / JetBrains Mono Variable | @fontsource-variable (Fontsource) | SIL Open Font License 1.1 | UI typography |
 | Lucide icons | lucide.dev | ISC | Interface iconography |
 | Placeholder project artwork | generated locally (SVG) | CC0-1.0 | Seed project media |
 
