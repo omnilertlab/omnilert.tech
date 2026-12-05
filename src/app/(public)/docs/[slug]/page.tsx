@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Section } from "@/components/ui";
 import { Markdown } from "@/components/markdown";
+import { ScrollProgress } from "@/components/scroll-progress";
 import { CopyButton } from "@/components/ui/copy-button";
 import { getPublicGuide, listPublicGuides } from "@/lib/content/guides";
 import { getStudioProfile } from "@/lib/content/studio";
@@ -30,7 +31,9 @@ export default async function GuidePage({ params }: PageProps) {
   const index = guides.findIndex((entry) => entry.slug === guide.slug);
   const next = index >= 0 && index < guides.length - 1 ? guides[index + 1] : undefined;
   return (
-    <Section className="pt-12">
+    <>
+      <ScrollProgress />
+      <Section className="pt-12">
       <nav aria-label="Breadcrumb" className="text-xs text-muted">
         <ol className="flex gap-2">
           <li><Link href="/docs" className="hover:text-ink">Docs</Link></li>
@@ -68,5 +71,6 @@ export default async function GuidePage({ params }: PageProps) {
         </aside>
       </div>
     </Section>
+    </>
   );
 }

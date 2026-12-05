@@ -159,6 +159,9 @@ describe('SEC-3: the middleware file is where Next.js loads it', () => {
     for (const publicPath of ['/projects', '/projects/:path*', '/changelog', '/roadmap']) {
       expect(mod.config.matcher).toContain(publicPath);
     }
+    // The catch-all must exist: without it an unknown path never runs the
+    // middleware and its 404 response carries no CSP ([SEC-1] 404 gap).
+    expect(mod.config.matcher.some((entry) => entry.startsWith('/((?!'))).toBe(true);
   });
 });
 
@@ -249,6 +252,22 @@ describe('SEC-3/SEC-4: guards and CSRF are enforced over HTTP', () => {
       expect(response.status, publicPath + ' must not be refused by the CSRF pre-check').not.toBe(403);
       expect([200, 301, 302, 307, 308, 404]).toContain(response.status);
     }
+  }, 120_000);
+
+  it('serves a 404 with the full security-header set, including the CSP ([SEC-1])', async () => {
+    // Regression proof for the 404 gap: the middleware matcher used to list
+    // only known routes, so an unknown URL never ran the middleware and its
+    // 404 response carried no Content-Security-Policy at all.
+    const response = await request(server.baseUrl, '/does-not-exist-12345');
+    expect(response.status).toBe(404);
+    const csp = String(response.headers['content-security-policy'] ?? '');
+    expect(csp).toContain("default-src 'self'");
+    expect(csp).toContain("frame-src 'none'");
+    expect(csp).toContain("object-src 'none'");
+    expect(String(response.headers['x-frame-options'] ?? '')).toBe('DENY');
+    expect(String(response.headers['strict-transport-security'] ?? '')).toContain('max-age=63072000');
+    expect(String(response.headers['x-content-type-options'] ?? '')).toBe('nosniff');
+    expect(String(response.headers['referrer-policy'] ?? '')).toBe('strict-origin-when-cross-origin');
   }, 120_000);
 
   it('rewrites a public page to its markdown twin only because the middleware runs', async () => {

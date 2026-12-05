@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Badge, Section, SectionHeading } from "@/components/ui";
+import { Reveal } from "@/components/reveal";
+import { ScrollProgress } from "@/components/scroll-progress";
 import { getPublicChangelog } from "@/lib/content/projects";
 import { getStudioProfile } from "@/lib/content/studio";
 
@@ -22,16 +24,20 @@ export default async function ChangelogPage() {
   if (studio.featureFlags.publicSiteEnabled === false || studio.featureFlags.releasesEnabled === false) notFound();
   const entries = await getPublicChangelog(40);
   return (
-    <Section className="pt-16">
-      <SectionHeading
-        level={1}
-        eyebrow="Changelog"
-        title="Shipping log."
-        description="A single stream of every published release across the portfolio."
-      />
+    <>
+      <ScrollProgress />
+      <Section className="pt-16">
+      <Reveal>
+        <SectionHeading
+          level={1}
+          eyebrow="Changelog"
+          title="Shipping log."
+          description="A single stream of every published release across the portfolio."
+        />
+      </Reveal>
       <ol className="mt-12 space-y-10">
-        {entries.map((entry) => (
-          <li key={entry.id} className="border-t border-line pt-6">
+        {entries.map((entry, index) => (
+          <Reveal as="li" key={entry.id} index={index} className="border-t border-line pt-6">
             <div className="flex flex-wrap items-center gap-3">
               <Link href={"/projects/" + entry.projectSlug} className="text-sm font-medium text-ink hover:underline">
                 {entry.projectName}
@@ -48,9 +54,10 @@ export default async function ChangelogPage() {
                 {entry.added.slice(0, 4).map((item) => <li key={item}>{item}</li>)}
               </ul>
             ) : null}
-          </li>
+          </Reveal>
         ))}
       </ol>
     </Section>
+    </>
   );
 }

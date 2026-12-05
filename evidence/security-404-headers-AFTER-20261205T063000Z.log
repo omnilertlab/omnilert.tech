@@ -1,0 +1,52 @@
+=== AFTER FIX (corrected): GET /does-not-exist-12345 ===
+HTTP/1.1 404 Not Found
+Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+X-Frame-Options: DENY
+Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+Cross-Origin-Opener-Policy: same-origin
+content-security-policy: default-src 'self'; script-src 'self' 'nonce-c527f365-62a8-4e9b-bda5-719d4bd79616' 'strict-dynamic'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+Cache-Control: private, no-cache, no-store, max-age=0, must-revalidate
+Vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding
+Content-Type: text/html; charset=utf-8
+Date: Sat, 05 Dec 2026 06:22:25 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+
+=== AFTER FIX (corrected): GET / ===
+HTTP/1.1 200 OK
+Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+X-Frame-Options: DENY
+Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+Cross-Origin-Opener-Policy: same-origin
+content-security-policy: default-src 'self'; script-src 'self' 'nonce-5776ed05-76b2-488b-8910-f5bb507038d9' 'strict-dynamic'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+Vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding
+link: </icon.svg>; rel=preload; as="image"
+Cache-Control: private, no-cache, no-store, max-age=0, must-revalidate
+Content-Type: text/html; charset=utf-8
+Date: Sat, 05 Dec 2026 06:22:26 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+
+=== AFTER FIX (corrected): GET /projects/does-not-exist-12345 (nested 404) ===
+HTTP/1.1 404 Not Found
+Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+X-Frame-Options: DENY
+Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+Cross-Origin-Opener-Policy: same-origin
+content-security-policy: default-src 'self'; script-src 'self' 'nonce-633a658c-bea1-4026-9b76-10b4e049d7c8' 'strict-dynamic'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+Vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding
+link: </icon.svg>; rel=preload; as="image"
+Cache-Control: private, no-cache, no-store, max-age=0, must-revalidate
+Content-Type: text/html; charset=utf-8
+Date: Sat, 05 Dec 2026 06:22:26 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+

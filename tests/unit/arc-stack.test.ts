@@ -28,8 +28,8 @@ describe("[ARC-1] pinned technology stack", () => {
 
   it("pins the framework and runtime versions the brief names", () => {
     expect(installed.next).toMatch(/^15\.5\./);
-    expect(installed.react).toBe("19.0.0");
-    expect(installed["react-dom"]).toBe("19.0.0");
+    expect(installed.react).toBe("19.3.1");
+    expect(installed["react-dom"]).toBe("19.3.1");
     expect(installed.typescript).toMatch(/\^5\./);
   });
 

@@ -179,8 +179,8 @@ export default async function ProjectPage({ params }: PageProps) {
         </p>
 
         <MetricGrid className="mt-10">
-          {docsEnabled ? <Metric label="Published docs" value={String(project.docsCount)} /> : null}
-          {releasesEnabled ? <Metric label="Published releases" value={String(project.releasesCount)} /> : null}
+          {docsEnabled ? <Metric label="Published docs" value={String(project.docsCount)} numericValue={project.docsCount} /> : null}
+          {releasesEnabled ? <Metric label="Published releases" value={String(project.releasesCount)} numericValue={project.releasesCount} /> : null}
           <Metric label="Record updated" value={project.updatedAt.toISOString().slice(0, 10)} />
         </MetricGrid>
 
@@ -189,10 +189,10 @@ export default async function ProjectPage({ params }: PageProps) {
             <h2 className="text-lg font-semibold text-foreground">GitHub snapshot</h2>
             <p className="mt-1 text-sm leading-6 text-muted-foreground">Repository metadata captured at the last successful source sync.</p>
             <MetricGrid className="mt-5">
-              <Metric label="Stars" value={project.stars.toLocaleString("en-US")} />
-              <Metric label="Forks" value={project.forks.toLocaleString("en-US")} />
-              <Metric label="Open issues" value={project.openIssues.toLocaleString("en-US")} />
-              <Metric label="Commits / 30d" value={String(project.commits30d)} />
+              <Metric label="Stars" value={project.stars.toLocaleString("en-US")} numericValue={project.stars} />
+              <Metric label="Forks" value={project.forks.toLocaleString("en-US")} numericValue={project.forks} />
+              <Metric label="Open issues" value={project.openIssues.toLocaleString("en-US")} numericValue={project.openIssues} />
+              <Metric label="Commits / 30d" value={String(project.commits30d)} numericValue={project.commits30d} />
             </MetricGrid>
           </div>
         ) : null}

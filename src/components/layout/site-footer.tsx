@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Reveal } from "@/components/reveal";
 import { Container } from "@/components/ui/section";
 
 export interface SiteFooterProps {
@@ -9,7 +10,8 @@ export interface SiteFooterProps {
 export function SiteFooter({ studioName, supportEmail }: SiteFooterProps) {
   return (
     <footer className="border-t border-border">
-      <Container className="flex flex-col gap-2 py-8 text-xs text-graphite-text md:flex-row md:items-center md:justify-between">
+      <Container className="py-8 text-xs text-graphite-text">
+        <Reveal className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
         <p>
           © {new Date().getFullYear()} {studioName} ·{" "}
           <Link href={"mailto:" + supportEmail} className="transition-colors hover:text-frost">
@@ -30,6 +32,7 @@ export function SiteFooter({ studioName, supportEmail }: SiteFooterProps) {
             Accessibility
           </Link>
         </nav>
+        </Reveal>
       </Container>
     </footer>
   );

@@ -26,13 +26,14 @@ describe('CFG-2: ConfigValidationError shape', () => {
 describe('SEC-1: security headers and CSP', () => {
   it('emits the exact required directive set', () => {
     const csp = buildCsp();
-    for (const directive of ['default-src', 'script-src', 'style-src', 'img-src', 'font-src', 'connect-src', 'object-src', 'frame-ancestors', 'base-uri', 'form-action']) {
+    for (const directive of ['default-src', 'script-src', 'style-src', 'img-src', 'font-src', 'connect-src', 'object-src', 'frame-src', 'frame-ancestors', 'base-uri', 'form-action']) {
       expect(csp).toContain(directive);
     }
     expect(csp).toContain("default-src 'self'");
     expect(csp).toContain("object-src 'none'");
+    expect(csp).toContain("frame-src 'none'");
     expect(csp).toContain("frame-ancestors 'none'");
-    expect(Object.keys(BASE_CSP)).toHaveLength(10);
+    expect(Object.keys(BASE_CSP)).toHaveLength(11);
   });
 
   it('supports nonce, extra connect-src and upgrade-insecure-requests', () => {
@@ -52,9 +53,10 @@ describe('SEC-1: security headers and CSP', () => {
     // unsafe-inline, so the document CSP must be clean in every directive.
     expect(csp).not.toContain('unsafe-inline');
     expect(csp).not.toContain('unsafe-eval');
-    for (const directive of ['default-src', 'script-src', 'style-src', 'img-src', 'font-src', 'connect-src', 'object-src', 'frame-ancestors', 'base-uri', 'form-action']) {
+    for (const directive of ['default-src', 'script-src', 'style-src', 'img-src', 'font-src', 'connect-src', 'object-src', 'frame-src', 'frame-ancestors', 'base-uri', 'form-action']) {
       expect(csp).toContain(directive);
     }
+    expect(csp).toContain("frame-src 'none'");
   });
 
   it('relaxes script-src only in the documented dev mode, nothing else ([AUD-SEC-2])', () => {

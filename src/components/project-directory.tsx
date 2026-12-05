@@ -3,6 +3,7 @@
 import { useId, useState } from "react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { Reveal } from "@/components/reveal";
 import { StatusBadge } from "@/components/ui/status-badge";
 
 export interface DirectoryProject {
@@ -53,7 +54,7 @@ export function ProjectDirectory({ projects }: { projects: DirectoryProject[] })
             <label
               key={option}
               className={cn(
-                "inline-flex min-h-11 cursor-pointer items-center rounded-full border px-4 text-sm font-medium capitalize focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring",
+                "inline-flex min-h-11 cursor-pointer items-center rounded-full border px-4 text-sm font-medium capitalize transition-colors duration-200 ease-micro focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring",
                 view === option ? "border-frost bg-frost text-void" : "border-border text-muted-foreground hover:text-foreground",
               )}
             >
@@ -113,11 +114,16 @@ export function ProjectDirectory({ projects }: { projects: DirectoryProject[] })
         </div>
       ) : (
         <div data-testid="directory-grid" className="grid border-t border-border md:grid-cols-2">
-          {projects.map((project) => (
-            <article key={project.slug} className="flex min-w-0 flex-col border-b border-border py-7 md:odd:pr-8 md:even:border-l md:even:pl-8">
+          {projects.map((project, index) => (
+            <Reveal
+              as="article"
+              key={project.slug}
+              index={index}
+              className="project-ledger-row flex min-w-0 flex-col border-b border-border py-7 md:odd:pr-8 md:even:border-l md:even:pl-8"
+            >
               <p className="text-sm text-muted-foreground">{sourceLabel(project)}</p>
-              <h2 className="mt-2 text-heading-sm font-semibold tracking-tight text-foreground">
-                <Link href={"/projects/" + project.slug} className="hover:underline hover:decoration-2 hover:underline-offset-4">{project.name}</Link>
+              <h2 className="project-ledger-row-name mt-2 text-heading-sm font-semibold tracking-tight text-foreground">
+                <Link href={"/projects/" + project.slug} className="ghost-underline">{project.name}</Link>
               </h2>
               <p className="mt-3 text-base leading-7 text-muted-foreground">{project.tagline}</p>
               <div className="mt-5 flex flex-wrap items-center gap-3">
@@ -128,12 +134,12 @@ export function ProjectDirectory({ projects }: { projects: DirectoryProject[] })
                 {showDocs ? <span className="font-mono text-xs tabular-nums">{project.docsCount} docs</span> : null}
                 {showReleases ? <span className="font-mono text-xs tabular-nums">{project.releasesCount} releases</span> : null}
                 {project.repositoryHref ? (
-                  <a href={project.repositoryHref} target="_blank" rel="noreferrer noopener" className="inline-flex min-h-11 items-center font-medium text-foreground hover:underline">
+                  <a href={project.repositoryHref} target="_blank" rel="noreferrer noopener" className="ghost-underline inline-flex min-h-11 items-center font-medium text-foreground">
                     View source
                   </a>
                 ) : null}
               </div>
-            </article>
+            </Reveal>
           ))}
         </div>
       )}

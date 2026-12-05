@@ -115,6 +115,14 @@ const config: Config = {
         base: "200ms",
         slow: "250ms",
       },
+      transitionTimingFunction: {
+        micro: "cubic-bezier(0.33, 1, 0.68, 1)",
+        expo: "cubic-bezier(0.16, 1, 0.3, 1)",
+      },
+      scale: {
+        98: "0.98",
+        102: "1.02",
+      },
     },
   },
   plugins: [animate],

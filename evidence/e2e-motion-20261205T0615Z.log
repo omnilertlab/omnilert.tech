@@ -1,0 +1,2013 @@
+[WebServer]    ▲ Next.js 15.5.28
+[WebServer]    - Local:        http://localhost:3210
+[WebServer]    - Network:      http://198.19.0.2:3210
+[WebServer] 
+[WebServer]  ✓ Starting...
+[WebServer]  ✓ Ready in 1694ms
+
+Running 151 tests using 1 worker
+
+  ✓    1 [mobile-360] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › / has no horizontal overflow and no serious axe violation (4.8s)
+  ✓    2 [mobile-360] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /projects has no horizontal overflow and no serious axe violation (3.7s)
+  ✓    3 [mobile-360] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /projects/mcp-trust-ledger has no horizontal overflow and no serious axe violation (3.0s)
+  ✓    4 [mobile-360] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /changelog has no horizontal overflow and no serious axe violation (2.2s)
+  ✓    5 [mobile-360] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /roadmap has no horizontal overflow and no serious axe violation (2.6s)
+  ✓    6 [mobile-360] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /docs has no horizontal overflow and no serious axe violation (3.6s)
+  ✘    7 [mobile-360] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /about has no horizontal overflow and no serious axe violation (3.8s)
+  ✘    8 [mobile-360] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /status has no horizontal overflow and no serious axe violation (4.9s)
+  ✓    9 [mobile-360] › tests/e2e/a11y-and-responsive.spec.ts:42:3 › responsive and accessible public surfaces › keyboard-only navigation reaches the main content and the primary nav (1.8s)
+  ✘   10 [mobile-360] › tests/e2e/a11y-and-responsive.spec.ts:60:3 › responsive and accessible public surfaces › the project compare drawer is reachable and operable by keyboard (11.8s)
+  ✘   11 [mobile-360] › tests/e2e/public-redesign.spec.ts:21:3 › founder-led public shell › exposes the semantic design system, Space Grotesk type and visible keyboard focus (1.7s)
+  ✓   12 [mobile-360] › tests/e2e/public-redesign.spec.ts:48:3 › founder-led public shell › is dark-only with no theme toggle (2.6s)
+  ✓   13 [mobile-360] › tests/e2e/public-redesign.spec.ts:60:3 › founder-led public shell › uses a lightweight search route instead of a global command palette (2.1s)
+  ✘   14 [mobile-360] › tests/e2e/public-redesign.spec.ts:72:3 › founder-led public shell › opens mobile navigation as a dismissible dialog with full-size controls (1.7s)
+  ✘   15 [mobile-360] › tests/e2e/public-redesign.spec.ts:90:3 › founder-led public shell › keeps public controls at least 44px through the tablet boundary (2.1s)
+  ✘   16 [mobile-360] › tests/e2e/public-redesign.spec.ts:128:3 › founder-led public shell › copies a project Markdown URL without navigating away (12.0s)
+  ✓   17 [mobile-360] › tests/e2e/public-redesign.spec.ts:139:3 › founder-led public shell › keeps substantive public paragraphs at 16px or larger (7.6s)
+  ✘   18 [mobile-360] › tests/e2e/public-redesign.spec.ts:167:3 › founder-led public shell › declares a solid fallback for approved blurred surfaces (897ms)
+  ✓   19 [mobile-360] › tests/e2e/public-redesign.spec.ts:185:3 › founder-led public shell › keeps every core viewport free of horizontal overflow (2.1s)
+  ✘   20 [mobile-360] › tests/e2e/public-redesign.spec.ts:202:3 › editorial motion system › uses one opacity-only editorial entrance without decorative travel (1.1s)
+  ✘   21 [mobile-360] › tests/e2e/public-redesign.spec.ts:216:3 › editorial motion system › draws the project source rule without shifting the ledger (10.7s)
+  ✘   22 [mobile-360] › tests/e2e/public-redesign.spec.ts:239:3 › editorial motion system › aligns the project section indicator with the selected tab (11.4s)
+  ✘   23 [mobile-360] › tests/e2e/public-redesign.spec.ts:254:3 › editorial motion system › cross-fades directory views and removes the animation for reduced motion (11.6s)
+  ✘   24 [mobile-360] › tests/e2e/public-redesign.spec.ts:269:3 › editorial motion system › fades the mobile dialog without translating the panel (11.4s)
+  ✓   25 [mobile-360] › tests/e2e/public-redesign.spec.ts:282:3 › editorial motion system › keeps release and roadmap surfaces flat instead of card-like (1.7s)
+  ✓   26 [mobile-360] › tests/e2e/public-redesign.spec.ts:291:3 › truthful project records › provides a rendered social image for the site and project pages (3.8s)
+  ✓   27 [mobile-360] › tests/e2e/public-redesign.spec.ts:315:3 › truthful project records › does not serve deleted demo projects (802ms)
+  ✓   28 [mobile-360] › tests/e2e/public-redesign.spec.ts:320:3 › truthful project records › references the root founder entity from project structured data (1.3s)
+  ✓   29 [mobile-360] › tests/e2e/public-redesign.spec.ts:329:3 › truthful project records › shows only publication and source records in the stack explorer (1.2s)
+  ✘   30 [mobile-360] › tests/e2e/public-redesign.spec.ts:338:3 › truthful project records › does not present unsynced popularity, uptime or derived health as project evidence (11.9s)
+  ✓   31 [mobile-360] › tests/e2e/public-redesign.spec.ts:354:3 › founder page › attributes the work to Mehrshad Hamavandy without invented history or divisions (920ms)
+  ✓   32 [mobile-360] › tests/e2e/public-redesign.spec.ts:368:3 › founder-led homepage › presents the public work as a source ledger without naming the founder (1.0s)
+  ✓   33 [mobile-360] › tests/e2e/public-redesign.spec.ts:378:3 › founder-led homepage › does not invent popularity, uptime, health or aggregate activity (927ms)
+  ✓   34 [mobile-360] › tests/e2e/public-redesign.spec.ts:389:3 › founder-led homepage › does not poll public activity in the background (712ms)
+  ✓   35 [mobile-360] › tests/e2e/public-redesign.spec.ts:401:3 › founder-led homepage › exposes verified repository links with safe external behavior (1.3s)
+  ✓   36 [mobile-360] › tests/e2e/public-redesign.spec.ts:411:3 › founder-led homepage › meets automated WCAG A/AA checks in the dark-only theme (3.7s)
+  ✓   37 [mobile-360] › tests/e2e/public-redesign.spec.ts:423:3 › founder-led homepage › respects reduced motion without decorative homepage animation (2.1s)
+  ✓   38 [tablet-768] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › / has no horizontal overflow and no serious axe violation (4.6s)
+  ✓   39 [tablet-768] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /projects has no horizontal overflow and no serious axe violation (3.7s)
+  ✓   40 [tablet-768] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /projects/mcp-trust-ledger has no horizontal overflow and no serious axe violation (3.8s)
+  ✓   41 [tablet-768] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /changelog has no horizontal overflow and no serious axe violation (2.2s)
+  ✓   42 [tablet-768] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /roadmap has no horizontal overflow and no serious axe violation (2.1s)
+  ✓   43 [tablet-768] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /docs has no horizontal overflow and no serious axe violation (2.1s)
+  ✓   44 [tablet-768] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /about has no horizontal overflow and no serious axe violation (2.0s)
+  ✓   45 [tablet-768] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /status has no horizontal overflow and no serious axe violation (2.1s)
+  ✓   46 [tablet-768] › tests/e2e/a11y-and-responsive.spec.ts:42:3 › responsive and accessible public surfaces › keyboard-only navigation reaches the main content and the primary nav (980ms)
+  ✘   47 [tablet-768] › tests/e2e/a11y-and-responsive.spec.ts:60:3 › responsive and accessible public surfaces › the project compare drawer is reachable and operable by keyboard (10.8s)
+  ✓   48 [tablet-768] › tests/e2e/public-redesign.spec.ts:21:3 › founder-led public shell › exposes the semantic design system, Space Grotesk type and visible keyboard focus (693ms)
+  ✓   49 [tablet-768] › tests/e2e/public-redesign.spec.ts:48:3 › founder-led public shell › is dark-only with no theme toggle (740ms)
+  ✓   50 [tablet-768] › tests/e2e/public-redesign.spec.ts:60:3 › founder-led public shell › uses a lightweight search route instead of a global command palette (689ms)
+  ✘   51 [tablet-768] › tests/e2e/public-redesign.spec.ts:72:3 › founder-led public shell › opens mobile navigation as a dismissible dialog with full-size controls (10.6s)
+  ✘   52 [tablet-768] › tests/e2e/public-redesign.spec.ts:90:3 › founder-led public shell › keeps public controls at least 44px through the tablet boundary (1.0m)
+  ✘   53 [tablet-768] › tests/e2e/public-redesign.spec.ts:128:3 › founder-led public shell › copies a project Markdown URL without navigating away (12.0s)
+  ✓   54 [tablet-768] › tests/e2e/public-redesign.spec.ts:139:3 › founder-led public shell › keeps substantive public paragraphs at 16px or larger (5.6s)
+  ✓   55 [tablet-768] › tests/e2e/public-redesign.spec.ts:167:3 › founder-led public shell › declares a solid fallback for approved blurred surfaces (1.1s)
+  ✓   56 [tablet-768] › tests/e2e/public-redesign.spec.ts:185:3 › founder-led public shell › keeps every core viewport free of horizontal overflow (1.8s)
+  ✓   57 [tablet-768] › tests/e2e/public-redesign.spec.ts:202:3 › editorial motion system › uses one opacity-only editorial entrance without decorative travel (703ms)
+  ✓   58 [tablet-768] › tests/e2e/public-redesign.spec.ts:216:3 › editorial motion system › draws the project source rule without shifting the ledger (1.5s)
+  ✘   59 [tablet-768] › tests/e2e/public-redesign.spec.ts:239:3 › editorial motion system › aligns the project section indicator with the selected tab (11.0s)
+  ✘   60 [tablet-768] › tests/e2e/public-redesign.spec.ts:254:3 › editorial motion system › cross-fades directory views and removes the animation for reduced motion (11.1s)
+  ✘   61 [tablet-768] › tests/e2e/public-redesign.spec.ts:269:3 › editorial motion system › fades the mobile dialog without translating the panel (11.1s)
+  ✓   62 [tablet-768] › tests/e2e/public-redesign.spec.ts:282:3 › editorial motion system › keeps release and roadmap surfaces flat instead of card-like (1.3s)
+  ✓   63 [tablet-768] › tests/e2e/public-redesign.spec.ts:291:3 › truthful project records › provides a rendered social image for the site and project pages (2.1s)
+  ✓   64 [tablet-768] › tests/e2e/public-redesign.spec.ts:315:3 › truthful project records › does not serve deleted demo projects (741ms)
+  ✓   65 [tablet-768] › tests/e2e/public-redesign.spec.ts:320:3 › truthful project records › references the root founder entity from project structured data (1.2s)
+  ✓   66 [tablet-768] › tests/e2e/public-redesign.spec.ts:329:3 › truthful project records › shows only publication and source records in the stack explorer (1.2s)
+  ✘   67 [tablet-768] › tests/e2e/public-redesign.spec.ts:338:3 › truthful project records › does not present unsynced popularity, uptime or derived health as project evidence (11.8s)
+  ✓   68 [tablet-768] › tests/e2e/public-redesign.spec.ts:354:3 › founder page › attributes the work to Mehrshad Hamavandy without invented history or divisions (1.3s)
+  ✓   69 [tablet-768] › tests/e2e/public-redesign.spec.ts:368:3 › founder-led homepage › presents the public work as a source ledger without naming the founder (820ms)
+  ✓   70 [tablet-768] › tests/e2e/public-redesign.spec.ts:378:3 › founder-led homepage › does not invent popularity, uptime, health or aggregate activity (775ms)
+  ✓   71 [tablet-768] › tests/e2e/public-redesign.spec.ts:389:3 › founder-led homepage › does not poll public activity in the background (772ms)
+  ✓   72 [tablet-768] › tests/e2e/public-redesign.spec.ts:401:3 › founder-led homepage › exposes verified repository links with safe external behavior (778ms)
+  ✘   73 [tablet-768] › tests/e2e/public-redesign.spec.ts:411:3 › founder-led homepage › meets automated WCAG A/AA checks in the dark-only theme (3.6s)
+  ✓   74 [tablet-768] › tests/e2e/public-redesign.spec.ts:423:3 › founder-led homepage › respects reduced motion without decorative homepage animation (903ms)
+  ✘   75 [desktop-1440] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › / has no horizontal overflow and no serious axe violation (3.3s)
+  ✘   76 [desktop-1440] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /projects has no horizontal overflow and no serious axe violation (3.5s)
+  ✘   77 [desktop-1440] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /projects/mcp-trust-ledger has no horizontal overflow and no serious axe violation (4.1s)
+  ✘   78 [desktop-1440] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /changelog has no horizontal overflow and no serious axe violation (3.0s)
+  ✘   79 [desktop-1440] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /roadmap has no horizontal overflow and no serious axe violation (2.8s)
+  ✘   80 [desktop-1440] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /docs has no horizontal overflow and no serious axe violation (3.2s)
+  ✘   81 [desktop-1440] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /about has no horizontal overflow and no serious axe violation (3.1s)
+  ✘   82 [desktop-1440] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /status has no horizontal overflow and no serious axe violation (3.2s)
+  ✓   83 [desktop-1440] › tests/e2e/a11y-and-responsive.spec.ts:42:3 › responsive and accessible public surfaces › keyboard-only navigation reaches the main content and the primary nav (1.2s)
+  ✘   84 [desktop-1440] › tests/e2e/a11y-and-responsive.spec.ts:60:3 › responsive and accessible public surfaces › the project compare drawer is reachable and operable by keyboard (11.1s)
+  ✘   85 [desktop-1440] › tests/e2e/public-redesign.spec.ts:21:3 › founder-led public shell › exposes the semantic design system, Space Grotesk type and visible keyboard focus (844ms)
+  ✓   86 [desktop-1440] › tests/e2e/public-redesign.spec.ts:48:3 › founder-led public shell › is dark-only with no theme toggle (1.8s)
+  ✓   87 [desktop-1440] › tests/e2e/public-redesign.spec.ts:60:3 › founder-led public shell › uses a lightweight search route instead of a global command palette (903ms)
+  ✘   88 [desktop-1440] › tests/e2e/public-redesign.spec.ts:72:3 › founder-led public shell › opens mobile navigation as a dismissible dialog with full-size controls (963ms)
+  ✘   89 [desktop-1440] › tests/e2e/public-redesign.spec.ts:90:3 › founder-led public shell › keeps public controls at least 44px through the tablet boundary (999ms)
+  ✘   90 [desktop-1440] › tests/e2e/public-redesign.spec.ts:128:3 › founder-led public shell › copies a project Markdown URL without navigating away (10.9s)
+  ✓   91 [desktop-1440] › tests/e2e/public-redesign.spec.ts:139:3 › founder-led public shell › keeps substantive public paragraphs at 16px or larger (6.6s)
+  ✘   92 [desktop-1440] › tests/e2e/public-redesign.spec.ts:167:3 › founder-led public shell › declares a solid fallback for approved blurred surfaces (1.6s)
+  ✓   93 [desktop-1440] › tests/e2e/public-redesign.spec.ts:185:3 › founder-led public shell › keeps every core viewport free of horizontal overflow (2.7s)
+  ✘   94 [desktop-1440] › tests/e2e/public-redesign.spec.ts:202:3 › editorial motion system › uses one opacity-only editorial entrance without decorative travel (1.8s)
+  ✘   95 [desktop-1440] › tests/e2e/public-redesign.spec.ts:216:3 › editorial motion system › draws the project source rule without shifting the ledger (12.5s)
+  ✘   96 [desktop-1440] › tests/e2e/public-redesign.spec.ts:239:3 › editorial motion system › aligns the project section indicator with the selected tab (12.3s)
+  ✘   97 [desktop-1440] › tests/e2e/public-redesign.spec.ts:254:3 › editorial motion system › cross-fades directory views and removes the animation for reduced motion (12.0s)
+  ✘   98 [desktop-1440] › tests/e2e/public-redesign.spec.ts:269:3 › editorial motion system › fades the mobile dialog without translating the panel (11.5s)
+  ✓   99 [desktop-1440] › tests/e2e/public-redesign.spec.ts:282:3 › editorial motion system › keeps release and roadmap surfaces flat instead of card-like (1.2s)
+  ✓  100 [desktop-1440] › tests/e2e/public-redesign.spec.ts:291:3 › truthful project records › provides a rendered social image for the site and project pages (2.1s)
+  ✓  101 [desktop-1440] › tests/e2e/public-redesign.spec.ts:315:3 › truthful project records › does not serve deleted demo projects (733ms)
+  ✓  102 [desktop-1440] › tests/e2e/public-redesign.spec.ts:320:3 › truthful project records › references the root founder entity from project structured data (803ms)
+  ✓  103 [desktop-1440] › tests/e2e/public-redesign.spec.ts:329:3 › truthful project records › shows only publication and source records in the stack explorer (830ms)
+  ✘  104 [desktop-1440] › tests/e2e/public-redesign.spec.ts:338:3 › truthful project records › does not present unsynced popularity, uptime or derived health as project evidence (11.3s)
+  ✓  105 [desktop-1440] › tests/e2e/public-redesign.spec.ts:354:3 › founder page › attributes the work to Mehrshad Hamavandy without invented history or divisions (984ms)
+  ✓  106 [desktop-1440] › tests/e2e/public-redesign.spec.ts:368:3 › founder-led homepage › presents the public work as a source ledger without naming the founder (1.4s)
+  ✓  107 [desktop-1440] › tests/e2e/public-redesign.spec.ts:378:3 › founder-led homepage › does not invent popularity, uptime, health or aggregate activity (1.2s)
+  ✓  108 [desktop-1440] › tests/e2e/public-redesign.spec.ts:389:3 › founder-led homepage › does not poll public activity in the background (1.4s)
+  ✓  109 [desktop-1440] › tests/e2e/public-redesign.spec.ts:401:3 › founder-led homepage › exposes verified repository links with safe external behavior (1.5s)
+  ✓  110 [desktop-1440] › tests/e2e/public-redesign.spec.ts:411:3 › founder-led homepage › meets automated WCAG A/AA checks in the dark-only theme (4.6s)
+  ✓  111 [desktop-1440] › tests/e2e/public-redesign.spec.ts:423:3 › founder-led homepage › respects reduced motion without decorative homepage animation (1.6s)
+  ✓  112 [phone-390] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › / has no horizontal overflow and no serious axe violation (4.7s)
+  ✓  113 [phone-390] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /projects has no horizontal overflow and no serious axe violation (4.8s)
+  ✓  114 [phone-390] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /projects/mcp-trust-ledger has no horizontal overflow and no serious axe violation (4.7s)
+  ✓  115 [phone-390] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /changelog has no horizontal overflow and no serious axe violation (2.6s)
+  ✓  116 [phone-390] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /roadmap has no horizontal overflow and no serious axe violation (2.7s)
+  ✓  117 [phone-390] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /docs has no horizontal overflow and no serious axe violation (2.8s)
+  ✓  118 [phone-390] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /about has no horizontal overflow and no serious axe violation (2.5s)
+  ✓  119 [phone-390] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /status has no horizontal overflow and no serious axe violation (2.2s)
+  ✓  120 [phone-390] › tests/e2e/a11y-and-responsive.spec.ts:42:3 › responsive and accessible public surfaces › keyboard-only navigation reaches the main content and the primary nav (1.4s)
+  ✘  121 [phone-390] › tests/e2e/a11y-and-responsive.spec.ts:60:3 › responsive and accessible public surfaces › the project compare drawer is reachable and operable by keyboard (11.3s)
+  ✓  122 [laptop-1280] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › / has no horizontal overflow and no serious axe violation (3.6s)
+  ✓  123 [laptop-1280] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /projects has no horizontal overflow and no serious axe violation (2.6s)
+  ✓  124 [laptop-1280] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /projects/mcp-trust-ledger has no horizontal overflow and no serious axe violation (2.9s)
+  ✓  125 [laptop-1280] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /changelog has no horizontal overflow and no serious axe violation (1.9s)
+  ✓  126 [laptop-1280] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /roadmap has no horizontal overflow and no serious axe violation (2.0s)
+  ✓  127 [laptop-1280] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /docs has no horizontal overflow and no serious axe violation (2.4s)
+  ✓  128 [laptop-1280] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /about has no horizontal overflow and no serious axe violation (2.1s)
+  ✓  129 [laptop-1280] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /status has no horizontal overflow and no serious axe violation (1.9s)
+  ✓  130 [laptop-1280] › tests/e2e/a11y-and-responsive.spec.ts:42:3 › responsive and accessible public surfaces › keyboard-only navigation reaches the main content and the primary nav (976ms)
+  ✘  131 [laptop-1280] › tests/e2e/a11y-and-responsive.spec.ts:60:3 › responsive and accessible public surfaces › the project compare drawer is reachable and operable by keyboard (11.1s)
+  ✓  132 [wide-1920] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › / has no horizontal overflow and no serious axe violation (1.7s)
+  ✓  133 [wide-1920] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /projects has no horizontal overflow and no serious axe violation (1.7s)
+  ✓  134 [wide-1920] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /projects/mcp-trust-ledger has no horizontal overflow and no serious axe violation (2.0s)
+  ✓  135 [wide-1920] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /changelog has no horizontal overflow and no serious axe violation (1.2s)
+  ✓  136 [wide-1920] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /roadmap has no horizontal overflow and no serious axe violation (1.1s)
+  ✓  137 [wide-1920] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /docs has no horizontal overflow and no serious axe violation (1.3s)
+  ✓  138 [wide-1920] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /about has no horizontal overflow and no serious axe violation (1.2s)
+  ✓  139 [wide-1920] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /status has no horizontal overflow and no serious axe violation (1.3s)
+  ✓  140 [wide-1920] › tests/e2e/a11y-and-responsive.spec.ts:42:3 › responsive and accessible public surfaces › keyboard-only navigation reaches the main content and the primary nav (647ms)
+  ✘  141 [wide-1920] › tests/e2e/a11y-and-responsive.spec.ts:60:3 › responsive and accessible public surfaces › the project compare drawer is reachable and operable by keyboard (10.6s)
+  ✓  142 [reduced-motion] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › / has no horizontal overflow and no serious axe violation (2.1s)
+  ✓  143 [reduced-motion] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /projects has no horizontal overflow and no serious axe violation (1.7s)
+  ✓  144 [reduced-motion] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /projects/mcp-trust-ledger has no horizontal overflow and no serious axe violation (1.6s)
+  ✓  145 [reduced-motion] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /changelog has no horizontal overflow and no serious axe violation (1.1s)
+  ✓  146 [reduced-motion] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /roadmap has no horizontal overflow and no serious axe violation (1.1s)
+  ✓  147 [reduced-motion] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /docs has no horizontal overflow and no serious axe violation (1.2s)
+  ✓  148 [reduced-motion] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /about has no horizontal overflow and no serious axe violation (1.2s)
+  ✓  149 [reduced-motion] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /status has no horizontal overflow and no serious axe violation (1.4s)
+  ✓  150 [reduced-motion] › tests/e2e/a11y-and-responsive.spec.ts:42:3 › responsive and accessible public surfaces › keyboard-only navigation reaches the main content and the primary nav (652ms)
+  ✘  151 [reduced-motion] › tests/e2e/a11y-and-responsive.spec.ts:60:3 › responsive and accessible public surfaces › the project compare drawer is reachable and operable by keyboard (10.9s)
+
+
+  1) [mobile-360] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /about has no horizontal overflow and no serious axe violation 
+
+    Error: /about must not have serious or critical axe violations
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "color-contrast on 11 node(s)",
+    +   "target-size on 1 node(s)",
+    + ]
+
+      36 |         serious.map((violation) => violation.id + " on " + String(violation.nodes.length) + " node(s)"),
+      37 |         route + " must not have serious or critical axe violations",
+    > 38 |       ).toEqual([]);
+         |         ^
+      39 |     });
+      40 |   }
+      41 |
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/a11y-and-responsive.spec.ts:38:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/a11y-and-responsive-respon-37a70-nd-no-serious-axe-violation-mobile-360/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/a11y-and-responsive-respon-37a70-nd-no-serious-axe-violation-mobile-360/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/a11y-and-responsive-respon-37a70-nd-no-serious-axe-violation-mobile-360/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/a11y-and-responsive-respon-37a70-nd-no-serious-axe-violation-mobile-360/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [mobile-360] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /status has no horizontal overflow and no serious axe violation 
+
+    Error: /status must not have serious or critical axe violations
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "color-contrast on 8 node(s)",
+    +   "target-size on 1 node(s)",
+    + ]
+
+      36 |         serious.map((violation) => violation.id + " on " + String(violation.nodes.length) + " node(s)"),
+      37 |         route + " must not have serious or critical axe violations",
+    > 38 |       ).toEqual([]);
+         |         ^
+      39 |     });
+      40 |   }
+      41 |
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/a11y-and-responsive.spec.ts:38:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/a11y-and-responsive-respon-938b8-nd-no-serious-axe-violation-mobile-360/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/a11y-and-responsive-respon-938b8-nd-no-serious-axe-violation-mobile-360/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/a11y-and-responsive-respon-938b8-nd-no-serious-axe-violation-mobile-360/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/a11y-and-responsive-respon-938b8-nd-no-serious-axe-violation-mobile-360/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [mobile-360] › tests/e2e/a11y-and-responsive.spec.ts:60:3 › responsive and accessible public surfaces › the project compare drawer is reachable and operable by keyboard 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('dialog')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('dialog') with timeout 10000ms
+      - waiting for getByRole('dialog')
+
+
+      65 |     await page.keyboard.press("Enter");
+      66 |     const dialog = page.getByRole("dialog");
+    > 67 |     await expect(dialog).toBeVisible();
+         |                          ^
+      68 |     await page.keyboard.press("Escape");
+      69 |     await expect(dialog).toBeHidden();
+      70 |   });
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/a11y-and-responsive.spec.ts:67:26
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/a11y-and-responsive-respon-07985-le-and-operable-by-keyboard-mobile-360/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/a11y-and-responsive-respon-07985-le-and-operable-by-keyboard-mobile-360/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/a11y-and-responsive-respon-07985-le-and-operable-by-keyboard-mobile-360/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/a11y-and-responsive-respon-07985-le-and-operable-by-keyboard-mobile-360/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [mobile-360] › tests/e2e/public-redesign.spec.ts:21:3 › founder-led public shell › exposes the semantic design system, Space Grotesk type and visible keyboard focus 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      30 |     }, DESIGN_TOKENS);
+      31 |
+    > 32 |     expect(tokens.values.every((value) => value.length > 0)).toBe(true);
+         |                                                              ^
+      33 |     expect(tokens.bodyFont).toMatch(/Space Grotesk/i);
+      34 |
+      35 |     const projectsLink = page.getByRole("link", { name: "View work", exact: true });
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts:32:62
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/public-redesign-founder-le-37f49--and-visible-keyboard-focus-mobile-360/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/public-redesign-founder-le-37f49--and-visible-keyboard-focus-mobile-360/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/public-redesign-founder-le-37f49--and-visible-keyboard-focus-mobile-360/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/public-redesign-founder-le-37f49--and-visible-keyboard-focus-mobile-360/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [mobile-360] › tests/e2e/public-redesign.spec.ts:72:3 › founder-led public shell › opens mobile navigation as a dismissible dialog with full-size controls 
+
+    Error: expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 44
+    Received:    16
+
+      76 |     await expect(trigger).toBeVisible();
+      77 |     const box = await trigger.boundingBox();
+    > 78 |     expect(box?.width ?? 0).toBeGreaterThanOrEqual(44);
+         |                             ^
+      79 |     expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+      80 |
+      81 |     await trigger.click();
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts:78:29
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/public-redesign-founder-le-3e212-log-with-full-size-controls-mobile-360/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/public-redesign-founder-le-3e212-log-with-full-size-controls-mobile-360/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/public-redesign-founder-le-3e212-log-with-full-size-controls-mobile-360/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/public-redesign-founder-le-3e212-log-with-full-size-controls-mobile-360/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [mobile-360] › tests/e2e/public-redesign.spec.ts:90:3 › founder-led public shell › keeps public controls at least 44px through the tablet boundary 
+
+    Error: Contact
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 44
+    Received:    17
+
+       99 |       const box = await control.boundingBox();
+      100 |       expect(box?.width ?? 0, await control.innerText()).toBeGreaterThanOrEqual(44);
+    > 101 |       expect(box?.height ?? 0, await control.innerText()).toBeGreaterThanOrEqual(44);
+          |                                                           ^
+      102 |     }
+      103 |
+      104 |     await page.getByRole("button", { name: "Open navigation menu", exact: true }).click();
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts:101:59
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/public-redesign-founder-le-ff229-through-the-tablet-boundary-mobile-360/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/public-redesign-founder-le-ff229-through-the-tablet-boundary-mobile-360/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/public-redesign-founder-le-ff229-through-the-tablet-boundary-mobile-360/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/public-redesign-founder-le-ff229-through-the-tablet-boundary-mobile-360/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [mobile-360] › tests/e2e/public-redesign.spec.ts:128:3 › founder-led public shell › copies a project Markdown URL without navigating away 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByRole('button', { name: /\.md URL/ })
+    Expected: "Copied"
+    Received: "Copy .md"
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveText" getByRole('button', { name: /\.md URL/ }) with timeout 10000ms
+      - waiting for getByRole('button', { name: /\.md URL/ })
+        23 × locator resolved to <button type="button" aria-live="polite" aria-label="Copy .md URL for OmniLertLab" class="inline-flex items-center justify-center gap-2 rounded-full font-medium transition-colors duration-fast ease-out disabled:pointer-events-none disabled:opacity-50 h-11 px-4 text-xs lg:h-9 ghost-underline text-muted-foreground hover:text-foreground ghost-underline--sm">Copy .md</button>
+           - unexpected value "Copy .md"
+
+
+      131 |     const copy = page.getByRole("button", { name: /\.md URL/ });
+      132 |     await copy.click();
+    > 133 |     await expect(copy).toHaveText("Copied");
+          |                        ^
+      134 |     await expect(copy).toHaveAccessibleName(/^Copied \.md URL/);
+      135 |     await expect(page).toHaveURL(/\/projects\/omnilert-lab$/);
+      136 |     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("/projects/omnilert-lab.md");
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts:133:24
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/public-redesign-founder-le-c6db4-URL-without-navigating-away-mobile-360/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/public-redesign-founder-le-c6db4-URL-without-navigating-away-mobile-360/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/public-redesign-founder-le-c6db4-URL-without-navigating-away-mobile-360/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/public-redesign-founder-le-c6db4-URL-without-navigating-away-mobile-360/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [mobile-360] › tests/e2e/public-redesign.spec.ts:167:3 › founder-led public shell › declares a solid fallback for approved blurred surfaces 
+
+    Error: page.evaluate: SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules
+        at CSSStyleSheet.get [as cssRules] (<anonymous>:131:42)
+        at eval (eval at evaluate (:370:30), <anonymous>:2:88)
+        at Array.flatMap (<anonymous>)
+        at eval (eval at evaluate (:370:30), <anonymous>:2:54)
+        at UtilityScript.evaluate (<anonymous>:372:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at CSSStyleSheet.get (<anonymous>:131:42)
+        at eval (eval at evaluate (:370:30), <anonymous>:2:88)
+        at eval (eval at evaluate (:370:30), <anonymous>:2:54)
+        at UtilityScript.evaluate (<anonymous>:372:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts:169:36
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/public-redesign-founder-le-b3c9b-r-approved-blurred-surfaces-mobile-360/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/public-redesign-founder-le-b3c9b-r-approved-blurred-surfaces-mobile-360/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/public-redesign-founder-le-b3c9b-r-approved-blurred-surfaces-mobile-360/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/public-redesign-founder-le-b3c9b-r-approved-blurred-surfaces-mobile-360/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) [mobile-360] › tests/e2e/public-redesign.spec.ts:202:3 › editorial motion system › uses one opacity-only editorial entrance without decorative travel 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      209 |       return { name: style.animationName, transform: style.transform, duration: style.animationDuration };
+      210 |     }));
+    > 211 |     expect(motion.every((item) => item.name === "editorial-fade-in")).toBe(true);
+          |                                                                       ^
+      212 |     expect(motion.every((item) => item.transform === "none")).toBe(true);
+      213 |     expect(motion.every((item) => parseFloat(item.duration) <= 0.24)).toBe(true);
+      214 |   });
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts:211:71
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/public-redesign-editorial--6bf23-e-without-decorative-travel-mobile-360/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/public-redesign-editorial--6bf23-e-without-decorative-travel-mobile-360/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/public-redesign-editorial--6bf23-e-without-decorative-travel-mobile-360/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/public-redesign-editorial--6bf23-e-without-decorative-travel-mobile-360/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) [mobile-360] › tests/e2e/public-redesign.spec.ts:216:3 › editorial motion system › draws the project source rule without shifting the ledger 
+
+    Error: expect(received).not.toBe(expected) // Object.is equality
+
+    Expected: not "none"
+
+    Call Log:
+    - Timeout 10000ms exceeded while waiting on the predicate
+
+      224 |     }));
+      225 |     await row.hover();
+    > 226 |     await expect.poll(() => row.evaluate((element) => getComputedStyle(element, "::before").transform)).not.toBe(before.transform);
+          |                                                                                                             ^
+      227 |     const after = await row.evaluate((element) => ({
+      228 |       box: element.getBoundingClientRect().toJSON(),
+      229 |       documentTop: element.getBoundingClientRect().top + window.scrollY,
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts:226:109
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/public-redesign-editorial--7295e-without-shifting-the-ledger-mobile-360/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/public-redesign-editorial--7295e-without-shifting-the-ledger-mobile-360/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/public-redesign-editorial--7295e-without-shifting-the-ledger-mobile-360/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/public-redesign-editorial--7295e-without-shifting-the-ledger-mobile-360/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  11) [mobile-360] › tests/e2e/public-redesign.spec.ts:239:3 › editorial motion system › aligns the project section indicator with the selected tab 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  getByRole('tablist', { name: 'Project sections' }).getByRole('tab', { name: 'Releases' })
+    Expected: "true"
+    Received: "false"
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveAttribute" getByRole('tablist', { name: 'Project sections' }).getByRole('tab', { name: 'Releases' }) with timeout 10000ms
+      - waiting for getByRole('tablist', { name: 'Project sections' }).getByRole('tab', { name: 'Releases' })
+        23 × locator resolved to <a role="tab" tabindex="-1" href="#releases" aria-selected="false" data-section-id="releases" class="inline-flex min-h-11 items-center whitespace-nowrap text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring text-muted hover:text-ink">Releases</a>
+           - unexpected value "false"
+
+
+      243 |     const releases = tabs.getByRole("tab", { name: "Releases" });
+      244 |     await releases.click();
+    > 245 |     await expect(releases).toHaveAttribute("aria-selected", "true");
+          |                            ^
+      246 |     const indicator = await page.getByTestId("project-section-indicator").boundingBox();
+      247 |     const selected = await releases.boundingBox();
+      248 |     expect(indicator).not.toBeNull();
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts:245:28
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/public-redesign-editorial--c6021-cator-with-the-selected-tab-mobile-360/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/public-redesign-editorial--c6021-cator-with-the-selected-tab-mobile-360/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/public-redesign-editorial--c6021-cator-with-the-selected-tab-mobile-360/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/public-redesign-editorial--c6021-cator-with-the-selected-tab-mobile-360/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12) [mobile-360] › tests/e2e/public-redesign.spec.ts:254:3 › editorial motion system › cross-fades directory views and removes the animation for reduced motion 
+
+    Error: expect(locator).toHaveCSS(expected) failed
+
+    Locator:  getByTestId('directory-view')
+    Expected: "editorial-view-in"
+    Received: "none"
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveCSS" getByTestId('directory-view') with timeout 10000ms
+      - waiting for getByTestId('directory-view')
+        22 × locator resolved to <div class="editorial-view mt-5" data-testid="directory-view">…</div>
+           - unexpected value "none"
+
+
+      256 |     await page.goto("/projects");
+      257 |     const view = page.getByTestId("directory-view");
+    > 258 |     await expect(view).toHaveCSS("animation-name", "editorial-view-in");
+          |                        ^
+      259 |     await page.getByText("table", { exact: true }).click();
+      260 |     await expect(page.getByTestId("directory-table")).toBeVisible();
+      261 |     await expect(view).toHaveCSS("animation-name", "editorial-view-in");
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts:258:24
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/public-redesign-editorial--0995e-nimation-for-reduced-motion-mobile-360/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/public-redesign-editorial--0995e-nimation-for-reduced-motion-mobile-360/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/public-redesign-editorial--0995e-nimation-for-reduced-motion-mobile-360/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/public-redesign-editorial--0995e-nimation-for-reduced-motion-mobile-360/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  13) [mobile-360] › tests/e2e/public-redesign.spec.ts:269:3 › editorial motion system › fades the mobile dialog without translating the panel 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('dialog', { name: 'Navigation menu' })
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('dialog', { name: 'Navigation menu' }) with timeout 10000ms
+      - waiting for getByRole('dialog', { name: 'Navigation menu' })
+
+
+      273 |     await page.getByRole("button", { name: "Open navigation menu", exact: true }).click();
+      274 |     const dialog = page.getByRole("dialog", { name: "Navigation menu" });
+    > 275 |     await expect(dialog).toBeVisible();
+          |                          ^
+      276 |     await expect(dialog).toHaveCSS("animation-name", "editorial-dialog-in");
+      277 |     await expect(dialog).toHaveCSS("transform", "none");
+      278 |     await page.keyboard.press("Escape");
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts:275:26
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/public-redesign-editorial--7034e-thout-translating-the-panel-mobile-360/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/public-redesign-editorial--7034e-thout-translating-the-panel-mobile-360/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/public-redesign-editorial--7034e-thout-translating-the-panel-mobile-360/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/public-redesign-editorial--7034e-thout-translating-the-panel-mobile-360/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  14) [mobile-360] › tests/e2e/public-redesign.spec.ts:338:3 › truthful project records › does not present unsynced popularity, uptime or derived health as project evidence 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('directory-table')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByTestId('directory-table') with timeout 10000ms
+      - waiting for getByTestId('directory-table')
+
+
+      345 |     await page.getByText("table", { exact: true }).click();
+      346 |     const table = page.getByTestId("directory-table");
+    > 347 |     await expect(table).toBeVisible();
+          |                         ^
+      348 |     await expect(table).not.toContainText(/Stars|Uptime|Health|Commits \/ 30d/i);
+      349 |     await expect(table).toContainText(/Source/i);
+      350 |   });
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts:347:25
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/public-redesign-truthful-p-fb221--health-as-project-evidence-mobile-360/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/public-redesign-truthful-p-fb221--health-as-project-evidence-mobile-360/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/public-redesign-truthful-p-fb221--health-as-project-evidence-mobile-360/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/public-redesign-truthful-p-fb221--health-as-project-evidence-mobile-360/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  15) [tablet-768] › tests/e2e/a11y-and-responsive.spec.ts:60:3 › responsive and accessible public surfaces › the project compare drawer is reachable and operable by keyboard 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('dialog')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('dialog') with timeout 10000ms
+      - waiting for getByRole('dialog')
+
+
+      65 |     await page.keyboard.press("Enter");
+      66 |     const dialog = page.getByRole("dialog");
+    > 67 |     await expect(dialog).toBeVisible();
+         |                          ^
+      68 |     await page.keyboard.press("Escape");
+      69 |     await expect(dialog).toBeHidden();
+      70 |   });
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/a11y-and-responsive.spec.ts:67:26
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/a11y-and-responsive-respon-07985-le-and-operable-by-keyboard-tablet-768/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/a11y-and-responsive-respon-07985-le-and-operable-by-keyboard-tablet-768/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/a11y-and-responsive-respon-07985-le-and-operable-by-keyboard-tablet-768/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/a11y-and-responsive-respon-07985-le-and-operable-by-keyboard-tablet-768/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  16) [tablet-768] › tests/e2e/public-redesign.spec.ts:72:3 › founder-led public shell › opens mobile navigation as a dismissible dialog with full-size controls 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('dialog', { name: 'Navigation menu' })
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('dialog', { name: 'Navigation menu' }) with timeout 10000ms
+      - waiting for getByRole('dialog', { name: 'Navigation menu' })
+
+
+      81 |     await trigger.click();
+      82 |     const dialog = page.getByRole("dialog", { name: "Navigation menu" });
+    > 83 |     await expect(dialog).toBeVisible();
+         |                          ^
+      84 |     await expect(dialog.getByRole("link", { name: "Projects", exact: true })).toBeVisible();
+      85 |     await page.keyboard.press("Escape");
+      86 |     await expect(dialog).toBeHidden();
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts:83:26
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/public-redesign-founder-le-3e212-log-with-full-size-controls-tablet-768/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/public-redesign-founder-le-3e212-log-with-full-size-controls-tablet-768/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/public-redesign-founder-le-3e212-log-with-full-size-controls-tablet-768/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/public-redesign-founder-le-3e212-log-with-full-size-controls-tablet-768/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  17) [tablet-768] › tests/e2e/public-redesign.spec.ts:90:3 › founder-led public shell › keeps public controls at least 44px through the tablet boundary 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.boundingBox: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Close navigation menu' })
+
+
+      104 |     await page.getByRole("button", { name: "Open navigation menu", exact: true }).click();
+      105 |     const close = page.getByRole("button", { name: "Close navigation menu" });
+    > 106 |     const closeBox = await close.boundingBox();
+          |                                  ^
+      107 |     expect(closeBox?.width ?? 0).toBeGreaterThanOrEqual(44);
+      108 |     expect(closeBox?.height ?? 0).toBeGreaterThanOrEqual(44);
+      109 |
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts:106:34
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/public-redesign-founder-le-ff229-through-the-tablet-boundary-tablet-768/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/public-redesign-founder-le-ff229-through-the-tablet-boundary-tablet-768/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/public-redesign-founder-le-ff229-through-the-tablet-boundary-tablet-768/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/public-redesign-founder-le-ff229-through-the-tablet-boundary-tablet-768/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  18) [tablet-768] › tests/e2e/public-redesign.spec.ts:128:3 › founder-led public shell › copies a project Markdown URL without navigating away 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByRole('button', { name: /\.md URL/ })
+    Expected: "Copied"
+    Received: "Copy .md"
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveText" getByRole('button', { name: /\.md URL/ }) with timeout 10000ms
+      - waiting for getByRole('button', { name: /\.md URL/ })
+        23 × locator resolved to <button type="button" aria-live="polite" aria-label="Copy .md URL for OmniLertLab" class="inline-flex items-center justify-center gap-2 rounded-full font-medium transition-colors duration-fast ease-out disabled:pointer-events-none disabled:opacity-50 h-11 px-4 text-xs lg:h-9 ghost-underline text-muted-foreground hover:text-foreground ghost-underline--sm">Copy .md</button>
+           - unexpected value "Copy .md"
+
+
+      131 |     const copy = page.getByRole("button", { name: /\.md URL/ });
+      132 |     await copy.click();
+    > 133 |     await expect(copy).toHaveText("Copied");
+          |                        ^
+      134 |     await expect(copy).toHaveAccessibleName(/^Copied \.md URL/);
+      135 |     await expect(page).toHaveURL(/\/projects\/omnilert-lab$/);
+      136 |     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("/projects/omnilert-lab.md");
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts:133:24
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/public-redesign-founder-le-c6db4-URL-without-navigating-away-tablet-768/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/public-redesign-founder-le-c6db4-URL-without-navigating-away-tablet-768/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/public-redesign-founder-le-c6db4-URL-without-navigating-away-tablet-768/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/public-redesign-founder-le-c6db4-URL-without-navigating-away-tablet-768/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  19) [tablet-768] › tests/e2e/public-redesign.spec.ts:239:3 › editorial motion system › aligns the project section indicator with the selected tab 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  getByRole('tablist', { name: 'Project sections' }).getByRole('tab', { name: 'Releases' })
+    Expected: "true"
+    Received: "false"
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveAttribute" getByRole('tablist', { name: 'Project sections' }).getByRole('tab', { name: 'Releases' }) with timeout 10000ms
+      - waiting for getByRole('tablist', { name: 'Project sections' }).getByRole('tab', { name: 'Releases' })
+        23 × locator resolved to <a role="tab" tabindex="-1" href="#releases" aria-selected="false" data-section-id="releases" class="inline-flex min-h-11 items-center whitespace-nowrap text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring text-muted hover:text-ink">Releases</a>
+           - unexpected value "false"
+
+
+      243 |     const releases = tabs.getByRole("tab", { name: "Releases" });
+      244 |     await releases.click();
+    > 245 |     await expect(releases).toHaveAttribute("aria-selected", "true");
+          |                            ^
+      246 |     const indicator = await page.getByTestId("project-section-indicator").boundingBox();
+      247 |     const selected = await releases.boundingBox();
+      248 |     expect(indicator).not.toBeNull();
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts:245:28
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/public-redesign-editorial--c6021-cator-with-the-selected-tab-tablet-768/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/public-redesign-editorial--c6021-cator-with-the-selected-tab-tablet-768/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/public-redesign-editorial--c6021-cator-with-the-selected-tab-tablet-768/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/public-redesign-editorial--c6021-cator-with-the-selected-tab-tablet-768/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  20) [tablet-768] › tests/e2e/public-redesign.spec.ts:254:3 › editorial motion system › cross-fades directory views and removes the animation for reduced motion 
+
+    Error: expect(locator).toHaveCSS(expected) failed
+
+    Locator:  getByTestId('directory-view')
+    Expected: "editorial-view-in"
+    Received: "none"
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveCSS" getByTestId('directory-view') with timeout 10000ms
+      - waiting for getByTestId('directory-view')
+        23 × locator resolved to <div class="editorial-view mt-5" data-testid="directory-view">…</div>
+           - unexpected value "none"
+
+
+      256 |     await page.goto("/projects");
+      257 |     const view = page.getByTestId("directory-view");
+    > 258 |     await expect(view).toHaveCSS("animation-name", "editorial-view-in");
+          |                        ^
+      259 |     await page.getByText("table", { exact: true }).click();
+      260 |     await expect(page.getByTestId("directory-table")).toBeVisible();
+      261 |     await expect(view).toHaveCSS("animation-name", "editorial-view-in");
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts:258:24
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/public-redesign-editorial--0995e-nimation-for-reduced-motion-tablet-768/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/public-redesign-editorial--0995e-nimation-for-reduced-motion-tablet-768/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/public-redesign-editorial--0995e-nimation-for-reduced-motion-tablet-768/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/public-redesign-editorial--0995e-nimation-for-reduced-motion-tablet-768/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  21) [tablet-768] › tests/e2e/public-redesign.spec.ts:269:3 › editorial motion system › fades the mobile dialog without translating the panel 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('dialog', { name: 'Navigation menu' })
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('dialog', { name: 'Navigation menu' }) with timeout 10000ms
+      - waiting for getByRole('dialog', { name: 'Navigation menu' })
+
+
+      273 |     await page.getByRole("button", { name: "Open navigation menu", exact: true }).click();
+      274 |     const dialog = page.getByRole("dialog", { name: "Navigation menu" });
+    > 275 |     await expect(dialog).toBeVisible();
+          |                          ^
+      276 |     await expect(dialog).toHaveCSS("animation-name", "editorial-dialog-in");
+      277 |     await expect(dialog).toHaveCSS("transform", "none");
+      278 |     await page.keyboard.press("Escape");
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts:275:26
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/public-redesign-editorial--7034e-thout-translating-the-panel-tablet-768/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/public-redesign-editorial--7034e-thout-translating-the-panel-tablet-768/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/public-redesign-editorial--7034e-thout-translating-the-panel-tablet-768/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/public-redesign-editorial--7034e-thout-translating-the-panel-tablet-768/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  22) [tablet-768] › tests/e2e/public-redesign.spec.ts:338:3 › truthful project records › does not present unsynced popularity, uptime or derived health as project evidence 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('directory-table')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByTestId('directory-table') with timeout 10000ms
+      - waiting for getByTestId('directory-table')
+
+
+      345 |     await page.getByText("table", { exact: true }).click();
+      346 |     const table = page.getByTestId("directory-table");
+    > 347 |     await expect(table).toBeVisible();
+          |                         ^
+      348 |     await expect(table).not.toContainText(/Stars|Uptime|Health|Commits \/ 30d/i);
+      349 |     await expect(table).toContainText(/Source/i);
+      350 |   });
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts:347:25
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/public-redesign-truthful-p-fb221--health-as-project-evidence-tablet-768/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/public-redesign-truthful-p-fb221--health-as-project-evidence-tablet-768/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/public-redesign-truthful-p-fb221--health-as-project-evidence-tablet-768/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/public-redesign-truthful-p-fb221--health-as-project-evidence-tablet-768/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  23) [tablet-768] › tests/e2e/public-redesign.spec.ts:411:3 › founder-led homepage › meets automated WCAG A/AA checks in the dark-only theme 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -   1
+    + Received  + 120
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "id": "color-contrast",
+    +     "nodes": Array [
+    +       Array [
+    +         ".skip-link",
+    +       ],
+    +       Array [
+    +         "a[aria-label=\"OmniLertLab home\"] > .truncate",
+    +       ],
+    +       Array [
+    +         ".h-11",
+    +       ],
+    +       Array [
+    +         "a[href$=\"projects\"]",
+    +       ],
+    +       Array [
+    +         ".ghost-underline--md",
+    +       ],
+    +       Array [
+    +         "a[href$=\"omnilert-lab\"]",
+    +       ],
+    +       Array [
+    +         "article[data-project-slug=\"omnilert-lab\"] > .items-start.md\\:col-span-2.flex-col > .min-h-11[target=\"_blank\"][rel=\"noreferrer noopener\"]",
+    +       ],
+    +       Array [
+    +         "a[href$=\"edge-apis\"]",
+    +       ],
+    +       Array [
+    +         "a[href$=\"edge-apis.md\"]",
+    +       ],
+    +       Array [
+    +         "a[href$=\"mcp-trust-ledger\"]",
+    +       ],
+    +       Array [
+    +         "article[data-project-slug=\"mcp-trust-ledger\"] > .items-start.md\\:col-span-2.flex-col > .min-h-11[target=\"_blank\"][rel=\"noreferrer noopener\"]",
+    +       ],
+    +       Array [
+    +         "a[href$=\"apify-actors\"]",
+    +       ],
+    +       Array [
+    +         "article[data-project-slug=\"apify-actors\"] > .items-start.md\\:col-span-2.flex-col > .min-h-11[target=\"_blank\"][rel=\"noreferrer noopener\"]",
+    +       ],
+    +       Array [
+    +         "a[href$=\"foliashop\"]",
+    +       ],
+    +       Array [
+    +         "a[href$=\"foliashop.md\"]",
+    +       ],
+    +       Array [
+    +         "a[href$=\"qbx-toolkit\"]",
+    +       ],
+    +       Array [
+    +         "a[href$=\"qbx-toolkit.md\"]",
+    +       ],
+    +       Array [
+    +         "article[data-project-slug=\"metaculus-forecasting\"] > .md\\:col-span-5.min-w-0:nth-child(1) > .project-ledger-row-name.text-heading-sm > .ghost-underline",
+    +       ],
+    +       Array [
+    +         "article[data-project-slug=\"metaculus-forecasting\"] > .items-start.md\\:col-span-2.flex-col > .min-h-11.ghost-underline.text-sm",
+    +       ],
+    +       Array [
+    +         "a[href$=\"fluenva-lms\"]",
+    +       ],
+    +       Array [
+    +         "a[href$=\"fluenva-lms.md\"]",
+    +       ],
+    +       Array [
+    +         "a[href$=\"docs\"] > span:nth-child(1) > .block.font-medium.text-base",
+    +       ],
+    +       Array [
+    +         "a[href$=\"docs\"] > span:nth-child(1) > .mt-1.block.leading-7",
+    +       ],
+    +       Array [
+    +         ".group.min-h-24[href$=\"changelog\"] > span:nth-child(1) > .block.font-medium.text-base",
+    +       ],
+    +       Array [
+    +         ".group.min-h-24[href$=\"changelog\"] > span:nth-child(1) > .mt-1.block.leading-7",
+    +       ],
+    +       Array [
+    +         "a[href$=\"stack-explorer\"] > span:nth-child(1) > .block.font-medium.text-base",
+    +       ],
+    +       Array [
+    +         "a[href$=\"stack-explorer\"] > span:nth-child(1) > .mt-1.block.leading-7",
+    +       ],
+    +       Array [
+    +         ".hover\\:text-foreground.gap-2[href$=\"changelog\"]",
+    +       ],
+    +       Array [
+    +         "a[href$=\"roadmap\"]",
+    +       ],
+    +       Array [
+    +         ".hover\\:text-frost.transition-colors[href$=\"mailto:hi@omnilert.tech\"]",
+    +       ],
+    +       Array [
+    +         "a[href$=\"privacy\"]",
+    +       ],
+    +       Array [
+    +         "a[href$=\"terms\"]",
+    +       ],
+    +       Array [
+    +         "a[href$=\"disclosures\"]",
+    +       ],
+    +       Array [
+    +         "a[href$=\"accessibility\"]",
+    +       ],
+    +     ],
+    +   },
+    +   Object {
+    +     "id": "target-size",
+    +     "nodes": Array [
+    +       Array [
+    +         "button",
+    +       ],
+    +       Array [
+    +         "a[href$=\"stack-explorer\"]",
+    +       ],
+    +     ],
+    +   },
+    + ]
+
+      418 |       id: violation.id,
+      419 |       nodes: violation.nodes.map((node) => node.target),
+    > 420 |     }))).toEqual([]);
+          |          ^
+      421 |   });
+      422 |
+      423 |   test("respects reduced motion without decorative homepage animation", async ({ page }) => {
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts:420:10
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/public-redesign-founder-le-79737-ecks-in-the-dark-only-theme-tablet-768/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/public-redesign-founder-le-79737-ecks-in-the-dark-only-theme-tablet-768/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/public-redesign-founder-le-79737-ecks-in-the-dark-only-theme-tablet-768/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/public-redesign-founder-le-79737-ecks-in-the-dark-only-theme-tablet-768/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  24) [desktop-1440] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › / has no horizontal overflow and no serious axe violation 
+
+    Error: / must not have serious or critical axe violations
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "color-contrast on 34 node(s)",
+    +   "target-size on 3 node(s)",
+    + ]
+
+      36 |         serious.map((violation) => violation.id + " on " + String(violation.nodes.length) + " node(s)"),
+      37 |         route + " must not have serious or critical axe violations",
+    > 38 |       ).toEqual([]);
+         |         ^
+      39 |     });
+      40 |   }
+      41 |
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/a11y-and-responsive.spec.ts:38:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/a11y-and-responsive-respon-fdc8c-nd-no-serious-axe-violation-desktop-1440/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/a11y-and-responsive-respon-fdc8c-nd-no-serious-axe-violation-desktop-1440/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/a11y-and-responsive-respon-fdc8c-nd-no-serious-axe-violation-desktop-1440/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/a11y-and-responsive-respon-fdc8c-nd-no-serious-axe-violation-desktop-1440/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  25) [desktop-1440] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /projects has no horizontal overflow and no serious axe violation 
+
+    Error: /projects must not have serious or critical axe violations
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "color-contrast on 29 node(s)",
+    +   "target-size on 6 node(s)",
+    + ]
+
+      36 |         serious.map((violation) => violation.id + " on " + String(violation.nodes.length) + " node(s)"),
+      37 |         route + " must not have serious or critical axe violations",
+    > 38 |       ).toEqual([]);
+         |         ^
+      39 |     });
+      40 |   }
+      41 |
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/a11y-and-responsive.spec.ts:38:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/a11y-and-responsive-respon-b702a-nd-no-serious-axe-violation-desktop-1440/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/a11y-and-responsive-respon-b702a-nd-no-serious-axe-violation-desktop-1440/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/a11y-and-responsive-respon-b702a-nd-no-serious-axe-violation-desktop-1440/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/a11y-and-responsive-respon-b702a-nd-no-serious-axe-violation-desktop-1440/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  26) [desktop-1440] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /projects/mcp-trust-ledger has no horizontal overflow and no serious axe violation 
+
+    Error: /projects/mcp-trust-ledger must not have serious or critical axe violations
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "color-contrast on 22 node(s)",
+    +   "target-size on 1 node(s)",
+    + ]
+
+      36 |         serious.map((violation) => violation.id + " on " + String(violation.nodes.length) + " node(s)"),
+      37 |         route + " must not have serious or critical axe violations",
+    > 38 |       ).toEqual([]);
+         |         ^
+      39 |     });
+      40 |   }
+      41 |
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/a11y-and-responsive.spec.ts:38:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/a11y-and-responsive-respon-98481-nd-no-serious-axe-violation-desktop-1440/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/a11y-and-responsive-respon-98481-nd-no-serious-axe-violation-desktop-1440/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/a11y-and-responsive-respon-98481-nd-no-serious-axe-violation-desktop-1440/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/a11y-and-responsive-respon-98481-nd-no-serious-axe-violation-desktop-1440/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  27) [desktop-1440] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /changelog has no horizontal overflow and no serious axe violation 
+
+    Error: /changelog must not have serious or critical axe violations
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "color-contrast on 8 node(s)",
+    +   "target-size on 1 node(s)",
+    + ]
+
+      36 |         serious.map((violation) => violation.id + " on " + String(violation.nodes.length) + " node(s)"),
+      37 |         route + " must not have serious or critical axe violations",
+    > 38 |       ).toEqual([]);
+         |         ^
+      39 |     });
+      40 |   }
+      41 |
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/a11y-and-responsive.spec.ts:38:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/a11y-and-responsive-respon-2ce64-nd-no-serious-axe-violation-desktop-1440/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/a11y-and-responsive-respon-2ce64-nd-no-serious-axe-violation-desktop-1440/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/a11y-and-responsive-respon-2ce64-nd-no-serious-axe-violation-desktop-1440/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/a11y-and-responsive-respon-2ce64-nd-no-serious-axe-violation-desktop-1440/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  28) [desktop-1440] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /roadmap has no horizontal overflow and no serious axe violation 
+
+    Error: /roadmap must not have serious or critical axe violations
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "color-contrast on 8 node(s)",
+    +   "target-size on 1 node(s)",
+    + ]
+
+      36 |         serious.map((violation) => violation.id + " on " + String(violation.nodes.length) + " node(s)"),
+      37 |         route + " must not have serious or critical axe violations",
+    > 38 |       ).toEqual([]);
+         |         ^
+      39 |     });
+      40 |   }
+      41 |
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/a11y-and-responsive.spec.ts:38:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/a11y-and-responsive-respon-35823-nd-no-serious-axe-violation-desktop-1440/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/a11y-and-responsive-respon-35823-nd-no-serious-axe-violation-desktop-1440/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/a11y-and-responsive-respon-35823-nd-no-serious-axe-violation-desktop-1440/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/a11y-and-responsive-respon-35823-nd-no-serious-axe-violation-desktop-1440/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  29) [desktop-1440] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /docs has no horizontal overflow and no serious axe violation 
+
+    Error: /docs must not have serious or critical axe violations
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "color-contrast on 45 node(s)",
+    +   "target-size on 1 node(s)",
+    + ]
+
+      36 |         serious.map((violation) => violation.id + " on " + String(violation.nodes.length) + " node(s)"),
+      37 |         route + " must not have serious or critical axe violations",
+    > 38 |       ).toEqual([]);
+         |         ^
+      39 |     });
+      40 |   }
+      41 |
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/a11y-and-responsive.spec.ts:38:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/a11y-and-responsive-respon-d8527-nd-no-serious-axe-violation-desktop-1440/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/a11y-and-responsive-respon-d8527-nd-no-serious-axe-violation-desktop-1440/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/a11y-and-responsive-respon-d8527-nd-no-serious-axe-violation-desktop-1440/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/a11y-and-responsive-respon-d8527-nd-no-serious-axe-violation-desktop-1440/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  30) [desktop-1440] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /about has no horizontal overflow and no serious axe violation 
+
+    Error: /about must not have serious or critical axe violations
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "color-contrast on 11 node(s)",
+    +   "target-size on 1 node(s)",
+    + ]
+
+      36 |         serious.map((violation) => violation.id + " on " + String(violation.nodes.length) + " node(s)"),
+      37 |         route + " must not have serious or critical axe violations",
+    > 38 |       ).toEqual([]);
+         |         ^
+      39 |     });
+      40 |   }
+      41 |
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/a11y-and-responsive.spec.ts:38:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/a11y-and-responsive-respon-37a70-nd-no-serious-axe-violation-desktop-1440/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/a11y-and-responsive-respon-37a70-nd-no-serious-axe-violation-desktop-1440/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/a11y-and-responsive-respon-37a70-nd-no-serious-axe-violation-desktop-1440/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/a11y-and-responsive-respon-37a70-nd-no-serious-axe-violation-desktop-1440/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  31) [desktop-1440] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /status has no horizontal overflow and no serious axe violation 
+
+    Error: /status must not have serious or critical axe violations
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "color-contrast on 8 node(s)",
+    +   "target-size on 1 node(s)",
+    + ]
+
+      36 |         serious.map((violation) => violation.id + " on " + String(violation.nodes.length) + " node(s)"),
+      37 |         route + " must not have serious or critical axe violations",
+    > 38 |       ).toEqual([]);
+         |         ^
+      39 |     });
+      40 |   }
+      41 |
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/a11y-and-responsive.spec.ts:38:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/a11y-and-responsive-respon-938b8-nd-no-serious-axe-violation-desktop-1440/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/a11y-and-responsive-respon-938b8-nd-no-serious-axe-violation-desktop-1440/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/a11y-and-responsive-respon-938b8-nd-no-serious-axe-violation-desktop-1440/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/a11y-and-responsive-respon-938b8-nd-no-serious-axe-violation-desktop-1440/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  32) [desktop-1440] › tests/e2e/a11y-and-responsive.spec.ts:60:3 › responsive and accessible public surfaces › the project compare drawer is reachable and operable by keyboard 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('dialog')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('dialog') with timeout 10000ms
+      - waiting for getByRole('dialog')
+
+
+      65 |     await page.keyboard.press("Enter");
+      66 |     const dialog = page.getByRole("dialog");
+    > 67 |     await expect(dialog).toBeVisible();
+         |                          ^
+      68 |     await page.keyboard.press("Escape");
+      69 |     await expect(dialog).toBeHidden();
+      70 |   });
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/a11y-and-responsive.spec.ts:67:26
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/a11y-and-responsive-respon-07985-le-and-operable-by-keyboard-desktop-1440/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/a11y-and-responsive-respon-07985-le-and-operable-by-keyboard-desktop-1440/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/a11y-and-responsive-respon-07985-le-and-operable-by-keyboard-desktop-1440/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/a11y-and-responsive-respon-07985-le-and-operable-by-keyboard-desktop-1440/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  33) [desktop-1440] › tests/e2e/public-redesign.spec.ts:21:3 › founder-led public shell › exposes the semantic design system, Space Grotesk type and visible keyboard focus 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      30 |     }, DESIGN_TOKENS);
+      31 |
+    > 32 |     expect(tokens.values.every((value) => value.length > 0)).toBe(true);
+         |                                                              ^
+      33 |     expect(tokens.bodyFont).toMatch(/Space Grotesk/i);
+      34 |
+      35 |     const projectsLink = page.getByRole("link", { name: "View work", exact: true });
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts:32:62
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/public-redesign-founder-le-37f49--and-visible-keyboard-focus-desktop-1440/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/public-redesign-founder-le-37f49--and-visible-keyboard-focus-desktop-1440/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/public-redesign-founder-le-37f49--and-visible-keyboard-focus-desktop-1440/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/public-redesign-founder-le-37f49--and-visible-keyboard-focus-desktop-1440/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  34) [desktop-1440] › tests/e2e/public-redesign.spec.ts:72:3 › founder-led public shell › opens mobile navigation as a dismissible dialog with full-size controls 
+
+    Error: expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 44
+    Received:    16
+
+      76 |     await expect(trigger).toBeVisible();
+      77 |     const box = await trigger.boundingBox();
+    > 78 |     expect(box?.width ?? 0).toBeGreaterThanOrEqual(44);
+         |                             ^
+      79 |     expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+      80 |
+      81 |     await trigger.click();
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts:78:29
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/public-redesign-founder-le-3e212-log-with-full-size-controls-desktop-1440/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/public-redesign-founder-le-3e212-log-with-full-size-controls-desktop-1440/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/public-redesign-founder-le-3e212-log-with-full-size-controls-desktop-1440/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/public-redesign-founder-le-3e212-log-with-full-size-controls-desktop-1440/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  35) [desktop-1440] › tests/e2e/public-redesign.spec.ts:90:3 › founder-led public shell › keeps public controls at least 44px through the tablet boundary 
+
+    Error: Contact
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 44
+    Received:    17
+
+       99 |       const box = await control.boundingBox();
+      100 |       expect(box?.width ?? 0, await control.innerText()).toBeGreaterThanOrEqual(44);
+    > 101 |       expect(box?.height ?? 0, await control.innerText()).toBeGreaterThanOrEqual(44);
+          |                                                           ^
+      102 |     }
+      103 |
+      104 |     await page.getByRole("button", { name: "Open navigation menu", exact: true }).click();
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts:101:59
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/public-redesign-founder-le-ff229-through-the-tablet-boundary-desktop-1440/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/public-redesign-founder-le-ff229-through-the-tablet-boundary-desktop-1440/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/public-redesign-founder-le-ff229-through-the-tablet-boundary-desktop-1440/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/public-redesign-founder-le-ff229-through-the-tablet-boundary-desktop-1440/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  36) [desktop-1440] › tests/e2e/public-redesign.spec.ts:128:3 › founder-led public shell › copies a project Markdown URL without navigating away 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByRole('button', { name: /\.md URL/ })
+    Expected: "Copied"
+    Received: "Copy .md"
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveText" getByRole('button', { name: /\.md URL/ }) with timeout 10000ms
+      - waiting for getByRole('button', { name: /\.md URL/ })
+        24 × locator resolved to <button type="button" aria-live="polite" aria-label="Copy .md URL for OmniLertLab" class="inline-flex items-center justify-center gap-2 rounded-full font-medium transition-colors duration-fast ease-out disabled:pointer-events-none disabled:opacity-50 h-11 px-4 text-xs lg:h-9 ghost-underline text-muted-foreground hover:text-foreground ghost-underline--sm">Copy .md</button>
+           - unexpected value "Copy .md"
+
+
+      131 |     const copy = page.getByRole("button", { name: /\.md URL/ });
+      132 |     await copy.click();
+    > 133 |     await expect(copy).toHaveText("Copied");
+          |                        ^
+      134 |     await expect(copy).toHaveAccessibleName(/^Copied \.md URL/);
+      135 |     await expect(page).toHaveURL(/\/projects\/omnilert-lab$/);
+      136 |     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("/projects/omnilert-lab.md");
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts:133:24
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/public-redesign-founder-le-c6db4-URL-without-navigating-away-desktop-1440/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/public-redesign-founder-le-c6db4-URL-without-navigating-away-desktop-1440/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/public-redesign-founder-le-c6db4-URL-without-navigating-away-desktop-1440/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/public-redesign-founder-le-c6db4-URL-without-navigating-away-desktop-1440/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  37) [desktop-1440] › tests/e2e/public-redesign.spec.ts:167:3 › founder-led public shell › declares a solid fallback for approved blurred surfaces 
+
+    Error: page.evaluate: SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules
+        at CSSStyleSheet.get [as cssRules] (<anonymous>:131:42)
+        at eval (eval at evaluate (:370:30), <anonymous>:2:88)
+        at Array.flatMap (<anonymous>)
+        at eval (eval at evaluate (:370:30), <anonymous>:2:54)
+        at UtilityScript.evaluate (<anonymous>:372:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at CSSStyleSheet.get (<anonymous>:131:42)
+        at eval (eval at evaluate (:370:30), <anonymous>:2:88)
+        at eval (eval at evaluate (:370:30), <anonymous>:2:54)
+        at UtilityScript.evaluate (<anonymous>:372:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts:169:36
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/public-redesign-founder-le-b3c9b-r-approved-blurred-surfaces-desktop-1440/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/public-redesign-founder-le-b3c9b-r-approved-blurred-surfaces-desktop-1440/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/public-redesign-founder-le-b3c9b-r-approved-blurred-surfaces-desktop-1440/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/public-redesign-founder-le-b3c9b-r-approved-blurred-surfaces-desktop-1440/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  38) [desktop-1440] › tests/e2e/public-redesign.spec.ts:202:3 › editorial motion system › uses one opacity-only editorial entrance without decorative travel 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      209 |       return { name: style.animationName, transform: style.transform, duration: style.animationDuration };
+      210 |     }));
+    > 211 |     expect(motion.every((item) => item.name === "editorial-fade-in")).toBe(true);
+          |                                                                       ^
+      212 |     expect(motion.every((item) => item.transform === "none")).toBe(true);
+      213 |     expect(motion.every((item) => parseFloat(item.duration) <= 0.24)).toBe(true);
+      214 |   });
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts:211:71
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/public-redesign-editorial--6bf23-e-without-decorative-travel-desktop-1440/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/public-redesign-editorial--6bf23-e-without-decorative-travel-desktop-1440/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/public-redesign-editorial--6bf23-e-without-decorative-travel-desktop-1440/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/public-redesign-editorial--6bf23-e-without-decorative-travel-desktop-1440/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  39) [desktop-1440] › tests/e2e/public-redesign.spec.ts:216:3 › editorial motion system › draws the project source rule without shifting the ledger 
+
+    Error: expect(received).not.toBe(expected) // Object.is equality
+
+    Expected: not "none"
+
+    Call Log:
+    - Timeout 10000ms exceeded while waiting on the predicate
+
+      224 |     }));
+      225 |     await row.hover();
+    > 226 |     await expect.poll(() => row.evaluate((element) => getComputedStyle(element, "::before").transform)).not.toBe(before.transform);
+          |                                                                                                             ^
+      227 |     const after = await row.evaluate((element) => ({
+      228 |       box: element.getBoundingClientRect().toJSON(),
+      229 |       documentTop: element.getBoundingClientRect().top + window.scrollY,
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts:226:109
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/public-redesign-editorial--7295e-without-shifting-the-ledger-desktop-1440/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/public-redesign-editorial--7295e-without-shifting-the-ledger-desktop-1440/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/public-redesign-editorial--7295e-without-shifting-the-ledger-desktop-1440/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/public-redesign-editorial--7295e-without-shifting-the-ledger-desktop-1440/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  40) [desktop-1440] › tests/e2e/public-redesign.spec.ts:239:3 › editorial motion system › aligns the project section indicator with the selected tab 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  getByRole('tablist', { name: 'Project sections' }).getByRole('tab', { name: 'Releases' })
+    Expected: "true"
+    Received: "false"
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveAttribute" getByRole('tablist', { name: 'Project sections' }).getByRole('tab', { name: 'Releases' }) with timeout 10000ms
+      - waiting for getByRole('tablist', { name: 'Project sections' }).getByRole('tab', { name: 'Releases' })
+        23 × locator resolved to <a role="tab" tabindex="-1" href="#releases" aria-selected="false" data-section-id="releases" class="inline-flex min-h-11 items-center whitespace-nowrap text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring text-muted hover:text-ink">Releases</a>
+           - unexpected value "false"
+
+
+      243 |     const releases = tabs.getByRole("tab", { name: "Releases" });
+      244 |     await releases.click();
+    > 245 |     await expect(releases).toHaveAttribute("aria-selected", "true");
+          |                            ^
+      246 |     const indicator = await page.getByTestId("project-section-indicator").boundingBox();
+      247 |     const selected = await releases.boundingBox();
+      248 |     expect(indicator).not.toBeNull();
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts:245:28
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/public-redesign-editorial--c6021-cator-with-the-selected-tab-desktop-1440/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/public-redesign-editorial--c6021-cator-with-the-selected-tab-desktop-1440/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/public-redesign-editorial--c6021-cator-with-the-selected-tab-desktop-1440/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/public-redesign-editorial--c6021-cator-with-the-selected-tab-desktop-1440/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  41) [desktop-1440] › tests/e2e/public-redesign.spec.ts:254:3 › editorial motion system › cross-fades directory views and removes the animation for reduced motion 
+
+    Error: expect(locator).toHaveCSS(expected) failed
+
+    Locator:  getByTestId('directory-view')
+    Expected: "editorial-view-in"
+    Received: "none"
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveCSS" getByTestId('directory-view') with timeout 10000ms
+      - waiting for getByTestId('directory-view')
+        22 × locator resolved to <div class="editorial-view mt-5" data-testid="directory-view">…</div>
+           - unexpected value "none"
+
+
+      256 |     await page.goto("/projects");
+      257 |     const view = page.getByTestId("directory-view");
+    > 258 |     await expect(view).toHaveCSS("animation-name", "editorial-view-in");
+          |                        ^
+      259 |     await page.getByText("table", { exact: true }).click();
+      260 |     await expect(page.getByTestId("directory-table")).toBeVisible();
+      261 |     await expect(view).toHaveCSS("animation-name", "editorial-view-in");
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts:258:24
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/public-redesign-editorial--0995e-nimation-for-reduced-motion-desktop-1440/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/public-redesign-editorial--0995e-nimation-for-reduced-motion-desktop-1440/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/public-redesign-editorial--0995e-nimation-for-reduced-motion-desktop-1440/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/public-redesign-editorial--0995e-nimation-for-reduced-motion-desktop-1440/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  42) [desktop-1440] › tests/e2e/public-redesign.spec.ts:269:3 › editorial motion system › fades the mobile dialog without translating the panel 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('dialog', { name: 'Navigation menu' })
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('dialog', { name: 'Navigation menu' }) with timeout 10000ms
+      - waiting for getByRole('dialog', { name: 'Navigation menu' })
+
+
+      273 |     await page.getByRole("button", { name: "Open navigation menu", exact: true }).click();
+      274 |     const dialog = page.getByRole("dialog", { name: "Navigation menu" });
+    > 275 |     await expect(dialog).toBeVisible();
+          |                          ^
+      276 |     await expect(dialog).toHaveCSS("animation-name", "editorial-dialog-in");
+      277 |     await expect(dialog).toHaveCSS("transform", "none");
+      278 |     await page.keyboard.press("Escape");
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts:275:26
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/public-redesign-editorial--7034e-thout-translating-the-panel-desktop-1440/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/public-redesign-editorial--7034e-thout-translating-the-panel-desktop-1440/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/public-redesign-editorial--7034e-thout-translating-the-panel-desktop-1440/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/public-redesign-editorial--7034e-thout-translating-the-panel-desktop-1440/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  43) [desktop-1440] › tests/e2e/public-redesign.spec.ts:338:3 › truthful project records › does not present unsynced popularity, uptime or derived health as project evidence 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('directory-table')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByTestId('directory-table') with timeout 10000ms
+      - waiting for getByTestId('directory-table')
+
+
+      345 |     await page.getByText("table", { exact: true }).click();
+      346 |     const table = page.getByTestId("directory-table");
+    > 347 |     await expect(table).toBeVisible();
+          |                         ^
+      348 |     await expect(table).not.toContainText(/Stars|Uptime|Health|Commits \/ 30d/i);
+      349 |     await expect(table).toContainText(/Source/i);
+      350 |   });
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts:347:25
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/public-redesign-truthful-p-fb221--health-as-project-evidence-desktop-1440/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/public-redesign-truthful-p-fb221--health-as-project-evidence-desktop-1440/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/public-redesign-truthful-p-fb221--health-as-project-evidence-desktop-1440/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/public-redesign-truthful-p-fb221--health-as-project-evidence-desktop-1440/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  44) [phone-390] › tests/e2e/a11y-and-responsive.spec.ts:60:3 › responsive and accessible public surfaces › the project compare drawer is reachable and operable by keyboard 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('dialog')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('dialog') with timeout 10000ms
+      - waiting for getByRole('dialog')
+
+
+      65 |     await page.keyboard.press("Enter");
+      66 |     const dialog = page.getByRole("dialog");
+    > 67 |     await expect(dialog).toBeVisible();
+         |                          ^
+      68 |     await page.keyboard.press("Escape");
+      69 |     await expect(dialog).toBeHidden();
+      70 |   });
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/a11y-and-responsive.spec.ts:67:26
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/a11y-and-responsive-respon-07985-le-and-operable-by-keyboard-phone-390/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/a11y-and-responsive-respon-07985-le-and-operable-by-keyboard-phone-390/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/a11y-and-responsive-respon-07985-le-and-operable-by-keyboard-phone-390/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/a11y-and-responsive-respon-07985-le-and-operable-by-keyboard-phone-390/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  45) [laptop-1280] › tests/e2e/a11y-and-responsive.spec.ts:60:3 › responsive and accessible public surfaces › the project compare drawer is reachable and operable by keyboard 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('dialog')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('dialog') with timeout 10000ms
+      - waiting for getByRole('dialog')
+
+
+      65 |     await page.keyboard.press("Enter");
+      66 |     const dialog = page.getByRole("dialog");
+    > 67 |     await expect(dialog).toBeVisible();
+         |                          ^
+      68 |     await page.keyboard.press("Escape");
+      69 |     await expect(dialog).toBeHidden();
+      70 |   });
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/a11y-and-responsive.spec.ts:67:26
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/a11y-and-responsive-respon-07985-le-and-operable-by-keyboard-laptop-1280/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/a11y-and-responsive-respon-07985-le-and-operable-by-keyboard-laptop-1280/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/a11y-and-responsive-respon-07985-le-and-operable-by-keyboard-laptop-1280/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/a11y-and-responsive-respon-07985-le-and-operable-by-keyboard-laptop-1280/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  46) [wide-1920] › tests/e2e/a11y-and-responsive.spec.ts:60:3 › responsive and accessible public surfaces › the project compare drawer is reachable and operable by keyboard 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('dialog')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('dialog') with timeout 10000ms
+      - waiting for getByRole('dialog')
+
+
+      65 |     await page.keyboard.press("Enter");
+      66 |     const dialog = page.getByRole("dialog");
+    > 67 |     await expect(dialog).toBeVisible();
+         |                          ^
+      68 |     await page.keyboard.press("Escape");
+      69 |     await expect(dialog).toBeHidden();
+      70 |   });
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/a11y-and-responsive.spec.ts:67:26
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/a11y-and-responsive-respon-07985-le-and-operable-by-keyboard-wide-1920/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/a11y-and-responsive-respon-07985-le-and-operable-by-keyboard-wide-1920/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/a11y-and-responsive-respon-07985-le-and-operable-by-keyboard-wide-1920/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/a11y-and-responsive-respon-07985-le-and-operable-by-keyboard-wide-1920/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  47) [reduced-motion] › tests/e2e/a11y-and-responsive.spec.ts:60:3 › responsive and accessible public surfaces › the project compare drawer is reachable and operable by keyboard 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('dialog')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('dialog') with timeout 10000ms
+      - waiting for getByRole('dialog')
+
+
+      65 |     await page.keyboard.press("Enter");
+      66 |     const dialog = page.getByRole("dialog");
+    > 67 |     await expect(dialog).toBeVisible();
+         |                          ^
+      68 |     await page.keyboard.press("Escape");
+      69 |     await expect(dialog).toBeHidden();
+      70 |   });
+        at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/a11y-and-responsive.spec.ts:67:26
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/a11y-and-responsive-respon-07985-le-and-operable-by-keyboard-reduced-motion/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/a11y-and-responsive-respon-07985-le-and-operable-by-keyboard-reduced-motion/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/a11y-and-responsive-respon-07985-le-and-operable-by-keyboard-reduced-motion/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/a11y-and-responsive-respon-07985-le-and-operable-by-keyboard-reduced-motion/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  47 failed
+    [mobile-360] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /about has no horizontal overflow and no serious axe violation 
+    [mobile-360] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /status has no horizontal overflow and no serious axe violation 
+    [mobile-360] › tests/e2e/a11y-and-responsive.spec.ts:60:3 › responsive and accessible public surfaces › the project compare drawer is reachable and operable by keyboard 
+    [mobile-360] › tests/e2e/public-redesign.spec.ts:21:3 › founder-led public shell › exposes the semantic design system, Space Grotesk type and visible keyboard focus 
+    [mobile-360] › tests/e2e/public-redesign.spec.ts:72:3 › founder-led public shell › opens mobile navigation as a dismissible dialog with full-size controls 
+    [mobile-360] › tests/e2e/public-redesign.spec.ts:90:3 › founder-led public shell › keeps public controls at least 44px through the tablet boundary 
+    [mobile-360] › tests/e2e/public-redesign.spec.ts:128:3 › founder-led public shell › copies a project Markdown URL without navigating away 
+    [mobile-360] › tests/e2e/public-redesign.spec.ts:167:3 › founder-led public shell › declares a solid fallback for approved blurred surfaces 
+    [mobile-360] › tests/e2e/public-redesign.spec.ts:202:3 › editorial motion system › uses one opacity-only editorial entrance without decorative travel 
+    [mobile-360] › tests/e2e/public-redesign.spec.ts:216:3 › editorial motion system › draws the project source rule without shifting the ledger 
+    [mobile-360] › tests/e2e/public-redesign.spec.ts:239:3 › editorial motion system › aligns the project section indicator with the selected tab 
+    [mobile-360] › tests/e2e/public-redesign.spec.ts:254:3 › editorial motion system › cross-fades directory views and removes the animation for reduced motion 
+    [mobile-360] › tests/e2e/public-redesign.spec.ts:269:3 › editorial motion system › fades the mobile dialog without translating the panel 
+    [mobile-360] › tests/e2e/public-redesign.spec.ts:338:3 › truthful project records › does not present unsynced popularity, uptime or derived health as project evidence 
+    [tablet-768] › tests/e2e/a11y-and-responsive.spec.ts:60:3 › responsive and accessible public surfaces › the project compare drawer is reachable and operable by keyboard 
+    [tablet-768] › tests/e2e/public-redesign.spec.ts:72:3 › founder-led public shell › opens mobile navigation as a dismissible dialog with full-size controls 
+    [tablet-768] › tests/e2e/public-redesign.spec.ts:90:3 › founder-led public shell › keeps public controls at least 44px through the tablet boundary 
+    [tablet-768] › tests/e2e/public-redesign.spec.ts:128:3 › founder-led public shell › copies a project Markdown URL without navigating away 
+    [tablet-768] › tests/e2e/public-redesign.spec.ts:239:3 › editorial motion system › aligns the project section indicator with the selected tab 
+    [tablet-768] › tests/e2e/public-redesign.spec.ts:254:3 › editorial motion system › cross-fades directory views and removes the animation for reduced motion 
+    [tablet-768] › tests/e2e/public-redesign.spec.ts:269:3 › editorial motion system › fades the mobile dialog without translating the panel 
+    [tablet-768] › tests/e2e/public-redesign.spec.ts:338:3 › truthful project records › does not present unsynced popularity, uptime or derived health as project evidence 
+    [tablet-768] › tests/e2e/public-redesign.spec.ts:411:3 › founder-led homepage › meets automated WCAG A/AA checks in the dark-only theme 
+    [desktop-1440] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › / has no horizontal overflow and no serious axe violation 
+    [desktop-1440] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /projects has no horizontal overflow and no serious axe violation 
+    [desktop-1440] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /projects/mcp-trust-ledger has no horizontal overflow and no serious axe violation 
+    [desktop-1440] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /changelog has no horizontal overflow and no serious axe violation 
+    [desktop-1440] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /roadmap has no horizontal overflow and no serious axe violation 
+    [desktop-1440] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /docs has no horizontal overflow and no serious axe violation 
+    [desktop-1440] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /about has no horizontal overflow and no serious axe violation 
+    [desktop-1440] › tests/e2e/a11y-and-responsive.spec.ts:18:5 › responsive and accessible public surfaces › /status has no horizontal overflow and no serious axe violation 
+    [desktop-1440] › tests/e2e/a11y-and-responsive.spec.ts:60:3 › responsive and accessible public surfaces › the project compare drawer is reachable and operable by keyboard 
+    [desktop-1440] › tests/e2e/public-redesign.spec.ts:21:3 › founder-led public shell › exposes the semantic design system, Space Grotesk type and visible keyboard focus 
+    [desktop-1440] › tests/e2e/public-redesign.spec.ts:72:3 › founder-led public shell › opens mobile navigation as a dismissible dialog with full-size controls 
+    [desktop-1440] › tests/e2e/public-redesign.spec.ts:90:3 › founder-led public shell › keeps public controls at least 44px through the tablet boundary 
+    [desktop-1440] › tests/e2e/public-redesign.spec.ts:128:3 › founder-led public shell › copies a project Markdown URL without navigating away 
+    [desktop-1440] › tests/e2e/public-redesign.spec.ts:167:3 › founder-led public shell › declares a solid fallback for approved blurred surfaces 
+    [desktop-1440] › tests/e2e/public-redesign.spec.ts:202:3 › editorial motion system › uses one opacity-only editorial entrance without decorative travel 
+    [desktop-1440] › tests/e2e/public-redesign.spec.ts:216:3 › editorial motion system › draws the project source rule without shifting the ledger 
+    [desktop-1440] › tests/e2e/public-redesign.spec.ts:239:3 › editorial motion system › aligns the project section indicator with the selected tab 
+    [desktop-1440] › tests/e2e/public-redesign.spec.ts:254:3 › editorial motion system › cross-fades directory views and removes the animation for reduced motion 
+    [desktop-1440] › tests/e2e/public-redesign.spec.ts:269:3 › editorial motion system › fades the mobile dialog without translating the panel 
+    [desktop-1440] › tests/e2e/public-redesign.spec.ts:338:3 › truthful project records › does not present unsynced popularity, uptime or derived health as project evidence 
+    [phone-390] › tests/e2e/a11y-and-responsive.spec.ts:60:3 › responsive and accessible public surfaces › the project compare drawer is reachable and operable by keyboard 
+    [laptop-1280] › tests/e2e/a11y-and-responsive.spec.ts:60:3 › responsive and accessible public surfaces › the project compare drawer is reachable and operable by keyboard 
+    [wide-1920] › tests/e2e/a11y-and-responsive.spec.ts:60:3 › responsive and accessible public surfaces › the project compare drawer is reachable and operable by keyboard 
+    [reduced-motion] › tests/e2e/a11y-and-responsive.spec.ts:60:3 › responsive and accessible public surfaces › the project compare drawer is reachable and operable by keyboard 
+  104 passed (12.1m)
+E2E_EXIT=1

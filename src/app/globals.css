@@ -31,6 +31,13 @@
     --line: var(--border);
     --font-sans: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
     --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
+    /* Motion tokens (AD-81): one curve, three durations, 70ms stagger. */
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-micro: cubic-bezier(0.33, 1, 0.68, 1);
+    --dur-micro: 200ms;
+    --dur-ui: 300ms;
+    --dur-reveal: 600ms;
+    --stagger: 70ms;
     color-scheme: dark;
   }
 
@@ -96,7 +103,15 @@
 
     [data-editorial-hero-item],
     .editorial-view,
-    .project-ledger-row::before {
+    .project-ledger-row::before,
+    .hero-word,
+    .hero-fade,
+    .reveal--in,
+    .menu-link-inner,
+    .menu-link-index,
+    .menu-close-line,
+    .project-ledger-row-name,
+    .ghost-underline::after {
       animation: none !important;
       transition: none !important;
     }
@@ -182,6 +197,191 @@
   .project-section-indicator {
     transition: none !important;
   }
+}
+
+/* Motion system (AD-81): CSS-only entrances, transform/opacity only.
+   Base state of every animated element is its final state, so content
+   stays visible with JS disabled or before an observer fires; the
+   animation only runs when its trigger class is added. */
+
+@keyframes hero-word-in {
+  from { opacity: 0; transform: translateY(0.35em); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes hero-fade-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes reveal-in {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes menu-link-in {
+  from { opacity: 0; transform: translateY(110%); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes menu-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes menu-close-in {
+  from { transform: translate(-50%, -50%) translateY(var(--line-y, 0)) rotate(0deg); }
+  to { transform: translate(-50%, -50%) translateY(0) rotate(var(--line-r, 45deg)); }
+}
+
+/* Hero: word-by-word fade-rise. --i is the word index (0-based). */
+.hero-word {
+  display: inline-block;
+  animation: hero-word-in 700ms var(--ease-out) both;
+  animation-delay: calc(80ms + var(--i, 0) * 70ms);
+}
+
+/* Hero choreography + single-entrance page headings.
+   --hero-delay staggers eyebrow/lead/pill; --hero-dur shortens the
+   single fade-rise used on About / Projects headings. */
+.hero-fade {
+  animation: hero-fade-in var(--hero-dur, 600ms) var(--ease-out) var(--hero-delay, 0ms) both;
+}
+
+/* Scroll reveal: .reveal--in is added once by IntersectionObserver. */
+.reveal--in {
+  animation: reveal-in 600ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+/* Menu overlay: line-masked link rise + delayed index fade. */
+.menu-link-mask {
+  display: block;
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+
+.menu-link-inner {
+  display: block;
+  animation: menu-link-in 500ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+.menu-link-index {
+  animation: menu-fade-in 400ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 70ms + 100ms);
+}
+
+.menu-overlay--closing .menu-link-inner,
+.menu-overlay--closing .menu-link-index,
+.menu-overlay--closing .menu-overlay-footer {
+  animation: none;
+  opacity: 0;
+  transition: opacity 150ms var(--ease-micro);
+}
+
+.menu-overlay-footer {
+  animation: menu-fade-in 400ms var(--ease-out) 400ms both;
+}
+
+/* Hamburger -> x: two lines rotate into place when the overlay opens. */
+.menu-close-line {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: block;
+  width: 14px;
+  height: 1px;
+  background: hsl(var(--frost));
+  animation: menu-close-in 300ms var(--ease-micro) both;
+}
+
+.menu-close-line--a {
+  --line-y: -3px;
+  --line-r: 45deg;
+}
+
+.menu-close-line--b {
+  --line-y: 3px;
+  --line-r: -45deg;
+}
+
+/* Header docked state: hairline appears past 24px of scroll. */
+.site-header {
+  border-bottom: 1px solid transparent;
+  transition: border-color 200ms var(--ease-micro);
+}
+
+.site-header--docked {
+  border-bottom-color: hsl(var(--border-strong));
+}
+
+/* Ghost-link underline: scaleX sweep, origin left. */
+.ghost-underline {
+  position: relative;
+}
+
+.ghost-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms var(--ease-micro);
+}
+
+.ghost-underline:hover::after,
+.ghost-underline:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Padded ghost buttons: the underline spans the text, not the padding. */
+.ghost-underline--md::after {
+  left: 2rem;
+  right: 2rem;
+  bottom: 17px;
+}
+
+.ghost-underline--sm::after {
+  left: 1rem;
+  right: 1rem;
+  bottom: 16px;
+}
+
+/* Ledger-row hover: name shifts 4px; the Crimson bar is the existing
+   .project-ledger-row::before (scaleY, kept verbatim for its tests). */
+.project-ledger-row-name {
+  transition: transform 220ms var(--ease-micro);
+}
+
+.project-ledger-row:hover .project-ledger-row-name,
+.project-ledger-row:focus-within .project-ledger-row-name {
+  transform: translateX(4px);
+}
+
+/* Scroll-progress hairline (docs pages only): transform-only, fixed. */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  height: 2px;
+  pointer-events: none;
+}
+
+.scroll-progress__bar {
+  height: 100%;
+  width: 100%;
+  background: hsl(var(--accent));
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
 }
 
 @layer components {
