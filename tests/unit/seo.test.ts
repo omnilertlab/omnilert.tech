@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { StudioProfile } from '@/lib/content/studio';
+import { socialLinksSchema } from '@/lib/content/schemas';
+import { STUDIO_PROFILE } from '@/lib/seed/studio-profile';
 import {
   buildRootMetadata,
   buildSiteGraph,
@@ -44,7 +46,7 @@ const studio: StudioProfile = {
   founderRole: 'Founder & software developer',
   founderBio: 'Builds the studio platform and documents its engineering decisions.',
   founderProfileUrl: 'https://github.com/omnilertlab',
-  founderSameAs: ['https://github.com/omnilertlab'],
+  founderSameAs: ['https://www.linkedin.com/in/mehrshud', 'https://github.com/omnilertlab'],
 };
 
 function nodeOfType(graph: ReturnType<typeof buildSiteGraph>, type: string): Record<string, unknown> {
@@ -148,8 +150,19 @@ describe('truthful structured data', () => {
       name: 'Mehrshad Hamavandy',
       jobTitle: 'Founder & software developer',
       description: studio.founderBio,
-      url: 'https://github.com/omnilertlab',
-      sameAs: ['https://github.com/omnilertlab'],
+      // AD-84: the Person's canonical URL is the /about profile page, not an
+      // external profile; sameAs carries the two verified profiles.
+      url: BASE_URL + '/about',
+      sameAs: ['https://www.linkedin.com/in/mehrshud', 'https://github.com/omnilertlab'],
+      worksFor: { '@id': BASE_URL + '/#organization' },
+      knowsAbout: [
+        'Full-stack software development',
+        'Cisco wireless and security',
+        'Developer APIs',
+        'Model Context Protocol (MCP) servers',
+        'Apify Actors',
+        'Minecraft and FiveM game-server software',
+      ],
     });
     expect(profile).toMatchObject({
       url: BASE_URL + '/about',
@@ -205,6 +218,39 @@ describe('truthful structured data', () => {
     expect(serialized).not.toContain('\u2028');
     expect(serialized).not.toContain('\u2029');
     expect(JSON.parse(serialized)).toEqual(payload);
+  });
+});
+
+describe('seeded founder profiles (AD-84)', () => {
+  it('seeds the two verified founder profiles in sameAs, and nothing else', () => {
+    expect([...STUDIO_PROFILE.founderSameAs]).toEqual([
+      'https://www.linkedin.com/in/mehrshud',
+      'https://github.com/omnilertlab',
+    ]);
+    // The lab's own site is the Organization's url, not a profile of the person.
+    expect(STUDIO_PROFILE.founderSameAs).not.toContain('https://omnilert.tech');
+    expect(STUDIO_PROFILE.founderProfileUrl).toBe('https://github.com/omnilertlab');
+  });
+
+  it('seeds social links the DB read model can actually parse (AD-84 RSS fix)', () => {
+    // Regression: the old relative RSS '/changelog' entry failed
+    // socialLinksSchema (z.string().url()), so parseJsonColumn fell back to
+    // [] and the served Organization silently lost ALL of sameAs. The seed
+    // must satisfy the same schema the DB read path enforces.
+    const parsed = socialLinksSchema.safeParse(STUDIO_PROFILE.socialLinks);
+    expect(parsed.success).toBe(true);
+    expect(STUDIO_PROFILE.socialLinks.map((link) => link.url)).toEqual([
+      'https://github.com/omnilertlab',
+      'https://www.linkedin.com/company/omnilertlab',
+    ]);
+    const graph = buildSiteGraph(
+      { ...studio, socialLinks: [...STUDIO_PROFILE.socialLinks] },
+      BASE_URL,
+    );
+    expect(nodeOfType(graph, 'Organization').sameAs).toEqual([
+      'https://github.com/omnilertlab',
+      'https://www.linkedin.com/company/omnilertlab',
+    ]);
   });
 });
 

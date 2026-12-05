@@ -1,0 +1,20 @@
+
+Running 15 tests using 1 worker
+
+  ✓   1 [mobile-360] › tests/e2e/public-review.spec.ts:11:3 › public content review › reports the live public project count without private-project claims (995ms)
+  ✓   2 [mobile-360] › tests/e2e/public-review.spec.ts:21:3 › public content review › attributes About to the founder with a concise headline (533ms)
+  ✓   3 [mobile-360] › tests/e2e/public-review.spec.ts:34:3 › public content review › shows an honest empty roadmap instead of inventing paused items (464ms)
+  ✓   4 [mobile-360] › tests/e2e/public-review.spec.ts:41:3 › public content review › keeps ecosystem graph labels readable on a phone without page overflow (495ms)
+  ✓   5 [mobile-360] › tests/e2e/public-review.spec.ts:55:3 › public content review › serves every public division linked from the project directory (863ms)
+  ✓   6 [tablet-768] › tests/e2e/public-review.spec.ts:11:3 › public content review › reports the live public project count without private-project claims (803ms)
+  ✓   7 [tablet-768] › tests/e2e/public-review.spec.ts:21:3 › public content review › attributes About to the founder with a concise headline (550ms)
+  ✓   8 [tablet-768] › tests/e2e/public-review.spec.ts:34:3 › public content review › shows an honest empty roadmap instead of inventing paused items (559ms)
+  ✓   9 [tablet-768] › tests/e2e/public-review.spec.ts:41:3 › public content review › keeps ecosystem graph labels readable on a phone without page overflow (882ms)
+  ✓  10 [tablet-768] › tests/e2e/public-review.spec.ts:55:3 › public content review › serves every public division linked from the project directory (1.1s)
+  ✓  11 [desktop-1440] › tests/e2e/public-review.spec.ts:11:3 › public content review › reports the live public project count without private-project claims (979ms)
+  ✓  12 [desktop-1440] › tests/e2e/public-review.spec.ts:21:3 › public content review › attributes About to the founder with a concise headline (521ms)
+  ✓  13 [desktop-1440] › tests/e2e/public-review.spec.ts:34:3 › public content review › shows an honest empty roadmap instead of inventing paused items (540ms)
+  ✓  14 [desktop-1440] › tests/e2e/public-review.spec.ts:41:3 › public content review › keeps ecosystem graph labels readable on a phone without page overflow (494ms)
+  ✓  15 [desktop-1440] › tests/e2e/public-review.spec.ts:55:3 › public content review › serves every public division linked from the project directory (874ms)
+
+  15 passed (13.3s)

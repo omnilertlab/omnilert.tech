@@ -93,7 +93,9 @@ describe('founder identity is real, editable and machine-readable', () => {
     expect(studio.founderBio).toContain('OmniLertLab');
     expect(studio.founderBio).not.toMatch(/client|testimonial|employer|years of experience/i);
     expect(studio.founderProfileUrl).toBe('https://github.com/omnilertlab');
-    expect(studio.founderSameAs).toEqual(['https://github.com/omnilertlab', 'https://omnilert.tech']);
+    // AD-84: Person sameAs carries the two verified founder profiles only —
+    // LinkedIn was missing and the lab's own site is not a person profile.
+    expect(studio.founderSameAs).toEqual(['https://www.linkedin.com/in/mehrshud', 'https://github.com/omnilertlab']);
   });
 
   it('stores flat feature flags and usable SEO defaults instead of silent empty fallbacks', async () => {

@@ -1,0 +1,3780 @@
+{
+  "config": {
+    "argv": [
+      "/usr/bin/node",
+      "/home/hatch/workspace/omnilert-tech-preview-check/node_modules/.pnpm/@playwright+test@1.64.1/node_modules/@playwright/test/cli.js",
+      "test",
+      "--config",
+      "playwright.config.ts",
+      "tests/e2e/public-redesign.spec.ts"
+    ],
+    "configFile": "/home/hatch/workspace/omnilert-tech-preview-check/playwright.config.ts",
+    "rootDir": "/home/hatch/workspace/omnilert-tech-preview-check/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/hatch/workspace/omnilert-tech-preview-check/test-results",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "mobile-360",
+        "name": "mobile-360",
+        "testDir": "/home/hatch/workspace/omnilert-tech-preview-check/tests/e2e",
+        "testIgnore": [
+          "**/public-and-admin.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/home/hatch/workspace/omnilert-tech-preview-check/test-results",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "tablet-768",
+        "name": "tablet-768",
+        "testDir": "/home/hatch/workspace/omnilert-tech-preview-check/tests/e2e",
+        "testIgnore": [
+          "**/public-and-admin.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/home/hatch/workspace/omnilert-tech-preview-check/test-results",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "desktop-1440",
+        "name": "desktop-1440",
+        "testDir": "/home/hatch/workspace/omnilert-tech-preview-check/tests/e2e",
+        "testIgnore": [
+          "**/public-and-admin.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/home/hatch/workspace/omnilert-tech-preview-check/test-results",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "phone-390",
+        "name": "phone-390",
+        "testDir": "/home/hatch/workspace/omnilert-tech-preview-check/tests/e2e",
+        "testIgnore": [
+          "**/public-and-admin.spec.ts"
+        ],
+        "testMatch": [
+          "**/a11y-and-responsive.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/home/hatch/workspace/omnilert-tech-preview-check/test-results",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "laptop-1280",
+        "name": "laptop-1280",
+        "testDir": "/home/hatch/workspace/omnilert-tech-preview-check/tests/e2e",
+        "testIgnore": [
+          "**/public-and-admin.spec.ts"
+        ],
+        "testMatch": [
+          "**/a11y-and-responsive.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/home/hatch/workspace/omnilert-tech-preview-check/test-results",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "wide-1920",
+        "name": "wide-1920",
+        "testDir": "/home/hatch/workspace/omnilert-tech-preview-check/tests/e2e",
+        "testIgnore": [
+          "**/public-and-admin.spec.ts"
+        ],
+        "testMatch": [
+          "**/a11y-and-responsive.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/home/hatch/workspace/omnilert-tech-preview-check/test-results",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "reduced-motion",
+        "name": "reduced-motion",
+        "testDir": "/home/hatch/workspace/omnilert-tech-preview-check/tests/e2e",
+        "testIgnore": [
+          "**/public-and-admin.spec.ts"
+        ],
+        "testMatch": [
+          "**/a11y-and-responsive.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/hatch/workspace/omnilert-tech-preview-check/test-results",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "mobile-360",
+        "testDir": "/home/hatch/workspace/omnilert-tech-preview-check/tests/e2e",
+        "snapshotDir": "/home/hatch/workspace/omnilert-tech-preview-check/tests/e2e",
+        "testIgnore": [
+          "**/public-and-admin.spec.ts"
+        ],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://127.0.0.1:3210",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "off",
+          "colorScheme": "dark",
+          "reducedMotion": "reduce",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 360,
+            "height": 740
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "mobile-360"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/hatch/workspace/omnilert-tech-preview-check/test-results",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "tablet-768",
+        "testDir": "/home/hatch/workspace/omnilert-tech-preview-check/tests/e2e",
+        "snapshotDir": "/home/hatch/workspace/omnilert-tech-preview-check/tests/e2e",
+        "testIgnore": [
+          "**/public-and-admin.spec.ts"
+        ],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://127.0.0.1:3210",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "off",
+          "colorScheme": "dark",
+          "reducedMotion": "reduce",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 768,
+            "height": 1024
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "tablet-768"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/hatch/workspace/omnilert-tech-preview-check/test-results",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "desktop-1440",
+        "testDir": "/home/hatch/workspace/omnilert-tech-preview-check/tests/e2e",
+        "snapshotDir": "/home/hatch/workspace/omnilert-tech-preview-check/tests/e2e",
+        "testIgnore": [
+          "**/public-and-admin.spec.ts"
+        ],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://127.0.0.1:3210",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "off",
+          "colorScheme": "dark",
+          "reducedMotion": "reduce",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "desktop-1440"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/hatch/workspace/omnilert-tech-preview-check/test-results",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "phone-390",
+        "testDir": "/home/hatch/workspace/omnilert-tech-preview-check/tests/e2e",
+        "snapshotDir": "/home/hatch/workspace/omnilert-tech-preview-check/tests/e2e",
+        "testIgnore": [
+          "**/public-and-admin.spec.ts"
+        ],
+        "testMatch": [
+          "**/a11y-and-responsive.spec.ts"
+        ],
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://127.0.0.1:3210",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "off",
+          "colorScheme": "dark",
+          "reducedMotion": "reduce",
+          "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Mobile Safari/537.36",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "screen": {
+            "width": 412,
+            "height": 915
+          },
+          "deviceScaleFactor": 2.625,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "phone-390"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/hatch/workspace/omnilert-tech-preview-check/test-results",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "laptop-1280",
+        "testDir": "/home/hatch/workspace/omnilert-tech-preview-check/tests/e2e",
+        "snapshotDir": "/home/hatch/workspace/omnilert-tech-preview-check/tests/e2e",
+        "testIgnore": [
+          "**/public-and-admin.spec.ts"
+        ],
+        "testMatch": [
+          "**/a11y-and-responsive.spec.ts"
+        ],
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://127.0.0.1:3210",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "off",
+          "colorScheme": "dark",
+          "reducedMotion": "reduce",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "laptop-1280"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/hatch/workspace/omnilert-tech-preview-check/test-results",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "wide-1920",
+        "testDir": "/home/hatch/workspace/omnilert-tech-preview-check/tests/e2e",
+        "snapshotDir": "/home/hatch/workspace/omnilert-tech-preview-check/tests/e2e",
+        "testIgnore": [
+          "**/public-and-admin.spec.ts"
+        ],
+        "testMatch": [
+          "**/a11y-and-responsive.spec.ts"
+        ],
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://127.0.0.1:3210",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "off",
+          "colorScheme": "dark",
+          "reducedMotion": "reduce",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1920,
+            "height": 1080
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "wide-1920"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/hatch/workspace/omnilert-tech-preview-check/test-results",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "reduced-motion",
+        "testDir": "/home/hatch/workspace/omnilert-tech-preview-check/tests/e2e",
+        "snapshotDir": "/home/hatch/workspace/omnilert-tech-preview-check/tests/e2e",
+        "testIgnore": [
+          "**/public-and-admin.spec.ts"
+        ],
+        "testMatch": [
+          "**/a11y-and-responsive.spec.ts"
+        ],
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://127.0.0.1:3210",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "off",
+          "colorScheme": "dark",
+          "reducedMotion": "reduce",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "reduced-motion"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-results/playwright-report.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "public-redesign.spec.ts",
+      "file": "public-redesign.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "founder-led public shell",
+          "file": "public-redesign.spec.ts",
+          "line": 20,
+          "column": 6,
+          "specs": [
+            {
+              "title": "exposes the semantic design system, Space Grotesk type and visible keyboard focus",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-360",
+                  "projectName": "mobile-360",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 881,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:46:18.259Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-d40082b1f85239623e96",
+              "file": "public-redesign.spec.ts",
+              "line": 21,
+              "column": 3
+            },
+            {
+              "title": "is dark-only with no theme toggle",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-360",
+                  "projectName": "mobile-360",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 925,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:46:19.274Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-2e750663a1d8794bc080",
+              "file": "public-redesign.spec.ts",
+              "line": 48,
+              "column": 3
+            },
+            {
+              "title": "uses a lightweight search route instead of a global command palette",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-360",
+                  "projectName": "mobile-360",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1134,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:46:20.212Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-c84d64e9a31caf0b891b",
+              "file": "public-redesign.spec.ts",
+              "line": 60,
+              "column": 3
+            },
+            {
+              "title": "opens mobile navigation as a dismissible dialog with full-size controls",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-360",
+                  "projectName": "mobile-360",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 807,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:46:21.449Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-5fc10c381b1dd939dc30",
+              "file": "public-redesign.spec.ts",
+              "line": 72,
+              "column": 3
+            },
+            {
+              "title": "keeps public controls at least 44px through the tablet boundary",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-360",
+                  "projectName": "mobile-360",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1508,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:46:22.268Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-3beef22dd32368837cdc",
+              "file": "public-redesign.spec.ts",
+              "line": 90,
+              "column": 3
+            },
+            {
+              "title": "copies a project Markdown URL without navigating away",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-360",
+                  "projectName": "mobile-360",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 896,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:46:23.793Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-59c99ddab41190d76791",
+              "file": "public-redesign.spec.ts",
+              "line": 128,
+              "column": 3
+            },
+            {
+              "title": "keeps substantive public paragraphs at 16px or larger",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-360",
+                  "projectName": "mobile-360",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4164,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:46:24.702Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-cb4f52979659d856ebfe",
+              "file": "public-redesign.spec.ts",
+              "line": 139,
+              "column": 3
+            },
+            {
+              "title": "declares a solid fallback for approved blurred surfaces",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-360",
+                  "projectName": "mobile-360",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 924,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:46:28.879Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-d733d8c33fd65217189e",
+              "file": "public-redesign.spec.ts",
+              "line": 167,
+              "column": 3
+            },
+            {
+              "title": "keeps every core viewport free of horizontal overflow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-360",
+                  "projectName": "mobile-360",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1481,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:46:29.814Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-9a4b0c9f475c3b915bd0",
+              "file": "public-redesign.spec.ts",
+              "line": 185,
+              "column": 3
+            },
+            {
+              "title": "exposes the semantic design system, Space Grotesk type and visible keyboard focus",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "tablet-768",
+                  "projectName": "tablet-768",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 866,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:47:11.859Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-9c890a5118264fd49219",
+              "file": "public-redesign.spec.ts",
+              "line": 21,
+              "column": 3
+            },
+            {
+              "title": "is dark-only with no theme toggle",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "tablet-768",
+                  "projectName": "tablet-768",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 948,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:47:12.844Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-435b22d9902f808363c8",
+              "file": "public-redesign.spec.ts",
+              "line": 48,
+              "column": 3
+            },
+            {
+              "title": "uses a lightweight search route instead of a global command palette",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "tablet-768",
+                  "projectName": "tablet-768",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1321,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:47:13.812Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-89efbba2b6d31e37a2b7",
+              "file": "public-redesign.spec.ts",
+              "line": 60,
+              "column": 3
+            },
+            {
+              "title": "opens mobile navigation as a dismissible dialog with full-size controls",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "tablet-768",
+                  "projectName": "tablet-768",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 765,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:47:15.152Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-e91f3a72f3ab6a46eb80",
+              "file": "public-redesign.spec.ts",
+              "line": 72,
+              "column": 3
+            },
+            {
+              "title": "keeps public controls at least 44px through the tablet boundary",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "tablet-768",
+                  "projectName": "tablet-768",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1253,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:47:15.927Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-a73765c6fa9211b15852",
+              "file": "public-redesign.spec.ts",
+              "line": 90,
+              "column": 3
+            },
+            {
+              "title": "copies a project Markdown URL without navigating away",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "tablet-768",
+                  "projectName": "tablet-768",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 832,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:47:17.201Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-653802bff1965dfb8d9e",
+              "file": "public-redesign.spec.ts",
+              "line": 128,
+              "column": 3
+            },
+            {
+              "title": "keeps substantive public paragraphs at 16px or larger",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "tablet-768",
+                  "projectName": "tablet-768",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4392,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:47:18.044Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-0e466c3e6a78fef37d65",
+              "file": "public-redesign.spec.ts",
+              "line": 139,
+              "column": 3
+            },
+            {
+              "title": "declares a solid fallback for approved blurred surfaces",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "tablet-768",
+                  "projectName": "tablet-768",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 855,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:47:22.448Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-1e04249bec1159774ac6",
+              "file": "public-redesign.spec.ts",
+              "line": 167,
+              "column": 3
+            },
+            {
+              "title": "keeps every core viewport free of horizontal overflow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "tablet-768",
+                  "projectName": "tablet-768",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1553,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:47:23.319Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-c373816b90a8036424bf",
+              "file": "public-redesign.spec.ts",
+              "line": 185,
+              "column": 3
+            },
+            {
+              "title": "exposes the semantic design system, Space Grotesk type and visible keyboard focus",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-1440",
+                  "projectName": "desktop-1440",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 882,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:48:05.636Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-f45f9800ab1445e76f9a",
+              "file": "public-redesign.spec.ts",
+              "line": 21,
+              "column": 3
+            },
+            {
+              "title": "is dark-only with no theme toggle",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-1440",
+                  "projectName": "desktop-1440",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 906,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:48:06.651Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-ce6944667a83fb23d403",
+              "file": "public-redesign.spec.ts",
+              "line": 48,
+              "column": 3
+            },
+            {
+              "title": "uses a lightweight search route instead of a global command palette",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-1440",
+                  "projectName": "desktop-1440",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 916,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:48:07.580Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-ddeceb65d815c596f033",
+              "file": "public-redesign.spec.ts",
+              "line": 60,
+              "column": 3
+            },
+            {
+              "title": "opens mobile navigation as a dismissible dialog with full-size controls",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-1440",
+                  "projectName": "desktop-1440",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 884,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:48:08.512Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-781258f25a4ed2e4b089",
+              "file": "public-redesign.spec.ts",
+              "line": 72,
+              "column": 3
+            },
+            {
+              "title": "keeps public controls at least 44px through the tablet boundary",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-1440",
+                  "projectName": "desktop-1440",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1341,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:48:09.408Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-9256f526e5a17bd2fb44",
+              "file": "public-redesign.spec.ts",
+              "line": 90,
+              "column": 3
+            },
+            {
+              "title": "copies a project Markdown URL without navigating away",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-1440",
+                  "projectName": "desktop-1440",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 783,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:48:10.759Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-90679fda37d121286b7f",
+              "file": "public-redesign.spec.ts",
+              "line": 128,
+              "column": 3
+            },
+            {
+              "title": "keeps substantive public paragraphs at 16px or larger",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-1440",
+                  "projectName": "desktop-1440",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4978,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:48:11.554Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-0082297b5e8003f4abf7",
+              "file": "public-redesign.spec.ts",
+              "line": 139,
+              "column": 3
+            },
+            {
+              "title": "declares a solid fallback for approved blurred surfaces",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-1440",
+                  "projectName": "desktop-1440",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1054,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:48:16.547Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-b801fdc8730f304959b8",
+              "file": "public-redesign.spec.ts",
+              "line": 167,
+              "column": 3
+            },
+            {
+              "title": "keeps every core viewport free of horizontal overflow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-1440",
+                  "projectName": "desktop-1440",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1362,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:48:17.614Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-94e25350b9b8f284e42c",
+              "file": "public-redesign.spec.ts",
+              "line": 185,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "editorial motion system",
+          "file": "public-redesign.spec.ts",
+          "line": 201,
+          "column": 6,
+          "specs": [
+            {
+              "title": "uses one opacity-only editorial entrance without decorative travel",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-360",
+                  "projectName": "mobile-360",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 661,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:46:31.308Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-a6518520d0ba534c091a",
+              "file": "public-redesign.spec.ts",
+              "line": 202,
+              "column": 3
+            },
+            {
+              "title": "draws the project source rule without shifting the ledger",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-360",
+                  "projectName": "mobile-360",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 752,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:46:31.983Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-c8e85fb5669d738c1425",
+              "file": "public-redesign.spec.ts",
+              "line": 216,
+              "column": 3
+            },
+            {
+              "title": "aligns the project section indicator with the selected tab",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-360",
+                  "projectName": "mobile-360",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 694,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:46:32.746Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-463e013b869205bdfdb7",
+              "file": "public-redesign.spec.ts",
+              "line": 239,
+              "column": 3
+            },
+            {
+              "title": "cross-fades directory views and removes the animation for reduced motion",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-360",
+                  "projectName": "mobile-360",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1089,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:46:33.450Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-9abe6de58934ae8dfbf3",
+              "file": "public-redesign.spec.ts",
+              "line": 254,
+              "column": 3
+            },
+            {
+              "title": "fades the mobile dialog without translating the panel",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-360",
+                  "projectName": "mobile-360",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1186,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:46:34.548Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-6847738b08b59428018e",
+              "file": "public-redesign.spec.ts",
+              "line": 269,
+              "column": 3
+            },
+            {
+              "title": "keeps release and roadmap surfaces flat instead of card-like",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-360",
+                  "projectName": "mobile-360",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 639,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:46:35.750Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-2acce7af5f03c3633942",
+              "file": "public-redesign.spec.ts",
+              "line": 282,
+              "column": 3
+            },
+            {
+              "title": "uses one opacity-only editorial entrance without decorative travel",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "tablet-768",
+                  "projectName": "tablet-768",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 861,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:47:24.911Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-a0b25d55606039bd5489",
+              "file": "public-redesign.spec.ts",
+              "line": 202,
+              "column": 3
+            },
+            {
+              "title": "draws the project source rule without shifting the ledger",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "tablet-768",
+                  "projectName": "tablet-768",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1060,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:47:25.784Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-f74af668ff0afb016a62",
+              "file": "public-redesign.spec.ts",
+              "line": 216,
+              "column": 3
+            },
+            {
+              "title": "aligns the project section indicator with the selected tab",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "tablet-768",
+                  "projectName": "tablet-768",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 804,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:47:26.855Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-bd4d8214be07a1ab6bae",
+              "file": "public-redesign.spec.ts",
+              "line": 239,
+              "column": 3
+            },
+            {
+              "title": "cross-fades directory views and removes the animation for reduced motion",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "tablet-768",
+                  "projectName": "tablet-768",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1312,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:47:27.667Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-112e0ceaec5301811c58",
+              "file": "public-redesign.spec.ts",
+              "line": 254,
+              "column": 3
+            },
+            {
+              "title": "fades the mobile dialog without translating the panel",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "tablet-768",
+                  "projectName": "tablet-768",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1020,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:47:28.988Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-4881af305bef4c56754a",
+              "file": "public-redesign.spec.ts",
+              "line": 269,
+              "column": 3
+            },
+            {
+              "title": "keeps release and roadmap surfaces flat instead of card-like",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "tablet-768",
+                  "projectName": "tablet-768",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 557,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:47:30.018Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-322ebcf4fc02b720cb31",
+              "file": "public-redesign.spec.ts",
+              "line": 282,
+              "column": 3
+            },
+            {
+              "title": "uses one opacity-only editorial entrance without decorative travel",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-1440",
+                  "projectName": "desktop-1440",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 753,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:48:18.991Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-04574245a3c1945bda22",
+              "file": "public-redesign.spec.ts",
+              "line": 202,
+              "column": 3
+            },
+            {
+              "title": "draws the project source rule without shifting the ledger",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-1440",
+                  "projectName": "desktop-1440",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1042,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:48:19.753Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-46a1002d048c7d2281a6",
+              "file": "public-redesign.spec.ts",
+              "line": 216,
+              "column": 3
+            },
+            {
+              "title": "aligns the project section indicator with the selected tab",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-1440",
+                  "projectName": "desktop-1440",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 881,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:48:20.805Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-5fcd3bca64401f5aabd8",
+              "file": "public-redesign.spec.ts",
+              "line": 239,
+              "column": 3
+            },
+            {
+              "title": "cross-fades directory views and removes the animation for reduced motion",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-1440",
+                  "projectName": "desktop-1440",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1490,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:48:21.697Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-0c22550e96cbedf93a4e",
+              "file": "public-redesign.spec.ts",
+              "line": 254,
+              "column": 3
+            },
+            {
+              "title": "fades the mobile dialog without translating the panel",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-1440",
+                  "projectName": "desktop-1440",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 973,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:48:23.198Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-96899e75b44fbd067c0c",
+              "file": "public-redesign.spec.ts",
+              "line": 269,
+              "column": 3
+            },
+            {
+              "title": "keeps release and roadmap surfaces flat instead of card-like",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-1440",
+                  "projectName": "desktop-1440",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 625,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:48:24.181Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-d42dc185c3083f81d8bb",
+              "file": "public-redesign.spec.ts",
+              "line": 282,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "truthful project records",
+          "file": "public-redesign.spec.ts",
+          "line": 290,
+          "column": 6,
+          "specs": [
+            {
+              "title": "provides a rendered social image for the site and project pages",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-360",
+                  "projectName": "mobile-360",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1542,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:46:36.406Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-b3413eb5787916184911",
+              "file": "public-redesign.spec.ts",
+              "line": 291,
+              "column": 3
+            },
+            {
+              "title": "does not serve deleted demo projects",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-360",
+                  "projectName": "mobile-360",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 532,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:46:37.961Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-29417cccb68d31cd2df0",
+              "file": "public-redesign.spec.ts",
+              "line": 315,
+              "column": 3
+            },
+            {
+              "title": "references the root founder entity from project structured data",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-360",
+                  "projectName": "mobile-360",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 560,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:46:38.503Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-59ce48ab46bf173f4345",
+              "file": "public-redesign.spec.ts",
+              "line": 320,
+              "column": 3
+            },
+            {
+              "title": "shows only publication and source records in the stack explorer",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-360",
+                  "projectName": "mobile-360",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 652,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:46:39.075Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-82d0165e605a3174fb0f",
+              "file": "public-redesign.spec.ts",
+              "line": 329,
+              "column": 3
+            },
+            {
+              "title": "does not present unsynced popularity, uptime or derived health as project evidence",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-360",
+                  "projectName": "mobile-360",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1297,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:46:39.738Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-5f12e26d71fd42ade00a",
+              "file": "public-redesign.spec.ts",
+              "line": 338,
+              "column": 3
+            },
+            {
+              "title": "provides a rendered social image for the site and project pages",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "tablet-768",
+                  "projectName": "tablet-768",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1319,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:47:30.591Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-2ee2bc6f7b1a3453d3c7",
+              "file": "public-redesign.spec.ts",
+              "line": 291,
+              "column": 3
+            },
+            {
+              "title": "does not serve deleted demo projects",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "tablet-768",
+                  "projectName": "tablet-768",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 628,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:47:31.920Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-05552cb2635d489b3d53",
+              "file": "public-redesign.spec.ts",
+              "line": 315,
+              "column": 3
+            },
+            {
+              "title": "references the root founder entity from project structured data",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "tablet-768",
+                  "projectName": "tablet-768",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 708,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:47:32.566Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-71d27d75e1290891d42e",
+              "file": "public-redesign.spec.ts",
+              "line": 320,
+              "column": 3
+            },
+            {
+              "title": "shows only publication and source records in the stack explorer",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "tablet-768",
+                  "projectName": "tablet-768",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 643,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:47:33.296Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-c0ab7ba40c881c54e13d",
+              "file": "public-redesign.spec.ts",
+              "line": 329,
+              "column": 3
+            },
+            {
+              "title": "does not present unsynced popularity, uptime or derived health as project evidence",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "tablet-768",
+                  "projectName": "tablet-768",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1202,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:47:33.948Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-1e349fe3f8525c5d571c",
+              "file": "public-redesign.spec.ts",
+              "line": 338,
+              "column": 3
+            },
+            {
+              "title": "provides a rendered social image for the site and project pages",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-1440",
+                  "projectName": "desktop-1440",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1091,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:48:24.817Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-8a2d3f6c2a4fbccd0994",
+              "file": "public-redesign.spec.ts",
+              "line": 291,
+              "column": 3
+            },
+            {
+              "title": "does not serve deleted demo projects",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-1440",
+                  "projectName": "desktop-1440",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 469,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:48:25.919Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-4ca88ca9fb34807dedd0",
+              "file": "public-redesign.spec.ts",
+              "line": 315,
+              "column": 3
+            },
+            {
+              "title": "references the root founder entity from project structured data",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-1440",
+                  "projectName": "desktop-1440",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 780,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:48:26.399Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-5d1f6877ca52a63a6cfa",
+              "file": "public-redesign.spec.ts",
+              "line": 320,
+              "column": 3
+            },
+            {
+              "title": "shows only publication and source records in the stack explorer",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-1440",
+                  "projectName": "desktop-1440",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 828,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:48:27.192Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-d8f7686de460cac53098",
+              "file": "public-redesign.spec.ts",
+              "line": 329,
+              "column": 3
+            },
+            {
+              "title": "does not present unsynced popularity, uptime or derived health as project evidence",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-1440",
+                  "projectName": "desktop-1440",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1170,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:48:28.030Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-1d7b1cff462ba2773aaf",
+              "file": "public-redesign.spec.ts",
+              "line": 338,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "founder page",
+          "file": "public-redesign.spec.ts",
+          "line": 353,
+          "column": 6,
+          "specs": [
+            {
+              "title": "attributes the work to Mehrshad Hamavandy without invented history or divisions",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-360",
+                  "projectName": "mobile-360",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 483,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:46:41.046Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-47dc58d111e0bc4b67c2",
+              "file": "public-redesign.spec.ts",
+              "line": 354,
+              "column": 3
+            },
+            {
+              "title": "serves the founder name in metadata and links the verified profiles",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-360",
+                  "projectName": "mobile-360",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 10664,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('link', { name: 'LinkedIn profile' })\nExpected: \u001b[32m\"https://www.linkedin.com/in/mehrshud\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" getByRole('link', { name: 'LinkedIn profile' }) with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('link', { name: 'LinkedIn profile' })\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('link', { name: 'LinkedIn profile' })\nExpected: \u001b[32m\"https://www.linkedin.com/in/mehrshud\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" getByRole('link', { name: 'LinkedIn profile' }) with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('link', { name: 'LinkedIn profile' })\u001b[22m\n\n    at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts:372:72",
+                        "location": {
+                          "file": "/home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts",
+                          "column": 72,
+                          "line": 372
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 370 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m\"heading\"\u001b[39m\u001b[33m,\u001b[39m { level\u001b[33m:\u001b[39m \u001b[35m1\u001b[39m\u001b[33m,\u001b[39m name\u001b[33m:\u001b[39m \u001b[32m\"Mehrshad Hamavandy\"\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m 371 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'meta[name=\"description\"]'\u001b[39m))\u001b[33m.\u001b[39mtoHaveAttribute(\u001b[32m\"content\"\u001b[39m\u001b[33m,\u001b[39m \u001b[35m/Mehrshad Hamavandy/\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 372 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m\"link\"\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m\"LinkedIn profile\"\u001b[39m }))\u001b[33m.\u001b[39mtoHaveAttribute(\n \u001b[90m     |\u001b[39m                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 373 |\u001b[39m       \u001b[32m\"href\"\u001b[39m\u001b[33m,\u001b[39m\n \u001b[90m 374 |\u001b[39m       \u001b[32m\"https://www.linkedin.com/in/mehrshud\"\u001b[39m\u001b[33m,\u001b[39m\n \u001b[90m 375 |\u001b[39m     )\u001b[33m;\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts",
+                            "column": 72,
+                            "line": 372
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('link', { name: 'LinkedIn profile' })\nExpected: \u001b[32m\"https://www.linkedin.com/in/mehrshud\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" getByRole('link', { name: 'LinkedIn profile' }) with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('link', { name: 'LinkedIn profile' })\u001b[22m\n\n\n  370 |     await expect(page.getByRole(\"heading\", { level: 1, name: \"Mehrshad Hamavandy\" })).toBeVisible();\n  371 |     await expect(page.locator('meta[name=\"description\"]')).toHaveAttribute(\"content\", /Mehrshad Hamavandy/);\n> 372 |     await expect(page.getByRole(\"link\", { name: \"LinkedIn profile\" })).toHaveAttribute(\n      |                                                                        ^\n  373 |       \"href\",\n  374 |       \"https://www.linkedin.com/in/mehrshud\",\n  375 |     );\n    at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts:372:72"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:46:41.544Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/home/hatch/workspace/omnilert-tech-preview-check/test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-mobile-360/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/hatch/workspace/omnilert-tech-preview-check/test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-mobile-360/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/hatch/workspace/omnilert-tech-preview-check/test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-mobile-360/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts",
+                        "column": 72,
+                        "line": 372
+                      }
+                    },
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 10740,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('link', { name: 'LinkedIn profile' })\nExpected: \u001b[32m\"https://www.linkedin.com/in/mehrshud\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" getByRole('link', { name: 'LinkedIn profile' }) with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('link', { name: 'LinkedIn profile' })\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('link', { name: 'LinkedIn profile' })\nExpected: \u001b[32m\"https://www.linkedin.com/in/mehrshud\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" getByRole('link', { name: 'LinkedIn profile' }) with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('link', { name: 'LinkedIn profile' })\u001b[22m\n\n    at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts:372:72",
+                        "location": {
+                          "file": "/home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts",
+                          "column": 72,
+                          "line": 372
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 370 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m\"heading\"\u001b[39m\u001b[33m,\u001b[39m { level\u001b[33m:\u001b[39m \u001b[35m1\u001b[39m\u001b[33m,\u001b[39m name\u001b[33m:\u001b[39m \u001b[32m\"Mehrshad Hamavandy\"\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m 371 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'meta[name=\"description\"]'\u001b[39m))\u001b[33m.\u001b[39mtoHaveAttribute(\u001b[32m\"content\"\u001b[39m\u001b[33m,\u001b[39m \u001b[35m/Mehrshad Hamavandy/\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 372 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m\"link\"\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m\"LinkedIn profile\"\u001b[39m }))\u001b[33m.\u001b[39mtoHaveAttribute(\n \u001b[90m     |\u001b[39m                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 373 |\u001b[39m       \u001b[32m\"href\"\u001b[39m\u001b[33m,\u001b[39m\n \u001b[90m 374 |\u001b[39m       \u001b[32m\"https://www.linkedin.com/in/mehrshud\"\u001b[39m\u001b[33m,\u001b[39m\n \u001b[90m 375 |\u001b[39m     )\u001b[33m;\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts",
+                            "column": 72,
+                            "line": 372
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('link', { name: 'LinkedIn profile' })\nExpected: \u001b[32m\"https://www.linkedin.com/in/mehrshud\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" getByRole('link', { name: 'LinkedIn profile' }) with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('link', { name: 'LinkedIn profile' })\u001b[22m\n\n\n  370 |     await expect(page.getByRole(\"heading\", { level: 1, name: \"Mehrshad Hamavandy\" })).toBeVisible();\n  371 |     await expect(page.locator('meta[name=\"description\"]')).toHaveAttribute(\"content\", /Mehrshad Hamavandy/);\n> 372 |     await expect(page.getByRole(\"link\", { name: \"LinkedIn profile\" })).toHaveAttribute(\n      |                                                                        ^\n  373 |       \"href\",\n  374 |       \"https://www.linkedin.com/in/mehrshud\",\n  375 |     );\n    at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts:372:72"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 1,
+                      "startTime": "2026-12-05T14:46:53.201Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/home/hatch/workspace/omnilert-tech-preview-check/test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-mobile-360-retry1/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/hatch/workspace/omnilert-tech-preview-check/test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-mobile-360-retry1/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/hatch/workspace/omnilert-tech-preview-check/test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-mobile-360-retry1/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts",
+                        "column": 72,
+                        "line": 372
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-7cc647539b2047b4d9ef",
+              "file": "public-redesign.spec.ts",
+              "line": 366,
+              "column": 3
+            },
+            {
+              "title": "shows the verified background without invented history",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-360",
+                  "projectName": "mobile-360",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 702,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:47:04.870Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-02e9ab2a473b34b31f7e",
+              "file": "public-redesign.spec.ts",
+              "line": 394,
+              "column": 3
+            },
+            {
+              "title": "attributes the work to Mehrshad Hamavandy without invented history or divisions",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "tablet-768",
+                  "projectName": "tablet-768",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 472,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:47:35.160Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-17c96ea3dc01544cabcf",
+              "file": "public-redesign.spec.ts",
+              "line": 354,
+              "column": 3
+            },
+            {
+              "title": "serves the founder name in metadata and links the verified profiles",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "tablet-768",
+                  "projectName": "tablet-768",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 10568,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('link', { name: 'LinkedIn profile' })\nExpected: \u001b[32m\"https://www.linkedin.com/in/mehrshud\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" getByRole('link', { name: 'LinkedIn profile' }) with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('link', { name: 'LinkedIn profile' })\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('link', { name: 'LinkedIn profile' })\nExpected: \u001b[32m\"https://www.linkedin.com/in/mehrshud\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" getByRole('link', { name: 'LinkedIn profile' }) with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('link', { name: 'LinkedIn profile' })\u001b[22m\n\n    at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts:372:72",
+                        "location": {
+                          "file": "/home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts",
+                          "column": 72,
+                          "line": 372
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 370 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m\"heading\"\u001b[39m\u001b[33m,\u001b[39m { level\u001b[33m:\u001b[39m \u001b[35m1\u001b[39m\u001b[33m,\u001b[39m name\u001b[33m:\u001b[39m \u001b[32m\"Mehrshad Hamavandy\"\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m 371 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'meta[name=\"description\"]'\u001b[39m))\u001b[33m.\u001b[39mtoHaveAttribute(\u001b[32m\"content\"\u001b[39m\u001b[33m,\u001b[39m \u001b[35m/Mehrshad Hamavandy/\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 372 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m\"link\"\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m\"LinkedIn profile\"\u001b[39m }))\u001b[33m.\u001b[39mtoHaveAttribute(\n \u001b[90m     |\u001b[39m                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 373 |\u001b[39m       \u001b[32m\"href\"\u001b[39m\u001b[33m,\u001b[39m\n \u001b[90m 374 |\u001b[39m       \u001b[32m\"https://www.linkedin.com/in/mehrshud\"\u001b[39m\u001b[33m,\u001b[39m\n \u001b[90m 375 |\u001b[39m     )\u001b[33m;\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts",
+                            "column": 72,
+                            "line": 372
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('link', { name: 'LinkedIn profile' })\nExpected: \u001b[32m\"https://www.linkedin.com/in/mehrshud\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" getByRole('link', { name: 'LinkedIn profile' }) with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('link', { name: 'LinkedIn profile' })\u001b[22m\n\n\n  370 |     await expect(page.getByRole(\"heading\", { level: 1, name: \"Mehrshad Hamavandy\" })).toBeVisible();\n  371 |     await expect(page.locator('meta[name=\"description\"]')).toHaveAttribute(\"content\", /Mehrshad Hamavandy/);\n> 372 |     await expect(page.getByRole(\"link\", { name: \"LinkedIn profile\" })).toHaveAttribute(\n      |                                                                        ^\n  373 |       \"href\",\n  374 |       \"https://www.linkedin.com/in/mehrshud\",\n  375 |     );\n    at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts:372:72"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:47:35.640Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/home/hatch/workspace/omnilert-tech-preview-check/test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-tablet-768/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/hatch/workspace/omnilert-tech-preview-check/test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-tablet-768/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/hatch/workspace/omnilert-tech-preview-check/test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-tablet-768/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts",
+                        "column": 72,
+                        "line": 372
+                      }
+                    },
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 10736,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('link', { name: 'LinkedIn profile' })\nExpected: \u001b[32m\"https://www.linkedin.com/in/mehrshud\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" getByRole('link', { name: 'LinkedIn profile' }) with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('link', { name: 'LinkedIn profile' })\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('link', { name: 'LinkedIn profile' })\nExpected: \u001b[32m\"https://www.linkedin.com/in/mehrshud\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" getByRole('link', { name: 'LinkedIn profile' }) with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('link', { name: 'LinkedIn profile' })\u001b[22m\n\n    at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts:372:72",
+                        "location": {
+                          "file": "/home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts",
+                          "column": 72,
+                          "line": 372
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 370 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m\"heading\"\u001b[39m\u001b[33m,\u001b[39m { level\u001b[33m:\u001b[39m \u001b[35m1\u001b[39m\u001b[33m,\u001b[39m name\u001b[33m:\u001b[39m \u001b[32m\"Mehrshad Hamavandy\"\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m 371 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'meta[name=\"description\"]'\u001b[39m))\u001b[33m.\u001b[39mtoHaveAttribute(\u001b[32m\"content\"\u001b[39m\u001b[33m,\u001b[39m \u001b[35m/Mehrshad Hamavandy/\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 372 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m\"link\"\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m\"LinkedIn profile\"\u001b[39m }))\u001b[33m.\u001b[39mtoHaveAttribute(\n \u001b[90m     |\u001b[39m                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 373 |\u001b[39m       \u001b[32m\"href\"\u001b[39m\u001b[33m,\u001b[39m\n \u001b[90m 374 |\u001b[39m       \u001b[32m\"https://www.linkedin.com/in/mehrshud\"\u001b[39m\u001b[33m,\u001b[39m\n \u001b[90m 375 |\u001b[39m     )\u001b[33m;\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts",
+                            "column": 72,
+                            "line": 372
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('link', { name: 'LinkedIn profile' })\nExpected: \u001b[32m\"https://www.linkedin.com/in/mehrshud\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" getByRole('link', { name: 'LinkedIn profile' }) with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('link', { name: 'LinkedIn profile' })\u001b[22m\n\n\n  370 |     await expect(page.getByRole(\"heading\", { level: 1, name: \"Mehrshad Hamavandy\" })).toBeVisible();\n  371 |     await expect(page.locator('meta[name=\"description\"]')).toHaveAttribute(\"content\", /Mehrshad Hamavandy/);\n> 372 |     await expect(page.getByRole(\"link\", { name: \"LinkedIn profile\" })).toHaveAttribute(\n      |                                                                        ^\n  373 |       \"href\",\n  374 |       \"https://www.linkedin.com/in/mehrshud\",\n  375 |     );\n    at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts:372:72"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 1,
+                      "startTime": "2026-12-05T14:47:47.273Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/home/hatch/workspace/omnilert-tech-preview-check/test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-tablet-768-retry1/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/hatch/workspace/omnilert-tech-preview-check/test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-tablet-768-retry1/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/hatch/workspace/omnilert-tech-preview-check/test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-tablet-768-retry1/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts",
+                        "column": 72,
+                        "line": 372
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-53586508faecc55693e4",
+              "file": "public-redesign.spec.ts",
+              "line": 366,
+              "column": 3
+            },
+            {
+              "title": "shows the verified background without invented history",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "tablet-768",
+                  "projectName": "tablet-768",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 817,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:47:58.888Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-63a4e8216baa08bcec28",
+              "file": "public-redesign.spec.ts",
+              "line": 394,
+              "column": 3
+            },
+            {
+              "title": "attributes the work to Mehrshad Hamavandy without invented history or divisions",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-1440",
+                  "projectName": "desktop-1440",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 611,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:48:29.222Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-ca76280afc560fc3f916",
+              "file": "public-redesign.spec.ts",
+              "line": 354,
+              "column": 3
+            },
+            {
+              "title": "serves the founder name in metadata and links the verified profiles",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-1440",
+                  "projectName": "desktop-1440",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 10702,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('link', { name: 'LinkedIn profile' })\nExpected: \u001b[32m\"https://www.linkedin.com/in/mehrshud\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" getByRole('link', { name: 'LinkedIn profile' }) with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('link', { name: 'LinkedIn profile' })\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('link', { name: 'LinkedIn profile' })\nExpected: \u001b[32m\"https://www.linkedin.com/in/mehrshud\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" getByRole('link', { name: 'LinkedIn profile' }) with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('link', { name: 'LinkedIn profile' })\u001b[22m\n\n    at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts:372:72",
+                        "location": {
+                          "file": "/home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts",
+                          "column": 72,
+                          "line": 372
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 370 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m\"heading\"\u001b[39m\u001b[33m,\u001b[39m { level\u001b[33m:\u001b[39m \u001b[35m1\u001b[39m\u001b[33m,\u001b[39m name\u001b[33m:\u001b[39m \u001b[32m\"Mehrshad Hamavandy\"\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m 371 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'meta[name=\"description\"]'\u001b[39m))\u001b[33m.\u001b[39mtoHaveAttribute(\u001b[32m\"content\"\u001b[39m\u001b[33m,\u001b[39m \u001b[35m/Mehrshad Hamavandy/\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 372 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m\"link\"\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m\"LinkedIn profile\"\u001b[39m }))\u001b[33m.\u001b[39mtoHaveAttribute(\n \u001b[90m     |\u001b[39m                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 373 |\u001b[39m       \u001b[32m\"href\"\u001b[39m\u001b[33m,\u001b[39m\n \u001b[90m 374 |\u001b[39m       \u001b[32m\"https://www.linkedin.com/in/mehrshud\"\u001b[39m\u001b[33m,\u001b[39m\n \u001b[90m 375 |\u001b[39m     )\u001b[33m;\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts",
+                            "column": 72,
+                            "line": 372
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('link', { name: 'LinkedIn profile' })\nExpected: \u001b[32m\"https://www.linkedin.com/in/mehrshud\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" getByRole('link', { name: 'LinkedIn profile' }) with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('link', { name: 'LinkedIn profile' })\u001b[22m\n\n\n  370 |     await expect(page.getByRole(\"heading\", { level: 1, name: \"Mehrshad Hamavandy\" })).toBeVisible();\n  371 |     await expect(page.locator('meta[name=\"description\"]')).toHaveAttribute(\"content\", /Mehrshad Hamavandy/);\n> 372 |     await expect(page.getByRole(\"link\", { name: \"LinkedIn profile\" })).toHaveAttribute(\n      |                                                                        ^\n  373 |       \"href\",\n  374 |       \"https://www.linkedin.com/in/mehrshud\",\n  375 |     );\n    at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts:372:72"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:48:29.845Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/home/hatch/workspace/omnilert-tech-preview-check/test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-desktop-1440/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/hatch/workspace/omnilert-tech-preview-check/test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-desktop-1440/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/hatch/workspace/omnilert-tech-preview-check/test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-desktop-1440/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts",
+                        "column": 72,
+                        "line": 372
+                      }
+                    },
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 10842,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('link', { name: 'LinkedIn profile' })\nExpected: \u001b[32m\"https://www.linkedin.com/in/mehrshud\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" getByRole('link', { name: 'LinkedIn profile' }) with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('link', { name: 'LinkedIn profile' })\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('link', { name: 'LinkedIn profile' })\nExpected: \u001b[32m\"https://www.linkedin.com/in/mehrshud\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" getByRole('link', { name: 'LinkedIn profile' }) with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('link', { name: 'LinkedIn profile' })\u001b[22m\n\n    at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts:372:72",
+                        "location": {
+                          "file": "/home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts",
+                          "column": 72,
+                          "line": 372
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 370 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m\"heading\"\u001b[39m\u001b[33m,\u001b[39m { level\u001b[33m:\u001b[39m \u001b[35m1\u001b[39m\u001b[33m,\u001b[39m name\u001b[33m:\u001b[39m \u001b[32m\"Mehrshad Hamavandy\"\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m 371 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'meta[name=\"description\"]'\u001b[39m))\u001b[33m.\u001b[39mtoHaveAttribute(\u001b[32m\"content\"\u001b[39m\u001b[33m,\u001b[39m \u001b[35m/Mehrshad Hamavandy/\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 372 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m\"link\"\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m\"LinkedIn profile\"\u001b[39m }))\u001b[33m.\u001b[39mtoHaveAttribute(\n \u001b[90m     |\u001b[39m                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 373 |\u001b[39m       \u001b[32m\"href\"\u001b[39m\u001b[33m,\u001b[39m\n \u001b[90m 374 |\u001b[39m       \u001b[32m\"https://www.linkedin.com/in/mehrshud\"\u001b[39m\u001b[33m,\u001b[39m\n \u001b[90m 375 |\u001b[39m     )\u001b[33m;\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts",
+                            "column": 72,
+                            "line": 372
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('link', { name: 'LinkedIn profile' })\nExpected: \u001b[32m\"https://www.linkedin.com/in/mehrshud\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" getByRole('link', { name: 'LinkedIn profile' }) with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('link', { name: 'LinkedIn profile' })\u001b[22m\n\n\n  370 |     await expect(page.getByRole(\"heading\", { level: 1, name: \"Mehrshad Hamavandy\" })).toBeVisible();\n  371 |     await expect(page.locator('meta[name=\"description\"]')).toHaveAttribute(\"content\", /Mehrshad Hamavandy/);\n> 372 |     await expect(page.getByRole(\"link\", { name: \"LinkedIn profile\" })).toHaveAttribute(\n      |                                                                        ^\n  373 |       \"href\",\n  374 |       \"https://www.linkedin.com/in/mehrshud\",\n  375 |     );\n    at /home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts:372:72"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 1,
+                      "startTime": "2026-12-05T14:48:41.621Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/home/hatch/workspace/omnilert-tech-preview-check/test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-desktop-1440-retry1/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/hatch/workspace/omnilert-tech-preview-check/test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-desktop-1440-retry1/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/hatch/workspace/omnilert-tech-preview-check/test-results/public-redesign-founder-pa-403ff-links-the-verified-profiles-desktop-1440-retry1/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/hatch/workspace/omnilert-tech-preview-check/tests/e2e/public-redesign.spec.ts",
+                        "column": 72,
+                        "line": 372
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-3e19e755f81004f04c3a",
+              "file": "public-redesign.spec.ts",
+              "line": 366,
+              "column": 3
+            },
+            {
+              "title": "shows the verified background without invented history",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-1440",
+                  "projectName": "desktop-1440",
+                  "results": [
+                    {
+                      "workerIndex": 8,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 843,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:48:53.807Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-707bc9d6079488c98330",
+              "file": "public-redesign.spec.ts",
+              "line": 394,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "founder-led homepage",
+          "file": "public-redesign.spec.ts",
+          "line": 408,
+          "column": 6,
+          "specs": [
+            {
+              "title": "presents the public work as a source ledger without naming the founder",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-360",
+                  "projectName": "mobile-360",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 632,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:47:05.700Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-d66830c0b5ddd29db534",
+              "file": "public-redesign.spec.ts",
+              "line": 412,
+              "column": 3
+            },
+            {
+              "title": "does not invent popularity, uptime, health or aggregate activity",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-360",
+                  "projectName": "mobile-360",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 643,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:47:06.352Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-1e1c2a85a73f9c15efdc",
+              "file": "public-redesign.spec.ts",
+              "line": 422,
+              "column": 3
+            },
+            {
+              "title": "does not poll public activity in the background",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-360",
+                  "projectName": "mobile-360",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 570,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:47:07.014Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-5b0918263a735b8944b1",
+              "file": "public-redesign.spec.ts",
+              "line": 433,
+              "column": 3
+            },
+            {
+              "title": "exposes verified repository links with safe external behavior",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-360",
+                  "projectName": "mobile-360",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 750,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:47:07.594Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-f9935b28619243bb96cf",
+              "file": "public-redesign.spec.ts",
+              "line": 445,
+              "column": 3
+            },
+            {
+              "title": "meets automated WCAG A/AA checks in the dark-only theme",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-360",
+                  "projectName": "mobile-360",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1868,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:47:08.356Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-ac79a9a99a0df910f55f",
+              "file": "public-redesign.spec.ts",
+              "line": 455,
+              "column": 3
+            },
+            {
+              "title": "respects reduced motion without decorative homepage animation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-360",
+                  "projectName": "mobile-360",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 553,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:47:10.236Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-c42f66e5e1ebd420df28",
+              "file": "public-redesign.spec.ts",
+              "line": 467,
+              "column": 3
+            },
+            {
+              "title": "presents the public work as a source ledger without naming the founder",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "tablet-768",
+                  "projectName": "tablet-768",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 687,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:47:59.821Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-872005e0b5459edaa643",
+              "file": "public-redesign.spec.ts",
+              "line": 412,
+              "column": 3
+            },
+            {
+              "title": "does not invent popularity, uptime, health or aggregate activity",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "tablet-768",
+                  "projectName": "tablet-768",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 840,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:48:00.540Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-a9aa5d61fc71a56441aa",
+              "file": "public-redesign.spec.ts",
+              "line": 422,
+              "column": 3
+            },
+            {
+              "title": "does not poll public activity in the background",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "tablet-768",
+                  "projectName": "tablet-768",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 606,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:48:01.401Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-9524775fd4bcd17ddc18",
+              "file": "public-redesign.spec.ts",
+              "line": 433,
+              "column": 3
+            },
+            {
+              "title": "exposes verified repository links with safe external behavior",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "tablet-768",
+                  "projectName": "tablet-768",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 627,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:48:02.043Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-40df31c75ab1b6f80da3",
+              "file": "public-redesign.spec.ts",
+              "line": 445,
+              "column": 3
+            },
+            {
+              "title": "meets automated WCAG A/AA checks in the dark-only theme",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "tablet-768",
+                  "projectName": "tablet-768",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1615,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:48:02.680Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-e9225a4acc93a39aa391",
+              "file": "public-redesign.spec.ts",
+              "line": 455,
+              "column": 3
+            },
+            {
+              "title": "respects reduced motion without decorative homepage animation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "tablet-768",
+                  "projectName": "tablet-768",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 572,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:48:04.307Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-db6c11225e3fd2a06558",
+              "file": "public-redesign.spec.ts",
+              "line": 467,
+              "column": 3
+            },
+            {
+              "title": "presents the public work as a source ledger without naming the founder",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-1440",
+                  "projectName": "desktop-1440",
+                  "results": [
+                    {
+                      "workerIndex": 8,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 693,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:48:54.805Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-63e465e0bb9ea6a35ada",
+              "file": "public-redesign.spec.ts",
+              "line": 412,
+              "column": 3
+            },
+            {
+              "title": "does not invent popularity, uptime, health or aggregate activity",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-1440",
+                  "projectName": "desktop-1440",
+                  "results": [
+                    {
+                      "workerIndex": 8,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1004,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:48:55.523Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-8576cafd0400b652ee83",
+              "file": "public-redesign.spec.ts",
+              "line": 422,
+              "column": 3
+            },
+            {
+              "title": "does not poll public activity in the background",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-1440",
+                  "projectName": "desktop-1440",
+                  "results": [
+                    {
+                      "workerIndex": 8,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 696,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:48:56.573Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-c414c4b1ba867773a915",
+              "file": "public-redesign.spec.ts",
+              "line": 433,
+              "column": 3
+            },
+            {
+              "title": "exposes verified repository links with safe external behavior",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-1440",
+                  "projectName": "desktop-1440",
+                  "results": [
+                    {
+                      "workerIndex": 8,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 684,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:48:57.290Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-02a074943221366bd0f6",
+              "file": "public-redesign.spec.ts",
+              "line": 445,
+              "column": 3
+            },
+            {
+              "title": "meets automated WCAG A/AA checks in the dark-only theme",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-1440",
+                  "projectName": "desktop-1440",
+                  "results": [
+                    {
+                      "workerIndex": 8,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1777,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:48:58.006Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-914cdbb03ebe89ff5408",
+              "file": "public-redesign.spec.ts",
+              "line": 455,
+              "column": 3
+            },
+            {
+              "title": "respects reduced motion without decorative homepage animation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-1440",
+                  "projectName": "desktop-1440",
+                  "results": [
+                    {
+                      "workerIndex": 8,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 588,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T14:48:59.795Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5e36e93c2215d570eccd-99dcdc726c84543655be",
+              "file": "public-redesign.spec.ts",
+              "line": 467,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-05T14:46:17.035Z",
+    "duration": 163440.47,
+    "expected": 84,
+    "skipped": 0,
+    "unexpected": 3,
+    "flaky": 0
+  }
+}

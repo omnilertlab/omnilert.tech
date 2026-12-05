@@ -30,6 +30,9 @@ async function build(): Promise<string> {
 
   const out: string[] = [];
   out.push("# " + studio.studioName, "", "> " + studio.tagline, "", studio.heroSubheadline, "");
+  // AD-84: the founder line gives AI engines the entity anchor for the name;
+  // the full profile lives at /about.
+  out.push("Founded by " + studio.founderName + " — founder profile: /about.", "");
   out.push("## Studio", "", "- Primary domain: " + studio.primaryDomain, "- Support: " + studio.supportEmail, "- Locale: " + studio.locale, "");
 
   for (const project of projects) {

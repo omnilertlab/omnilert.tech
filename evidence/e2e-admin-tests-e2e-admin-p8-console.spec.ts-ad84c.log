@@ -1,0 +1,10 @@
+
+Running 5 tests using 1 worker
+
+  ✓  1 [admin-desktop] › tests/e2e-admin/p8-console.spec.ts:45:3 › P8 console surfaces › ADM-10 roadmap: board renders and creating a milestone really persists (20.2s)
+  ✓  2 [admin-desktop] › tests/e2e-admin/p8-console.spec.ts:67:3 › P8 console surfaces › ADM-10 roadmap: a shipped milestone converts into a release draft (12.0s)
+  ✓  3 [admin-desktop] › tests/e2e-admin/p8-console.spec.ts:102:3 › P8 console surfaces › ADM-9 revisions: an edit creates a revision, the diff names the change, and restore reverts it (20.5s)
+  ✓  4 [admin-desktop] › tests/e2e-admin/p8-console.spec.ts:140:3 › P8 console surfaces › ADM-17 webhooks: registering an endpoint really persists and both delivery logs render (5.5s)
+  ✓  5 [admin-desktop] › tests/e2e-admin/p8-console.spec.ts:160:3 › P8 console surfaces › ADM-6 bulk bar: shift-range selection drives the toolbar and a batch write persists (6.5s)
+
+  5 passed (1.1m)

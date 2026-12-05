@@ -1,0 +1,14 @@
+
+Running 9 tests using 1 worker
+
+  ✓  1 [admin-desktop] › tests/e2e-admin/admin.spec.ts:23:3 › admin console › redirects anonymous visitors to the sign-in page (5.2s)
+  ✓  2 [admin-desktop] › tests/e2e-admin/admin.spec.ts:30:3 › admin console › signs in and renders the overview with navigation (6.9s)
+  ✓  3 [admin-desktop] › tests/e2e-admin/admin.spec.ts:41:3 › admin console › every admin surface renders its heading (1.1m)
+  ✓  4 [admin-desktop] › tests/e2e-admin/admin.spec.ts:64:3 › admin console › keyboard shortcut dialog opens and closes (2.7s)
+  ✓  5 [admin-desktop] › tests/e2e-admin/admin.spec.ts:74:3 › admin console › project detail lists revisions and refuses an unknown id (16.8s)
+  ✓  6 [admin-desktop] › tests/e2e-admin/admin.spec.ts:88:3 › admin console › command palette opens with Ctrl+K and jumps to a console surface (3.8s)
+  ✓  7 [admin-desktop] › tests/e2e-admin/admin.spec.ts:101:3 › admin console › audit explorer filters, opens a diff and offers exports (2.4s)
+  ✓  8 [admin-desktop] › tests/e2e-admin/admin.spec.ts:126:3 › admin console › a console write form submits successfully (3.9s)
+  ✓  9 [admin-desktop] › tests/e2e-admin/admin.spec.ts:138:3 › admin console › admin pages are not indexable (2.8s)
+
+  9 passed (1.8m)
