@@ -58,9 +58,9 @@ export default async function HomePage() {
     {
       name: "Rattle by Example",
       tag: "Learn verified code",
-      detail: "An interactive guide to Anthropic's Rattle: contracts and proofs taught through a break-the-proof game, with every claim labelled by its source.",
+      detail: "A worked guide to Anthropic's Rattle: each contract is shown broken first, then repaired, and every example is labelled sourced, illustrative or unverified.",
       href: "https://rattle.omnilert.tech",
-      cta: "Play Break the Proof",
+      cta: "Read the guide",
     },
   ];
   const principles = [
@@ -68,16 +68,14 @@ export default async function HomePage() {
     { title: "Honest by design", detail: "Quotas, limits and maturity are documented as they are. No invented metrics, no dark patterns." },
     { title: "Trust infrastructure", detail: "Tooling that verifies AI-agent tooling: secrets, permissions, poisoning and drift, checked continuously." },
   ];
-  const marquee = ["MCP security", "Developer APIs", "Trust infrastructure", "Schema drift", "Tool poisoning", "Compliance APIs", "Verified code", "Open source"];
 
   return (
     <>
-      <section className="home-hero border-b border-border">
+      <section className="border-b border-border">
         <Container className="py-20 md:py-28 xl:py-32">
           <div data-editorial-hero-item className="max-w-5xl">
-            <p className="hero-fade inline-flex items-center gap-3 border border-border-strong px-4 py-2 text-sm font-medium uppercase tracking-widest text-muted-foreground">
-              <span aria-hidden="true" className="home-live-dot inline-block h-2 w-2 rounded-full bg-accent" />
-              Independent software lab
+            <p className="hero-fade text-sm font-medium uppercase tracking-widest text-muted-foreground">
+              Independent software lab <span aria-hidden="true" className="text-accent">/</span> MCP trust &amp; developer APIs
             </p>
             <h1
               className="mt-8 text-balance text-display font-bold uppercase tracking-tight text-foreground"
@@ -116,13 +114,6 @@ export default async function HomePage() {
             </dl>
           </div>
         </Container>
-        <div className="home-marquee border-t border-border py-4" aria-hidden="true">
-          <div className="home-marquee-track text-sm font-medium uppercase tracking-widest text-muted-foreground">
-            {[...marquee, ...marquee].map((item, index) => (
-              <span key={item + "-" + index} className="whitespace-nowrap">{item} <span className="text-accent">·</span></span>
-            ))}
-          </div>
-        </div>
       </section>
 
       <section aria-labelledby="flagship-heading" className="border-b border-border">
@@ -136,28 +127,17 @@ export default async function HomePage() {
           <div className="mt-10 grid gap-6 lg:grid-cols-2">
             {flagship.map((item) => (
               <Reveal key={item.name}>
-                <article className="home-spotlight flex h-full flex-col border border-border bg-surface-subtle p-8 md:p-10">
+                <article className="home-row flex h-full flex-col border border-border p-8 md:p-10">
                   <p className="text-sm font-medium uppercase tracking-widest text-accent">{item.tag}</p>
                   <h3 className="mt-4 text-4xl font-bold tracking-tight text-foreground">{item.name}</h3>
                   <p className="mt-4 flex-1 text-base leading-7 text-muted-foreground">{item.detail}</p>
                   <a href={item.href} rel="noreferrer" className="mt-8 inline-flex min-h-11 items-center gap-2 font-medium text-foreground">
-                    {item.cta} <span aria-hidden="true" className="text-accent">↗</span>
+                    {item.cta} <span aria-hidden="true" className="home-row-arrow text-accent">↗</span>
                   </a>
                 </article>
               </Reveal>
             ))}
           </div>
-          <Reveal>
-            <div className="mt-6 border border-border bg-surface-subtle p-6 font-mono text-sm leading-7 text-muted-foreground md:p-8" aria-label="Example mcp-doctor scan output">
-              <p><span className="text-accent">$</span> <span className="text-foreground">mcp-doctor scan</span></p>
-              <p>✓ 4 MCP configs found · secrets masked · permissions checked</p>
-              <p>⚠ tool-poisoning pattern flagged · schema drift vs lockfile</p>
-              <p className="home-terminal-caret">Score 42 → run <span className="text-foreground">mcp-doctor fix</span> → 96</p>
-              <div className="mt-4 h-2 w-full bg-border" aria-hidden="true">
-                <div className="home-score-bar h-full w-full bg-accent" />
-              </div>
-            </div>
-          </Reveal>
         </Container>
       </section>
 
@@ -191,8 +171,8 @@ export default async function HomePage() {
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {principles.map((item, index) => (
               <Reveal key={item.title}>
-                <article className="home-spotlight h-full border border-border p-8">
-                  <p className="font-mono text-sm text-accent">0{index + 1}</p>
+                <article className="home-row h-full border border-border p-8">
+                  <p className="home-index font-mono text-sm text-accent">0{index + 1}</p>
                   <h3 className="mt-4 text-xl font-semibold text-foreground">{item.title}</h3>
                   <p className="mt-3 text-base leading-7 text-muted-foreground">{item.detail}</p>
                 </article>
