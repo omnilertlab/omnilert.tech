@@ -268,6 +268,4 @@ rewrite a test or verifier to make a gate pass.
 
 ## License
 
-This repository does not currently carry a license file, so the code is not
-licensed for reuse. If you want to use or build on any part of it, contact
-<hi@omnilert.tech> first.
+MIT © 2026 OmniLertLab. See [LICENSE](LICENSE).
