@@ -86,10 +86,10 @@ export default async function HomePage() {
         <Container className="py-16 md:py-24 xl:py-28">
           <div data-editorial-hero-item className="grid gap-16 lg:grid-cols-12"><div className="lg:col-span-8">
             <p className="hero-fade text-sm font-medium uppercase tracking-widest text-muted-foreground">
-              Independent software lab / MCP trust & developer APIs
+              Independent lab / MCP trust & APIs
             </p>
             <h1
-              className="mt-6 max-w-3xl text-balance text-[clamp(3rem,6.8vw,7rem)] leading-[0.96] font-bold uppercase tracking-tight text-foreground"
+              className="mt-6 max-w-3xl text-balance text-display-hero font-bold uppercase tracking-tight text-foreground"
               aria-label={studio.heroHeadline}
             >
               {studio.heroHeadline.split(" ").map((word, index, words) => (
