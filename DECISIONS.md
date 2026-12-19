@@ -1589,3 +1589,17 @@ pre-deploy. Follow-up noted, not implemented: LinkedIn About (verified
 5 Dec, MEMORY.md update) also lists CCNA/CCNP certification + CCNA
 Wireless instructor — a possible `knowsAbout` addition for a later pass,
 parent's call; it arrived after the gate ran.
+
+
+## AD-85 — Homepage redesign (2026-12-19)
+
+Owner asked for an eye-catching omnilert.tech homepage, anti-slop: no
+generic gradient/glass/aurora/marquee/emoji-icon treatment. Homepage
+only, in the existing Swiss-grid + Crimson Signal system: sharper hero
+with dynamic project count, flagship entries for the two live products
+(mcp-doctor, Rattle by Example) with product-specific copy, principles
+rows, existing ledger/inspect/roadmap preserved. Token colours only,
+transform/opacity motion, reduced-motion safe, no new dependencies
+(three/gsap/lenis stay banned), exact H1 and "View work" preserved for
+e2e, all routes/admin/docs/tools untouched, current brand mark kept
+(logo decision paused).
