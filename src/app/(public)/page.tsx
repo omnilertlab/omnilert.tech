@@ -83,13 +83,13 @@ export default async function HomePage() {
   return (
     <>
       <section className="border-b border-border">
-        <Container className="py-20 md:py-28 xl:py-32">
-          <div data-editorial-hero-item className="grid gap-12 lg:grid-cols-12"><div className="lg:col-span-9">
+        <Container className="py-16 md:py-24 xl:py-28">
+          <div data-editorial-hero-item className="grid gap-16 lg:grid-cols-12"><div className="lg:col-span-8">
             <p className="hero-fade text-sm font-medium uppercase tracking-widest text-muted-foreground">
-              Independent software lab
+              Independent software lab / MCP trust & developer APIs
             </p>
             <h1
-              className="mt-8 text-balance text-display font-bold uppercase tracking-tight text-foreground"
+              className="mt-6 max-w-3xl text-balance text-[clamp(3rem,6.8vw,7rem)] leading-[0.96] font-bold uppercase tracking-tight text-foreground"
               aria-label={studio.heroHeadline}
             >
               {studio.heroHeadline.split(" ").map((word, index, words) => (
@@ -101,15 +101,14 @@ export default async function HomePage() {
                 </Fragment>
               ))}
             </h1>
-            <p className="hero-fade mt-8 max-w-2xl text-lead text-muted-foreground" data-hero-delay="350">
-              {studio.heroSubheadline} Current bench: mcp-doctor scans MCP configs, Rattle by Example teaches verified code, Edge APIs screen compliance risk.
+            <p className="hero-fade mt-6 max-w-xl text-lead text-muted-foreground" data-hero-delay="350">
+              {studio.heroSubheadline}
             </p>
             <div className="hero-fade mt-10 flex flex-wrap gap-3" data-hero-delay="550">
               <Link href="/projects" className={buttonStyles("primary")}>View work</Link>
-              <Link href="/about" className={buttonStyles("ghost")}>About the lab</Link>
               <a href="https://github.com/omnilertlab/mcp-doctor" className={buttonStyles("ghost")} rel="noreferrer">★ Star mcp-doctor</a>
             </div>
-            <dl className="hero-fade mt-14 grid max-w-3xl grid-cols-3 gap-6 border-t border-border pt-8" data-hero-delay="550">
+            <dl className="hero-fade mt-12 grid max-w-3xl grid-cols-2 gap-6 border-t border-border pt-6" data-hero-delay="550">
               <div>
                 <dt className="text-sm uppercase tracking-widest text-muted-foreground">Public projects</dt>
                 <dd className="mt-2 text-4xl font-bold text-foreground">{projects.length}</dd>
@@ -118,16 +117,12 @@ export default async function HomePage() {
                 <dt className="text-sm uppercase tracking-widest text-muted-foreground">Flagships live</dt>
                 <dd className="mt-2 text-4xl font-bold text-foreground">2</dd>
               </div>
-              <div>
-                <dt className="text-sm uppercase tracking-widest text-muted-foreground">Record</dt>
-                <dd className="mt-2 text-4xl font-bold text-accent">Open</dd>
-              </div>
             </dl>
             </div>
-            <aside className="hero-fade hidden lg:col-span-3 lg:block" data-hero-delay="550" aria-label="Lab index">
-              <div className="border border-border-strong p-6">
+            <aside className="hero-fade hidden lg:col-span-4 lg:block" data-hero-delay="550" aria-label="Lab index">
+              <div className="border border-border-strong p-7">
                 <p className="font-mono text-sm uppercase tracking-widest text-accent">Lab index</p>
-                <ul className="mt-6 space-y-4 font-mono text-sm text-muted-foreground">
+                <ul className="mt-6 space-y-3.5 font-mono text-sm text-muted-foreground">
                   <li className="home-dotted pb-3"><span className="text-foreground">01</span> mcp-doctor — scan</li>
                   <li className="home-dotted pb-3"><span className="text-foreground">02</span> Rattle — prove</li>
                   <li className="home-dotted pb-3"><span className="text-foreground">03</span> Edge APIs — screen</li>
@@ -136,7 +131,6 @@ export default async function HomePage() {
                 </ul>
                 <p className="home-stamp mt-8 inline-block border border-accent px-3 py-1 font-mono text-sm uppercase tracking-widest text-accent">Record open</p>
               </div>
-              <p aria-hidden="true" className="home-outline mt-10 text-6xl font-bold uppercase leading-none">Lab<br />notes</p>
             </aside>
           </div>
         </Container>
