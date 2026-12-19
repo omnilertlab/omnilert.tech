@@ -137,8 +137,8 @@ export default async function ProjectsPage({ searchParams }: PageProps) {
           contentOrigin: project.contentOrigin,
           githubSyncedAt: project.githubSyncedAt,
           repositoryHref: project.links.find((link) => link.kind === "repo" || link.kind === "repository")?.href ?? null,
-          ...(docsEnabled && projects.some((entry) => entry.docsCount > 0) ? { docsCount: project.docsCount } : {}),
-          ...(releasesEnabled && projects.some((entry) => entry.releasesCount > 0) ? { releasesCount: project.releasesCount } : {}),
+          ...(docsEnabled ? { docsCount: project.docsCount } : {}),
+          ...(releasesEnabled ? { releasesCount: project.releasesCount } : {}),
           stack: project.stack,
           languages: project.languages.map((language) => language.name),
         }))}
