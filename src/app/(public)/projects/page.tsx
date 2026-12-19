@@ -57,6 +57,19 @@ export default async function ProjectsPage({ searchParams }: PageProps) {
         />
       </Reveal>
 
+      <div className="mt-10 grid gap-4 border border-border-strong p-6 md:grid-cols-2 md:p-8">
+        <div>
+          <p className="text-sm font-medium uppercase tracking-widest text-accent">Current flagships</p>
+          <p className="mt-3 text-base leading-7 text-muted-foreground">mcp-doctor, Rattle by Example, mcp-lock, Edge APIs and Camber are the live bench. The index below is the wider record.</p>
+        </div>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+          <a href="https://mcp-doctor.omnilert.tech" rel="noreferrer" className="ghost-underline inline-flex min-h-11 items-center font-medium">Try mcp-doctor</a>
+          <a href="https://rattle.omnilert.tech" rel="noreferrer" className="ghost-underline inline-flex min-h-11 items-center font-medium">Rattle guide</a>
+          <a href="https://github.com/omnilertlab/mcp-lock" rel="noreferrer" className="ghost-underline inline-flex min-h-11 items-center font-medium">mcp-lock</a>
+          <a href="https://camber.omnilert.tech" rel="noreferrer" className="ghost-underline inline-flex min-h-11 items-center font-medium">Camber</a>
+        </div>
+      </div>
+
       <div className="mt-4 flex flex-wrap items-center gap-3 text-sm">
         <span className="text-muted-foreground">Export:</span>
         <a href="/projects.csv" className="ghost-underline inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground" download>CSV</a>
@@ -108,8 +121,8 @@ export default async function ProjectsPage({ searchParams }: PageProps) {
             contentOrigin: project.contentOrigin,
             githubSyncedAt: project.githubSyncedAt,
             repositoryHref: project.links.find((link) => link.kind === "repo" || link.kind === "repository")?.href ?? null,
-            ...(docsEnabled ? { docsCount: project.docsCount } : {}),
-            ...(releasesEnabled ? { releasesCount: project.releasesCount } : {}),
+            ...(docsEnabled && projects.some((entry) => entry.docsCount > 0) ? { docsCount: project.docsCount } : {}),
+            ...(releasesEnabled && projects.some((entry) => entry.releasesCount > 0) ? { releasesCount: project.releasesCount } : {}),
             stack: project.stack,
             languages: project.languages.map((language) => language.name),
           }))}
@@ -124,8 +137,8 @@ export default async function ProjectsPage({ searchParams }: PageProps) {
           contentOrigin: project.contentOrigin,
           githubSyncedAt: project.githubSyncedAt,
           repositoryHref: project.links.find((link) => link.kind === "repo" || link.kind === "repository")?.href ?? null,
-          ...(docsEnabled ? { docsCount: project.docsCount } : {}),
-          ...(releasesEnabled ? { releasesCount: project.releasesCount } : {}),
+          ...(docsEnabled && projects.some((entry) => entry.docsCount > 0) ? { docsCount: project.docsCount } : {}),
+          ...(releasesEnabled && projects.some((entry) => entry.releasesCount > 0) ? { releasesCount: project.releasesCount } : {}),
           stack: project.stack,
           languages: project.languages.map((language) => language.name),
         }))}

@@ -54,6 +54,12 @@ export default async function HomePage() {
       detail: "Scan Claude, Cursor, VS Code and Windsurf MCP configs for leaked secrets, dangerous permissions, tool poisoning and schema drift — scored 0–100, with one-command autofix.",
       href: "https://mcp-doctor.omnilert.tech",
       cta: "Try mcp-doctor",
+      proof: "Output: 0–100 score, masked secrets, autofix diff. Listed on Glama; autofix in v0.3.1.",
+      links: [
+        { label: "Glama", href: "https://glama.ai/mcp/servers/omnilertlab/mcp-doctor" },
+        { label: "Star on GitHub", href: "https://github.com/omnilertlab/mcp-doctor" },
+        { label: "Docs", href: "https://mcp-doctor.omnilert.tech" },
+      ],
     },
     {
       name: "Rattle by Example",
@@ -61,6 +67,11 @@ export default async function HomePage() {
       detail: "A worked guide to Anthropic's Rattle: each contract is shown broken first, then repaired, and every example is labelled sourced, illustrative or unverified.",
       href: "https://rattle.omnilert.tech",
       cta: "Read the guide",
+      proof: "Output: 9 break-the-proof levels, 10 chapters, sourced/illustrative labels on every example.",
+      links: [
+        { label: "Star on GitHub", href: "https://github.com/omnilertlab/rattle-by-example" },
+        { label: "Chapters", href: "https://rattle.omnilert.tech/#chapters" },
+      ],
     },
   ];
   const principles = [
@@ -73,7 +84,7 @@ export default async function HomePage() {
     <>
       <section className="border-b border-border">
         <Container className="py-20 md:py-28 xl:py-32">
-          <div data-editorial-hero-item className="max-w-5xl">
+          <div data-editorial-hero-item className="grid gap-12 lg:grid-cols-12"><div className="lg:col-span-9">
             <p className="hero-fade text-sm font-medium uppercase tracking-widest text-muted-foreground">
               Independent software lab <span aria-hidden="true" className="text-accent">/</span> MCP trust &amp; developer APIs
             </p>
@@ -91,12 +102,12 @@ export default async function HomePage() {
               ))}
             </h1>
             <p className="hero-fade mt-8 max-w-2xl text-lead text-muted-foreground" data-hero-delay="350">
-              {studio.heroSubheadline}
+              {studio.heroSubheadline} Current bench: mcp-doctor scans MCP configs, Rattle by Example teaches verified code, Edge APIs screen compliance risk.
             </p>
             <div className="hero-fade mt-10 flex flex-wrap gap-3" data-hero-delay="550">
               <Link href="/projects" className={buttonStyles("primary")}>View work</Link>
               <Link href="/about" className={buttonStyles("ghost")}>About the lab</Link>
-              <a href="https://github.com/omnilertlab" className={buttonStyles("ghost")} rel="noreferrer">GitHub ↗</a>
+              <a href="https://github.com/omnilertlab/mcp-doctor" className={buttonStyles("ghost")} rel="noreferrer">★ Star mcp-doctor</a>
             </div>
             <dl className="hero-fade mt-14 grid max-w-3xl grid-cols-3 gap-6 border-t border-border pt-8" data-hero-delay="550">
               <div>
@@ -112,6 +123,21 @@ export default async function HomePage() {
                 <dd className="mt-2 text-4xl font-bold text-accent">Open</dd>
               </div>
             </dl>
+            </div>
+            <aside className="hero-fade hidden lg:col-span-3 lg:block" data-hero-delay="550" aria-label="Lab index">
+              <div className="border border-border-strong p-6">
+                <p className="font-mono text-sm uppercase tracking-widest text-accent">Lab index</p>
+                <ul className="mt-6 space-y-4 font-mono text-sm text-muted-foreground">
+                  <li className="home-dotted pb-3"><span className="text-foreground">01</span> mcp-doctor — scan</li>
+                  <li className="home-dotted pb-3"><span className="text-foreground">02</span> Rattle — prove</li>
+                  <li className="home-dotted pb-3"><span className="text-foreground">03</span> Edge APIs — screen</li>
+                  <li className="home-dotted pb-3"><span className="text-foreground">04</span> mcp-lock — pin</li>
+                  <li><span className="text-foreground">05</span> Camber — evidence</li>
+                </ul>
+                <p className="home-stamp mt-8 inline-block border border-accent px-3 py-1 font-mono text-sm uppercase tracking-widest text-accent">Record open</p>
+              </div>
+              <p aria-hidden="true" className="home-outline mt-10 text-6xl font-bold uppercase leading-none">Lab<br />notes</p>
+            </aside>
           </div>
         </Container>
       </section>
@@ -130,10 +156,16 @@ export default async function HomePage() {
                 <article className="home-row flex h-full flex-col border border-border p-8 md:p-10">
                   <p className="text-sm font-medium uppercase tracking-widest text-accent">{item.tag}</p>
                   <h3 className="mt-4 text-4xl font-bold tracking-tight text-foreground">{item.name}</h3>
-                  <p className="mt-4 flex-1 text-base leading-7 text-muted-foreground">{item.detail}</p>
-                  <a href={item.href} rel="noreferrer" className="mt-8 inline-flex min-h-11 items-center gap-2 font-medium text-foreground">
-                    {item.cta} <span aria-hidden="true" className="home-row-arrow text-accent">↗</span>
-                  </a>
+                  <p className="mt-4 text-base leading-7 text-muted-foreground">{item.detail}</p>
+                  <p className="mt-4 flex-1 border-l-2 border-accent pl-4 font-mono text-sm leading-6 text-muted-foreground">{item.proof}</p>
+                  <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
+                    <a href={item.href} rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 font-medium text-foreground">
+                      {item.cta} <span aria-hidden="true" className="home-row-arrow text-accent">↗</span>
+                    </a>
+                    {item.links.map((link) => (
+                      <a key={link.label} href={link.href} rel="noreferrer" className="ghost-underline inline-flex min-h-11 items-center text-sm text-muted-foreground hover:text-foreground">{link.label}</a>
+                    ))}
+                  </div>
                 </article>
               </Reveal>
             ))}
@@ -151,12 +183,12 @@ export default async function HomePage() {
                 </h2>
               </div>
               <p className="max-w-prose text-base leading-7 text-muted-foreground md:col-span-5">
-                Each entry links to the repository or published project notes. Source-backed drafts stay private until they are reviewed.
+                Current work first. Archived and earlier projects stay reachable from the full project index, not featured here.
               </p>
             </div>
           </Reveal>
           <div className="mt-10">
-            <ProjectLedger projects={projects} />
+            <ProjectLedger projects={projects.filter((project) => !["foliashop", "qbx-toolkit", "metaculus-forecasting", "fluenva-lms"].includes(project.slug))} />
           </div>
         </Container>
       </section>
@@ -214,7 +246,43 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      {(releasesEnabled || roadmapEnabled) ? (
+      <section aria-labelledby="product-index-heading" className="border-b border-border">
+        <Container className="py-14 md:py-20">
+          <Reveal>
+            <h2 id="product-index-heading" className="text-heading-sm font-semibold tracking-tight text-foreground md:text-heading">The bench, in order</h2>
+          </Reveal>
+          <div className="mt-10 border-t border-border">
+            {[
+              { n: "01", name: "mcp-doctor", what: "Finds leaked secrets and poisoned tools in MCP configs.", href: "https://mcp-doctor.omnilert.tech" },
+              { n: "02", name: "Rattle by Example", what: "Teaches contracts by breaking proofs first.", href: "https://rattle.omnilert.tech" },
+              { n: "03", name: "Edge APIs", what: "Sanctions and compliance screening with documented quotas.", href: "/projects/edge-apis" },
+              { n: "04", name: "mcp-lock", what: "Lockfiles that catch MCP schema drift before it ships.", href: "https://github.com/omnilertlab/mcp-lock" },
+              { n: "05", name: "Camber", what: "Evidence packs for CRA readiness, measured honestly.", href: "https://camber.omnilert.tech" },
+            ].map((item) => (
+              <a key={item.n} href={item.href} rel="noreferrer" className="home-row group grid min-h-24 grid-cols-12 items-center gap-4 border-b border-border py-5">
+                <span className="home-index col-span-2 font-mono text-accent md:col-span-1">{item.n}</span>
+                <span className="col-span-10 text-xl font-semibold text-foreground md:col-span-4">{item.name}</span>
+                <span className="col-span-10 col-start-3 text-base leading-7 text-muted-foreground md:col-span-6 md:col-start-auto">{item.what}</span>
+                <span aria-hidden="true" className="home-row-arrow col-span-1 hidden text-xl md:block">↗</span>
+              </a>
+            ))}
+          </div>
+          <Reveal>
+            <div className="mt-14 grid gap-6 border border-border-strong p-8 md:grid-cols-12 md:items-center md:p-10">
+              <div className="md:col-span-8">
+                <h2 className="text-heading-sm font-semibold tracking-tight text-foreground">Building agent tooling and want it checked?</h2>
+                <p className="mt-3 max-w-prose text-base leading-7 text-muted-foreground">Write to the lab. One inbox, read by the person who builds the tools — no sales sequence, no newsletter funnel.</p>
+              </div>
+              <div className="flex flex-wrap gap-3 md:col-span-4 md:justify-end">
+                <a href={"mailto:" + studio.supportEmail} className={buttonStyles("primary")}>Email the lab</a>
+                <a href="https://github.com/omnilertlab" rel="noreferrer" className={buttonStyles("ghost")}>GitHub ↗</a>
+              </div>
+            </div>
+          </Reveal>
+        </Container>
+      </section>
+
+      {((releasesEnabled && releases.length > 0) || (roadmapEnabled && roadmapPreview.length > 0)) ? (
         <Reveal>
           <ReleaseRoadmap
             releases={releases}
