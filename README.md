@@ -1,6 +1,6 @@
-# OmniLertLab
+<div align="center"><img src="public/icon.svg" alt="OmniLertLab logo" width="120" height="120" /><h1>OmniLertLab</h1><p><strong>Software that ships, documented in the open.</strong></p><p><a href="https://omnilert.tech"><img src="https://img.shields.io/badge/Live-omnilert.tech-10B981.svg" alt="Live: omnilert.tech" /></a> <a href="https://nextjs.org/"><img src="https://img.shields.io/badge/Next.js-App-0B0D12.svg" alt="Next.js app" /></a> <a href="#for-agents"><img src="https://img.shields.io/badge/Agents-OpenAPI_%2B_MCP-8B5CF6.svg" alt="Agents: OpenAPI and MCP" /></a></p><p><a href="https://omnilert.tech">Site</a> · <a href="https://omnilert.tech/mcp-doctor">MCP Doctor</a> · <a href="https://omnilert.tech/rattle">Rattle</a> · <a href="mailto:hi@omnilert.tech">Contact</a></p></div>
 
-**Software that ships, documented in the open.**
+ 
 
 OmniLertLab is an independent software lab building production-minded web
 platforms, APIs and tools — with the engineering record public. This repository
