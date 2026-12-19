@@ -113,6 +113,7 @@ export function buildRootMetadata(studio: StudioProfile, baseUrl: string): Metad
 
   return {
     metadataBase: new URL(baseUrl),
+    verification: { other: { 'msvalidate.01': '2D0EFA3CE5CEFFAD46DBA8A4CFEBDCE6' } },
     title: { default: defaultTitle, template: titleTemplate },
     description,
     icons: {

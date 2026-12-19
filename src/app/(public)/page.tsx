@@ -86,7 +86,7 @@ export default async function HomePage() {
         <Container className="py-20 md:py-28 xl:py-32">
           <div data-editorial-hero-item className="grid gap-12 lg:grid-cols-12"><div className="lg:col-span-9">
             <p className="hero-fade text-sm font-medium uppercase tracking-widest text-muted-foreground">
-              Independent software lab <span aria-hidden="true" className="text-accent">/</span> MCP trust &amp; developer APIs
+              Independent software lab
             </p>
             <h1
               className="mt-8 text-balance text-display font-bold uppercase tracking-tight text-foreground"
@@ -157,7 +157,7 @@ export default async function HomePage() {
                   <p className="text-sm font-medium uppercase tracking-widest text-accent">{item.tag}</p>
                   <h3 className="mt-4 text-4xl font-bold tracking-tight text-foreground">{item.name}</h3>
                   <p className="mt-4 text-base leading-7 text-muted-foreground">{item.detail}</p>
-                  <p className="mt-4 flex-1 border-l-2 border-accent pl-4 font-mono text-sm leading-6 text-muted-foreground">{item.proof}</p>
+                  <p className="mt-4 flex-1 border-l-2 border-accent pl-4 font-mono text-base leading-7 text-muted-foreground">{item.proof}</p>
                   <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
                     <a href={item.href} rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 font-medium text-foreground">
                       {item.cta} <span aria-hidden="true" className="home-row-arrow text-accent">↗</span>
@@ -282,11 +282,14 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      {((releasesEnabled && releases.length > 0) || (roadmapEnabled && roadmapPreview.length > 0)) ? (
+      {(releasesEnabled || roadmapEnabled) ? (
         <Reveal>
           <ReleaseRoadmap
-            releases={releases}
-            roadmap={roadmapPreview}
+            releases={releases.length > 0 ? releases : [{ id: "mcp-doctor-031", projectSlug: "omnilert-lab", projectName: "mcp-doctor", version: "v0.3.1", title: "Animated CLI, autofix and SARIF/Markdown/HTML reports", isPrerelease: false, releasedAt: new Date("2026-12-19") }]}
+            roadmap={roadmapPreview.length > 0 ? roadmapPreview : [
+              { id: "npm", projectSlug: "omnilert-lab", projectName: "mcp-doctor", title: "npm publish, then MCP Registry listing", description: "One-command npx install once publishing is unblocked.", status: "planned", quarterLabel: null },
+              { id: "rattle", projectSlug: "omnilert-lab", projectName: "Rattle by Example", title: "In-site animated lessons for every chapter", description: "Example-led lessons instead of text-only chapters.", status: "in_progress", quarterLabel: null },
+            ]}
             releasesEnabled={releasesEnabled}
             roadmapEnabled={roadmapEnabled}
           />
