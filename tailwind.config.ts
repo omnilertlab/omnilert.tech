@@ -75,6 +75,7 @@ const config: Config = {
         "5xl": ["3rem", { lineHeight: "1.02", letterSpacing: "-0.035em" }],
         "6xl": ["3.75rem", { lineHeight: "1", letterSpacing: "-0.04em" }],
         display: ["clamp(3rem, 11vw, 12.375rem)", { lineHeight: "0.96", letterSpacing: "-0.009em" }],
+        "display-hero": ["clamp(3rem, 6.8vw, 7rem)", { lineHeight: "0.96", letterSpacing: "-0.009em" }],
         "display-sm": ["clamp(2.75rem, 8vw, 5.6875rem)", { lineHeight: "0.92", letterSpacing: "-0.02em" }],
         heading: ["clamp(2.25rem, 6vw, 4.5rem)", { lineHeight: "1.1" }],
         "heading-sm": ["1.6875rem", { lineHeight: "1.2" }],
