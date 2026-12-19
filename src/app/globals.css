@@ -491,3 +491,17 @@
   outline-offset: 2px;
 }
 
+
+
+/* Homepage editorial layer (AD-85): rules, index numbers, row shifts.
+   No gradients, glass, marquee or decorative effects — the existing
+   Swiss grid and Crimson Signal carry the page. */
+.home-row { transition: background-color 200ms var(--ease-micro); }
+.home-row:hover, .home-row:focus-within { background: hsl(var(--surface-subtle)); }
+.home-row-arrow { transition: transform 200ms var(--ease-micro), color 200ms var(--ease-micro); }
+.home-row:hover .home-row-arrow, .home-row:focus-within .home-row-arrow { transform: translate(4px, -4px); color: hsl(var(--accent)); }
+.home-index { font-variant-numeric: tabular-nums; }
+
+.home-outline { color: transparent; -webkit-text-stroke: 1px hsl(var(--frost) / 0.22); }
+.home-stamp { transform: rotate(-3deg); }
+.home-dotted { border-bottom: 1px dotted hsl(var(--border-strong)); }
