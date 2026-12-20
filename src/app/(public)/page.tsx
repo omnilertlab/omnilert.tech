@@ -281,7 +281,7 @@ export default async function HomePage() {
           <ReleaseRoadmap
             releases={releases.length > 0 ? releases : [{ id: "mcp-doctor-031", projectSlug: "omnilert-lab", projectName: "mcp-doctor", version: "v0.3.1", title: "Animated CLI, autofix and SARIF/Markdown/HTML reports", isPrerelease: false, releasedAt: new Date("2026-12-19") }]}
             roadmap={roadmapPreview.length > 0 ? roadmapPreview : [
-              { id: "npm", projectSlug: "omnilert-lab", projectName: "mcp-doctor", title: "npm publish, then MCP Registry listing", description: "One-command npx install once publishing is unblocked.", status: "planned", quarterLabel: null },
+              { id: "npm", projectSlug: "omnilert-lab", projectName: "mcp-doctor", title: "Live on npm and the Official MCP Registry", description: "One command: npx @omnilertlab/mcp-doctor — scans your MCP configs offline and scores them 0-100.", status: "shipped", quarterLabel: null },
               { id: "rattle", projectSlug: "omnilert-lab", projectName: "Rattle by Example", title: "In-site animated lessons for every chapter", description: "Example-led lessons instead of text-only chapters.", status: "in_progress", quarterLabel: null },
             ]}
             releasesEnabled={releasesEnabled}
