@@ -106,6 +106,7 @@ export default async function HomePage() {
             </p>
             <div className="hero-fade mt-10 flex flex-wrap gap-3" data-hero-delay="550">
               <Link href="/projects" className={buttonStyles("primary")}>View work</Link>
+              <Link href="/pilot?utm_source=omnilert.tech&utm_medium=referral&utm_campaign=149-pilot&utm_content=homepage-hero" className={buttonStyles("ghost")}>$149 competitor-delta pilot</Link>
               <a href="https://github.com/omnilertlab/mcp-doctor" className={buttonStyles("ghost")} rel="noreferrer">★ Star mcp-doctor</a>
             </div>
             <dl className="hero-fade mt-12 grid max-w-3xl grid-cols-2 gap-6 border-t border-border pt-6" data-hero-delay="550">
@@ -164,6 +165,25 @@ export default async function HomePage() {
               </Reveal>
             ))}
           </div>
+          <Reveal>
+            <article className="home-row mt-6 border border-border p-8 md:p-10">
+              <p className="text-sm font-medium uppercase tracking-widest text-accent">Done-for-you pilot · $149 one-off</p>
+              <h3 className="mt-4 text-4xl font-bold tracking-tight text-foreground">Competitor price &amp; stock delta</h3>
+              <p className="mt-4 max-w-prose text-base leading-7 text-muted-foreground">
+                Name the Shopify competitor stores you watch. We build a human-verified
+                whole-catalogue baseline and send your first delta report — price cuts,
+                stock-outs, restocks and new variants, before/after on every row —
+                within 5 business days of intake. Refund if a named store is blocked
+                or not on Shopify. Not an alerts subscription.
+              </p>
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
+                <Link href="/pilot?utm_source=omnilert.tech&utm_medium=referral&utm_campaign=149-pilot&utm_content=homepage-flagships" className="inline-flex min-h-11 items-center gap-2 font-medium text-foreground">
+                  Start the $149 pilot <span aria-hidden="true" className="home-row-arrow text-accent">→</span>
+                </Link>
+                <Link href="/pilot/sample?utm_source=omnilert.tech&utm_medium=referral&utm_campaign=149-pilot&utm_content=homepage-flagships" className="ghost-underline inline-flex min-h-11 items-center text-sm text-muted-foreground hover:text-foreground">See a labelled sample report</Link>
+              </div>
+            </article>
+          </Reveal>
         </Container>
       </section>
 
