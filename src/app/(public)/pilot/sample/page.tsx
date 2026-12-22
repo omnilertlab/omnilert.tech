@@ -4,10 +4,26 @@ import { buttonStyles } from "@/components/ui/button";
 import { Section } from "@/components/ui/section";
 import { getStudioProfile } from "@/lib/content/studio";
 
+const SAMPLE_TITLE = "Sample competitor delta report — OmniLertLab $149 pilot";
+const SAMPLE_DESCRIPTION =
+  "Labelled sample of the OmniLertLab done-for-you competitor baseline and first delta report: real public-store values, honest zero-change check, no customer and no savings claim.";
+
 export const metadata: Metadata = {
-  title: "Sample competitor delta report — OmniLertLab $149 pilot",
-  description:
-    "Labelled sample of the OmniLertLab done-for-you competitor baseline and first delta report: real public-store values, honest zero-change check, no customer and no savings claim.",
+  title: SAMPLE_TITLE,
+  description: SAMPLE_DESCRIPTION,
+  alternates: { canonical: "https://omnilert.tech/pilot/sample" },
+  openGraph: {
+    title: SAMPLE_TITLE,
+    description: SAMPLE_DESCRIPTION,
+    url: "https://omnilert.tech/pilot/sample",
+    siteName: "OmniLertLab",
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SAMPLE_TITLE,
+    description: SAMPLE_DESCRIPTION,
+  },
 };
 
 const PRICE_CUTS: ReadonlyArray<readonly [string, string, string, string]> = [
