@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     "Labelled sample of the OmniLertLab done-for-you competitor baseline and first delta report: real public-store values, honest zero-change check, no customer and no savings claim.",
 };
 
-const PRICE_CUTS = [
+const PRICE_CUTS: ReadonlyArray<readonly [string, string, string, string]> = [
   ["snowehome.com", "Final Sale Blush Sheet Set — Percale / California King", "$302.00", "$151.00"],
   ["snowehome.com", "Final Sale Blush Sheet Set — Percale / Full", "$247.00", "$123.50"],
   ["ettitude.com", "Luxe Bamboo Solid Rug — 7x9' / Natural", "$2,400.00", "$799.00"],
@@ -18,7 +18,7 @@ const PRICE_CUTS = [
   ["brooklinen.com", "Washed European Linen Core Sheet Set (Last Call) — Oxford Stripe in Avocado / Cali King", "$429.00", "$257.40"],
 ];
 
-const STOCK_OUTS = [
+const STOCK_OUTS: ReadonlyArray<readonly [string, string, string]> = [
   ["snowehome.com", "Classic Cotton Bath Mat — Slate Blue", "$35.00"],
   ["snowehome.com", "Classic Cotton Hand Towel — Slate Blue", "$24.00"],
   ["ettitude.com", "Bamboo Waffle Hair Towel — Slate Grey / One Size", "$65.00"],
