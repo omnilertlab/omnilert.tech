@@ -111,7 +111,7 @@ const INCLUDED = [
   {
     title: "Your first delta report, before/after on every row",
     detail:
-      "Within 5 business days of intake you get a report of what actually changed since baseline — price moves, stock-outs, restocks, new or removed variants — each row showing the previous and current values. Unchanged products are never re-sent, and silence means checked-and-unchanged, not unchecked.",
+      "Same day whenever the named stores are reachable, and within 5 business days of intake at the latest, you get a report of what actually changed since baseline — price moves, stock-outs, restocks, new or removed variants — each row showing the previous and current values. Unchanged products are never re-sent, and silence means checked-and-unchanged, not unchecked.",
   },
   {
     title: "Not an alerts subscription",
@@ -140,20 +140,20 @@ export default async function PilotPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(PILOT_JSON_LD) }}
       />
-      <Section className="border-b border-border pt-14 md:pt-20">
+      <Section className="border-b border-border pb-14 pt-8 md:pb-16 md:pt-12">
         <p className="text-sm font-medium uppercase tracking-widest text-muted-foreground">
           Founding pilot · Done-for-you, human-verified
         </p>
-        <h1 className="mt-5 max-w-3xl text-balance text-display-sm font-semibold text-foreground">
+        <h1 className="mt-4 max-w-4xl text-balance text-3xl font-semibold tracking-tight text-foreground md:text-6xl">
           Know exactly what your competitors sell, charge, and have in stock — without doing the spreadsheet yourself.
         </h1>
-        <p className="mt-6 max-w-prose text-lg leading-8 text-muted-foreground">
+        <p className="mt-4 max-w-prose text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
           Name up to 5 competitor Shopify stores. OmniLertLab builds a human-verified
           whole-catalogue baseline for each, then delivers your first delta report with
           before/after values. No URL pasting, no CSV, nothing to install — and explicitly
           not an alerts subscription.
         </p>
-        <div className="mt-8 flex flex-wrap items-center gap-4">
+        <div className="mt-6 flex flex-wrap items-center gap-4">
           <a href={href} className={buttonStyles("primary", "md")}>
             Start the $149 pilot
           </a>
