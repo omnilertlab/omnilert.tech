@@ -6,10 +6,78 @@ import { getStudioProfile } from "@/lib/content/studio";
 
 export const dynamic = "force-dynamic";
 
+const PILOT_TITLE = "Done-for-You Competitor Baseline + First Delta Report — $149";
+const PILOT_DESCRIPTION =
+  "Done-for-you, human-verified whole-catalogue baseline across the competitor Shopify stores you name, plus your first delta report with before/after values. $149 one-time, not an alerts subscription, nothing to install.";
+
 export const metadata: Metadata = {
-  title: "Done-for-You Competitor Baseline + First Delta Report — $149",
-  description:
-    "Done-for-you, human-verified whole-catalogue baseline across the competitor Shopify stores you name, plus your first delta report with before/after values. $149 one-time, not an alerts subscription, nothing to install.",
+  title: PILOT_TITLE,
+  description: PILOT_DESCRIPTION,
+  alternates: { canonical: "https://omnilert.tech/pilot" },
+  openGraph: {
+    title: PILOT_TITLE,
+    description: PILOT_DESCRIPTION,
+    url: "https://omnilert.tech/pilot",
+    siteName: "OmniLertLab",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: PILOT_TITLE,
+    description: PILOT_DESCRIPTION,
+  },
+};
+
+const PILOT_FAQ = [
+  {
+    question: "Do I need to install anything?",
+    answer:
+      "No. There is no app, theme change, or store credential involved. You name up to five competitor Shopify stores and OmniLertLab reads public storefront data only.",
+  },
+  {
+    question: "Is the $149 pilot a subscription?",
+    answer:
+      "No. It is a one-time done-for-you baseline plus first delta report. Ongoing checks or extra stores are quoted up front before any further payment.",
+  },
+  {
+    question: "What if my first delta report is not delivered?",
+    answer:
+      "If your first delta report is not delivered within 5 business days after intake, you get a full refund. If a store you name is blocked or is not on Shopify, you can swap it or take a full refund.",
+  },
+] as const;
+
+// Structured data mirrors only what is visible on this page: the $149
+// one-time price, the refund terms, and the FAQ below. No ratings or
+// reviews are claimed, and there is no shipping for a digital report.
+const PILOT_JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Product",
+      "@id": "https://omnilert.tech/pilot#product",
+      name: "Done-for-You Competitor Baseline + First Delta Report",
+      description: PILOT_DESCRIPTION,
+      url: "https://omnilert.tech/pilot",
+      brand: { "@type": "Brand", name: "OmniLertLab" },
+      offers: {
+        "@type": "Offer",
+        url: "https://omnilert.tech/pilot",
+        price: "149",
+        priceCurrency: "USD",
+        availability: "https://schema.org/InStock",
+        itemCondition: "https://schema.org/NewCondition",
+      },
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://omnilert.tech/pilot#faq",
+      mainEntity: PILOT_FAQ.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: { "@type": "Answer", text: item.answer },
+      })),
+    },
+  ],
 };
 
 const CHECKOUT_URL =
@@ -68,6 +136,10 @@ export default async function PilotPage({
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(PILOT_JSON_LD) }}
+      />
       <Section className="border-b border-border pt-14 md:pt-20">
         <p className="text-sm font-medium uppercase tracking-widest text-muted-foreground">
           Founding pilot · Done-for-you, human-verified
@@ -164,6 +236,21 @@ export default async function PilotPage({
         </p>
       </Section>
 
+      <Section className="border-t border-border">
+        <h2 className="text-heading-sm font-semibold tracking-tight text-foreground">
+          Frequently asked questions
+        </h2>
+        <div className="mt-8 border-t border-border">
+          {PILOT_FAQ.map((item) => (
+            <article key={item.question} className="border-b border-border py-7">
+              <h3 className="text-lg font-semibold text-foreground">{item.question}</h3>
+              <p className="mt-2 max-w-prose text-base leading-7 text-muted-foreground">
+                {item.answer}
+              </p>
+            </article>
+          ))}
+        </div>
+      </Section>
       <Section className="border-t border-border">
         <div className="mt-10 flex flex-wrap items-center gap-4">
           <a href={href} className={buttonStyles("primary", "md")}>
