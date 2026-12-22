@@ -42,9 +42,31 @@ const STOCK_OUTS: ReadonlyArray<readonly [string, string, string]> = [
   ["brooklinen.com", "Mulberry Silk Eyemask — Blush", "$35.00"],
 ];
 
-export default async function PilotSamplePage() {
+const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"] as const;
+
+function pilotHref(searchParams: Record<string, string | string[] | undefined>): string {
+  const params = new URLSearchParams({
+    utm_source: "omnilert.tech",
+    utm_medium: "referral",
+    utm_campaign: "149-pilot",
+    utm_content: "pilot-sample",
+  });
+  for (const key of UTM_KEYS) {
+    const incoming = searchParams[key];
+    const value = Array.isArray(incoming) ? incoming[0] : incoming;
+    if (value) params.set(key, value);
+  }
+  return "/pilot?" + params.toString();
+}
+
+export default async function PilotSamplePage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const studio = await getStudioProfile();
   if (studio.featureFlags.publicSiteEnabled === false) notFound();
+  const href = pilotHref(await searchParams);
 
   return (
     <Section className="border-b border-border pt-14 md:pt-20">
@@ -100,7 +122,7 @@ export default async function PilotSamplePage() {
         next to the current one — before/after on every row.
       </p>
       <div className="mt-10 flex flex-wrap items-center gap-4">
-        <a href="/pilot" className={buttonStyles("primary", "md")}>
+        <a href={href} className={buttonStyles("primary", "md")}>
           Start the $149 pilot
         </a>
         <a href="/pilot/intake" className={buttonStyles("ghost", "md")}>
