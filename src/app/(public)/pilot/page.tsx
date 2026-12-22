@@ -7,13 +7,11 @@ import { getStudioProfile } from "@/lib/content/studio";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Shopify Competitor Price & Stock Delta Pilot — $149",
+  title: "Done-for-You Competitor Baseline + First Delta Report — $149",
   description:
-    "Done-for-you monitoring service by OmniLertLab: baseline up to 5 competitor Shopify stores and get delta-only price/stock alerts with before/after values. $149 one-time founding pilot, nothing to install.",
+    "Done-for-you, human-verified whole-catalogue baseline across the competitor Shopify stores you name, plus your first delta report with before/after values. $149 one-time, not an alerts subscription, nothing to install.",
 };
 
-// Live Polar checkout for the $149 founding pilot (verified 2026-12-22:
-// HTTP 200, $149 one-time, UTM parameters survive the redirect to Polar).
 const CHECKOUT_URL =
   "https://buy.polar.sh/polar_cl_oXC2cjTysORA5o0JnTNkQhP89RmlXXybVhvIl3onqva";
 
@@ -38,19 +36,19 @@ function checkoutHref(searchParams: Record<string, string | string[] | undefined
 
 const INCLUDED = [
   {
-    title: "Baseline for up to 5 competitor stores",
+    title: "Human-verified whole-catalogue baseline",
     detail:
-      "We snapshot the public catalogues of up to five competitor Shopify stores you name, so every later change has a before value to compare against.",
+      "We baseline the whole public catalogue — every product and variant — of up to five competitor Shopify stores you name, and a human checks the result before it reaches you. No URL pasting into a tool, no CSV to clean up: you name the stores, we do the work.",
   },
   {
-    title: "Delta-only alerts, with before/after",
+    title: "Your first delta report, before/after on every row",
     detail:
-      "You are alerted only when something actually changes — price moves, stock-outs, restocks, new or removed products — each alert showing the previous and current values. Unchanged products are never re-sent.",
+      "Within 5 business days of intake you get a report of what actually changed since baseline — price moves, stock-outs, restocks, new or removed variants — each row showing the previous and current values. Unchanged products are never re-sent, and silence means checked-and-unchanged, not unchecked.",
   },
   {
-    title: "Delivered to Slack or email",
+    title: "Not an alerts subscription",
     detail:
-      "Alerts and the delta report land where your team already works. This is a done-for-you monitoring service run by OmniLertLab, not software you operate.",
+      "This is a one-off done-for-you baseline plus first delta report, run by OmniLertLab — not software you operate and not another alerts feed to babysit. If you want ongoing checks after the pilot, that is quoted up front before any further payment.",
   },
   {
     title: "Nothing to install",
@@ -72,15 +70,16 @@ export default async function PilotPage({
     <>
       <Section className="border-b border-border pt-14 md:pt-20">
         <p className="text-sm font-medium uppercase tracking-widest text-muted-foreground">
-          Founding pilot · Done-for-you monitoring service
+          Founding pilot · Done-for-you, human-verified
         </p>
         <h1 className="mt-5 max-w-3xl text-balance text-display-sm font-semibold text-foreground">
-          Your competitor changed their prices this week. Did you notice?
+          Know exactly what your competitors sell, charge, and have in stock — without doing the spreadsheet yourself.
         </h1>
         <p className="mt-6 max-w-prose text-lg leading-8 text-muted-foreground">
-          OmniLertLab baselines up to 5 competitor Shopify stores and sends you delta-only
-          price and stock alerts with before/after values, to Slack or email. Nothing to
-          install, no dashboard to babysit — we run it, you read the changes that matter.
+          Name up to 5 competitor Shopify stores. OmniLertLab builds a human-verified
+          whole-catalogue baseline for each, then delivers your first delta report with
+          before/after values. No URL pasting, no CSV, nothing to install — and explicitly
+          not an alerts subscription.
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-4">
           <a href={href} className={buttonStyles("primary", "md")}>
@@ -120,7 +119,8 @@ export default async function PilotPage({
               The founding pilot is <strong className="text-foreground">$149 one-time</strong>,
               paid through Polar checkout. If your first delta report is not delivered within{" "}
               <strong className="text-foreground">5 business days after intake</strong>, you
-              get a full refund. Ongoing monitoring after the pilot, extra stores, or other
+              get a full refund. If a store you name is blocked or is not on Shopify, you can
+              swap it or take a full refund. Ongoing checks after the pilot, extra stores, or other
               usage is quoted up front before any further payment.
             </p>
           </div>
@@ -132,11 +132,39 @@ export default async function PilotPage({
               This is a new founding offer, so there are no testimonials to show you. What we
               have tested: 3 live Shopify stores baselined, a forced price change produced
               exactly 1 delta record, and an identical rerun produced 0 — unchanged records
-              are never re-emitted. The same delta pattern runs in our public World Bank
-              Procurement MCP on the Apify Store.
+              are never re-emitted. See the labelled sample report below for the exact
+              fulfilment format — including an honest zero-change check — before you pay.
             </p>
           </div>
         </div>
+      </Section>
+
+      <Section className="border-t border-border">
+        <h2 className="text-heading-sm font-semibold tracking-tight text-foreground">
+          See the format before you pay
+        </h2>
+        <p className="mt-4 max-w-prose text-base leading-7 text-muted-foreground">
+          Our labelled sample report (public stores, 22 December 2026, not a customer
+          report) shows exactly what a paid report looks like — coverage counts,
+          price-cut and stock-out rows with real values, and an honest zero-change
+          result when nothing moved. No invented savings, no fake customer.
+        </p>
+        <div className="mt-6 flex flex-wrap items-center gap-4">
+          <a href="/pilot/sample" className={buttonStyles("ghost", "md")}>
+            Read the sample report
+          </a>
+          <a href="/pilot/intake" className={buttonStyles("ghost", "md")}>
+            Already paid? Send your intake
+          </a>
+        </div>
+        <p className="mt-6 max-w-prose text-base leading-7 text-muted-foreground">
+          After checkout you land on the intake page: name your store and up to five
+          competitor stores, and where the report should go (email, or Slack workspace
+          and channel). That is the whole setup — about two minutes.
+        </p>
+      </Section>
+
+      <Section className="border-t border-border">
         <div className="mt-10 flex flex-wrap items-center gap-4">
           <a href={href} className={buttonStyles("primary", "md")}>
             Start the $149 pilot
@@ -151,7 +179,7 @@ export default async function PilotPage({
         <p className="mt-8 max-w-prose text-sm leading-6 text-muted-foreground">
           Made and operated by {studio.studioName} — this page, the pilot, and the checkout
           are ours; we disclose that affiliation wherever this offer is listed. This is a
-          done-for-you monitoring service, not an autonomous AI agent and not an app you
+          done-for-you baseline and report service, not an autonomous AI agent and not an app you
           install. We only read public storefront data and never bypass logins or CAPTCHAs.
         </p>
       </Section>
