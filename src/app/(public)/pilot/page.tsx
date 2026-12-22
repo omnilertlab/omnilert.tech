@@ -144,7 +144,7 @@ export default async function PilotPage({
         <p className="text-sm font-medium uppercase tracking-widest text-muted-foreground">
           Founding pilot · Done-for-you, human-verified
         </p>
-        <h1 className="mt-4 max-w-4xl text-balance text-[2rem] font-semibold leading-[1.1] tracking-tight text-foreground md:text-6xl">
+        <h1 className="mt-4 max-w-4xl text-balance text-3xl font-semibold tracking-tight text-foreground md:text-6xl">
           Know exactly what your competitors sell, charge, and have in stock — without doing the spreadsheet yourself.
         </h1>
         <p className="mt-4 max-w-prose text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
