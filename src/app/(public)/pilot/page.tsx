@@ -230,9 +230,10 @@ export default async function PilotPage({
           </a>
         </div>
         <p className="mt-6 max-w-prose text-base leading-7 text-muted-foreground">
-          After checkout you land on the intake page: name your store and up to five
-          competitor stores, and where the report should go (email, or Slack workspace
-          and channel). That is the whole setup — about two minutes.
+          After checkout, we email you the intake link — or use “Already paid? Send
+          your intake” above straight away: name your store and up to five competitor
+          stores, and where the report should go (email, or Slack workspace and
+          channel). That is the whole setup — about two minutes.
         </p>
       </Section>
 
