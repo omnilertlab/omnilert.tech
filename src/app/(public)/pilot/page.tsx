@@ -263,6 +263,7 @@ export default async function PilotPage({
           >
             Ask a question first
           </a>
+          <a href="/mcp-pilot?utm_source=omnilert.tech&utm_medium=referral&utm_campaign=mcp-pilot-499&utm_content=pilot-footer" className={buttonStyles("ghost", "md")}>Building an API? $499 MCP pilot</a>
         </div>
         <p className="mt-8 max-w-prose text-sm leading-6 text-muted-foreground">
           Made and operated by {studio.studioName} — this page, the pilot, and the checkout
