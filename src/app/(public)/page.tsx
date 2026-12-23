@@ -107,6 +107,7 @@ export default async function HomePage() {
             <div className="hero-fade mt-10 flex flex-wrap gap-3" data-hero-delay="550">
               <Link href="/projects" className={buttonStyles("primary")}>View work</Link>
               <Link href="/pilot?utm_source=omnilert.tech&utm_medium=referral&utm_campaign=149-pilot&utm_content=homepage-hero" className={buttonStyles("ghost")}>$149 competitor-delta pilot</Link>
+                <Link href="/mcp-pilot?utm_source=omnilert.tech&utm_medium=referral&utm_campaign=mcp-pilot-499&utm_content=homepage-hero" className={buttonStyles("ghost")}>$499 MCP pilot</Link>
               <a href="https://github.com/omnilertlab/mcp-doctor" className={buttonStyles("ghost")} rel="noreferrer">★ Star mcp-doctor</a>
             </div>
             <dl className="hero-fade mt-12 grid max-w-3xl grid-cols-2 gap-6 border-t border-border pt-6" data-hero-delay="550">
