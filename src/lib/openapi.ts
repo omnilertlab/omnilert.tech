@@ -48,6 +48,7 @@ export const API_ROUTES: readonly RouteSpec[] = [
 
   // --- waitlist and data rights ---
   { path: '/api/waitlist', method: 'post', file: 'src/app/api/waitlist/route.ts', summary: 'Join the waitlist (double opt-in)', tags: ['privacy'], auth: 'public', requestSchema: 'WaitlistInput', successStatus: 202, failures: [429] },
+  { path: '/api/mcp-pilot-lead', method: 'post', file: 'src/app/api/mcp-pilot-lead/route.ts', summary: 'Submit an MCP pilot lead request', tags: ['agents'], auth: 'public', successStatus: 201, failures: [400, 422, 429, 502] },
   { path: '/api/waitlist', method: 'get', file: 'src/app/api/waitlist/route.ts', summary: 'Confirm a waitlist signup', tags: ['privacy'], auth: 'public', failures: [422] },
   { path: '/api/waitlist/data', method: 'post', file: 'src/app/api/waitlist/data/route.ts', summary: 'Request an export or erasure', tags: ['privacy'], auth: 'public', requestSchema: 'DataRequestInput', successStatus: 202, failures: [429] },
   { path: '/api/waitlist/data', method: 'get', file: 'src/app/api/waitlist/data/route.ts', summary: 'Download a data export', tags: ['privacy'], auth: 'public', failures: [404] },
