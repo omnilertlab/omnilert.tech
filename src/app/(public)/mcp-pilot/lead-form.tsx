@@ -98,7 +98,7 @@ export function McpPilotLeadForm({
           exchanged later through a secure route.
         </p>
       </div>
-      <div aria-hidden="true" className="absolute -left-[9999px] h-0 overflow-hidden opacity-0">
+      <div aria-hidden="true" className="sr-only">
         <label>
           Website <input name="website_url" tabIndex={-1} autoComplete="off" />
         </label>
