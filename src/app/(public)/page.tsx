@@ -54,7 +54,7 @@ export default async function HomePage() {
       detail: "Scan Claude, Cursor, VS Code and Windsurf MCP configs for leaked secrets, dangerous permissions, tool poisoning and schema drift — scored 0–100, with one-command autofix.",
       href: "https://mcp-doctor.omnilert.tech",
       cta: "Try mcp-doctor",
-      proof: "Output: 0–100 score, masked secrets, autofix diff. Listed on Glama; autofix in v0.3.1.",
+      proof: "Output: 0–100 score, masked secrets, autofix diff. Listed on Glama; run it with npx @omnilertlab/mcp-doctor.",
       links: [
         { label: "Glama", href: "https://glama.ai/mcp/servers/omnilertlab/mcp-doctor" },
         { label: "Star on GitHub", href: "https://github.com/omnilertlab/mcp-doctor" },
@@ -300,7 +300,7 @@ export default async function HomePage() {
       {(releasesEnabled || roadmapEnabled) ? (
         <Reveal>
           <ReleaseRoadmap
-            releases={releases.length > 0 ? releases : [{ id: "mcp-doctor-031", projectSlug: "omnilert-lab", projectName: "mcp-doctor", version: "v0.3.1", title: "Animated CLI, autofix and SARIF/Markdown/HTML reports", isPrerelease: false, releasedAt: new Date("2026-12-19") }]}
+            releases={releases.length > 0 ? releases : [{ id: "mcp-doctor-050", projectSlug: "omnilert-lab", projectName: "mcp-doctor", version: "v0.5.0", title: "Instruction-file scanning, lethal-trifecta analysis and autofix auto-pin", isPrerelease: false, releasedAt: new Date("2026-12-23") }]}
             roadmap={roadmapPreview.length > 0 ? roadmapPreview : [
               { id: "npm", projectSlug: "omnilert-lab", projectName: "mcp-doctor", title: "Live on npm and the Official MCP Registry", description: "One command: npx @omnilertlab/mcp-doctor — scans your MCP configs offline and scores them 0-100.", status: "shipped", quarterLabel: null },
               { id: "rattle", projectSlug: "omnilert-lab", projectName: "Rattle by Example", title: "In-site animated lessons for every chapter", description: "Example-led lessons instead of text-only chapters.", status: "in_progress", quarterLabel: null },
