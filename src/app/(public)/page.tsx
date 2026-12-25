@@ -59,6 +59,7 @@ export default async function HomePage() {
         { label: "Glama", href: "https://glama.ai/mcp/servers/omnilertlab/mcp-doctor" },
         { label: "Star on GitHub", href: "https://github.com/omnilertlab/mcp-doctor" },
         { label: "Docs", href: "https://mcp-doctor.omnilert.tech" },
+        { label: "48h Hardening Audit — £149", href: "https://buy.polar.sh/polar_cl_FZmpMQDlAI0CYwTdhcsEPQ91gsFkHx5bg6xue3DHrgd" },
       ],
     },
     {
