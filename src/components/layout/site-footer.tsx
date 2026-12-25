@@ -33,6 +33,16 @@ export function SiteFooter({ studioName, supportEmail }: SiteFooterProps) {
           </Link>
         </nav>
         </Reveal>
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          <a href="https://serverdex.io/server/io-github-omnilertlab-compliance-api?utm_source=badge">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="https://serverdex.io/brand/badge.svg" alt="OmniLertLab Compliance — listed on Serverdex" width={123} height={40} loading="lazy" />
+          </a>
+          <a href="https://serverdex.io/server/io-github-omnilertlab-domain-trust-api?utm_source=badge">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="https://serverdex.io/brand/badge.svg" alt="OmniLertLab Domain Trust — listed on Serverdex" width={123} height={40} loading="lazy" />
+          </a>
+        </div>
       </Container>
     </footer>
   );

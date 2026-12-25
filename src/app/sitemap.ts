@@ -38,6 +38,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   add("/pilot", { changeFrequency: "weekly", priority: 0.8 });
   add("/pilot/sample", { changeFrequency: "monthly", priority: 0.7 });
   add("/mcp-pilot", { changeFrequency: "weekly", priority: 0.8 });
+  add("/world-bank-tender-delta", { changeFrequency: "weekly", priority: 0.8 });
   // /pilot/intake stays out of the sitemap: it is noindex and post-payment only.
   add("/projects", { changeFrequency: "weekly", priority: 0.9 });
   add("/ecosystem", { changeFrequency: "weekly", priority: 0.6 });
