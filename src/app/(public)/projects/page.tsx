@@ -60,7 +60,7 @@ export default async function ProjectsPage({ searchParams }: PageProps) {
       <div className="mt-10 grid gap-4 border border-border-strong p-6 md:grid-cols-2 md:p-8">
         <div>
           <p className="text-sm font-medium uppercase tracking-widest text-accent">Current flagships</p>
-          <p className="mt-3 text-base leading-7 text-muted-foreground">mcp-doctor, Rattle by Example, mcp-lock, Edge APIs and Camber are the live bench. The index below is the wider record.</p>
+          <p className="mt-3 text-base leading-7 text-muted-foreground">Plasma (written in Blood), mcp-doctor, Rattle by Example, mcp-lock, Edge APIs and Camber are the live bench. The index below is the wider record.</p>
         </div>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
           <a href="https://mcp-doctor.omnilert.tech" rel="noreferrer" className="ghost-underline inline-flex min-h-11 items-center font-medium">Try mcp-doctor</a>

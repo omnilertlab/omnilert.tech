@@ -49,6 +49,19 @@ export default async function HomePage() {
 
   const flagship = [
     {
+      name: "Plasma",
+      tag: "Container TUI + safe MCP · Written in Blood",
+      detail: "Stop running docker system prune blind. See what containers cost, reclaim gigabytes with a byte-exact dry-run preview (volumes locked by default), and diagnose Exit 137 / OOM crashes in plain English — in a ~1 MB binary.",
+      href: "https://omnilertlab.github.io/plasma/",
+      cta: "See Plasma",
+      proof: "~1 MB single binary · 1.2 ms cold start · read-only by default · confirm-gated MCP. Docker/Podman verified in CI; Colima/OrbStack experimental on real Macs. Install: brew install omnilertlab/tap/plasma",
+      links: [
+        { label: "GitHub", href: "https://github.com/omnilertlab/plasma" },
+        { label: "Preview video", href: "https://omnilertlab.github.io/plasma/" },
+        { label: "Benchmarks", href: "https://github.com/omnilertlab/plasma/blob/main/docs/BENCHMARKS.md" },
+      ],
+    },
+    {
       name: "mcp-doctor",
       tag: "MCP security scanner",
       detail: "Scan Claude, Cursor, VS Code and Windsurf MCP configs for leaked secrets, dangerous permissions, tool poisoning and schema drift — scored 0–100, with one-command autofix.",
@@ -118,7 +131,7 @@ export default async function HomePage() {
               </div>
               <div>
                 <dt className="text-sm uppercase tracking-widest text-muted-foreground">Flagships live</dt>
-                <dd className="mt-2 text-4xl font-bold text-foreground">2</dd>
+                <dd className="mt-2 text-4xl font-bold text-foreground">3</dd>
               </div>
             </dl>
             </div>
@@ -126,11 +139,12 @@ export default async function HomePage() {
               <div className="border border-border-strong p-7">
                 <p className="font-mono text-sm uppercase tracking-widest text-accent">Lab index</p>
                 <ul className="mt-6 space-y-3.5 font-mono text-sm text-muted-foreground">
-                  <li className="home-dotted pb-3"><span className="text-foreground">01</span> mcp-doctor — scan</li>
-                  <li className="home-dotted pb-3"><span className="text-foreground">02</span> Rattle — prove</li>
-                  <li className="home-dotted pb-3"><span className="text-foreground">03</span> Edge APIs — screen</li>
-                  <li className="home-dotted pb-3"><span className="text-foreground">04</span> mcp-lock — pin</li>
-                  <li><span className="text-foreground">05</span> Camber — evidence</li>
+                  <li className="home-dotted pb-3"><span className="text-foreground">01</span> Plasma — reclaim</li>
+                  <li className="home-dotted pb-3"><span className="text-foreground">02</span> mcp-doctor — scan</li>
+                  <li className="home-dotted pb-3"><span className="text-foreground">03</span> Rattle — prove</li>
+                  <li className="home-dotted pb-3"><span className="text-foreground">04</span> Edge APIs — screen</li>
+                  <li className="home-dotted pb-3"><span className="text-foreground">05</span> mcp-lock — pin</li>
+                  <li><span className="text-foreground">06</span> Camber — evidence</li>
                 </ul>
                 <p className="home-stamp mt-8 inline-block border border-accent px-3 py-1 font-mono text-sm uppercase tracking-widest text-accent">Record open</p>
               </div>
@@ -144,7 +158,7 @@ export default async function HomePage() {
           <Reveal>
             <p className="text-sm font-medium uppercase tracking-widest text-accent">Flagships</p>
             <h2 id="flagship-heading" className="mt-4 max-w-3xl text-balance text-display-sm font-bold tracking-tight text-foreground">
-              Start with the two that are live.
+              Start with the three that are live.
             </h2>
           </Reveal>
           <div className="mt-10 grid gap-6 lg:grid-cols-2">

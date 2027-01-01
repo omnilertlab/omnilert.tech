@@ -43,6 +43,7 @@ async function build(): Promise<string> {
     "",
     "## Flagships",
     "",
+    "- Plasma (https://omnilertlab.github.io/plasma/): ~1MB container TUI, CLI and confirm-gated MCP server written in Blood. Safe Docker/Podman disk reclaim with dry-run preview, Exit 137/OOM diagnostics. Install: brew install omnilertlab/tap/plasma. Source: https://github.com/omnilertlab/plasma",
     "- mcp-doctor (https://mcp-doctor.omnilert.tech): Local MCP config scanner for leaked secrets, dangerous permissions, tool poisoning and schema drift, scored 0-100 with one-command autofix. Install: npx @omnilertlab/mcp-doctor. Source: https://github.com/omnilertlab/mcp-doctor",
     "- Rattle by Example (https://rattle.omnilert.tech): Interactive guide and playground for Anthropic's Rattle verified programming language, with 10 example-first chapters and sourced/illustrative labels. Source: https://github.com/omnilertlab/rattle-by-example",
     "",
