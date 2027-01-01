@@ -50,7 +50,7 @@ export default async function HomePage() {
   const flagship = [
     {
       name: "Plasma",
-      tag: "Container TUI + safe MCP · Written in Blood",
+      tag: "Written in Blood",
       detail: "Stop running docker system prune blind. See what containers cost, reclaim gigabytes with a byte-exact dry-run preview (volumes locked by default), and diagnose Exit 137 / OOM crashes in plain English — in a ~1 MB binary.",
       href: "https://omnilertlab.github.io/plasma/",
       cta: "See Plasma",
